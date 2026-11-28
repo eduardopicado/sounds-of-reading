@@ -2972,3 +2972,40 @@
   .so-card { padding: 6px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .so-card.nope { animation: none; } }
+
+/* ── The science games ─────────────────────────────────────────────────── */
+
+.sc-stage { display: grid; gap: 10px; justify-items: center; width: 100%; }
+.sc-board { display: grid; gap: 6px; justify-items: center; width: 100%; }
+.sc-board:empty { display: none; }
+.sc-picture { font-size: clamp(64px, 18vw, 110px); line-height: 1.1; }
+.sc-caption { margin: 0; font: 700 clamp(22px, 5.6vw, 30px) var(--reading); color: var(--on-deep); text-align: center; }
+.sc-force { display: block; width: min(100%, 520px); height: auto; border-radius: 16px; background: #DCEFF7; }
+.sc-ground { stroke: #7D6A4F; stroke-width: 4; }
+.sc-thing { font-size: 58px; }
+.sc-hand { font-size: 44px; }
+.sc-rope { fill: none; stroke: #9A6B2F; stroke-width: 4; stroke-linecap: round; }
+.sc-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: sc; }
+.sc-slot {
+  counter-increment: sc; position: relative; display: grid; place-items: center; width: 108px; min-height: 108px;
+  border: 2px dashed rgba(255, 246, 231, .35); border-radius: 14px; color: var(--on-deep);
+}
+.sc-slot::before { content: counter(sc); position: absolute; top: 3px; left: 7px; font: 700 15px var(--display); color: var(--mustard); }
+.sc-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sc-card {
+  width: 108px; min-height: 108px; padding: 6px; border: 0; border-radius: 14px; background: var(--paper); color: var(--ink);
+  cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, .2);
+}
+.sc-card.nope { animation: so-nope .4s ease; }
+.sc-stagecard { display: grid; justify-items: center; gap: 2px; }
+.sc-pic { font-size: 44px; line-height: 1.1; }
+.sc-name { font: 700 17px var(--reading); }
+.wrap[data-game="push-or-pull"] .mx-choice.word, .wrap[data-game="life-cycles"] .mx-choice.word,
+.wrap[data-game="made-for-the-job"] .mx-choice.word, .wrap[data-game="dress-for-the-weather"] .mx-choice.word { font-family: var(--reading); text-transform: none; }
+
+@media (max-width: 560px) {
+  .sc-slot, .sc-card { width: 78px; min-height: 84px; }
+  .sc-pic { font-size: 34px; }
+  .sc-name { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-card.nope { animation: none; } }
