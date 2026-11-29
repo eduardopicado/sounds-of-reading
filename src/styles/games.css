@@ -3041,3 +3041,8 @@
   .tn-name { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .tn-card.nope { animation: none; } }
+
+/* Sound Sort, listen first: the word is a question mark until it is sorted */
+.hand .word.unseen { color: rgba(20, 49, 47, .45); letter-spacing: .1em; }
+.sort-note { margin: 4px 0 0; font: 400 15px/1.4 var(--reading); color: var(--on-deep-soft); }
+.sort-note:empty { display: none; }

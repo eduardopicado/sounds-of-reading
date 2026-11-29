@@ -31,7 +31,7 @@ test.describe('leaving a game', () => {
   test('right after sorting a word, Sound Sort does not say the next one', async ({ page }) => {
     await recordSpeech(page);
     await openGame(page, 'sound-sort');
-    const text = (await page.locator('.hand .word').textContent())?.trim() ?? '';
+    const text = (await page.locator('.hand').getAttribute('data-word')) ?? '';
     const bins = await page.locator('.bin').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.sound ?? ''));
     const word = realWords().find((w) => w.text === text && bins.includes(w.sound));
     expect(word, `a word from one of the bins: ${text}`).toBeTruthy();
@@ -96,7 +96,7 @@ test.describe('one right answer', () => {
     await page.getByLabel('How many words').selectOption('16');
     const bins = (await page.locator('.bin').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.sound ?? ''))).map(sound);
     for (let i = 0; i < 16 && !(await page.locator('.results:not([hidden])').count()); i += 1) {
-      const text = (await page.locator('.hand .word').textContent())?.trim() ?? '';
+      const text = (await page.locator('.hand').getAttribute('data-word')) ?? '';
       const word = realWords().find((w) => w.text === text && bins.some((b) => b.id === w.sound));
       expect(word, text).toBeTruthy();
       expect(bins.filter((b) => fitsAnother(word!, b)).map((b) => b.id), `${text} fits another bin`).toEqual([]);
