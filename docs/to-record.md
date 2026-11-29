@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**2747 clips, about 84543 characters.**
+**2932 clips, about 96097 characters.**
 
-## English (Stuart, Australian): 2006
+## English (Stuart, Australian): 2099
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -15,7 +15,16 @@ exactly these, with the voices in public/audio/README.md.
 - A bigger push makes the ball go further.
 - A bigger push makes the swing go higher.
 - A book is made of paper.
+- A box with a block of ice came before a fridge.
+- A box with a block of ice came before an ice chest.
+- A box with a block of ice, then an ice chest, then a fridge.
+- A broom came before a robot vacuum.
+- A broom came before a vacuum cleaner.
+- A broom, then a vacuum cleaner, then a robot vacuum.
+- A bucket and a washboard came before a washing machine.
 - A calf grows into a cow.
+- A camera with film came before a phone camera.
+- A candle came before a light bulb.
 - A caterpillar grows into a butterfly.
 - A chick grows into a hen.
 - A coin is made of metal.
@@ -26,6 +35,12 @@ exactly these, with the voices in public/audio/README.md.
 - A dog.
 - A drink bottle is about 25 centimetres tall.
 - A drink bottle is small: centimetres. A centimetre is about as wide as your finger.
+- A feather pen came before a computer.
+- A feather pen came before a pen.
+- A feather pen, then a pen, then a computer.
+- A fire came before a candle.
+- A fire came before a light bulb.
+- A fire, then a candle, then a light bulb.
 - A fish lives in water, and breathes there with its gills.
 - A football boot is about 20 centimetres long.
 - A football boot is small: centimetres. A centimetre is about as wide as your finger.
@@ -33,16 +48,33 @@ exactly these, with the voices in public/audio/README.md.
 - A football pitch is big: metres. A metre is 100 centimetres, about one big step.
 - A goal is about 7 metres wide.
 - A goal is big: metres. A metre is 100 centimetres, about one big step.
+- A horse and cart came before a plane.
+- A horse and cart came before a steam train.
+- A horse and cart, then a steam train, then a plane.
 - A joey grows into a kangaroo.
 - A key is made of metal.
 - A kitten grows into a cat.
 - A lamb grows into a sheep.
+- A letter came before a mobile phone.
+- A letter came before a phone with a cord.
+- A letter, then a phone with a cord, then a mobile phone.
 - A nest is a bird's shelter: living things need somewhere safe.
+- A painting came before a camera with film.
+- A painting came before a phone camera.
+- A painting, then a camera with film, then a phone camera.
+- A pen came before a computer.
 - A pencil is about 15 centimetres long.
 - A pencil is made of wood.
 - A pencil is small: centimetres. A centimetre is about as wide as your finger.
+- A phone with a cord came before a mobile phone.
 - A puppy grows into a dog.
+- A radio came before a tablet or phone.
+- A radio came before a television.
+- A radio, then a television, then a tablet or phone.
 - A raincoat keeps the rain off.
+- A river came before a bucket and a washboard.
+- A river came before a washing machine.
+- A river, then a bucket and a washboard, then a washing machine.
 - A school bus is about 12 metres long.
 - A school bus is big: metres. A metre is 100 centimetres, about one big step.
 - A seedling grows into a sunflower.
@@ -53,13 +85,16 @@ exactly these, with the voices in public/audio/README.md.
 - A small push only moves it a little way.
 - A sock is made of fabric.
 - A spoon is made of metal.
+- A steam train came before a plane.
 - A stronger push goes further.
 - A sun hat keeps the sun off your face and neck.
 - A swimming pool is about 25 metres long.
 - A swimming pool is big: metres. A metre is 100 centimetres, about one big step.
 - A T-shirt is made of fabric.
 - A tadpole grows into a frog.
+- A television came before a tablet or phone.
 - A tyre is made of rubber.
+- A vacuum cleaner came before a robot vacuum.
 - A warm jacket keeps the cold wind out.
 - A window is made of glass.
 - A wooden chair is made of wood.
@@ -73,6 +108,7 @@ exactly these, with the voices in public/audio/README.md.
 - About how wide is a goal?
 - An accident is a free kick, with no card.
 - An attacker fouled a defender. Free kick or penalty?
+- An ice chest came before a fridge.
 - and the crab,
 - and the crab.
 - and the cup,
@@ -153,6 +189,7 @@ exactly these, with the voices in public/audio/README.md.
 - Bed and time make bedtime.
 - Bedroom is bed and room.
 - Bedtime is bed and time.
+- Before television, people listened to the match on the radio.
 - Begin and start mean the same.
 - Ben and I play in the park.
 - Big and large mean the same.
@@ -322,6 +359,7 @@ exactly these, with the voices in public/audio/README.md.
 - Good choosing!
 - Good coding!
 - Good guessing!
+- Good history detective work!
 - Good measuring!
 - Good pushing and pulling!
 - Good reading! Try again.
@@ -630,6 +668,20 @@ exactly these, with the voices in public/audio/README.md.
 - Llamas live in the mountains.
 - lob, ster, lobster
 - lobster
+- Long ago a football was leather, laced up. It got very heavy in the rain!
+- Long ago, before television, how did people far away follow a match?
+- Long ago, did players have numbers on their shirts?
+- Long ago, people used a box with a block of ice to keep food cold. What do we use today?
+- Long ago, people used a broom to clean the floor. What do we use today?
+- Long ago, people used a feather pen to write. What do we use today?
+- Long ago, people used a fire to light their homes at night. What do we use today?
+- Long ago, people used a horse and cart to go on a long trip. What do we use today?
+- Long ago, people used a letter to talk to someone far away. What do we use today?
+- Long ago, people used a painting to make a picture of someone. What do we use today?
+- Long ago, people used a radio to follow a football match far away. What do we use today?
+- Long ago, people used a river to wash their clothes. What do we use today?
+- Long ago, what were football boots like?
+- Long ago, what were footballs made of?
 - Long and short are opposites.
 - Look out!
 - Loud and quiet are opposites.
@@ -709,6 +761,7 @@ exactly these, with the voices in public/audio/README.md.
 - Night and day are opposites.
 - Night! The house is on the side away from the Sun. The Earth turns, so it will be day there soon.
 - No and yes are opposites.
+- No. Numbers on shirts came much later, so people could tell the players apart.
 - No. The Moon shines because the Sun lights it up.
 - North America is north of Central America.
 - Not there. Try again.
@@ -725,6 +778,7 @@ exactly these, with the voices in public/audio/README.md.
 - Octopuses live in the ocean.
 - Oh no, the ball is in the pond!
 - Old and new are opposites.
+- Old boots were heavy leather, up over the ankle, with hard toes.
 - On a rock.
 - on the bed,
 - on the bed.
@@ -760,6 +814,15 @@ exactly these, with the voices in public/audio/README.md.
 - peanut
 - Penguins live in the south: in Antarctica, and on the coasts of Australia, Africa and South America.
 - People need water, food, air and shelter. A football is just fun!
+- People used these to clean the floor. Which one is from longer ago?
+- People used these to follow a football match far away. Which one is from longer ago?
+- People used these to go on a long trip. Which one is from longer ago?
+- People used these to keep food cold. Which one is from longer ago?
+- People used these to light their homes at night. Which one is from longer ago?
+- People used these to make a picture of someone. Which one is from longer ago?
+- People used these to talk to someone far away. Which one is from longer ago?
+- People used these to wash their clothes. Which one is from longer ago?
+- People used these to write. Which one is from longer ago?
 - pic, nic, picnic
 - picnic
 - Plants need light from the Sun to make their food.
@@ -1430,9 +1493,23 @@ exactly these, with the voices in public/audio/README.md.
 - There are red bibs and other colours too, so red could happen, or not: possible.
 - There are yellow bibs and other colours too, so yellow could happen, or not: possible.
 - There is lightning. Where should you go?
+- There was no internet: they looked in books, or asked a grown-up.
+- They played records and listened to the radio. Ask them what songs they liked!
+- They used a camera with film, and waited days to see the photos. Ask to see some!
+- They used the family phone, with a cord, at home. Ask them if they remember the number!
+- They watched on TV, only when the show was on. Ask them which cartoons they liked!
 - Thick and thin are opposites.
 - Thick cotton is strong for gripping, and soft on your skin.
 - Thin and thick are opposites.
+- Things people used to clean the floor. Put them in order, oldest first.
+- Things people used to follow a football match far away. Put them in order, oldest first.
+- Things people used to go on a long trip. Put them in order, oldest first.
+- Things people used to keep food cold. Put them in order, oldest first.
+- Things people used to light their homes at night. Put them in order, oldest first.
+- Things people used to make a picture of someone. Put them in order, oldest first.
+- Things people used to talk to someone far away. Put them in order, oldest first.
+- Things people used to wash their clothes. Put them in order, oldest first.
+- Things people used to write. Put them in order, oldest first.
 - This is Central America.
 - This program has a bug. Fix it, then press Go!
 - Three reads! Great reading.
@@ -1446,6 +1523,17 @@ exactly these, with the voices in public/audio/README.md.
 - ticket
 - Tigers live in Asia, and they are the biggest cats in the world.
 - Tigers live in the forest.
+- Today the referee can watch a video of the goal. Long ago, there was no video.
+- Today we use a computer to write.
+- Today we use a fridge to keep food cold.
+- Today we use a light bulb to light their homes at night.
+- Today we use a mobile phone to talk to someone far away.
+- Today we use a phone camera to make a picture of someone.
+- Today we use a plane to go on a long trip.
+- Today we use a robot vacuum to clean the floor.
+- Today we use a tablet or phone to follow a football match far away.
+- Today we use a washing machine to wash their clothes.
+- Today, what helps the referee check a goal?
 - Tom can kick, run and jump.
 - Tom can run fast.
 - Too many cards! Use repeat to make them shorter.
@@ -1767,6 +1855,11 @@ exactly these, with the voices in public/audio/README.md.
 - What season is September in?
 - When do we play?
 - When is the sun strongest?
+- When your grandparents were six, how did they call a friend?
+- When your grandparents were six, how did they find out about something?
+- When your grandparents were six, how did they listen to music?
+- When your grandparents were six, how did they take photos?
+- When your grandparents were six, how did they watch cartoons?
 - Where did the ants sit?
 - Where did the ball go?
 - Where did the duck sit?
@@ -2016,7 +2109,7 @@ exactly these, with the voices in public/audio/README.md.
 - Zebras live on the grassland.
 - zig, zag, zigzag
 
-## Portuguese (Roberto Valença, Brazilian): 741
+## Portuguese (Roberto Valença, Brazilian): 833
 
 - A América Central fica ao norte da América do Sul.
 - A América Central fica ao sul da América do Norte.
@@ -2103,18 +2196,52 @@ exactly these, with the voices in public/audio/README.md.
 - Ande 3 quadrados para o oeste.
 - Ande 3 quadrados para o sul,
 - Ande 3 quadrados para o sul.
+- Antes da televisão, as pessoas ouviam o jogo pelo rádio.
+- Antigamente a bola era de couro, com cadarço. Ficava pesadíssima na chuva!
+- Antigamente, antes da televisão, como as pessoas longe acompanhavam um jogo?
+- Antigamente, as pessoas usavam o rio para lavar a roupa. O que usamos hoje?
+- Antigamente, as pessoas usavam um rádio para acompanhar um jogo de futebol longe. O que usamos hoje?
+- Antigamente, as pessoas usavam uma caixa com uma barra de gelo para manter a comida fria. O que usamos hoje?
+- Antigamente, as pessoas usavam uma carroça para fazer uma viagem longa. O que usamos hoje?
+- Antigamente, as pessoas usavam uma carta para falar com alguém longe. O que usamos hoje?
+- Antigamente, as pessoas usavam uma fogueira para iluminar a casa à noite. O que usamos hoje?
+- Antigamente, as pessoas usavam uma pena com tinta para escrever. O que usamos hoje?
+- Antigamente, as pessoas usavam uma pintura para fazer o retrato de alguém. O que usamos hoje?
+- Antigamente, as pessoas usavam uma vassoura para limpar o chão. O que usamos hoje?
+- Antigamente, como eram as chuteiras?
+- Antigamente, do que eram feitas as bolas de futebol?
+- Antigamente, os jogadores tinham números na camisa?
 - As baleias vivem em todos os oceanos, e a baleia-azul é o maior animal que já existiu.
 - As baleias vivem no oceano.
+- As chuteiras antigas eram de couro pesado, acima do tornozelo, com a ponta dura.
 - As girafas vivem na África, e são os animais mais altos do mundo.
 - As girafas vivem no campo.
 - As lhamas vêm da Cordilheira dos Andes, na América do Sul.
 - As lhamas vivem nas montanhas.
+- As pessoas usavam isto para acompanhar um jogo de futebol longe. Qual é o mais antigo?
+- As pessoas usavam isto para escrever. Qual é o mais antigo?
+- As pessoas usavam isto para falar com alguém longe. Qual é o mais antigo?
+- As pessoas usavam isto para fazer o retrato de alguém. Qual é o mais antigo?
+- As pessoas usavam isto para fazer uma viagem longa. Qual é o mais antigo?
+- As pessoas usavam isto para iluminar a casa à noite. Qual é o mais antigo?
+- As pessoas usavam isto para lavar a roupa. Qual é o mais antigo?
+- As pessoas usavam isto para limpar o chão. Qual é o mais antigo?
+- As pessoas usavam isto para manter a comida fria. Qual é o mais antigo?
 - As zebras vivem na África, e cada zebra tem listras só dela.
 - As zebras vivem no campo.
 - Bola na mão sem querer não é falta: sem cartão.
 - Cada quadrado tem 10 metros.
 - Cada quadrado tem 2 metros.
 - Cada quadrado tem 5 metros.
+- Coisas que as pessoas usavam para acompanhar um jogo de futebol longe. Coloque em ordem, do mais antigo ao mais novo.
+- Coisas que as pessoas usavam para escrever. Coloque em ordem, do mais antigo ao mais novo.
+- Coisas que as pessoas usavam para falar com alguém longe. Coloque em ordem, do mais antigo ao mais novo.
+- Coisas que as pessoas usavam para fazer o retrato de alguém. Coloque em ordem, do mais antigo ao mais novo.
+- Coisas que as pessoas usavam para fazer uma viagem longa. Coloque em ordem, do mais antigo ao mais novo.
+- Coisas que as pessoas usavam para iluminar a casa à noite. Coloque em ordem, do mais antigo ao mais novo.
+- Coisas que as pessoas usavam para lavar a roupa. Coloque em ordem, do mais antigo ao mais novo.
+- Coisas que as pessoas usavam para limpar o chão. Coloque em ordem, do mais antigo ao mais novo.
+- Coisas que as pessoas usavam para manter a comida fria. Coloque em ordem, do mais antigo ao mais novo.
 - Coloque a África no mapa.
 - Coloque a América Central no mapa.
 - Coloque a América do Norte no mapa.
@@ -2192,6 +2319,10 @@ exactly these, with the voices in public/audio/README.md.
 - Ele puxou a camisa para parar um contra-ataque.
 - Ele tirou a camisa para comemorar o gol.
 - Ele tirou com a mão uma bola que ia entrar no gol.
+- Eles tocavam discos e ouviam rádio. Pergunte a eles de que músicas gostavam!
+- Eles usavam câmera com filme e esperavam dias para ver as fotos. Peça para ver algumas!
+- Eles usavam o telefone de casa, com fio. Pergunte se eles lembram o número!
+- Eles viam na TV, só na hora em que passava. Pergunte de quais desenhos eles gostavam!
 - Em que quadrado está a árvore?
 - Em que quadrado está a bandeira?
 - Em que quadrado está a barraca?
@@ -2323,6 +2454,17 @@ exactly these, with the voices in public/audio/README.md.
 - Fica para o norte.
 - Fica para o oeste.
 - Fica para o sul.
+- Hoje o árbitro pode ver o vídeo do gol. Antigamente, não tinha vídeo.
+- Hoje usamos a câmera do celular para fazer o retrato de alguém.
+- Hoje usamos um avião para fazer uma viagem longa.
+- Hoje usamos um celular para falar com alguém longe.
+- Hoje usamos um computador para escrever.
+- Hoje usamos um robô aspirador para limpar o chão.
+- Hoje usamos um tablet ou celular para acompanhar um jogo de futebol longe.
+- Hoje usamos uma geladeira elétrica para manter a comida fria.
+- Hoje usamos uma lâmpada para iluminar a casa à noite.
+- Hoje usamos uma máquina de lavar para lavar a roupa.
+- Hoje, o que ajuda o árbitro a conferir um gol?
 - Impedir um gol com a mão é cartão vermelho, e pênalti.
 - Isso!
 - Isso! Ache outro.
@@ -2388,7 +2530,9 @@ exactly these, with the voices in public/audio/README.md.
 - Não é Saturno.
 - Não é Urano.
 - Não é Vênus.
+- Não tinha internet: eles procuravam nos livros ou perguntavam a um adulto.
 - Não. A Lua brilha porque o Sol ilumina ela.
+- Não. Os números na camisa vieram muito depois, para saber quem era quem.
 - Netuno dá a volta mais devagar. Quanto mais longe do Sol, mais devagar o planeta dá a volta.
 - Netuno dá a volta mais rápido. Quanto mais perto do Sol, mais rápido o planeta dá a volta.
 - Netuno é maior que a Terra.
@@ -2501,6 +2645,9 @@ exactly these, with the voices in public/audio/README.md.
 - O que o árbitro está dizendo?
 - O que o árbitro faz?
 - O que tem lá?
+- O rio veio antes de um balde e uma tábua de lavar.
+- O rio veio antes de uma máquina de lavar.
+- O rio, depois um balde e uma tábua de lavar, depois uma máquina de lavar.
 - O Sol é uma estrela. Ele nos dá luz e calor.
 - O tesouro está aqui.
 - O tronco está aqui.
@@ -2631,6 +2778,11 @@ exactly these, with the voices in public/audio/README.md.
 - Qual planeta vem depois de Saturno?
 - Qual planeta vem depois de Urano?
 - Qual planeta vem depois de Vênus?
+- Quando seus avós tinham seis anos, como eles descobriam as coisas?
+- Quando seus avós tinham seis anos, como eles ligavam para um amigo?
+- Quando seus avós tinham seis anos, como eles ouviam música?
+- Quando seus avós tinham seis anos, como eles tiravam fotos?
+- Quando seus avós tinham seis anos, como eles viam desenho animado?
 - Quantas luas a Terra tem?
 - Quanto tempo a Lua leva para dar a volta na Terra?
 - Quanto tempo a Terra leva para dar a volta no Sol?
@@ -2726,9 +2878,42 @@ exactly these, with the voices in public/audio/README.md.
 - Toque no quadrado E5.
 - Toque no tronco.
 - Toque onde está o tesouro.
+- Um aspirador de pó veio antes de um robô aspirador.
 - Um atacante fez falta num defensor. É falta ou pênalti?
+- Um balde e uma tábua de lavar veio antes de uma máquina de lavar.
 - Um braço esticado, para o lado de quem vai cobrar: falta.
 - Um defensor fez falta num atacante. É falta ou pênalti?
+- Um rádio veio antes de um tablet ou celular.
+- Um rádio veio antes de uma televisão.
+- Um rádio, depois uma televisão, depois um tablet ou celular.
+- Um telefone com fio veio antes de um celular.
+- Um trem a vapor veio antes de um avião.
+- Uma caixa com uma barra de gelo veio antes de uma geladeira de gelo.
+- Uma caixa com uma barra de gelo veio antes de uma geladeira elétrica.
+- Uma caixa com uma barra de gelo, depois uma geladeira de gelo, depois uma geladeira elétrica.
+- Uma câmera com filme veio antes de a câmera do celular.
+- Uma caneta veio antes de um computador.
+- Uma carroça veio antes de um avião.
+- Uma carroça veio antes de um trem a vapor.
+- Uma carroça, depois um trem a vapor, depois um avião.
+- Uma carta veio antes de um celular.
+- Uma carta veio antes de um telefone com fio.
+- Uma carta, depois um telefone com fio, depois um celular.
+- Uma fogueira veio antes de uma lâmpada.
+- Uma fogueira veio antes de uma vela.
+- Uma fogueira, depois uma vela, depois uma lâmpada.
+- Uma geladeira de gelo veio antes de uma geladeira elétrica.
+- Uma pena com tinta veio antes de um computador.
+- Uma pena com tinta veio antes de uma caneta.
+- Uma pena com tinta, depois uma caneta, depois um computador.
+- Uma pintura veio antes de a câmera do celular.
+- Uma pintura veio antes de uma câmera com filme.
+- Uma pintura, depois uma câmera com filme, depois a câmera do celular.
+- Uma televisão veio antes de um tablet ou celular.
+- Uma vassoura veio antes de um aspirador de pó.
+- Uma vassoura veio antes de um robô aspirador.
+- Uma vassoura, depois um aspirador de pó, depois um robô aspirador.
+- Uma vela veio antes de uma lâmpada.
 - Urano dá a volta mais devagar. Quanto mais longe do Sol, mais devagar o planeta dá a volta.
 - Urano dá a volta mais rápido. Quanto mais perto do Sol, mais rápido o planeta dá a volta.
 - Urano é maior que a Terra.
