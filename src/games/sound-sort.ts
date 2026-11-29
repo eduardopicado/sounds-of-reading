@@ -2,7 +2,14 @@
  *
  * The word arrives with nothing highlighted, because working out where the
  * sound is IS the puzzle. Drop it in the right bin and the letters light up.
- * Two misses and the word shows you. Nothing is ever marked wrong twice. */
+ * Two misses and the word shows you. Nothing is ever marked wrong twice.
+ *
+ * Listen first (the setting, on by default): the word is heard and its
+ * picture shown, but not written until it is sorted, so the bins cannot be
+ * matched by looking at the letters. Where two bins are one sound spelt two
+ * ways with a rule between them (ay at the end, ai inside), only words that
+ * keep the rule come up; where there is no rule (ee and ea), the word has to
+ * be seen, and it shows (sort-sets.ts, sortBy). */
 
 import { el, replay } from '../lib/dom';
 import { lifetime } from '../lib/life';
@@ -11,7 +18,8 @@ import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
 import { marked, setMarked } from '../lib/highlight';
 import { fitsAnother, picturable, realWords, sound, type Sound, type Word } from '../content/index';
-import { SORT_SETS } from '../content/sort-sets';
+import { SORT_SETS, hearable, sortBy, type SortBy } from '../content/sort-sets';
+import { read, write } from '../lib/storage';
 import { celebrate, counter, createSetup, resultsTray, scoreLine, topbar } from '../ui/components';
 import { award } from '../lib/stickers';
 import { mark } from '../lib/coach';
@@ -25,13 +33,20 @@ export function mount(root: HTMLElement): () => void {
     el('option', { value: '12', text: '12 words', selected: 'selected' }),
     el('option', { value: '16', text: '16 words' }),
   );
+  const showSel = el('select', { 'aria-label': 'When the word shows' },
+    el('option', { value: 'after', text: '👂 Listen first' }),
+    el('option', { value: 'before', text: '👀 Show the word' }),
+  ) as HTMLSelectElement;
+  showSel.value = read<string>('sort-word', 'after') === 'before' ? 'before' : 'after';
+  const showNote = el('p', { class: 'sort-note' });
   const extra = el('div', { class: 'row' },
-    el('span', { class: 'lbl', text: 'This game' }), setSel, lenSel,
+    el('span', { class: 'lbl', text: 'This game' }), setSel, lenSel, showSel,
   );
   setSel.addEventListener('change', () => start());
   lenSel.addEventListener('change', () => start());
+  showSel.addEventListener('change', () => { write('sort-word', showSel.value); start(); });
 
-  const setup = createSetup({ extra: [extra], onChange: () => { fillSets(); start(); } });
+  const setup = createSetup({ extra: [extra, showNote], onChange: () => { fillSets(); start(); } });
 
   const done = counter('Sorted');
   const totalEl = el('span', { text: '0' });
@@ -68,6 +83,9 @@ export function mount(root: HTMLElement): () => void {
   let busy = false;
   let log: { word: Word; firstTry: boolean }[] = [];
   let binSounds: Sound[] = [];
+  /** the word hidden until it is sorted */
+  let hidden = false;
+  let by: SortBy = 'listen';
 
   /** only offer contrasts whose sounds are all actually in play */
   function fillSets(): void {
@@ -101,6 +119,14 @@ export function mount(root: HTMLElement): () => void {
   function start(): void {
     life.clear();
     binSounds = currentBins();
+    by = sortBy(binSounds);
+    hidden = showSel.value === 'after' && by !== 'look';
+    showNote.textContent = showSel.value !== 'after' ? ''
+      : by === 'look' ? 'These bins are one sound spelt different ways, with no rule to choose between them, so the word shows.'
+        : by === 'rule' ? 'Two bins are one sound spelt two ways: listen for where it is. At the end of a word, or inside it? Only words that keep the rule come up.'
+          : '';
+    node.dataset.sortBy = by;
+    node.dataset.hidden = String(hidden);
     const levels = setup.filter().levels;
     /* the picture tells him which word it is, so he can get on with finding
        the sound in it — prefer words that have one, and only fall back when a
@@ -108,7 +134,9 @@ export function mount(root: HTMLElement): () => void {
     const groups = binSounds.map((s) => {
       /* a word that would fit another bin too has no one right answer */
       const all = realWords({ sounds: [s.id], levels })
-        .filter((w) => !binSounds.some((o) => fitsAnother(w, o)));
+        .filter((w) => !binSounds.some((o) => fitsAnother(w, o)))
+        /* heard, not seen: only the words the rule can sort */
+        .filter((w) => !hidden || hearable(w, binSounds));
       const withPicture = picturable(all);
       return withPicture.length >= 6 ? withPicture : [...withPicture, ...all.filter((w) => !w.picture)];
     });
@@ -142,8 +170,13 @@ export function mount(root: HTMLElement): () => void {
     hand.classList.remove('right', 'wrong');
     hand.style.removeProperty('--tone');
     picEl.textContent = word.picture ?? '🔤';
-    /* deliberately plain — finding the sound is the game */
-    wordEl.textContent = word.text;
+    /* deliberately plain — finding the sound is the game; and when he is to
+       listen first, not there at all until it is sorted */
+    wordEl.textContent = hidden ? '?' : word.text;
+    /* the word the card stands for, whether or not it is written yet */
+    hand.dataset.word = word.text;
+    wordEl.classList.toggle('unseen', hidden);
+    wordEl.setAttribute('aria-label', hidden ? 'Listen to the word' : word.text);
     say(word.text);
   }
 
@@ -162,6 +195,8 @@ export function mount(root: HTMLElement): () => void {
       hand.classList.add('right');
       hand.style.setProperty('--tone', s.tones.deep);
       /* the reveal: now the letters light up */
+      wordEl.classList.remove('unseen');
+      wordEl.setAttribute('aria-label', word.text);
       setMarked(wordEl, word.text, word.spans, { tones: s.tones });
       const tile = el('span', { class: 'tile' });
       tile.append(marked(word.text, word.spans, { tones: s.tones }));
@@ -178,7 +213,15 @@ export function mount(root: HTMLElement): () => void {
       bin.classList.add('over');
       life.later(() => bin.classList.remove('over'), 200);
       /* after two misses, stop letting him flounder */
-      if (tries === 2) setMarked(wordEl, word.text, word.spans, { tones: s.tones });
+      if (tries === 2) {
+        wordEl.classList.remove('unseen');
+        wordEl.setAttribute('aria-label', word.text);
+        setMarked(wordEl, word.text, word.spans, { tones: s.tones });
+      } else if (hidden) {
+        /* hear it again; where a rule decides it, the clue to listen for */
+        say(by === 'rule' && hearable(word, binSounds) && binSounds.some((b) => b.id !== word.sound && b.phoneme === s.phoneme)
+          ? `${word.text}. Listen: is the sound at the end of the word, or inside it?` : word.text);
+      }
     }
   }
 

@@ -2,6 +2,9 @@
  * sounds taught together. Kept with the content so the content test can
  * check every one still has words that fit exactly one bin. */
 
+import { contrastFor, obeysRule } from './contrasts';
+import type { Sound, Word } from './index';
+
 export interface SortSet { id: string; label: string; sounds: string[] }
 
 /** contrasts worth offering: two spellings of one sound, or a set taught together */
@@ -37,3 +40,36 @@ export const SORT_SETS: SortSet[] = [
   { id: 'a-a', label: 'a (ant) vs a (wasp)', sounds: ['a', 'a-wasp'] },
   { id: 'o-o', label: 'o (dog) vs o (son)', sounds: ['o', 'o-son'] },
 ];
+
+/**
+ * Can these bins be sorted by ear, with the word hidden until it is sorted?
+ *
+ * listen: every bin is a different sound (sh and ch), so hearing the word is
+ *   enough.
+ * rule: two bins are one sound spelt two ways, but a rule picks between
+ *   them (ay at the end of a word, ai inside it), so hearing where the sound
+ *   is is enough, for the words that keep the rule (not crayon).
+ * look: two bins are one sound with no rule between them (ee and ea), so
+ *   only seeing the word can tell them apart, and it stays shown.
+ */
+export type SortBy = 'listen' | 'rule' | 'look';
+export function sortBy(bins: Sound[]): SortBy {
+  const byPhoneme = new Map<string, Sound[]>();
+  for (const s of bins) byPhoneme.set(s.phoneme ?? s.id, [...(byPhoneme.get(s.phoneme ?? s.id) ?? []), s]);
+  let rule = false;
+  for (const group of byPhoneme.values()) {
+    if (group.length === 1) continue;
+    const pair = group.length === 2 ? contrastFor(group[0].id) : undefined;
+    if (!pair || contrastFor(group[1].id) !== pair) return 'look';
+    rule = true;
+  }
+  return rule ? 'rule' : 'listen';
+}
+
+/** a word that can be sorted by ear into these bins: always, unless its
+    sound shares a phoneme with another bin, when it must keep the rule */
+export function hearable(word: Word, bins: Sound[]): boolean {
+  const pair = contrastFor(word.sound);
+  const shares = bins.some((b) => b.id !== word.sound && pair && contrastFor(b.id) === pair);
+  return !shares || obeysRule(word, pair!);
+}
