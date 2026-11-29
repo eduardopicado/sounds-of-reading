@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**2932 clips, about 96097 characters.**
+**3058 clips, about 101477 characters.**
 
-## English (Stuart, Australian): 2099
+## English (Stuart, Australian): 2225
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -58,6 +58,8 @@ exactly these, with the voices in public/audio/README.md.
 - A letter came before a mobile phone.
 - A letter came before a phone with a cord.
 - A letter, then a phone with a cord, then a mobile phone.
+- A little early. Wait for each drum, then clap.
+- A little late. Clap right as the drum goes.
 - A nest is a bird's shelter: living things need somewhere safe.
 - A painting came before a camera with film.
 - A painting came before a phone camera.
@@ -220,6 +222,8 @@ exactly these, with the voices in public/audio/README.md.
 - chip, munk, chipmunk
 - chipmunk
 - Chopsticks is made of wood.
+- Clap along with the drum, on every beat.
+- Clap at least four times: slow at first, then quicker.
 - Close and shut mean the same.
 - cob, web, cobweb
 - cobweb
@@ -293,6 +297,7 @@ exactly these, with the voices in public/audio/README.md.
 - Farmyard is farm and yard.
 - Fast and quick mean the same.
 - Fast and slow are opposites.
+- Faster! Fast claps come quickly, one after another.
 - February comes after January.
 - February comes before March.
 - February has 28 days, or 29 in a leap year. This year it has 28.
@@ -373,6 +378,7 @@ exactly these, with the voices in public/audio/README.md.
 - Gorillas live in the rainforest.
 - Gorillas live in the rainforests of Africa, and they are the biggest apes.
 - Got it! The program worked.
+- Great listening!
 - Grin and smile mean the same.
 - Grip the gi in jiu-jitsu: It comes towards you: that is a pull.
 - ham, ster, hamster
@@ -604,11 +610,14 @@ exactly these, with the voices in public/audio/README.md.
 - It is west.
 - It moves and changes, but it is not alive.
 - It moves, but it does not grow, eat or have young.
+- It stayed the same: all three notes were the same.
 - It tells you something, so it ends with a full stop.
+- It went down: each note was lower than the one before.
 - It went over the goal line, and a defender touched it last: corner.
 - It went over the goal line, and an attacker touched it last: goal kick.
 - It went over the side line: throw-in.
 - It went up and up.
+- It went up: each note was higher than the one before.
 - jack, et, jacket
 - jacket
 - January comes after December.
@@ -639,9 +648,12 @@ exactly these, with the voices in public/audio/README.md.
 - Jupiter is nearer to the Sun than Uranus.
 - Jupiter is the biggest planet. All the others could fit inside it.
 - Just a little past the last defender is still offside.
+- Just one clap for each drum.
 - Just the same! Try again.
 - Kangaroos live on the grassland.
 - Kangaroos live only in Australia, and carry their babies, called joeys, in a pouch.
+- Keep clapping with every drum, all the way to the end.
+- Keep the claps steady, all the same speed.
 - ketch, up, ketchup
 - ketchup
 - Kick a ball: It moves away from you: that is a push.
@@ -664,6 +676,15 @@ exactly these, with the voices in public/audio/README.md.
 - Lions live on the grassland.
 - lip, stick, lipstick
 - lipstick
+- Listen to the chant. Which one did the crowd clap?
+- Listen to the crowd, then copy the chant.
+- Listen to the tune. Did it go up, go down, or stay the same?
+- Listen to the two chants. Which one was faster?
+- Listen to the two chants. Which one was louder?
+- Listen to the two chants. Which one was slower?
+- Listen to the two chants. Which one was softer?
+- Listen to the two whistles. Which one was higher?
+- Listen to the two whistles. Which one was lower?
 - Llamas come from the Andes mountains, in South America.
 - Llamas live in the mountains.
 - lob, ster, lobster
@@ -688,7 +709,20 @@ exactly these, with the voices in public/audio/README.md.
 - Low and high are opposites.
 - mag, net, magnet
 - magnet
+- Make a chant that starts slow and gets faster.
+- Make a fast chant with 3 claps.
+- Make a fast chant with 4 claps.
+- Make a fast chant with 5 claps.
+- Make a fast chant with 6 claps.
 - Make a program to get the player to the ball. Then press Go!
+- Make a slow chant with 3 claps.
+- Make a slow chant with 4 claps.
+- Make a slow chant with 5 claps.
+- Make a slow chant with 6 claps.
+- Make your own chant with 3 claps.
+- Make your own chant with 4 claps.
+- Make your own chant with 5 claps.
+- Make your own chant with 6 claps.
 - March comes after February.
 - March comes before April.
 - March has 31 days.
@@ -746,6 +780,9 @@ exactly these, with the voices in public/audio/README.md.
 - Nap and sleep mean the same.
 - nap, kin, napkin
 - napkin
+- Nearly! Listen for the drum and clap along with it.
+- Nearly! The crowd was faster than that. Listen again.
+- Nearly! The crowd was slower than that. Listen again.
 - Neptune comes after Uranus.
 - Neptune could still be it. Look at the answer again.
 - Neptune goes round fastest. The nearer the Sun, the faster a planet goes round.
@@ -761,9 +798,12 @@ exactly these, with the voices in public/audio/README.md.
 - Night and day are opposites.
 - Night! The house is on the side away from the Sun. The Earth turns, so it will be day there soon.
 - No and yes are opposites.
+- No notes this time. Listen, then copy the chant.
 - No. Numbers on shirts came much later, so people could tell the players apart.
 - No. The Moon shines because the Sun lights it up.
 - North America is north of Central America.
+- Not enough claps. Listen again and count them. Listen again.
+- Not quite. Listen for the quick claps and the long ones. Listen again.
 - Not there. Try again.
 - November comes after October.
 - November comes before December.
@@ -1037,6 +1077,7 @@ exactly these, with the voices in public/audio/README.md.
 - Start at the swing.
 - Start at the tent.
 - Start at the tree.
+- Start with slow claps, then make them quicker.
 - Stone and rock mean the same.
 - Stop!
 - Stopping a goal with your hand is a red card, and a penalty.
@@ -1337,6 +1378,52 @@ exactly these, with the voices in public/audio/README.md.
 - That is the tree.
 - That is Uranus.
 - That is Venus.
+- That was 1 clap. The chant needed 3.
+- That was 1 clap. The chant needed 4.
+- That was 1 clap. The chant needed 5.
+- That was 1 clap. The chant needed 6.
+- That was 10 claps. The chant needed 3.
+- That was 10 claps. The chant needed 4.
+- That was 10 claps. The chant needed 5.
+- That was 10 claps. The chant needed 6.
+- That was 11 claps. The chant needed 3.
+- That was 11 claps. The chant needed 4.
+- That was 11 claps. The chant needed 5.
+- That was 11 claps. The chant needed 6.
+- That was 12 claps. The chant needed 3.
+- That was 12 claps. The chant needed 4.
+- That was 12 claps. The chant needed 5.
+- That was 12 claps. The chant needed 6.
+- That was 2 claps. The chant needed 3.
+- That was 2 claps. The chant needed 4.
+- That was 2 claps. The chant needed 5.
+- That was 2 claps. The chant needed 6.
+- That was 3 claps. The chant needed 4.
+- That was 3 claps. The chant needed 5.
+- That was 3 claps. The chant needed 6.
+- That was 4 claps. The chant needed 3.
+- That was 4 claps. The chant needed 5.
+- That was 4 claps. The chant needed 6.
+- That was 5 claps. The chant needed 3.
+- That was 5 claps. The chant needed 4.
+- That was 5 claps. The chant needed 6.
+- That was 6 claps. The chant needed 3.
+- That was 6 claps. The chant needed 4.
+- That was 6 claps. The chant needed 5.
+- That was 7 claps. The chant needed 3.
+- That was 7 claps. The chant needed 4.
+- That was 7 claps. The chant needed 5.
+- That was 7 claps. The chant needed 6.
+- That was 8 claps. The chant needed 3.
+- That was 8 claps. The chant needed 4.
+- That was 8 claps. The chant needed 5.
+- That was 8 claps. The chant needed 6.
+- That was 9 claps. The chant needed 3.
+- That was 9 claps. The chant needed 4.
+- That was 9 claps. The chant needed 5.
+- That was 9 claps. The chant needed 6.
+- That was quick! Slow claps take their time.
+- That was the chant. Watch the notes as the crowd claps it.
 - The ants.
 - The apostrophe goes where the letters were taken out: can not, can't.
 - The apostrophe goes where the letters were taken out: did not, didn't.
@@ -1368,6 +1455,7 @@ exactly these, with the voices in public/audio/README.md.
 - The cat sat and was sad.
 - The cat saw a mouse.
 - The crab is here.
+- The crowd clapped this one.
 - The days of the week start with a capital letter.
 - The dog got wet.
 - The dog is in the mud.
@@ -1382,6 +1470,12 @@ exactly these, with the voices in public/audio/README.md.
 - The Earth is 1 step from the Sun. About how many steps away is Saturn?
 - The Earth is 1 step from the Sun. About how many steps away is Uranus?
 - The Earth spins round once a day. That makes day and night.
+- The first chant was faster: the claps came quickly.
+- The first chant was louder: the crowd clapped hard.
+- The first chant was slower: the claps took their time.
+- The first chant was softer: the crowd clapped gently.
+- The first whistle was higher, like a little bird.
+- The first whistle was lower, like a big drum.
 - The fish swim in the pond.
 - The flag is here.
 - The foul was outside the box: free kick.
@@ -1412,6 +1506,12 @@ exactly these, with the voices in public/audio/README.md.
 - The referee points at the goal area: goal kick.
 - The referee points at the penalty spot: penalty.
 - The rock is here.
+- The second chant was faster: the claps came quickly.
+- The second chant was louder: the crowd clapped hard.
+- The second chant was slower: the claps took their time.
+- The second chant was softer: the crowd clapped gently.
+- The second whistle was higher, like a little bird.
+- The second whistle was lower, like a big drum.
 - The shell is here.
 - The ship is here.
 - The shop.
@@ -2082,6 +2182,31 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! It is Saturn!
 - Yes! It is Uranus!
 - Yes! It is Venus!
+- Yes! It started slow and got faster!
+- Yes! It stayed the same: all three notes were the same.
+- Yes! It went down: each note was lower than the one before.
+- Yes! It went up: each note was higher than the one before.
+- Yes! Lovely slow claps.
+- Yes! Super fast claps!
+- Yes! That was 3 claps.
+- Yes! That was 4 claps.
+- Yes! That was 5 claps.
+- Yes! That was 6 claps.
+- Yes! The crowd clapped this one.
+- Yes! The first chant was faster: the claps came quickly.
+- Yes! The first chant was louder: the crowd clapped hard.
+- Yes! The first chant was slower: the claps took their time.
+- Yes! The first chant was softer: the crowd clapped gently.
+- Yes! The first whistle was higher, like a little bird.
+- Yes! The first whistle was lower, like a big drum.
+- Yes! The second chant was faster: the claps came quickly.
+- Yes! The second chant was louder: the crowd clapped hard.
+- Yes! The second chant was slower: the claps took their time.
+- Yes! The second chant was softer: the crowd clapped gently.
+- Yes! The second whistle was higher, like a little bird.
+- Yes! The second whistle was lower, like a big drum.
+- Yes! You copied the chant!
+- Yes! You kept the beat!
 - You beat your time!
 - You bend a wooden stick too far. What happens?
 - You fold a sheet of paper. What changed?
@@ -2104,6 +2229,7 @@ exactly these, with the voices in public/audio/README.md.
 - You stretch a rubber band, then let go. What happens?
 - You twist a pipe cleaner. What happens when you let go?
 - Your fastest read ever!
+- Your turn!
 - Yum!
 - Zebras live in Africa, and every zebra has its own pattern of stripes.
 - Zebras live on the grassland.

@@ -148,6 +148,11 @@ src/content/science.ts the science games (Push or Pull, Life Cycles, Made for th
 src/content/history.ts Then and Now: everyday jobs (lighting the house, talking to
                        someone far away) and their things oldest first, life when
                        his grandparents were six, football long ago, both languages
+src/content/music.ts   Copy the Chant: the chants (ta, ti-ti, and a rest), loud and
+                       soft, fast and slow, high and low, a tune up or down, and
+                       the judging of his taps against the drum or a chant, which
+                       forgives a little (a touch screen is late) but never
+                       passes steady claps for a rhythm
 src/content/coding.ts  Code the Striker: the pitch, the arrow cards, running a
                        program square by square and saying what went wrong, and
                        puzzles made at random and checked to be solvable
@@ -164,7 +169,8 @@ src/content/pt.ts      Portuguese names in sentences: each name's article, joine
                        to "de" ("da Austrália", "de Portugal", "dos Estados
                        Unidos"); the geography games speak Portuguese through it
 src/lib/               speech.ts (voices, and saying things), sfx.ts (sound
-                       effects, made from tones or recorded), audio.ts and
+                       effects, made from tones or recorded, and the music
+                       game's claps, drum and whistle on the audio clock), audio.ts and
                        clip-id.ts (recorded words, and which voice says
                        them: public/audio/README.md), storage.ts,
                        settings.ts, coach.ts (the record of how each sound is

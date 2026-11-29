@@ -382,3 +382,137 @@ export const sfx = {
     { hz: 420, at: 0.44, for: 0.08, type: 'square', gain: 0.05 },
   ])),
 };
+
+/* ── music ───────────────────────────────────────────────────────────── */
+
+/* Copy the Chant's claps, drum and whistle, each at a moment from now, so a
+   chant keeps time however busy the page is: the audio clock places them,
+   not a timer. They play even with the game sounds turned off, since in a
+   music game they are the game, not effects; leaving the game stops them
+   like any other sound. */
+
+let clapTake: AudioBuffer | null = null;
+
+/** a hand clap: three quick slaps of noise and a short ring after, made once */
+function clapNoise(ac: AudioContext): AudioBuffer {
+  if (clapTake) return clapTake;
+  const rate = ac.sampleRate;
+  const length = Math.floor(rate * 0.2);
+  const buffer = ac.createBuffer(1, length, rate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i += 1) {
+    const t = i / rate;
+    let level = 0;
+    for (const at of [0, 0.011, 0.022]) if (t >= at) level += Math.exp(-(t - at) / 0.004);
+    if (t >= 0.022) level += 0.6 * Math.exp(-(t - 0.022) / 0.05);
+    data[i] = (Math.random() * 2 - 1) * Math.min(1, level);
+  }
+  clapTake = buffer;
+  return buffer;
+}
+
+/** a tone that slides from one pitch to another as it dies away: a drum */
+function thump(ac: AudioContext, start: number, from: number, to: number, seconds: number, peak: number, type: OscillatorType): void {
+  const osc = ac.createOscillator();
+  const vol = ac.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(from, start);
+  osc.frequency.exponentialRampToValueAtTime(to, start + seconds * 0.6);
+  vol.gain.setValueAtTime(0.0001, start);
+  vol.gain.exponentialRampToValueAtTime(peak, start + 0.006);
+  vol.gain.exponentialRampToValueAtTime(0.0001, start + seconds);
+  osc.connect(vol).connect(ac.destination);
+  osc.start(start);
+  osc.stop(start + seconds + 0.02);
+  track(osc, start + seconds + 0.02);
+}
+
+/** the audio clock `seconds` from now, or nothing if there is no sound to make */
+function when(seconds: number): { ac: AudioContext; start: number } | null {
+  const ac = audio();
+  if (!ac || ac.state !== 'running') return null;
+  return { ac, start: ac.currentTime + Math.max(0, seconds) };
+}
+
+export const music = {
+  /** whether sounds can be heard now: not before the first tap has woken them */
+  ready: (): boolean => audio()?.state === 'running',
+  /** how long, in seconds, a sound takes from being played to coming out of
+      the speaker, as far as the browser knows */
+  latency: (): number => {
+    try {
+      const ac = audio();
+      const s = (ac as (AudioContext & { outputLatency?: number }) | null)?.outputLatency ?? ac?.baseLatency ?? 0;
+      return Number.isFinite(s) && s > 0 && s < 0.5 ? s : 0;
+    } catch {
+      return 0;
+    }
+  },
+  /** a hand clap, `at` seconds from now, `loud` from 0 to 1 */
+  clap: (at = 0, loud = 1): void => {
+    const w = when(at);
+    if (!w) return;
+    try {
+      const source = w.ac.createBufferSource();
+      source.buffer = clapNoise(w.ac);
+      const band = w.ac.createBiquadFilter();
+      band.type = 'bandpass';
+      band.frequency.value = 1500;
+      band.Q.value = 0.7;
+      const vol = w.ac.createGain();
+      vol.gain.value = 0.9 * Math.max(0.01, loud);
+      source.connect(band).connect(vol).connect(w.ac.destination);
+      source.start(w.start);
+      track(source, w.start + 0.2);
+    } catch {
+      /* a clap missed */
+    }
+  },
+  /** the crowd's big drum, high enough in its knock for an iPad's speaker */
+  drum: (at = 0, loud = 1): void => {
+    const w = when(at);
+    if (!w) return;
+    try {
+      thump(w.ac, w.start, 150, 60, 0.3, 0.5 * loud, 'sine');
+      thump(w.ac, w.start, 330, 160, 0.09, 0.22 * loud, 'triangle');
+    } catch {
+      /* a beat missed */
+    }
+  },
+  /** a wood block for counting in */
+  tick: (at = 0): void => {
+    const w = when(at);
+    if (!w) return;
+    try { thump(w.ac, w.start, 1250, 1100, 0.05, 0.16, 'triangle'); } catch { /* a tick missed */ }
+  },
+  /** a note on the whistle, a soft flute-like tone with a little wobble */
+  note: (hz: number, at = 0, seconds = 0.5, loud = 1): void => {
+    const w = when(at);
+    if (!w) return;
+    try {
+      const { ac, start } = w;
+      const osc = ac.createOscillator();
+      const wobble = ac.createOscillator();
+      const depth = ac.createGain();
+      const vol = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = hz;
+      wobble.frequency.value = 5.5;
+      depth.gain.value = hz * 0.006;
+      wobble.connect(depth).connect(osc.frequency);
+      const peak = 0.2 * loud;
+      vol.gain.setValueAtTime(0.0001, start);
+      vol.gain.exponentialRampToValueAtTime(peak, start + 0.03);
+      vol.gain.setValueAtTime(peak, start + seconds - 0.08);
+      vol.gain.exponentialRampToValueAtTime(0.0001, start + seconds);
+      osc.connect(vol).connect(ac.destination);
+      for (const o of [osc, wobble]) {
+        o.start(start);
+        o.stop(start + seconds + 0.02);
+        track(o, start + seconds + 0.02);
+      }
+    } catch {
+      /* a note missed */
+    }
+  },
+};
