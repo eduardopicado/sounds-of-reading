@@ -5,11 +5,20 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**2566 clips, about 77806 characters.**
+**2747 clips, about 84543 characters.**
 
-## English (Stuart, Australian): 1825
+## English (Stuart, Australian): 2006
 
+- A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
+- A bigger push makes it go faster.
+- A bigger push makes the ball go further.
+- A bigger push makes the swing go higher.
+- A book is made of paper.
+- A calf grows into a cow.
+- A caterpillar grows into a butterfly.
+- A chick grows into a hen.
+- A coin is made of metal.
 - A comma goes between the things in a list. Before the last one, "and" does the job.
 - A dangerous tackle is a red card: he has to leave the game.
 - A defender fouled an attacker. Free kick or penalty?
@@ -17,21 +26,43 @@ exactly these, with the voices in public/audio/README.md.
 - A dog.
 - A drink bottle is about 25 centimetres tall.
 - A drink bottle is small: centimetres. A centimetre is about as wide as your finger.
+- A fish lives in water, and breathes there with its gills.
 - A football boot is about 20 centimetres long.
 - A football boot is small: centimetres. A centimetre is about as wide as your finger.
 - A football pitch is about 100 metres long.
 - A football pitch is big: metres. A metre is 100 centimetres, about one big step.
 - A goal is about 7 metres wide.
 - A goal is big: metres. A metre is 100 centimetres, about one big step.
+- A joey grows into a kangaroo.
+- A key is made of metal.
+- A kitten grows into a cat.
+- A lamb grows into a sheep.
+- A nest is a bird's shelter: living things need somewhere safe.
 - A pencil is about 15 centimetres long.
+- A pencil is made of wood.
 - A pencil is small: centimetres. A centimetre is about as wide as your finger.
+- A puppy grows into a dog.
+- A raincoat keeps the rain off.
 - A school bus is about 12 metres long.
 - A school bus is big: metres. A metre is 100 centimetres, about one big step.
+- A seedling grows into a sunflower.
 - A sentence starts with a capital letter.
+- A shampoo bottle is made of plastic.
 - A shin pad is about 18 centimetres long.
 - A shin pad is small: centimetres. A centimetre is about as wide as your finger.
+- A small push only moves it a little way.
+- A sock is made of fabric.
+- A spoon is made of metal.
+- A stronger push goes further.
+- A sun hat keeps the sun off your face and neck.
 - A swimming pool is about 25 metres long.
 - A swimming pool is big: metres. A metre is 100 centimetres, about one big step.
+- A T-shirt is made of fabric.
+- A tadpole grows into a frog.
+- A tyre is made of rubber.
+- A warm jacket keeps the cold wind out.
+- A window is made of glass.
+- A wooden chair is made of wood.
 - About how long is a football boot?
 - About how long is a football pitch?
 - About how long is a pencil?
@@ -128,6 +159,7 @@ exactly these, with the voices in public/audio/README.md.
 - Bison live in North America, and a smaller kind lives in the forests of Europe.
 - Bison live on the grassland.
 - Both arms forward: play on. The team that was fouled keeps the ball.
+- Bounce a basketball: It moves away from you: that is a push.
 - Boy and girl are opposites.
 - buck, et, bucket
 - bucket
@@ -150,6 +182,7 @@ exactly these, with the voices in public/audio/README.md.
 - Child and kid mean the same.
 - chip, munk, chipmunk
 - chipmunk
+- Chopsticks is made of wood.
 - Close and shut mean the same.
 - cob, web, cobweb
 - cobweb
@@ -183,6 +216,7 @@ exactly these, with the voices in public/audio/README.md.
 - Dolphins live in the ocean, and breathe air through a hole on top of their heads.
 - Dolphins live in the ocean.
 - Down and up are opposites.
+- Drag a sled up a hill: It comes towards you: that is a pull.
 - drag, on, dragon
 - dragon
 - drum, stick, drumstick
@@ -210,10 +244,12 @@ exactly these, with the voices in public/audio/README.md.
 - Earth is our home, the only planet we know with living things.
 - Elephants live in Africa and Asia, and African elephants have the bigger ears.
 - End and start are opposites.
+- Every animal needs food, water and air.
 - Every bib in the bag is blue, so you will pick blue for sure: certain.
 - Every bib in the bag is green, so you will pick green for sure: certain.
 - Every bib in the bag is red, so you will pick red for sure: certain.
 - Every bib in the bag is yellow, so you will pick yellow for sure: certain.
+- Fabric is soft and bendy.
 - Farm and yard make farmyard.
 - farm, er, farmer
 - farmer
@@ -226,6 +262,8 @@ exactly these, with the voices in public/audio/README.md.
 - February has 28 days, or 29 in a leap year. This year it has 29.
 - First and last are opposites.
 - Five.
+- Flour and water combine to make dough.
+- Folding bends the paper into a new shape; it is still paper.
 - Foot and ball make football.
 - Football is foot and ball.
 - Friday comes after Thursday.
@@ -238,6 +276,9 @@ exactly these, with the voices in public/audio/README.md.
 - Giraffes live in Africa, and they are the tallest animals in the world.
 - Giraffes live on the grassland.
 - Girl and boy are opposites.
+- Glass is see-through, so the light comes in.
+- Glass is see-through.
+- Gloves keep your hands warm in the snow.
 - Go 1 square east,
 - Go 1 square east.
 - Go 1 square north-east.
@@ -278,24 +319,30 @@ exactly these, with the voices in public/audio/README.md.
 - Gold and fish make goldfish.
 - Goldfish is gold and fish.
 - Good calendar reading!
+- Good choosing!
 - Good coding!
 - Good guessing!
 - Good measuring!
+- Good pushing and pulling!
 - Good reading! Try again.
 - Good refereeing!
+- Good science!
 - Good space exploring!
 - Good story reading!
+- Good weather watching!
 - Good word sorting!
 - Good word work!
 - Gorillas live in the rainforest.
 - Gorillas live in the rainforests of Africa, and they are the biggest apes.
 - Got it! The program worked.
 - Grin and smile mean the same.
+- Grip the gi in jiu-jitsu: It comes towards you: that is a pull.
 - ham, ster, hamster
 - hamster
 - Hand and bag make handbag.
 - Handbag is hand and bag.
 - Happy and sad are opposites.
+- Hard plastic is strong, and stops a kick from hurting.
 - He argued with the referee.
 - He got his second yellow card.
 - He made a dangerous tackle that could badly hurt someone.
@@ -308,9 +355,12 @@ exactly these, with the voices in public/audio/README.md.
 - He was level with the last defender. Level is not offside.
 - He was not past the last defender when the ball was passed: not offside.
 - He was past the last defender when the ball was passed: offside!
+- Heat melts chocolate. It goes hard again when it cools.
+- Heat melts ice into water.
 - Hedgehogs live in Europe, Asia and Africa, and roll into a prickly ball to stay safe.
 - hel, met, helmet
 - helmet
+- Help a friend go higher on the swing: It moves away from you: that is a push.
 - Help!
 - Here is a program that works. Watch!
 - High and low are opposites.
@@ -318,6 +368,7 @@ exactly these, with the voices in public/audio/README.md.
 - Hilltop is hill and top.
 - Hippos live in Africa, and spend their days in rivers and lakes.
 - Hippos live in rivers.
+- Hit a ball with a bat: It moves away from you: that is a push.
 - Home and work make homework.
 - Homework is home and work.
 - Hot and cold are opposites.
@@ -387,10 +438,17 @@ exactly these, with the voices in public/audio/README.md.
 - I was hot.
 - I went to school.
 - I went to sleep.
+- In a storm, go inside: never under a tree.
 - In a tin.
 - In a tree.
 - In and out are opposites.
 - In and side make inside.
+- In Australia, and in Brazil, Christmas is in summer.
+- In Australia, July is in winter.
+- In Australia, which season is Christmas in?
+- In Australia, which season is July in?
+- In autumn many trees drop their leaves.
+- In spring the flowers come out.
 - in the bag,
 - in the bag.
 - in the bath,
@@ -419,9 +477,12 @@ exactly these, with the voices in public/audio/README.md.
 - in the truck.
 - in the van,
 - in the van.
+- In which season do leaves fall off many trees?
+- In which season do lots of flowers come out?
 - in, sect, insect
 - insect
 - Inside is in and side.
+- Is it a push or a pull?
 - Is it bigger than Earth? No.
 - Is it bigger than Earth? Yes!
 - Is it day or night at the house?
@@ -446,6 +507,7 @@ exactly these, with the voices in public/audio/README.md.
 - It fell in the net!
 - It goes here.
 - It got dark.
+- It grows and moves, but it does not eat, breathe or have young.
 - It hit the post.
 - It is 10 metres.
 - It is 15 metres.
@@ -461,7 +523,9 @@ exactly these, with the voices in public/audio/README.md.
 - It is 8 metres.
 - It is a hot day.
 - It is a shout or a surprise, so it ends with an exclamation mark.
+- It is cold and windy. What do you need?
 - It is east.
+- It is hot and sunny. What do you need?
 - It is in A1.
 - It is in A2.
 - It is in A3.
@@ -496,8 +560,12 @@ exactly these, with the voices in public/audio/README.md.
 - It is not Saturn.
 - It is not Uranus.
 - It is not Venus.
+- It is raining at training. What do you need?
+- It is snowing. What do you need for your hands?
 - It is south.
 - It is west.
+- It moves and changes, but it is not alive.
+- It moves, but it does not grow, eat or have young.
 - It tells you something, so it ends with a full stop.
 - It went over the goal line, and a defender touched it last: corner.
 - It went over the goal line, and an attacker touched it last: goal kick.
@@ -538,6 +606,7 @@ exactly these, with the voices in public/audio/README.md.
 - Kangaroos live only in Australia, and carry their babies, called joeys, in a pouch.
 - ketch, up, ketchup
 - ketchup
+- Kick a ball: It moves away from you: that is a push.
 - Kid and child mean the same.
 - King and queen are opposites.
 - kit, ten, kitten
@@ -607,6 +676,8 @@ exactly these, with the voices in public/audio/README.md.
 - Mercury is nearer to the Sun than Venus.
 - Mercury is nearest to the Sun.
 - Mercury is the smallest planet, and the nearest to the Sun.
+- Metal is strong and does not melt on the stove.
+- Metal is strong and hard.
 - mit, ten, mitten
 - mitten
 - mon, ster, monster
@@ -665,6 +736,8 @@ exactly these, with the voices in public/audio/README.md.
 - on the ship.
 - One arm out, the way the kick goes: free kick.
 - Oops, off the pitch! Fix the program and try again.
+- Open a Christmas cracker with a friend: It comes towards you: that is a pull.
+- Open a drawer by its handle: It comes towards you: that is a pull.
 - Open and shut are opposites.
 - Orangutans live in the rainforest.
 - Orangutans live in the rainforests of two islands in Asia, Borneo and Sumatra.
@@ -680,19 +753,26 @@ exactly these, with the voices in public/audio/README.md.
 - Pancake is pan and cake.
 - Pandas live in the forest.
 - Pandas live in the mountain forests of China, in Asia, and eat bamboo nearly all day.
+- Paper is easy to tear.
 - pea, cock, peacock
 - pea, nut, peanut
 - peacock
 - peanut
 - Penguins live in the south: in Antarctica, and on the coasts of Australia, Africa and South America.
+- People need water, food, air and shelter. A football is just fun!
 - pic, nic, picnic
 - picnic
+- Plants need light from the Sun to make their food.
+- Plants need water, light and air to grow.
+- Plastic is waterproof: the rain runs off it.
+- Plastic is waterproof.
 - Play and ground make playground.
 - Playground is play and ground.
 - Polar bears live on the Arctic ice, in the far north of North America, Europe and Asia.
 - Polar bears live on the ice.
 - pop, corn, popcorn
 - popcorn
+- Press a button: It moves away from you: that is a push.
 - pud, ding, pudding
 - pudding
 - Pull and push are opposites.
@@ -738,6 +818,11 @@ exactly these, with the voices in public/audio/README.md.
 - Put the hen,
 - Put the king,
 - Put the kite,
+- Put the life cycle of a butterfly in order.
+- Put the life cycle of a chicken in order.
+- Put the life cycle of a frog in order.
+- Put the life cycle of a person in order.
+- Put the life cycle of a sunflower in order.
 - Put the mouse,
 - Put the Northern Territory on the map.
 - Put the owl,
@@ -768,16 +853,23 @@ exactly these, with the voices in public/audio/README.md.
 - Raincoat is rain and coat.
 - Read the name. Where does this animal live?
 - Ready, set, go!
+- Reel in a fish: It comes towards you: that is a pull.
+- Ride a scooter, one foot on the ground: It moves away from you: that is a push.
 - Right and left are opposites.
 - Rock and stone mean the same.
 - rock, et, rocket
 - rub, bish, rubbish
+- Rubber is bendy and grips the road.
+- Rubber is bendy and stretchy.
+- Rubber is stretchy: it goes back to its shape.
+- Rubber is waterproof and bendy.
 - rubbish
 - Sad and happy are opposites.
 - sail, boat, sailboat
 - sailboat
 - Sam has a dog, a cat and a pig.
 - Sam has a red hat.
+- Sand and water combine into wet sand that holds a shape.
 - sand, wich, sandwich
 - sandwich
 - Saturday comes after Friday.
@@ -802,6 +894,8 @@ exactly these, with the voices in public/audio/README.md.
 - sea, weed, seaweed
 - seaweed
 - see, saw, seesaw
+- Seek shade, out of the sun.
+- Seek some what?
 - September comes after August.
 - September comes before October.
 - September has 30 days.
@@ -812,7 +906,15 @@ exactly these, with the voices in public/audio/README.md.
 - Shout and yell mean the same.
 - Shut and close mean the same.
 - Shut and open are opposites.
+- Slap on a hat that shades your face, ears and neck.
+- Slap on a what?
 - Sleep and nap mean the same.
+- Slide on some what?
+- Slide on sunglasses to keep your eyes safe.
+- Slip on a shirt that covers your shoulders.
+- Slip on a what?
+- Slop on some what?
+- Slop on sunscreen, and put more on after a swim.
 - Sloths live in the rainforest.
 - Sloths live in the rainforests of South America and the south of North America, and move very slowly.
 - Slow and fast are opposites.
@@ -821,6 +923,7 @@ exactly these, with the voices in public/audio/README.md.
 - snow, man, snowman
 - snowman
 - Snowman is snow and man.
+- Soft fabric is comfortable to sleep on.
 - Some and thing make something.
 - Something is some and thing.
 - South America is south of Central America.
@@ -850,6 +953,8 @@ exactly these, with the voices in public/audio/README.md.
 - Square E3 is here.
 - Square E4 is here.
 - Square E5 is here.
+- Squashing changes its shape; it is still play-dough.
+- Squeeze the toothpaste: It moves away from you: that is a push.
 - Star and fish make starfish.
 - Starfish is star and fish.
 - Start and begin mean the same.
@@ -874,8 +979,10 @@ exactly these, with the voices in public/audio/README.md.
 - Stopping a goal with your hand is a red card, and a penalty.
 - Stopping an attack on purpose is a yellow card: a warning.
 - Store and shop mean the same.
+- String is strong and bendy, and the net has holes so it is light.
 - sum, mer, summer
 - Summer is January, February and December.
+- Summer is the hottest season.
 - Sun and light make sunlight.
 - Sun and shine make sunshine.
 - sun, set, sunset
@@ -884,6 +991,8 @@ exactly these, with the voices in public/audio/README.md.
 - Sunlight is sun and light.
 - sunset
 - Sunshine is sun and shine.
+- Take a carrot out of the ground: It comes towards you: that is a pull.
+- Take off a sock: It comes towards you: that is a pull.
 - Taking your shirt off is a yellow card, even after a goal.
 - Tap every continent where bison live.
 - Tap every continent where camels live.
@@ -1246,11 +1355,13 @@ exactly these, with the voices in public/audio/README.md.
 - The snow fell all night.
 - The Sun is a star. It gives us light and keeps us warm.
 - The sun is hot.
+- The sun is strongest in the middle of the day.
 - The swing is here.
 - The tent is here.
 - The treasure is here.
 - The tree is here.
 - The wind took it up.
+- The wire inside bends and stays bent.
 - then 1 square east.
 - then 1 square north.
 - then 1 square south.
@@ -1318,12 +1429,15 @@ exactly these, with the voices in public/audio/README.md.
 - There are no yellow bibs in the bag: impossible.
 - There are red bibs and other colours too, so red could happen, or not: possible.
 - There are yellow bibs and other colours too, so yellow could happen, or not: possible.
+- There is lightning. Where should you go?
 - Thick and thin are opposites.
+- Thick cotton is strong for gripping, and soft on your skin.
 - Thin and thick are opposites.
 - This is Central America.
 - This program has a bug. Fix it, then press Go!
 - Three reads! Great reading.
 - Three reads! Look how much faster you got.
+- Throw a ball: It moves away from you: that is a push.
 - thun, der, thunder
 - thunder
 - Thursday comes after Wednesday.
@@ -1341,6 +1455,7 @@ exactly these, with the voices in public/audio/README.md.
 - Toothbrush is tooth and brush.
 - Tuesday comes after Monday.
 - Tuesday comes before Wednesday.
+- Tug of war: It comes towards you: that is a pull.
 - Turn over the planets it cannot be.
 - Two teams measured the banner in boots. Which team did it the right way?
 - Two teams measured the bench in boots. Which team did it the right way?
@@ -1427,9 +1542,38 @@ exactly these, with the voices in public/audio/README.md.
 - What did I hit the bell with?
 - What did I sit on?
 - What did we do in the storm?
+- What do all animals need?
+- What do people need every day?
+- What does a baby grow into?
+- What does a calf grow into?
+- What does a caterpillar grow into?
+- What does a chick grow into?
+- What does a fish need to live in?
+- What does a joey grow into?
+- What does a kitten grow into?
+- What does a lamb grow into?
+- What does a plant need from the sky?
+- What does a plant need to grow?
+- What does a puppy grow into?
+- What does a seedling grow into?
+- What does a tadpole grow into?
 - What does the Moon go round?
+- What does the push or pull do?
 - What does the referee do?
 - What goes at the end?
+- What happens to chocolate in a hot car?
+- What happens to ice in the sun?
+- What is a book made of?
+- What is a coin made of?
+- What is a key made of?
+- What is a pencil made of?
+- What is a shampoo bottle made of?
+- What is a sock made of?
+- What is a spoon made of?
+- What is a T-shirt made of?
+- What is a tyre made of?
+- What is a window made of?
+- What is a wooden chair made of?
 - What is above the bench?
 - What is above the boat?
 - What is above the crab?
@@ -1460,6 +1604,13 @@ exactly these, with the voices in public/audio/README.md.
 - What is below the swing?
 - What is below the tent?
 - What is below the tree?
+- What is chopsticks made of?
+- What is fabric like?
+- What is glass like?
+- What is metal like?
+- What is paper like?
+- What is plastic like?
+- What is rubber like?
 - What is the opposite of "back"?
 - What is the opposite of "boy"?
 - What is the opposite of "cold"?
@@ -1524,6 +1675,7 @@ exactly these, with the voices in public/audio/README.md.
 - What is the short way to write "we will"?
 - What is the short way to write "will not"?
 - What is the short way to write "you are"?
+- What is the weather?
 - What is there?
 - What is to the left of the bench?
 - What is to the left of the boat?
@@ -1555,6 +1707,7 @@ exactly these, with the voices in public/audio/README.md.
 - What is to the right of the swing?
 - What is to the right of the tent?
 - What is to the right of the tree?
+- What is wood like?
 - What kind of place does the bison live in?
 - What kind of place does the camel live in?
 - What kind of place does the crocodile live in?
@@ -1613,12 +1766,14 @@ exactly these, with the voices in public/audio/README.md.
 - What season is October in?
 - What season is September in?
 - When do we play?
+- When is the sun strongest?
 - Where did the ants sit?
 - Where did the ball go?
 - Where did the duck sit?
 - Where did the kite end up?
 - Where did we go for lunch?
 - Where did we sit?
+- Where does a bird keep its eggs safe?
 - Where does the bison live?
 - Where does the camel live?
 - Where does the comma go? Tap the gap.
@@ -1667,8 +1822,19 @@ exactly these, with the voices in public/audio/README.md.
 - Which colour are you most likely to pick?
 - Which continent is north of Central America?
 - Which continent is south of Central America?
+- Which is best for a bike tyre?
+- Which is best for a cooking pot?
+- Which is best for a goal net?
+- Which is best for a jiu-jitsu gi?
+- Which is best for a pillow?
+- Which is best for a raincoat?
+- Which is best for a window?
+- Which is best for gumboots?
+- Which is best for shin pads?
 - Which is longer?
 - Which is shorter?
+- Which kick makes the ball go just a little way?
+- Which kick sends the ball further?
 - Which of these goes round the Sun fastest?
 - Which of these goes round the Sun slowest?
 - Which planet comes after Earth?
@@ -1689,6 +1855,10 @@ exactly these, with the voices in public/audio/README.md.
 - Which planet is nearer to the Sun?
 - Which planet is nearest to the Sun?
 - Which planet takes less than a year to go round the Sun?
+- Which push makes the swing go higher?
+- Which push makes the trolley go faster?
+- Which season is the coldest?
+- Which season is the hottest?
 - Which square is the bench in?
 - Which square is the boat in?
 - Which square is the crab in?
@@ -1704,6 +1874,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which square is the swing in?
 - Which square is the tent in?
 - Which square is the tree in?
+- Which throw goes further?
 - Which two words make "backpack"?
 - Which two words make "bedroom"?
 - Which two words make "bedtime"?
@@ -1795,7 +1966,10 @@ exactly these, with the voices in public/audio/README.md.
 - Will you come with me?
 - win, ter, winter
 - Winter is June, July and August.
+- Winter is the coldest season.
 - With the Moon here, what shape do we see from the Earth?
+- Wood is hard and not bendy: bent too far, it breaks.
+- Wood is hard.
 - Would you measure a drink bottle in metres or centimetres?
 - Would you measure a football boot in metres or centimetres?
 - Would you measure a football pitch in metres or centimetres?
@@ -1816,7 +1990,11 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! It is Uranus!
 - Yes! It is Venus!
 - You beat your time!
+- You bend a wooden stick too far. What happens?
+- You fold a sheet of paper. What changed?
 - You found the treasure!
+- You mix flour and water. What do you get?
+- You mix sand and water. What do you get?
 - You pick one bib without looking. Could it be blue?
 - You pick one bib without looking. Could it be green?
 - You pick one bib without looking. Could it be red?
@@ -1829,6 +2007,9 @@ exactly these, with the voices in public/audio/README.md.
 - You pick one bib without looking. Will it be green?
 - You pick one bib without looking. Will it be red?
 - You pick one bib without looking. Will it be yellow?
+- You squash play-dough flat. What changed?
+- You stretch a rubber band, then let go. What happens?
+- You twist a pipe cleaner. What happens when you let go?
 - Your fastest read ever!
 - Yum!
 - Zebras live in Africa, and every zebra has its own pattern of stripes.

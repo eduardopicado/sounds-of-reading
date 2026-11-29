@@ -39,8 +39,9 @@ import { CALENDAR_STEPS } from '../content/calendar';
 import { ORBIT_STEPS } from '../content/orbits';
 import { PUNCTUATION_STEPS } from '../content/punctuation';
 import { STORY_STEPS, WORDS_STEPS, WORD_STEPS } from '../content/english';
+import { FORCE_STEPS, LIFE_STEPS, MATERIAL_STEPS, WEATHER_STEPS } from '../content/science';
 
-export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'coding' | 'bjj' | 'football' | 'chess';
+export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'coding' | 'bjj' | 'football' | 'chess';
 
 export const SECTIONS: { id: Section; title: string }[] = [
   { id: 'reading', title: 'Reading and spelling' },
@@ -48,6 +49,7 @@ export const SECTIONS: { id: Section; title: string }[] = [
   { id: 'maths', title: 'Maths' },
   { id: 'geography', title: 'Geography 🌏' },
   { id: 'space', title: 'Space 🪐' },
+  { id: 'science', title: 'Science 🔬' },
   { id: 'coding', title: 'Coding 🤖' },
   { id: 'bjj', title: 'Jiu-jitsu 🥋' },
   { id: 'football', title: 'Football ⚽' },
@@ -193,6 +195,14 @@ export const GAMES: Game[] = [
     load: () => import('./code-the-striker') },
   { path: 'orbits', name: 'Orbits', emoji: '🌙', what: 'Round the Sun, and the Moon round the Earth', tone: '#2E3F7F', section: 'space', ladder: ORBIT_STEPS,
     load: () => import('./orbits') },
+  { path: 'push-or-pull', name: 'Push or Pull', emoji: '🫸', what: 'Forces: push, pull, and what they do', tone: '#C2603A', section: 'science', ladder: FORCE_STEPS,
+    load: () => import('./push-or-pull') },
+  { path: 'life-cycles', name: 'Life Cycles', emoji: '🐣', what: 'Living things grow and change', tone: '#4F9A4A', section: 'science', ladder: LIFE_STEPS,
+    load: () => import('./life-cycles') },
+  { path: 'made-for-the-job', name: 'Made for the Job', emoji: '🧥', what: 'Materials and what they are good for', tone: '#7D6A4F', section: 'science', ladder: MATERIAL_STEPS,
+    load: () => import('./made-for-the-job') },
+  { path: 'dress-for-the-weather', name: 'Dress for the Weather', emoji: '🌦️', what: 'Weather, sun safety and seasons', tone: '#3E86B5', section: 'science', ladder: WEATHER_STEPS,
+    load: () => import('./dress-for-the-weather') },
   { path: 'refs-call', name: "Ref's Call", emoji: '🥋', what: 'Jiu-jitsu points', tone: '#3E6FB0', section: 'bjj', ladder: REF_STEPS,
     load: () => import('./refs-call') },
   { path: 'match-maths', name: 'Match Maths', emoji: '🏅', what: 'Add up the jiu-jitsu match', tone: '#2F6FC4', section: 'bjj', ladder: MATCH_STEPS,
