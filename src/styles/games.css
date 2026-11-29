@@ -3009,3 +3009,35 @@
   .sc-name { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-card.nope { animation: none; } }
+
+/* ── Then and Now ──────────────────────────────────────────────────────── */
+
+.tn-stage { display: grid; gap: 10px; justify-items: center; width: 100%; }
+.tn-board { display: grid; gap: 8px; justify-items: center; width: 100%; }
+.tn-board:empty { display: none; }
+.tn-picture { font-size: clamp(64px, 18vw, 110px); line-height: 1.1; }
+.tn-caption { margin: 0; font: 700 clamp(20px, 5vw, 28px) var(--reading); color: var(--on-deep); text-align: center; }
+.tn-ends { display: flex; justify-content: space-between; width: min(100%, 420px); font: 700 15px var(--reading); color: var(--mustard); }
+.tn-slots { display: flex; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: tn; }
+.tn-slot {
+  counter-increment: tn; position: relative; display: grid; place-items: center; width: 120px; min-height: 120px;
+  border: 2px dashed rgba(255, 246, 231, .35); border-radius: 14px; color: var(--on-deep);
+}
+.tn-slot::before { content: counter(tn); position: absolute; top: 3px; left: 7px; font: 700 15px var(--display); color: var(--mustard); }
+.tn-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tn-card {
+  width: 120px; min-height: 120px; padding: 6px; border: 0; border-radius: 14px; background: var(--paper); color: var(--ink);
+  cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, .2);
+}
+.tn-card.nope { animation: so-nope .4s ease; }
+.tn-thing { display: grid; justify-items: center; gap: 4px; }
+.tn-pic { font-size: 46px; line-height: 1.1; }
+.tn-name { font: 700 15px/1.2 var(--reading); text-align: center; }
+.wrap[data-game="then-and-now"] .mx-choice.word { font-family: var(--reading); text-transform: none; }
+
+@media (max-width: 560px) {
+  .tn-slot, .tn-card { width: 100px; min-height: 104px; }
+  .tn-pic { font-size: 36px; }
+  .tn-name { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .tn-card.nope { animation: none; } }

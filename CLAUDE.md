@@ -145,6 +145,9 @@ src/content/science.ts the science games (Push or Pull, Life Cycles, Made for th
                        Job, Dress for the Weather): their questions, each with one
                        right answer and the reason; games/science-kit.ts is the
                        frame they share
+src/content/history.ts Then and Now: everyday jobs (lighting the house, talking to
+                       someone far away) and their things oldest first, life when
+                       his grandparents were six, football long ago, both languages
 src/content/coding.ts  Code the Striker: the pitch, the arrow cards, running a
                        program square by square and saying what went wrong, and
                        puzzles made at random and checked to be solvable

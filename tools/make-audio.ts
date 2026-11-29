@@ -78,6 +78,7 @@ import { orbitLines } from '../src/content/orbits';
 import { punctuationLines } from '../src/content/punctuation';
 import { englishLines } from '../src/content/english';
 import { scienceLines } from '../src/content/science';
+import { historyLines } from '../src/content/history';
 import {
   EN_CLOSE, EN_OWN_GOALS, EN_POSTS, EN_SAVES, PT_CHAMPIONS, PT_CLOSE, PT_OWN_GOALS, PT_POSTS, PT_SAVES, enChampion, enGoal, ptGoals,
 } from '../src/content/commentary';
@@ -194,6 +195,8 @@ export function clips(): Clip[] {
   for (const line of punctuationLines()) add(line);
   for (const line of englishLines()) add(line);
   for (const line of scienceLines()) add(line);
+  for (const line of historyLines()) add(line);
+  for (const line of historyLines('pt')) add(line, 'pt');
   /* and the three in Portuguese, said by the teacher */
   for (const line of [...mapLines('pt'), ...flagLines('pt'), ...capitalLines((code) => country(code).name, (code) => country(code).pt)]) add(line, 'pt');
   for (const line of [...Object.values(HOW), ...watchLines()]) add(line);
