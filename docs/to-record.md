@@ -5,12 +5,15 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**3058 clips, about 101477 characters.**
+**3310 clips, about 116774 characters.**
 
-## English (Stuart, Australian): 2225
+## English (Stuart, Australian): 2477
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
+- A banana gives you quick energy, and it is easy on your tummy before you run.
+- A banana is an everyday food: it helps you grow, run and play.
+- A banana is in the fruit group. Fruit is sweet and full of goodness.
 - A bigger push makes it go faster.
 - A bigger push makes the ball go further.
 - A bigger push makes the swing go higher.
@@ -25,14 +28,25 @@ exactly these, with the voices in public/audio/README.md.
 - A calf grows into a cow.
 - A camera with film came before a phone camera.
 - A candle came before a light bulb.
+- A capsicum is an everyday food: it helps you grow, run and play.
+- A capsicum is in the vegetable group. Vegetables keep you well and help you grow.
+- A carrot is an everyday food: it helps you grow, run and play.
+- A carrot is in the vegetable group. Vegetables keep you well and help you grow.
 - A caterpillar grows into a butterfly.
 - A chick grows into a hen.
+- A chicken sandwich has protein for your muscles, and bread for energy.
 - A coin is made of metal.
 - A comma goes between the things in a list. Before the last one, "and" does the job.
+- A cucumber is an everyday food: it helps you grow, run and play.
+- A cucumber is in the vegetable group. Vegetables keep you well and help you grow.
+- A cupcake is a sometimes food: a treat for a party, not for every day.
+- A cupcake is a sometimes food. Swap it for an everyday one.
 - A dangerous tackle is a red card: he has to leave the game.
 - A defender fouled an attacker. Free kick or penalty?
 - A defender fouled inside his own box: penalty!
 - A dog.
+- A doughnut is a sometimes food: a treat for a party, not for every day.
+- A doughnut is a sometimes food. Swap it for an everyday one.
 - A drink bottle is about 25 centimetres tall.
 - A drink bottle is small: centimetres. A centimetre is about as wide as your finger.
 - A feather pen came before a computer.
@@ -54,12 +68,18 @@ exactly these, with the voices in public/audio/README.md.
 - A joey grows into a kangaroo.
 - A key is made of metal.
 - A kitten grows into a cat.
+- A kiwi fruit is an everyday food: it helps you grow, run and play.
+- A kiwi fruit is in the fruit group. Fruit is sweet and full of goodness.
 - A lamb grows into a sheep.
 - A letter came before a mobile phone.
 - A letter came before a phone with a cord.
 - A letter, then a phone with a cord, then a mobile phone.
 - A little early. Wait for each drum, then clap.
 - A little late. Clap right as the drum goes.
+- A lollipop is a sometimes food: a treat for a party, not for every day.
+- A lollipop is a sometimes food. Swap it for an everyday one.
+- A mango is an everyday food: it helps you grow, run and play.
+- A mango is in the fruit group. Fruit is sweet and full of goodness.
 - A nest is a bird's shelter: living things need somewhere safe.
 - A painting came before a camera with film.
 - A painting came before a phone camera.
@@ -69,6 +89,10 @@ exactly these, with the voices in public/audio/README.md.
 - A pencil is made of wood.
 - A pencil is small: centimetres. A centimetre is about as wide as your finger.
 - A phone with a cord came before a mobile phone.
+- A pineapple is an everyday food: it helps you grow, run and play.
+- A pineapple is in the fruit group. Fruit is sweet and full of goodness.
+- A potato is an everyday food: it helps you grow, run and play.
+- A potato is in the vegetable group. Vegetables keep you well and help you grow.
 - A puppy grows into a dog.
 - A radio came before a tablet or phone.
 - A radio came before a television.
@@ -85,6 +109,7 @@ exactly these, with the voices in public/audio/README.md.
 - A shin pad is about 18 centimetres long.
 - A shin pad is small: centimetres. A centimetre is about as wide as your finger.
 - A small push only moves it a little way.
+- A snack an hour before kick-off. Which one?
 - A sock is made of fabric.
 - A spoon is made of metal.
 - A steam train came before a plane.
@@ -100,6 +125,8 @@ exactly these, with the voices in public/audio/README.md.
 - A warm jacket keeps the cold wind out.
 - A window is made of glass.
 - A wooden chair is made of wood.
+- A wrap is an everyday food: it helps you grow, run and play.
+- A wrap is in the grain group. Grains give you energy to run.
 - About how long is a football boot?
 - About how long is a football pitch?
 - About how long is a pencil?
@@ -108,9 +135,17 @@ exactly these, with the voices in public/audio/README.md.
 - About how long is a swimming pool?
 - About how tall is a drink bottle?
 - About how wide is a goal?
+- After the match, which helps your muscles get strong again?
+- After training, which drink also helps your bones?
 - An accident is a free kick, with no card.
+- An apple is an everyday food: it helps you grow, run and play.
+- An apple is in the fruit group. Fruit is sweet and full of goodness.
 - An attacker fouled a defender. Free kick or penalty?
+- An egg is an everyday food: it helps you grow, run and play.
+- An egg is in the protein group. Protein helps your muscles grow strong.
 - An ice chest came before a fridge.
+- An orange is an everyday food: it helps you grow, run and play.
+- An orange is in the fruit group. Fruit is sweet and full of goodness.
 - and the crab,
 - and the crab.
 - and the cup,
@@ -174,6 +209,13 @@ exactly these, with the voices in public/audio/README.md.
 - April comes after March.
 - April comes before May.
 - April has 30 days.
+- Are biscuits an everyday food or a sometimes food?
+- Are blueberries an everyday food or a sometimes food?
+- Are grapes an everyday food or a sometimes food?
+- Are hot chips an everyday food or a sometimes food?
+- Are lollies an everyday food or a sometimes food?
+- Are peas an everyday food or a sometimes food?
+- Are strawberries an everyday food or a sometimes food?
 - Arguing with the referee is a yellow card.
 - At the farm.
 - At three I went home.
@@ -195,17 +237,27 @@ exactly these, with the voices in public/audio/README.md.
 - Begin and start mean the same.
 - Ben and I play in the park.
 - Big and large mean the same.
+- Biscuits are a sometimes food: a treat for a party, not for every day.
+- Biscuits are a sometimes food. Swap them for an everyday one.
 - Bison live in North America, and a smaller kind lives in the forests of Europe.
 - Bison live on the grassland.
+- Blueberries are an everyday food: it helps you grow, run and play.
+- Blueberries are in the fruit group. Fruit is sweet and full of goodness.
 - Both arms forward: play on. The team that was fouled keeps the ball.
 - Bounce a basketball: It moves away from you: that is a push.
 - Boy and girl are opposites.
+- Bread is an everyday food: it helps you grow, run and play.
+- Bread is in the grain group. Grains give you energy to run.
+- Broccoli is an everyday food: it helps you grow, run and play.
+- Broccoli is in the vegetable group. Vegetables keep you well and help you grow.
 - buck, et, bucket
 - bucket
 - Bump! The player hit a cone. Fix the program and try again.
 - By the window.
 - cac, tus, cactus
 - cactus
+- Cake is a sometimes food: a treat for a party, not for every day.
+- Cake is a sometimes food. Swap it for an everyday one.
 - cam, el, camel
 - Camels live in the desert.
 - Camels live in the deserts of Africa and Asia, and can go for days without water.
@@ -216,11 +268,17 @@ exactly these, with the voices in public/audio/README.md.
 - Central America is north of South America.
 - Central America is south of North America.
 - Central America joins North America to South America, and the Panama Canal goes across it.
+- Cheese is an everyday food: it helps you grow, run and play.
+- Cheese is in the dairy group. Dairy makes your bones and teeth strong.
 - chick, en, chicken
 - chicken
+- Chicken is an everyday food: it helps you grow, run and play.
+- Chicken is in the protein group. Protein helps your muscles grow strong.
 - Child and kid mean the same.
 - chip, munk, chipmunk
 - chipmunk
+- Chocolate is a sometimes food: a treat for a party, not for every day.
+- Chocolate is a sometimes food. Swap it for an everyday one.
 - Chopsticks is made of wood.
 - Clap along with the drum, on every beat.
 - Clap at least four times: slow at first, then quicker.
@@ -229,6 +287,8 @@ exactly these, with the voices in public/audio/README.md.
 - cobweb
 - Cold and hot are opposites.
 - Come and go are opposites.
+- Corn is an everyday food: it helps you grow, run and play.
+- Corn is in the vegetable group. Vegetables keep you well and help you grow.
 - cow, boy, cowboy
 - Crocodiles live in rivers and swamps in Africa, Asia, Australia and the Americas.
 - Crocodiles live in rivers.
@@ -260,6 +320,7 @@ exactly these, with the voices in public/audio/README.md.
 - Drag a sled up a hill: It comes towards you: that is a pull.
 - drag, on, dragon
 - dragon
+- Drink water before, during and after the game: you lose water when you sweat.
 - drum, stick, drumstick
 - drumstick
 - Dry and wet are opposites.
@@ -303,6 +364,8 @@ exactly these, with the voices in public/audio/README.md.
 - February has 28 days, or 29 in a leap year. This year it has 28.
 - February has 28 days, or 29 in a leap year. This year it has 29.
 - First and last are opposites.
+- Fish is an everyday food: it helps you grow, run and play.
+- Fish is in the protein group. Protein helps your muscles grow strong.
 - Five.
 - Flour and water combine to make dough.
 - Folding bends the paper into a new shape; it is still paper.
@@ -378,9 +441,13 @@ exactly these, with the voices in public/audio/README.md.
 - Gorillas live in the rainforest.
 - Gorillas live in the rainforests of Africa, and they are the biggest apes.
 - Got it! The program worked.
+- Grapes are an everyday food: it helps you grow, run and play.
+- Grapes are in the fruit group. Fruit is sweet and full of goodness.
 - Great listening!
 - Grin and smile mean the same.
 - Grip the gi in jiu-jitsu: It comes towards you: that is a pull.
+- Half time! What is the best drink?
+- Half time! Which snack does the team share?
 - ham, ster, hamster
 - hamster
 - Hand and bag make handbag.
@@ -406,6 +473,7 @@ exactly these, with the voices in public/audio/README.md.
 - helmet
 - Help a friend go higher on the swing: It moves away from you: that is a push.
 - Help!
+- Here is a lunch. Which food group is missing?
 - Here is a program that works. Watch!
 - High and low are opposites.
 - Hill and top make hilltop.
@@ -416,6 +484,8 @@ exactly these, with the voices in public/audio/README.md.
 - Home and work make homework.
 - Homework is home and work.
 - Hot and cold are opposites.
+- Hot chips are a sometimes food: a treat for a party, not for every day.
+- Hot chips are a sometimes food. Swap them for an everyday one.
 - hot, dog, hotdog
 - hotdog
 - How far is it to the bench?
@@ -482,6 +552,8 @@ exactly these, with the voices in public/audio/README.md.
 - I was hot.
 - I went to school.
 - I went to sleep.
+- Ice cream is a sometimes food: a treat for a party, not for every day.
+- Ice cream is a sometimes food. Swap it for an everyday one.
 - In a storm, go inside: never under a tree.
 - In a tin.
 - In a tree.
@@ -526,6 +598,30 @@ exactly these, with the voices in public/audio/README.md.
 - in, sect, insect
 - insect
 - Inside is in and side.
+- Is a banana an everyday food or a sometimes food?
+- Is a capsicum an everyday food or a sometimes food?
+- Is a carrot an everyday food or a sometimes food?
+- Is a cucumber an everyday food or a sometimes food?
+- Is a cupcake an everyday food or a sometimes food?
+- Is a doughnut an everyday food or a sometimes food?
+- Is a kiwi fruit an everyday food or a sometimes food?
+- Is a lollipop an everyday food or a sometimes food?
+- Is a mango an everyday food or a sometimes food?
+- Is a pineapple an everyday food or a sometimes food?
+- Is a potato an everyday food or a sometimes food?
+- Is a wrap an everyday food or a sometimes food?
+- Is an apple an everyday food or a sometimes food?
+- Is an egg an everyday food or a sometimes food?
+- Is an orange an everyday food or a sometimes food?
+- Is bread an everyday food or a sometimes food?
+- Is broccoli an everyday food or a sometimes food?
+- Is cake an everyday food or a sometimes food?
+- Is cheese an everyday food or a sometimes food?
+- Is chicken an everyday food or a sometimes food?
+- Is chocolate an everyday food or a sometimes food?
+- Is corn an everyday food or a sometimes food?
+- Is fish an everyday food or a sometimes food?
+- Is ice cream an everyday food or a sometimes food?
 - Is it a push or a pull?
 - Is it bigger than Earth? No.
 - Is it bigger than Earth? Yes!
@@ -545,8 +641,15 @@ exactly these, with the voices in public/audio/README.md.
 - Is it the hottest planet? Yes!
 - Is it the smallest planet? No.
 - Is it the smallest planet? Yes!
+- Is meat an everyday food or a sometimes food?
+- Is milk an everyday drink or a sometimes drink?
+- Is pasta an everyday food or a sometimes food?
 - Is Pat at school?
+- Is porridge an everyday food or a sometimes food?
+- Is rice an everyday food or a sometimes food?
+- Is soft drink an everyday drink or a sometimes drink?
 - Is the cake for me?
+- Is watermelon an everyday food or a sometimes food?
 - It asks something, so it ends with a question mark.
 - It fell in the net!
 - It goes here.
@@ -566,6 +669,7 @@ exactly these, with the voices in public/audio/README.md.
 - It is 6 metres.
 - It is 8 metres.
 - It is a hot day.
+- It is a hot day. When should you drink water?
 - It is a shout or a surprise, so it ends with an exclamation mark.
 - It is cold and windy. What do you need?
 - It is east.
@@ -689,6 +793,8 @@ exactly these, with the voices in public/audio/README.md.
 - Llamas live in the mountains.
 - lob, ster, lobster
 - lobster
+- Lollies are a sometimes food: a treat for a party, not for every day.
+- Lollies are a sometimes food. Swap them for an everyday one.
 - Long ago a football was leather, laced up. It got very heavy in the rain!
 - Long ago, before television, how did people far away follow a match?
 - Long ago, did players have numbers on their shirts?
@@ -738,12 +844,15 @@ exactly these, with the voices in public/audio/README.md.
 - Mars is nearer to the Sun than Saturn.
 - Mars is nearer to the Sun than Uranus.
 - Mars is the red planet. Its dust is red with rust.
+- Match day breakfast. Which one gives you energy all morning?
 - match, box, matchbox
 - matchbox
 - Max and Kim got the cake.
 - May comes after April.
 - May comes before June.
 - May has 31 days.
+- Meat is an everyday food: it helps you grow, run and play.
+- Meat is in the protein group. Protein helps your muscles grow strong.
 - Meg got a kite.
 - Meg, Ben and I play in the park.
 - mel, on, melon
@@ -764,6 +873,9 @@ exactly these, with the voices in public/audio/README.md.
 - Mercury is the smallest planet, and the nearest to the Sun.
 - Metal is strong and does not melt on the stove.
 - Metal is strong and hard.
+- Milk is a drink and a dairy food: it makes your bones strong.
+- Milk is an everyday drink: it helps you grow, run and play.
+- Milk is in the dairy group. Dairy makes your bones and teeth strong.
 - mit, ten, mitten
 - mitten
 - mon, ster, monster
@@ -833,6 +945,7 @@ exactly these, with the voices in public/audio/README.md.
 - Open a Christmas cracker with a friend: It comes towards you: that is a pull.
 - Open a drawer by its handle: It comes towards you: that is a pull.
 - Open and shut are opposites.
+- Orange quarters at half time: sweet, juicy, and full of water.
 - Orangutans live in the rainforest.
 - Orangutans live in the rainforests of two islands in Asia, Borneo and Sumatra.
 - Our team got a goal.
@@ -841,6 +954,7 @@ exactly these, with the voices in public/audio/README.md.
 - Outside is out and side.
 - Over and under are opposites.
 - Pack a hat, a cup and a ball.
+- Pack a lunchbox for training: one food from each group.
 - pad, lock, padlock
 - padlock
 - Pan and cake make pancake.
@@ -848,10 +962,15 @@ exactly these, with the voices in public/audio/README.md.
 - Pandas live in the forest.
 - Pandas live in the mountain forests of China, in Asia, and eat bamboo nearly all day.
 - Paper is easy to tear.
+- Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
+- Pasta is an everyday food: it helps you grow, run and play.
+- Pasta is in the grain group. Grains give you energy to run.
 - pea, cock, peacock
 - pea, nut, peanut
 - peacock
 - peanut
+- Peas are an everyday food: it helps you grow, run and play.
+- Peas are in the vegetable group. Vegetables keep you well and help you grow.
 - Penguins live in the south: in Antarctica, and on the coasts of Australia, Africa and South America.
 - People need water, food, air and shelter. A football is just fun!
 - People used these to clean the floor. Which one is from longer ago?
@@ -875,6 +994,9 @@ exactly these, with the voices in public/audio/README.md.
 - Polar bears live on the ice.
 - pop, corn, popcorn
 - popcorn
+- Porridge is an everyday food: it helps you grow, run and play.
+- Porridge is in the grain group. Grains give you energy to run.
+- Porridge with fruit gives you energy that lasts all morning.
 - Press a button: It moves away from you: that is a push.
 - pud, ding, pudding
 - pudding
@@ -955,8 +1077,11 @@ exactly these, with the voices in public/audio/README.md.
 - rain, bow, rainbow
 - Raincoat is rain and coat.
 - Read the name. Where does this animal live?
+- Ready for the match!
 - Ready, set, go!
 - Reel in a fish: It comes towards you: that is a pull.
+- Rice is an everyday food: it helps you grow, run and play.
+- Rice is in the grain group. Grains give you energy to run.
 - Ride a scooter, one foot on the ground: It moves away from you: that is a push.
 - Right and left are opposites.
 - Rock and stone mean the same.
@@ -1026,6 +1151,8 @@ exactly these, with the voices in public/audio/README.md.
 - snow, man, snowman
 - snowman
 - Snowman is snow and man.
+- Soft drink is a sometimes drink: a treat for a party, not for every day.
+- Soft drink is a sometimes drink. Swap it for an everyday one.
 - Soft fabric is comfortable to sleep on.
 - Some and thing make something.
 - Something is some and thing.
@@ -1083,6 +1210,8 @@ exactly these, with the voices in public/audio/README.md.
 - Stopping a goal with your hand is a red card, and a penalty.
 - Stopping an attack on purpose is a yellow card: a warning.
 - Store and shop mean the same.
+- Strawberries are an everyday food: it helps you grow, run and play.
+- Strawberries are in the fruit group. Fruit is sweet and full of goodness.
 - String is strong and bendy, and the net has holes so it is light.
 - sum, mer, summer
 - Summer is January, February and December.
@@ -1486,6 +1615,7 @@ exactly these, with the voices in public/audio/README.md.
 - The hill is here.
 - The hut is here.
 - The log is here.
+- The match is after lunch. Which lunch helps you run the whole game?
 - The match started.
 - The Moon goes round the Earth about once a month.
 - The Moon goes round the Earth, and the Earth goes round the Sun.
@@ -1593,6 +1723,16 @@ exactly these, with the voices in public/audio/README.md.
 - There are red bibs and other colours too, so red could happen, or not: possible.
 - There are yellow bibs and other colours too, so yellow could happen, or not: possible.
 - There is lightning. Where should you go?
+- There is no dairy food yet. Swap one for a dairy food.
+- There is no dairy food. Some cheese would fill the gap.
+- There is no fruit food yet. Swap one for a fruit food.
+- There is no fruit food. An apple would fill the gap.
+- There is no grain food yet. Swap one for a grain food.
+- There is no grain food. Some bread would fill the gap.
+- There is no protein food yet. Swap one for a protein food.
+- There is no protein food. An egg would fill the gap.
+- There is no vegetable food yet. Swap one for a vegetable food.
+- There is no vegetable food. Some carrot sticks would fill the gap.
 - There was no internet: they looked in books, or asked a grown-up.
 - They played records and listened to the radio. Ask them what songs they liked!
 - They used a camera with film, and waited days to see the photos. Ask to see some!
@@ -1687,6 +1827,9 @@ exactly these, with the voices in public/audio/README.md.
 - Venus is nearer to the Sun than Saturn.
 - Venus is nearer to the Sun than Uranus.
 - Venus is the hottest planet, even hotter than Mercury.
+- Water is the best drink when you are thirsty from running.
+- Watermelon is an everyday food: it helps you grow, run and play.
+- Watermelon is in the fruit group. Fruit is sweet and full of goodness.
 - We got in the car.
 - We got jam, cake and milk.
 - We got some milk.
@@ -2015,6 +2158,34 @@ exactly these, with the voices in public/audio/README.md.
 - Which colour are you most likely to pick?
 - Which continent is north of Central America?
 - Which continent is south of Central America?
+- Which food group are blueberries in?
+- Which food group are grapes in?
+- Which food group are peas in?
+- Which food group are strawberries in?
+- Which food group is a banana in?
+- Which food group is a capsicum in?
+- Which food group is a carrot in?
+- Which food group is a cucumber in?
+- Which food group is a kiwi fruit in?
+- Which food group is a mango in?
+- Which food group is a pineapple in?
+- Which food group is a potato in?
+- Which food group is a wrap in?
+- Which food group is an apple in?
+- Which food group is an egg in?
+- Which food group is an orange in?
+- Which food group is bread in?
+- Which food group is broccoli in?
+- Which food group is cheese in?
+- Which food group is chicken in?
+- Which food group is corn in?
+- Which food group is fish in?
+- Which food group is meat in?
+- Which food group is milk in?
+- Which food group is pasta in?
+- Which food group is porridge in?
+- Which food group is rice in?
+- Which food group is watermelon in?
 - Which is best for a bike tyre?
 - Which is best for a cooking pot?
 - Which is best for a goal net?
@@ -2030,6 +2201,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which kick sends the ball further?
 - Which of these goes round the Sun fastest?
 - Which of these goes round the Sun slowest?
+- Which one is in a different food group?
 - Which planet comes after Earth?
 - Which planet comes after Jupiter?
 - Which planet comes after Mars?
@@ -2173,7 +2345,58 @@ exactly these, with the voices in public/audio/README.md.
 - Would you measure a swimming pool in metres or centimetres?
 - Yell and shout mean the same.
 - Yes and no are opposites.
+- Yes! A banana gives you quick energy, and it is easy on your tummy before you run.
+- Yes! A banana is an everyday food: it helps you grow, run and play.
+- Yes! A banana is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! A capsicum is an everyday food: it helps you grow, run and play.
+- Yes! A capsicum is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! A carrot is an everyday food: it helps you grow, run and play.
+- Yes! A carrot is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! A chicken sandwich has protein for your muscles, and bread for energy.
+- Yes! A cucumber is an everyday food: it helps you grow, run and play.
+- Yes! A cucumber is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! A cupcake is a sometimes food: a treat for a party, not for every day.
+- Yes! A doughnut is a sometimes food: a treat for a party, not for every day.
+- Yes! A kiwi fruit is an everyday food: it helps you grow, run and play.
+- Yes! A kiwi fruit is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! A lollipop is a sometimes food: a treat for a party, not for every day.
+- Yes! A mango is an everyday food: it helps you grow, run and play.
+- Yes! A mango is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! A pineapple is an everyday food: it helps you grow, run and play.
+- Yes! A pineapple is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! A potato is an everyday food: it helps you grow, run and play.
+- Yes! A potato is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! A wrap is an everyday food: it helps you grow, run and play.
+- Yes! A wrap is in the grain group. Grains give you energy to run.
+- Yes! An apple is an everyday food: it helps you grow, run and play.
+- Yes! An apple is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! An egg is an everyday food: it helps you grow, run and play.
+- Yes! An egg is in the protein group. Protein helps your muscles grow strong.
+- Yes! An orange is an everyday food: it helps you grow, run and play.
+- Yes! An orange is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Biscuits are a sometimes food: a treat for a party, not for every day.
+- Yes! Blueberries are an everyday food: it helps you grow, run and play.
+- Yes! Blueberries are in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Bread is an everyday food: it helps you grow, run and play.
+- Yes! Bread is in the grain group. Grains give you energy to run.
+- Yes! Broccoli is an everyday food: it helps you grow, run and play.
+- Yes! Broccoli is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! Cake is a sometimes food: a treat for a party, not for every day.
+- Yes! Cheese is an everyday food: it helps you grow, run and play.
+- Yes! Cheese is in the dairy group. Dairy makes your bones and teeth strong.
+- Yes! Chicken is an everyday food: it helps you grow, run and play.
+- Yes! Chicken is in the protein group. Protein helps your muscles grow strong.
+- Yes! Chocolate is a sometimes food: a treat for a party, not for every day.
+- Yes! Corn is an everyday food: it helps you grow, run and play.
+- Yes! Corn is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! Drink water before, during and after the game: you lose water when you sweat.
 - Yes! Find another one.
+- Yes! Fish is an everyday food: it helps you grow, run and play.
+- Yes! Fish is in the protein group. Protein helps your muscles grow strong.
+- Yes! Grapes are an everyday food: it helps you grow, run and play.
+- Yes! Grapes are in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Hot chips are a sometimes food: a treat for a party, not for every day.
+- Yes! Ice cream is a sometimes food: a treat for a party, not for every day.
 - Yes! It is Earth!
 - Yes! It is Jupiter!
 - Yes! It is Mars!
@@ -2186,7 +2409,27 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! It stayed the same: all three notes were the same.
 - Yes! It went down: each note was lower than the one before.
 - Yes! It went up: each note was higher than the one before.
+- Yes! Lollies are a sometimes food: a treat for a party, not for every day.
 - Yes! Lovely slow claps.
+- Yes! Meat is an everyday food: it helps you grow, run and play.
+- Yes! Meat is in the protein group. Protein helps your muscles grow strong.
+- Yes! Milk is a drink and a dairy food: it makes your bones strong.
+- Yes! Milk is an everyday drink: it helps you grow, run and play.
+- Yes! Milk is in the dairy group. Dairy makes your bones and teeth strong.
+- Yes! Orange quarters at half time: sweet, juicy, and full of water.
+- Yes! Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
+- Yes! Pasta is an everyday food: it helps you grow, run and play.
+- Yes! Pasta is in the grain group. Grains give you energy to run.
+- Yes! Peas are an everyday food: it helps you grow, run and play.
+- Yes! Peas are in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! Porridge is an everyday food: it helps you grow, run and play.
+- Yes! Porridge is in the grain group. Grains give you energy to run.
+- Yes! Porridge with fruit gives you energy that lasts all morning.
+- Yes! Rice is an everyday food: it helps you grow, run and play.
+- Yes! Rice is in the grain group. Grains give you energy to run.
+- Yes! Soft drink is a sometimes drink: a treat for a party, not for every day.
+- Yes! Strawberries are an everyday food: it helps you grow, run and play.
+- Yes! Strawberries are in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Super fast claps!
 - Yes! That was 3 claps.
 - Yes! That was 4 claps.
@@ -2205,8 +2448,17 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! The second chant was softer: the crowd clapped gently.
 - Yes! The second whistle was higher, like a little bird.
 - Yes! The second whistle was lower, like a big drum.
+- Yes! There is no dairy food. Some cheese would fill the gap.
+- Yes! There is no fruit food. An apple would fill the gap.
+- Yes! There is no grain food. Some bread would fill the gap.
+- Yes! There is no protein food. An egg would fill the gap.
+- Yes! There is no vegetable food. Some carrot sticks would fill the gap.
+- Yes! Water is the best drink when you are thirsty from running.
+- Yes! Watermelon is an everyday food: it helps you grow, run and play.
+- Yes! Watermelon is in the fruit group. Fruit is sweet and full of goodness.
 - Yes! You copied the chant!
 - Yes! You kept the beat!
+- Yes! Your lunchbox has a food from every group!
 - You beat your time!
 - You bend a wooden stick too far. What happens?
 - You fold a sheet of paper. What changed?
