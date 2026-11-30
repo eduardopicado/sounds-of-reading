@@ -42,8 +42,9 @@ import { STORY_STEPS, WORDS_STEPS, WORD_STEPS } from '../content/english';
 import { FORCE_STEPS, LIFE_STEPS, MATERIAL_STEPS, WEATHER_STEPS } from '../content/science';
 import { HISTORY_STEPS } from '../content/history';
 import { MUSIC_STEPS } from '../content/music';
+import { FOOD_STEPS } from '../content/food';
 
-export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'bjj' | 'football' | 'chess';
+export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'health' | 'bjj' | 'football' | 'chess';
 
 export const SECTIONS: { id: Section; title: string }[] = [
   { id: 'reading', title: 'Reading and spelling' },
@@ -55,6 +56,7 @@ export const SECTIONS: { id: Section; title: string }[] = [
   { id: 'history', title: 'History 🕰️' },
   { id: 'coding', title: 'Coding 🤖' },
   { id: 'music', title: 'Music 🎵' },
+  { id: 'health', title: 'Health 🍎' },
   { id: 'bjj', title: 'Jiu-jitsu 🥋' },
   { id: 'football', title: 'Football ⚽' },
   { id: 'chess', title: 'Chess ♟️' },
@@ -211,6 +213,8 @@ export const GAMES: Game[] = [
     load: () => import('./then-and-now') },
   { path: 'copy-the-chant', name: 'Copy the Chant', emoji: '👏', what: 'Keep the beat, clap it back, loud or soft', tone: '#9C3D6E', section: 'music', ladder: MUSIC_STEPS,
     load: () => import('./copy-the-chant') },
+  { path: 'fuel-for-the-match', name: 'Fuel for the Match', emoji: '🍎', what: 'Food groups, everyday and sometimes foods', tone: '#3F8A3A', section: 'health', ladder: FOOD_STEPS,
+    load: () => import('./fuel-for-the-match') },
   { path: 'refs-call', name: "Ref's Call", emoji: '🥋', what: 'Jiu-jitsu points', tone: '#3E6FB0', section: 'bjj', ladder: REF_STEPS,
     load: () => import('./refs-call') },
   { path: 'match-maths', name: 'Match Maths', emoji: '🏅', what: 'Add up the jiu-jitsu match', tone: '#2F6FC4', section: 'bjj', ladder: MATCH_STEPS,

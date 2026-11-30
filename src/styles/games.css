@@ -3164,3 +3164,55 @@
   .cc-pad.go { animation: none; box-shadow: 0 7px 0 var(--mustard-dark), 0 0 0 6px rgba(243, 178, 41, .3); }
   .cc-part, .cc-dot { transition: none; }
 }
+
+/* ── Fuel for the Match ───────────────────────────────────────────────── */
+
+.fu-stage { display: grid; gap: 10px; justify-items: center; width: 100%; }
+.fu-board { display: grid; gap: 8px; justify-items: center; width: 100%; }
+.fu-board:empty { display: none; }
+.fu-picture { font-size: clamp(72px, 20vw, 120px); line-height: 1.1; }
+.fu-caption { margin: 0; font: 700 clamp(20px, 5vw, 28px) var(--reading); color: var(--on-deep); text-align: center; }
+.wrap[data-game="fuel-for-the-match"] .mx-choice.word { font-family: var(--reading); text-transform: none; font-size: clamp(18px, 4.6vw, 26px); }
+
+/* a lunch on a plate, for the group that is missing */
+.fu-plate {
+  display: grid; grid-template-columns: repeat(2, 1fr); place-items: center; gap: 2px;
+  width: clamp(170px, 46vw, 220px); aspect-ratio: 1; padding: 26px; border-radius: 50%;
+  background: radial-gradient(circle, #FFFDF8 58%, #E9DFCC 60%, #FFFDF8 64%); box-shadow: 0 6px 0 rgba(0, 0, 0, .25);
+}
+.fu-on-plate { font-size: clamp(40px, 11vw, 56px); line-height: 1; }
+
+/* the lunchbox, and the foods to pack it from */
+.fu-lunch { display: grid; justify-items: center; gap: 2px; }
+.fu-lid { font-size: 34px; line-height: 1; }
+.fu-box {
+  display: flex; gap: 6px; margin: 0; padding: 8px; list-style: none;
+  border: 4px solid var(--mustard); border-radius: 18px; background: rgba(255, 246, 231, .1);
+}
+.fu-slot {
+  display: grid; place-items: center; width: 92px; height: 92px;
+  border: 2px dashed rgba(255, 246, 231, .4); border-radius: 12px;
+}
+.fu-slot:has(button) { border-style: solid; border-color: transparent; }
+.fu-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 640px; }
+.fu-choice, .fu-packed {
+  display: grid; place-items: center; padding: 4px; border: 0; border-radius: 12px;
+  background: var(--paper); color: var(--ink); cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, .2);
+}
+.fu-choice { width: 92px; min-height: 92px; }
+.fu-packed { width: 100%; height: 100%; }
+.fu-choice.packed { opacity: .18; box-shadow: none; cursor: default; }
+.fu-packed.nope { animation: so-nope .4s ease; }
+.fu-food { display: grid; justify-items: center; gap: 2px; }
+.fu-pic { font-size: 38px; line-height: 1.1; }
+.fu-name { font: 700 13px/1.15 var(--reading); text-align: center; }
+
+@media (max-width: 560px) {
+  .fu-slot { width: 58px; height: 64px; }
+  .fu-box { gap: 4px; padding: 6px; }
+  .fu-packed .fu-name { display: none; }
+  .fu-choice { width: 76px; min-height: 80px; }
+  .fu-pic { font-size: 32px; }
+  .fu-name { font-size: 11px; overflow-wrap: anywhere; hyphens: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .fu-packed.nope { animation: none; } }
