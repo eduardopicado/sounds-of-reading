@@ -13,6 +13,7 @@
 
 import { el, replay } from '../lib/dom';
 import { lifetime } from '../lib/life';
+import { drag } from '../lib/drag';
 import { shuffle, spreadAcross } from '../lib/random';
 import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
@@ -242,8 +243,8 @@ export function mount(root: HTMLElement): () => void {
   }
 
   /* dragging, as well as tapping — the prototype supported both and the child
-     reaches for the card first */
-  let dragging = false;
+     reaches for the card first. One finger drags it (src/lib/drag.ts): a
+     second one landing on the card is ignored */
   /* The card being dragged sits under his finger, so the topmost thing at
      that point is always the card itself. Look through it for the bin. */
   const binAt = (x: number, y: number): HTMLElement | null => {
@@ -253,54 +254,44 @@ export function mount(root: HTMLElement): () => void {
     }
     return null;
   };
-  let startX = 0;
-  let startY = 0;
-  let moved = false;
   /** the bin lit up under the card: where letting go puts it */
   let overBin: HTMLElement | null = null;
   /* Letting go of a dragged card over a bin can also count as a tap on the
      bin — Safari sends the click to whatever is under the finger once the
      card has gone back — and the word would be dropped twice. */
   let dropped = false;
-  hand.addEventListener('pointerdown', (e) => {
-    if (!current || busy) return;
-    dragging = true; moved = false; startX = e.clientX; startY = e.clientY;
-    try { hand.setPointerCapture(e.pointerId); } catch { /* a pointer the page did not start */ }
-  });
-  hand.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-    if (!moved && Math.hypot(dx, dy) > 6) { moved = true; hand.classList.add('dragging'); }
-    if (!moved) return;
-    hand.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx * 0.03}deg)`;
-    for (const b of bins.querySelectorAll('.bin')) b.classList.remove('over');
-    overBin = binAt(e.clientX, e.clientY);
-    overBin?.classList.add('over');
-  });
-  hand.addEventListener('pointerup', (e) => {
-    if (!dragging) return;
-    dragging = false;
-    /* found while the card is still where he let go of it, not after it
-       has gone back: the one lit up, or failing that the one under it */
-    const under = moved ? overBin ?? binAt(e.clientX, e.clientY) : null;
+  /** the card back in his hand, nothing lit */
+  const putBack = (): void => {
     overBin = null;
     hand.classList.remove('dragging');
     hand.style.transform = '';
     for (const b of bins.querySelectorAll('.bin')) b.classList.remove('over');
-    if (!moved) { if (current) say(current.text); return; }
-    if (under?.dataset.sound) {
-      dropped = true;
-      life.later(() => { dropped = false; }, 0);
-      drop(under.dataset.sound, under);
-    }
-  });
-  hand.addEventListener('pointercancel', () => {
-    dragging = false;
-    overBin = null;
-    hand.classList.remove('dragging');
-    hand.style.transform = '';
-    for (const b of bins.querySelectorAll('.bin')) b.classList.remove('over');
+  };
+  drag(hand, {
+    press: () => !!current && !busy,
+    move: (e, dragging, from) => {
+      if (!dragging) return;
+      const dx = e.clientX - from.x;
+      const dy = e.clientY - from.y;
+      hand.classList.add('dragging');
+      hand.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx * 0.03}deg)`;
+      for (const b of bins.querySelectorAll('.bin')) b.classList.remove('over');
+      overBin = binAt(e.clientX, e.clientY);
+      overBin?.classList.add('over');
+    },
+    release: (e, dragging) => {
+      /* found while the card is still where he let go of it, not after it
+         has gone back: the one lit up, or failing that the one under it */
+      const under = dragging ? overBin ?? binAt(e.clientX, e.clientY) : null;
+      putBack();
+      if (!dragging) { if (current) say(current.text); return; }
+      if (under?.dataset.sound) {
+        dropped = true;
+        life.later(() => { dropped = false; }, 0);
+        drop(under.dataset.sound, under);
+      }
+    },
+    cancel: putBack,
   });
 
   root.append(node);

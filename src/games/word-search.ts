@@ -21,6 +21,7 @@ import { lifetime } from '../lib/life';
 import { read, write } from '../lib/storage';
 import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
+import { drag } from '../lib/drag';
 import { awardFace } from '../lib/stickers';
 import { marked } from '../lib/highlight';
 import { tonesFor, type Tones } from '../lib/colour';
@@ -259,32 +260,36 @@ export function mount(root: HTMLElement): () => void {
   }
   function hideSelection(): void { selection.style.display = 'none'; }
 
-  gridEl.addEventListener('pointerdown', (e) => {
-    const c = cellAt(e);
-    if (!c || !grid || done.size === grid.placed.length) return;
-    e.preventDefault();
-    try { gridEl.setPointerCapture(e.pointerId); } catch { /* an old browser: the drag still works over the grid */ }
-    dragFrom = c;
-    dragTo = c;
-    moved = false;
-    showSelection(c, c);
+  /* one finger draws the line (src/lib/drag.ts): another landing on the
+     grid is ignored, rather than starting a line of its own */
+  drag(gridEl, {
+    press: (e) => {
+      const c = cellAt(e);
+      if (!c || !grid || done.size === grid.placed.length) return false;
+      e.preventDefault();
+      dragFrom = c;
+      dragTo = c;
+      moved = false;
+      showSelection(c, c);
+      return true;
+    },
+    move: (e) => {
+      if (!dragFrom) return;
+      const c = cellAt(e);
+      if (!c) return;
+      dragTo = snap(dragFrom, c);
+      if (!same(dragTo, dragFrom)) moved = true;
+      showSelection(dragFrom, dragTo);
+    },
+    release: () => {
+      if (!dragFrom || !dragTo) return;
+      const [from, to] = [dragFrom, dragTo];
+      dragFrom = null;
+      if (moved) { pending = null; markPending(); choose(from, to); } else tap(from);
+    },
+    cancel: () => { dragFrom = null; hideSelection(); },
+    slop: 0,
   });
-  gridEl.addEventListener('pointermove', (e) => {
-    if (!dragFrom) return;
-    const c = cellAt(e);
-    if (!c) return;
-    dragTo = snap(dragFrom, c);
-    if (!same(dragTo, dragFrom)) moved = true;
-    showSelection(dragFrom, dragTo);
-  });
-  const endDrag = (): void => {
-    if (!dragFrom || !dragTo) return;
-    const [from, to] = [dragFrom, dragTo];
-    dragFrom = null;
-    if (moved) { pending = null; markPending(); choose(from, to); } else tap(from);
-  };
-  gridEl.addEventListener('pointerup', endDrag);
-  gridEl.addEventListener('pointercancel', () => { dragFrom = null; hideSelection(); });
 
   function markPending(): void {
     for (const c of cells) c.classList.remove('first');

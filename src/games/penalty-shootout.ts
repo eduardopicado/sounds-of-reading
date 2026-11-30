@@ -25,6 +25,7 @@ import { pick, shuffle } from '../lib/random';
 import { say } from '../lib/speech';
 import { praise } from '../lib/name';
 import { sfx } from '../lib/sfx';
+import { drag } from '../lib/drag';
 import { marked, setMarked } from '../lib/highlight';
 import { pro, settings } from '../lib/settings';
 import { coachPick, mark } from '../lib/coach';
@@ -514,24 +515,20 @@ export function mount(root: HTMLElement): () => void {
 
   /* A flick up from the ball shoots, aimed by which way it leans. Tapping a
      word does the same, so this is the fun way in, never the only one. */
-  let flickFrom: { x: number; y: number } | null = null;
-  ball.addEventListener('pointerdown', (e) => {
-    if (phase !== 'shoot' || busy) return;
-    flickFrom = { x: e.clientX, y: e.clientY };
-    try { ball.setPointerCapture(e.pointerId); } catch { /* not every browser */ }
+  /* one finger flicks it (src/lib/drag.ts): another landing on the ball is
+     ignored, and lifting that one does not shoot */
+  drag(ball, {
+    press: () => phase === 'shoot' && !busy,
+    release: (e, _dragging, from) => {
+      if (phase !== 'shoot' || busy) return;
+      const up = from.y - e.clientY;
+      if (up < 30) return;
+      /* the lean, from hard left to hard right, spread across however many
+         words are in the goal */
+      const lean = Math.max(-0.9, Math.min(0.9, (e.clientX - from.x) / up));
+      choose(Math.round(((lean + 0.9) / 1.8) * (options.length - 1)));
+    },
   });
-  ball.addEventListener('pointerup', (e) => {
-    const from = flickFrom;
-    flickFrom = null;
-    if (!from || phase !== 'shoot' || busy) return;
-    const up = from.y - e.clientY;
-    if (up < 30) return;
-    /* the lean, from hard left to hard right, spread across however many
-       words are in the goal */
-    const lean = Math.max(-0.9, Math.min(0.9, (e.clientX - from.x) / up));
-    choose(Math.round(((lean + 0.9) / 1.8) * (options.length - 1)));
-  });
-  ball.addEventListener('pointercancel', () => { flickFrom = null; });
 
   root.append(node);
   newMatch();

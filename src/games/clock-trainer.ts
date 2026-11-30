@@ -32,6 +32,7 @@ import { read, write } from '../lib/storage';
 import { say } from '../lib/speech';
 import { settings } from '../lib/settings';
 import { sfx } from '../lib/sfx';
+import { drag } from '../lib/drag';
 import { awardFace } from '../lib/stickers';
 import { markPlayed } from '../lib/played';
 import {
@@ -406,7 +407,7 @@ export function mount(root: HTMLElement): () => void {
 
   /* ── dragging the hands ────────────────────────────────────────────── */
 
-  let drag: 'h' | 'm' | null = null;
+  let hand: 'h' | 'm' | null = null;
   const pointer = (ev: PointerEvent): { ang: number; r: number } => {
     const box = clock.getBoundingClientRect();
     const x = ((ev.clientX - box.left) / box.width) * 400 - C;
@@ -418,7 +419,7 @@ export function mount(root: HTMLElement): () => void {
   const apart = (a: number, b: number): number => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
   function move(ev: PointerEvent): void {
     const p = pointer(ev);
-    if (drag === 'm') {
+    if (hand === 'm') {
       const s = snap();
       t = moveMinute(t, Math.round(p.ang / 6 / s) * s);
     } else {
@@ -427,21 +428,25 @@ export function mount(root: HTMLElement): () => void {
     }
     render();
   }
-  clock.addEventListener('pointerdown', (ev) => {
-    if (locked) return;
-    const p = pointer(ev);
-    const dH = apart(p.ang, hourAngle());
-    const dM = apart(p.ang, t.m * 6);
-    /* the nearer hand by angle; where they overlap, near the middle is the short hand */
-    drag = p.r < 96 && dH < 40 ? 'h' : dM <= dH ? 'm' : 'h';
-    try { clock.setPointerCapture(ev.pointerId); } catch { /* not every browser */ }
-    ev.preventDefault();
-    move(ev);
+  /* one finger turns a hand (src/lib/drag.ts): another landing on the clock is ignored */
+  const drop = (): void => { hand = null; };
+  drag(clock, {
+    press: (ev) => {
+      if (locked) return false;
+      const p = pointer(ev);
+      const dH = apart(p.ang, hourAngle());
+      const dM = apart(p.ang, t.m * 6);
+      /* the nearer hand by angle; where they overlap, near the middle is the short hand */
+      hand = p.r < 96 && dH < 40 ? 'h' : dM <= dH ? 'm' : 'h';
+      ev.preventDefault();
+      move(ev);
+      return true;
+    },
+    move: (ev) => { if (hand && !locked) move(ev); },
+    release: drop,
+    cancel: drop,
+    slop: 0,
   });
-  clock.addEventListener('pointermove', (ev) => { if (drag && !locked) move(ev); });
-  const drop = (): void => { drag = null; };
-  clock.addEventListener('pointerup', drop);
-  clock.addEventListener('pointercancel', drop);
 
   /* ── watching an hour go by ────────────────────────────────────────── */
 
