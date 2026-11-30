@@ -14,9 +14,9 @@ import { el } from '../lib/dom';
 import { lifetime, type Life } from '../lib/life';
 import { pro } from '../lib/settings';
 import { read, write } from '../lib/storage';
-import { sfx } from '../lib/sfx';
+import { hushSfx, sfx } from '../lib/sfx';
 import { praise } from '../lib/name';
-import { say, speakingMs, type SayOptions } from '../lib/speech';
+import { cancelSpeech, say, speakingMs, type SayOptions } from '../lib/speech';
 import { awardFace } from '../lib/stickers';
 import { markPlayed } from '../lib/played';
 import { climb, signed, type Climb, type Step } from '../content/maths';
@@ -229,6 +229,28 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
   /* each start bumps the round, so an old round's loop stops where it is */
   let round = 0;
 
+  /* One screen at a time: the Start screen, a round being played, or its
+     results. What shows follows from the screen alone, rather than from four
+     flags set in three places, and it is on the page as data-screen for the
+     tests. Going back to the Start screen from a round or its results (a
+     setup option changed) stops what they were saying and playing, as
+     leaving the game does: a question still being read out, or a chant
+     already scheduled, went on over the Start screen. */
+  type Screen = 'ready' | 'playing' | 'results';
+  let screen: Screen | null = null;
+  function show(next: Screen): void {
+    if (next === 'ready' && (screen === 'playing' || screen === 'results')) {
+      cancelSpeech();
+      hushSfx();
+    }
+    screen = next;
+    node.dataset.screen = next;
+    readyEl.hidden = next !== 'ready';
+    board.hidden = next !== 'playing';
+    results.hidden = next !== 'results';
+    score.hidden = next === 'ready';
+  }
+
   async function play(me: number): Promise<void> {
     let c: Climb = { step: Number(stepSel.value), right: 0, wrong: 0 };
     const n = question.size?.(game.steps[c.step]) ?? Number(lenSel.value);
@@ -254,11 +276,8 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
   function ready(): void {
     life.clear();
     round += 1;
-    score.hidden = true;
     readyStep.textContent = game.steps[Number(stepSel.value)].name;
-    results.hidden = true;
-    board.hidden = true;
-    readyEl.hidden = false;
+    show('ready');
   }
 
   function start(): void {
@@ -267,15 +286,11 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
     rivalTeam = rivalFor(ourTeam());
     totalEl.textContent = lenSel.value;
     firsts.set(0);
-    readyEl.hidden = true;
-    score.hidden = false;
-    results.hidden = true;
-    board.hidden = false;
+    show('playing');
     void play(round);
   }
 
   function finish(right: number, n: number, from: number, to: number): void {
-    board.hidden = true;
     const moved = to > from ? ` You went up to ${game.steps[to].name}!` : '';
     summary.textContent = `${right} of ${n} ${counts.toLowerCase()}.${moved}`;
     markPlayed(game.id);
@@ -284,7 +299,7 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
     prize.textContent = sticker?.face ?? '';
     stepSel.value = String(to);
     stepEl.textContent = '';
-    results.hidden = false;
+    show('results');
     sfx.whistle();
     life.later(() => { sfx.win(); confetti(); }, 350);
     praise(right === n ? 'Every one right!' : game.cheer ?? 'Good counting!');

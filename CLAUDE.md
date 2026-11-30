@@ -181,7 +181,9 @@ src/lib/               speech.ts (voices, and saying things), sfx.ts (sound
                        going), stickers.ts, crests.ts (team crests a grown-up adds,
                        kept on the device), colour.ts, highlight.ts (a word with
                        its sound marked), router.ts, life.ts (a game's timers),
-                       strokes.ts (judging a traced stroke), recorder.ts (the
+                       strokes.ts (judging a traced stroke), drag.ts (one finger
+                       at a time on something dragged: a second finger is
+                       ignored), recorder.ts (the
                        microphone, for Be the Commentator), dom.ts, random.ts,
                        update.ts (the "new version, tap to update" button)
 src/ui/components.ts   header, setup panel, chips, win overlay

@@ -13,6 +13,7 @@
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
+import { drag } from '../lib/drag';
 import { svg } from '../ui/writing';
 import { OUTLINE } from '../content/world-shapes';
 import { STATE_SHAPES } from '../content/australia-shapes';
@@ -143,9 +144,9 @@ function build(kit: Kit, sized: (n: number) => void) {
     let misses = 0;
     return new Promise((resolve) => {
       let grab: { dx: number; dy: number } | null = null;
-      g.addEventListener('pointerdown', (e) => {
+      /* one finger carries it (src/lib/drag.ts): another landing on it is ignored */
+      const pickUp = (e: PointerEvent): void => {
         e.preventDefault();
-        try { g.setPointerCapture(e.pointerId); } catch { /* a pointer that cannot be held still drags */ }
         const pt = toBoard(e);
         const [mx, my] = transformMiddle(g, p);
         /* full size as it is picked up, the finger on the same spot of it */
@@ -153,12 +154,12 @@ function build(kit: Kit, sized: (n: number) => void) {
         g.classList.add('held');
         at(g, p, pt.x + grab.dx, pt.y + grab.dy, 1);
         sfx.tap();
-      });
-      g.addEventListener('pointermove', (e) => {
+      };
+      const carry = (e: PointerEvent): void => {
         if (!grab) return;
         const pt = toBoard(e);
         at(g, p, pt.x + grab.dx, pt.y + grab.dy, 1);
-      });
+      };
       const letGo = (e: PointerEvent): void => {
         if (!grab) return;
         const pt = toBoard(e);
@@ -193,8 +194,14 @@ function build(kit: Kit, sized: (n: number) => void) {
           speak(SAYS.tryAgain, now);
         }
       };
-      g.addEventListener('pointerup', letGo);
-      g.addEventListener('pointercancel', letGo);
+      drag(g, {
+        press: pickUp,
+        move: carry,
+        release: letGo,
+        /* the system took the finger: back to the tray, and not a miss */
+        cancel: () => { grab = null; g.classList.remove('held'); home(); },
+        slop: 0,
+      });
     });
   }
 

@@ -23,6 +23,7 @@
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
+import { drag } from '../lib/drag';
 import { say, soundOut, speakingMs } from '../lib/speech';
 import { soundsOf } from '../content/graphemes';
 import { settings } from '../lib/settings';
@@ -117,21 +118,25 @@ function build(kit: Kit) {
       const track = el('div', { class: 'fb-track' }, el('span', { class: 'fb-bar' }), men);
       /* a finger slides the rod; a tap on the arrows moves it one player */
       let from: { y: number; at: number } | null = null;
-      track.addEventListener('pointerdown', (e) => {
-        if (locked) return;
-        e.preventDefault();
-        try { track.setPointerCapture(e.pointerId); } catch { /* the arrows still work */ }
-        from = { y: e.clientY, at: at[i] };
-      });
-      track.addEventListener('pointermove', (e) => {
-        if (!from) return;
-        const h = men.firstElementChild!.getBoundingClientRect().height || 56;
-        /* up the screen moves the players up, bringing the next one into the lane */
-        slide(i, from.at + Math.round((from.y - e.clientY) / h));
-      });
       const stop = (): void => { from = null; };
-      track.addEventListener('pointerup', stop);
-      track.addEventListener('pointercancel', stop);
+      /* one finger slides a rod (src/lib/drag.ts): another landing on it is ignored */
+      drag(track, {
+        press: (e) => {
+          if (locked) return false;
+          e.preventDefault();
+          from = { y: e.clientY, at: at[i] };
+          return true;
+        },
+        move: (e) => {
+          if (!from) return;
+          const h = men.firstElementChild!.getBoundingClientRect().height || 56;
+          /* up the screen moves the players up, bringing the next one into the lane */
+          slide(i, from.at + Math.round((from.y - e.clientY) / h));
+        },
+        release: stop,
+        cancel: stop,
+        slop: 0,
+      });
       const col = el('div', { class: 'fb-col', role: 'group', vars: { '--team': team } },
         el('button', { class: 'fb-up', type: 'button', text: '▲', 'aria-label': `Sound ${i + 1} up`, on: { click: () => slide(i, at[i] + 1) } }),
         track,
