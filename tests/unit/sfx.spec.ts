@@ -14,7 +14,8 @@ class FakeSource {
   /** when it was planned to end, if it was */
   endsAt: number | null = null;
   onended: (() => void) | null = null;
-  frequency = { value: 0 };
+  /* a pitch that can be set now or slid later, as a drum's is */
+  frequency = { value: 0, setValueAtTime: () => undefined, exponentialRampToValueAtTime: () => undefined };
   type = '';
   buffer: unknown = null;
   constructor(kind: string) { this.kind = kind; FakeSource.made.push(this); }
@@ -197,5 +198,44 @@ describe('the crowd under the words', () => {
     expect(gains).toHaveLength(1);
     expect(gains[0].to).toHaveLength(1);
     expect(gains.some((g) => g.gain.ramps.length)).toBe(false);
+  });
+});
+
+describe('the music game\'s sounds', () => {
+  beforeEach(() => {
+    vi.resetModules();
+    FakeSource.made = [];
+    vi.stubGlobal('window', { AudioContext: FakeContext, localStorage: { getItem: () => null, setItem: () => undefined } });
+  });
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it('places claps, drums and notes ahead on the audio clock, and leaving the game stops them', async () => {
+    const { music, hushSfx } = await import('../../src/lib/sfx');
+    music.clap(0.5);
+    music.drum(1);
+    music.note(660, 1.5, 0.5);
+    music.tick(2);
+    expect(FakeSource.made.length).toBeGreaterThanOrEqual(6);
+    hushSfx();
+    expect(FakeSource.made.every((s) => s.cut)).toBe(true);
+  });
+
+  it('plays with the game sounds turned off, since in a music game they are the game', async () => {
+    const { music, sfx, setSfxEnabled } = await import('../../src/lib/sfx');
+    setSfxEnabled(false);
+    sfx.tap();
+    expect(FakeSource.made).toHaveLength(0);
+    music.clap();
+    expect(FakeSource.made).toHaveLength(1);
+  });
+
+  it('makes nothing while the sounds are asleep, so a chant is not heard all at once when they wake', async () => {
+    class Asleep extends FakeContext { state = 'suspended'; }
+    vi.stubGlobal('window', { AudioContext: Asleep, localStorage: { getItem: () => null, setItem: () => undefined } });
+    const { music } = await import('../../src/lib/sfx');
+    expect(music.ready()).toBe(false);
+    music.clap(0.2);
+    music.note(523, 0.4);
+    expect(FakeSource.made).toHaveLength(0);
   });
 });

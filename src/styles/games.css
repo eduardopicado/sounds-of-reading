@@ -3046,3 +3046,121 @@
 .hand .word.unseen { color: rgba(20, 49, 47, .45); letter-spacing: .1em; }
 .sort-note { margin: 4px 0 0; font: 400 15px/1.4 var(--reading); color: var(--on-deep-soft); }
 .sort-note:empty { display: none; }
+
+/* ── Copy the Chant ───────────────────────────────────────────────────── */
+
+.cc-stage { display: grid; gap: 10px; justify-items: center; width: 100%; }
+.cc-board { display: grid; gap: 12px; justify-items: center; width: 100%; }
+.cc-board:empty { display: none; }
+.cc-again, .cc-mine { min-height: var(--tap); }
+
+/* two chants or two whistles, and a tune of three notes */
+.cc-parts { display: flex; justify-content: center; align-items: center; gap: 18px; min-height: 170px; }
+.cc-part {
+  position: relative; display: grid; place-items: center; width: 120px; height: 120px; border-radius: 22px;
+  background: var(--paper); color: var(--ink); box-shadow: 0 5px 0 rgba(0, 0, 0, .25);
+  transition: transform .35s ease, opacity .35s ease, box-shadow .12s ease;
+}
+.cc-part-pic { font-size: 54px; line-height: 1; }
+.cc-part-n {
+  position: absolute; top: 6px; left: 10px; font: 800 20px var(--display); color: var(--ink);
+}
+.cc-part.now { box-shadow: 0 0 0 5px var(--mustard), 0 5px 0 rgba(0, 0, 0, .25); }
+.cc-part.lit { transform: scale(1.08); }
+.cc-board.shown .cc-part { transform: translateY(calc((0.5 - var(--h, .5)) * 50px)); }
+.cc-board.shown .cc-part.big { transform: scale(1.18); }
+.cc-board.shown .cc-part.small { transform: scale(.8); opacity: .8; }
+.cc-tune { width: auto; min-width: 220px; height: 150px; gap: 14px; display: flex; align-items: center; justify-content: center; padding: 0 18px; background: rgba(255, 246, 231, .08); box-shadow: none; }
+.cc-dot { width: 40px; height: 40px; border-radius: 50%; background: var(--mustard); transition: transform .35s ease; }
+.cc-dot.lit { box-shadow: 0 0 0 7px rgba(243, 178, 41, .45); }
+.cc-board.shown .cc-dot { transform: translateY(calc((0.5 - var(--h, .5)) * 90px)); }
+
+/* the pad he claps or drums on */
+.cc-pad {
+  display: grid; place-items: center; width: 150px; height: 150px; border: 0; border-radius: 50%;
+  background: var(--mustard); color: var(--ink); font-size: 70px; line-height: 1; cursor: pointer;
+  box-shadow: 0 7px 0 var(--mustard-dark); touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; transition: transform .06s ease;
+}
+.cc-pad:disabled { opacity: .45; cursor: default; }
+.cc-pad.go { animation: cc-ready 1.4s ease-in-out infinite; }
+.cc-pad.lit { transform: translateY(4px) scale(.95); box-shadow: 0 3px 0 var(--mustard-dark); }
+@keyframes cc-ready { 50% { box-shadow: 0 7px 0 var(--mustard-dark), 0 0 0 10px rgba(243, 178, 41, .3); } }
+
+/* the beat: the count in, then a light with every drum, and the meter after */
+.cc-light {
+  display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%;
+  border: 3px solid rgba(255, 246, 231, .5); color: var(--on-deep); font: 800 40px var(--display);
+}
+.cc-light.drum { border-color: var(--tomato); }
+.cc-light.lit { background: rgba(255, 246, 231, .25); }
+.cc-light.drum.lit { background: var(--tomato); }
+.cc-meter {
+  position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1fr; width: min(100%, 420px); height: 46px;
+  border-radius: 12px; overflow: hidden; font: 700 14px var(--reading); color: var(--ink);
+}
+.cc-meter[hidden] { display: none; }
+.cc-zone { display: grid; place-items: end center; padding-bottom: 2px; background: #F3C3B4; }
+.cc-zone.on { background: var(--mint); }
+.cc-mark {
+  position: absolute; top: 6px; left: calc(50% + var(--x, 0) * 46%); width: 16px; height: 16px; margin-left: -8px;
+  border-radius: 50%; background: var(--ink); border: 2px solid var(--paper);
+}
+
+/* a chant in stick notation, ta and ti-ti */
+.cc-crowd { font-size: 40px; line-height: 1; transition: transform .08s ease; }
+.cc-crowd.lit { transform: scale(1.25) rotate(-8deg); }
+.cc-chant { display: flex; justify-content: center; gap: 6px; }
+.cc-cell { position: relative; display: grid; justify-items: center; gap: 2px; }
+.cc-pic { width: 50px; height: 70px; }
+.cc-stem { stroke: var(--on-deep); stroke-width: 5; stroke-linecap: round; }
+.cc-beam { fill: var(--on-deep); }
+.cc-rest { fill: none; stroke: var(--on-deep); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.cc-stem.lit { stroke: var(--mustard); }
+.cc-word { font: 700 18px var(--reading); color: var(--on-deep-soft); }
+.cc-chant.covered .cc-cell > * { visibility: hidden; }
+.cc-chant.covered .cc-cell::before {
+  content: '?'; position: absolute; inset: 4px 2px 22px; display: grid; place-items: center;
+  border: 2px dashed rgba(255, 246, 231, .4); border-radius: 10px; color: var(--on-deep-soft); font: 800 28px var(--display);
+}
+.cc-slots { display: flex; gap: 8px; }
+.cc-slots[hidden] { display: none; }
+.cc-slot { width: 22px; height: 22px; border-radius: 50%; border: 2px dashed rgba(255, 246, 231, .55); }
+.cc-slot.full { background: var(--mustard); border-style: solid; border-color: var(--mustard); }
+
+/* which chant was it: the cards, on paper */
+.cc-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.cc-card {
+  padding: 8px 10px 4px; border: 0; border-radius: 16px; background: var(--paper); cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .25);
+}
+.cc-card:disabled { cursor: default; }
+.cc-card .cc-stem, .cc-card .cc-rest { stroke: var(--ink); }
+.cc-card .cc-beam { fill: var(--ink); }
+.cc-card .cc-word { color: var(--ink); }
+.cc-card .cc-pic { width: 38px; height: 54px; }
+.cc-card.right { background: var(--mint); }
+.cc-card.wrong { background: #F3C3B4; }
+
+/* a chant of his own, and the crowd clapping it back along a line */
+.cc-count { margin: 0; min-height: 34px; font-size: 26px; letter-spacing: 2px; text-align: center; max-width: 100%; overflow-wrap: anywhere; }
+.cc-line { position: relative; width: min(100% - 40px, 420px); height: 40px; border-bottom: 3px solid rgba(255, 246, 231, .4); }
+.cc-line:empty { display: none; }
+.cc-tap {
+  position: absolute; bottom: 4px; left: calc(var(--x, 0) * 100%); width: 28px; height: 28px; margin-left: -14px;
+  display: grid; place-items: center; border-radius: 50%; background: var(--paper); color: var(--ink); font: 800 14px var(--display);
+}
+.cc-tap.lit { background: var(--mustard); }
+
+@media (max-width: 560px) {
+  .cc-part { width: 104px; height: 104px; }
+  .cc-pad { width: 128px; height: 128px; font-size: 60px; }
+  .cc-pic { width: 44px; height: 62px; }
+  .cc-card .cc-pic { width: 30px; height: 44px; }
+  .cc-card .cc-word { font-size: 14px; }
+  .cc-card { padding: 6px 6px 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-pad.go { animation: none; box-shadow: 0 7px 0 var(--mustard-dark), 0 0 0 6px rgba(243, 178, 41, .3); }
+  .cc-part, .cc-dot { transition: none; }
+}
