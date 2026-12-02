@@ -183,7 +183,9 @@ src/lib/               speech.ts (voices, and saying things), sfx.ts (sound
                        its sound marked), router.ts, life.ts (a game's timers),
                        strokes.ts (judging a traced stroke), drag.ts (one finger
                        at a time on something dragged: a second finger is
-                       ignored), recorder.ts (the
+                       ignored), answers.ts (the older word games' turn: asking,
+                       then the answer shown until what is said has finished
+                       and what is written has been read), recorder.ts (the
                        microphone, for Be the Commentator), dom.ts, random.ts,
                        update.ts (the "new version, tap to update" button)
 src/ui/components.ts   header, setup panel, chips, win overlay

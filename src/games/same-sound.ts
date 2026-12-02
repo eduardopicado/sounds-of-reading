@@ -16,6 +16,7 @@
 
 import { el, replay } from '../lib/dom';
 import { lifetime } from '../lib/life';
+import { answers } from '../lib/answers';
 import { shuffle, spreadAcross } from '../lib/random';
 import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
@@ -86,7 +87,8 @@ export function mount(root: HTMLElement): () => void {
   let tries = 0;
   let spelled = 0;
   let firstTry = 0;
-  let busy = false;
+  /* asking, or showing the answer, or done (src/lib/answers.ts) */
+  const turn = answers(life);
   let log: { word: Word; firstTry: boolean }[] = [];
 
   /** only offer a pair when both its spellings are in play this week */
@@ -131,7 +133,7 @@ export function mount(root: HTMLElement): () => void {
     stage.hidden = none;
     choices.hidden = none;
 
-    spelled = 0; firstTry = 0; log = []; busy = false; current = null;
+    spelled = 0; firstTry = 0; log = []; current = null;
     done.set(0); rightFirst.set(0); totalEl.textContent = String(queue.length);
     results.hide();
     rule.hidden = true;
@@ -171,6 +173,7 @@ export function mount(root: HTMLElement): () => void {
   function next(): void {
     const word = queue.pop();
     if (!word) { finish(); return; }
+    turn.ask();
     current = word;
     contrast = contrastOf(word);
     tries = 0;
@@ -191,14 +194,14 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function choose(id: string, btn: HTMLElement): void {
-    if (busy || !current) return;
+    if (!turn.open() || !current) return;
     tries += 1;
     const word = current;
     /* only the first try tells the coach anything */
     if (tries === 1) mark(word, id === word.sound);
 
     if (id === word.sound) {
-      busy = true;
+      turn.take();
       sfx.cheer();
       hand.classList.add('right');
       reveal(word);
@@ -207,7 +210,8 @@ export function mount(root: HTMLElement): () => void {
       spelled += 1;
       done.set(spelled);
       current = null;
-      life.later(() => { busy = false; next(); }, 820);
+      /* the word, spelt right, stays up long enough to read */
+      turn.after(next, { read: word.text, min: 820 });
       return;
     }
 
@@ -224,17 +228,19 @@ export function mount(root: HTMLElement): () => void {
 
     /* second miss: show him, and count it as one to come back to */
     if (tries === 2) {
-      busy = true;
+      turn.take();
       reveal(word);
       log.push({ word, firstTry: false });
       spelled += 1;
       done.set(spelled);
       current = null;
-      life.later(() => { busy = false; next(); }, 1100);
+      /* and the rule beside it, long enough to read both */
+      turn.after(next, { read: `${rule.textContent ?? ''} ${word.text}`, min: 1100 });
     }
   }
 
   function finish(): void {
+    turn.finish();
     current = null;
     hand.style.display = 'none';
     choices.replaceChildren();

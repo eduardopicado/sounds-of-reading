@@ -10,6 +10,7 @@
 
 import { el, replay } from '../lib/dom';
 import { lifetime } from '../lib/life';
+import { answers as turns } from '../lib/answers';
 import { shuffle } from '../lib/random';
 import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
@@ -70,7 +71,8 @@ export function mount(root: HTMLElement): () => void {
   let index = 0;
   let right = 0;
   let streak = 0;
-  let busy = false;
+  /* asking, or showing the answer, or done (src/lib/answers.ts) */
+  const turn = turns(life);
   let usedHelp = false;
   let log: { word: Word; correct: boolean; usedHelp: boolean }[] = [];
 
@@ -83,7 +85,7 @@ export function mount(root: HTMLElement): () => void {
     const sillies = coachPick(sillyWords(filter), wanted - half);
     queue = shuffle([...reals, ...sillies]);
 
-    index = 0; right = 0; streak = 0; busy = false; log = [];
+    index = 0; right = 0; streak = 0; log = [];
     posEl.set(1); rightEl.set(0);
     totalEl.textContent = String(queue.length);
     streakBox.style.visibility = 'hidden';
@@ -108,12 +110,11 @@ export function mount(root: HTMLElement): () => void {
     wordEl.textContent = queue[index].text;
     verdict.className = 'verdict idle';
     verdict.textContent = 'Read it out loud, then choose';
-    busy = false;
+    turn.ask();
   }
 
   function answer(saidReal: boolean): void {
-    if (busy || index >= queue.length) return;
-    busy = true;
+    if (index >= queue.length || !turn.take()) return;
     const word = queue[index];
     const correct = saidReal === word.real;
     const s = sound(word.sound);
@@ -143,14 +144,15 @@ export function mount(root: HTMLElement): () => void {
 
     /* he has answered, and the verdict above already says in words whether
        it is real — so a recording here tells him nothing new, and gives him
-       the clear voice exactly where it is a reward */
-    say(word.text);
+       the clear voice exactly where it is a reward. The next word comes once
+       it has been said and the verdict has had time to be read */
     log.push({ word, correct, usedHelp });
     index += 1;
-    life.later(next, 1600);
+    turn.after(next, { say: word.text, read: verdict.textContent ?? '', min: 1600 });
   }
 
   function finish(): void {
+    turn.finish();
     stage.style.display = 'none';
     answers.style.display = 'none';
     helpRow.style.display = 'none';
@@ -171,7 +173,7 @@ export function mount(root: HTMLElement): () => void {
   realBtn.addEventListener('click', () => answer(true));
   sillyBtn.addEventListener('click', () => answer(false));
   helpBtn.addEventListener('click', () => {
-    if (busy || index >= queue.length) return;
+    if (!turn.open() || index >= queue.length) return;
     usedHelp = true;
     /* this one speaks BEFORE he commits, so it must sound the same for a
        real word and a made-up one — see deviceVoiceOnly in speech.ts */
