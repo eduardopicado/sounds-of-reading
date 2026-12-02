@@ -17,7 +17,7 @@
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
-import { say, sayInTurn, speakingMs } from '../lib/speech';
+import { say, sayInTurn } from '../lib/speech';
 import { shuffle } from '../lib/random';
 import {
   SURVEY_STEPS, choices, countIn, surveyAsk, surveyChoices, surveyQuestion, surveySaid, tableHow, type SurveyQuestion, type SurveyStep,
@@ -37,7 +37,6 @@ export function mount(root: HTMLElement): () => void {
     build,
   }, root);
 }
-
 
 /** tally marks: a gate of five, then the rest */
 function tally(n: number): SVGSVGElement {
@@ -135,12 +134,12 @@ function build(kit: Kit) {
     if (ok) {
       sfx.cheer();
       kit.note(`Yes! ${how}`, true);
-      await kit.said((end) => sayInTurn(['Yes!', ...said], { onEnd: end }), 2400, speakingMs(['Yes!', ...said].join(' ')));
+      await kit.heard(sayInTurn(['Yes!', ...said]), 2400);
       return true;
     }
     sfx.wrong();
     kit.note(how);
-    await kit.said((end) => sayInTurn(said, { onEnd: end }), 3600, speakingMs(said.join(' ')));
+    await kit.heard(sayInTurn(said), 3600);
     return false;
   }
 

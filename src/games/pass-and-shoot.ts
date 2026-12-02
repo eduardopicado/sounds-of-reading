@@ -286,9 +286,8 @@ export function mount(root: HTMLElement): () => void {
          next word comes once both have been heard: a long call no longer
          runs into the next word */
       turn.after(next, {
-        speak: (end) => narrate(right ? 'goal' : 'save', us, () => say(word.text, { onEnd: end }), later),
+        speak: () => narrate(right ? 'goal' : 'save', us, () => say(word.text), later),
         min: LINGER_MS,
-        max: 6000,
       });
     }, 450);
   }

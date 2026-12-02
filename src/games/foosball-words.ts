@@ -24,7 +24,7 @@
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { drag } from '../lib/drag';
-import { say, soundOut, speakingMs } from '../lib/speech';
+import { say, soundOut } from '../lib/speech';
 import { soundsOf } from '../content/graphemes';
 import { settings } from '../lib/settings';
 import { read, write } from '../lib/storage';
@@ -179,7 +179,7 @@ function build(kit: Kit) {
     ball.classList.remove('in', 'post');
     drawRods(q, kit.us().colours[0]);
     const word = target.word.text;
-    const sayIt = (): void => say(word);
+    const sayIt = (): void => { say(word); };
     again.onclick = sayIt;
     sayIt();
     let misses = 0;
@@ -221,8 +221,7 @@ function build(kit: Kit) {
       /* sound by sound in the recorded sounds; the device voice would read
          the letters' names, so without them it is just the word */
       const sounds = soundsOf(target.word);
-      await kit.said((end) => { if (!soundOut(sounds, word, { onEnd: end })) say(word, { onEnd: end }); },
-        3600, speakingMs(word) + 900 * (sounds?.length ?? 0));
+      await kit.heard(soundOut(sounds, word) ?? say(word), 3600);
       resolve(false);
     };
   });

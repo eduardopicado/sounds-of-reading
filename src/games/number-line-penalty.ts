@@ -16,7 +16,7 @@
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
-import { say, speakingMs } from '../lib/speech';
+import { say } from '../lib/speech';
 import {
   LINE_STEPS, belowZero, lineQuestion, lineText, onTarget, roundOnTarget, roundQuestion, roundWhy, spokenNumber, valueAt,
   type LineStep, type RoundQuestion,
@@ -124,7 +124,7 @@ function build(kit: Kit) {
         sfx.goal();
         kit.note(`GOAL! ${q.n} is nearer ${q.answer}.`, true);
         const nearer = `${q.n} is nearer ${q.answer}`;
-        await kit.said((end) => narrate('goal', kit.us(), () => say(nearer, { onEnd: end }), kit.life.later), 3000, 2400 + speakingMs(nearer));
+        await kit.heard(narrate('goal', kit.us(), () => say(nearer), kit.life.later), 3000);
         resolve(true);
         return;
       }
@@ -132,7 +132,7 @@ function build(kit: Kit) {
       mark(view, q.answer, 'mx-answer', '🚩');
       const why = roundWhy(q);
       kit.note(`Saved! ${why}`);
-      await kit.said((end) => narrate('save', kit.rival(), () => say(why, { onEnd: end }), kit.life.later), 4200, 2400 + speakingMs(why));
+      await kit.heard(narrate('save', kit.rival(), () => say(why), kit.life.later), 4200);
       resolve(false);
     };
     goal.addEventListener('pointerdown', tap);
@@ -171,7 +171,7 @@ function build(kit: Kit) {
           sfx.goal();
           kit.note(`GOAL! ${shown} is right there.`, true);
           const at = step.per ? shown : spokenNumber(n);
-          await kit.said((end) => narrate('goal', kit.us(), () => say(at, { onEnd: end }), kit.life.later), 3000, 2400 + speakingMs(at));
+          await kit.heard(narrate('goal', kit.us(), () => say(at), kit.life.later), 3000);
           resolve(true);
           return;
         }
@@ -180,7 +180,7 @@ function build(kit: Kit) {
         /* below zero: how far below it is */
         kit.note(`Saved! ${shown} lives here, by the flag.${n < 0 ? ` ${belowZero(n)}` : ''}`);
         const here = `${step.per ? shown : spokenNumber(n)} is here${n < 0 ? `, ${-n} below zero` : ''}`;
-        await kit.said((end) => narrate('save', kit.rival(), () => say(here, { onEnd: end }), kit.life.later), 3200, 2400 + speakingMs(here));
+        await kit.heard(narrate('save', kit.rival(), () => say(here), kit.life.later), 3200);
         resolve(false);
       };
       goal.addEventListener('pointerdown', tap);

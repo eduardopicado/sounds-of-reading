@@ -11,10 +11,10 @@
  * the end of the round. Feedback moves on when what was said has finished,
  * and what is on the screen has had time to be read, and the game's own
  * shortest pause has passed, whichever is last; a voice that never says it
- * has finished is waited for only so long. */
+ * has finished is waited for as long as speech.ts gives it. */
 
 import type { Life } from './life';
-import { say, speakingMs } from './speech';
+import { say, type Utterance } from './speech';
 
 export type Turn = 'asking' | 'feedback' | 'done';
 
@@ -27,15 +27,14 @@ export const readMs = (text: string): number => (text.trim() ? 700 + 250 * text.
 export interface Feedback {
   /** said, and waited for */
   say?: string;
-  /** or something said some other way, which calls `end` when it is done
-      (the commentator, then the word); waited for at most `max` ms */
-  speak?: (end: () => void) => void;
+  /** or something said some other way (the commentator, then the word),
+      waited for however it ends: speech.ts decides how long a voice that
+      never says it has finished is given */
+  speak?: () => Utterance;
   /** on the screen, and given time to be read */
   read?: string;
   /** the game's own shortest pause */
   min?: number;
-  /** the longest to wait for a voice that never says it has finished */
-  max?: number;
 }
 
 export interface Answers {
@@ -69,8 +68,8 @@ export function answers(life: Life): Answers {
     after: (then, feedback = {}) => {
       const mine = gen;
       const shortest = Math.max(feedback.min ?? 0, readMs(feedback.read ?? ''));
-      const speak = feedback.speak ?? (feedback.say ? (end: () => void) => say(feedback.say!, { onEnd: end }) : null);
-      let spoken = !speak;
+      const line = feedback.speak?.() ?? (feedback.say ? say(feedback.say) : null);
+      let spoken = !line;
       let waited = false;
       let moved = false;
       const go = (): void => {
@@ -80,11 +79,8 @@ export function answers(life: Life): Answers {
       };
       const check = (): void => { if (spoken && waited) go(); };
       life.later(() => { waited = true; check(); }, shortest);
-      if (speak) {
-        const longest = feedback.max ?? (feedback.say ? speakingMs(feedback.say) : 6000);
-        life.later(go, shortest + longest + SAID_GAP_MS);
-        speak(() => life.later(() => { spoken = true; check(); }, SAID_GAP_MS));
-      }
+      /* however it ended, a breath after; nothing once he has left */
+      void line?.done.then(() => life.later(() => { spoken = true; check(); }, SAID_GAP_MS));
     },
     ask: () => { gen += 1; turn = 'asking'; },
     finish: () => { gen += 1; turn = 'done'; },
