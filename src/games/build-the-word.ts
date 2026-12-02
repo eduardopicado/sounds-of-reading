@@ -25,6 +25,7 @@
 
 import { el, replay } from '../lib/dom';
 import { lifetime } from '../lib/life';
+import { answers } from '../lib/answers';
 import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
 import { marked } from '../lib/highlight';
@@ -111,10 +112,11 @@ export function mount(root: HTMLElement): () => void {
   let locked: boolean[] = [];
   let misses = 0;
   let firsts = 0;
-  let busy = false;
   let log: { item: Item; ok: boolean }[] = [];
   /* everything it plans goes through its lifetime, which leaving ends */
   const life = lifetime();
+  /* asking, or checking and showing the answer, or done (src/lib/answers.ts) */
+  const turn = answers(life);
   const later = life.later;
 
   /* sight words are built from letters, always */
@@ -158,7 +160,7 @@ export function mount(root: HTMLElement): () => void {
     current = item;
     answer = set.answer;
     misses = 0;
-    busy = false;
+    turn.ask();
     locked = answer.map(() => false);
     slots = answer.map(() => null);
     pos.set(index + 1);
@@ -198,7 +200,7 @@ export function mount(root: HTMLElement): () => void {
 
   /** a tile into the first empty slot */
   function place(tile: Tile): void {
-    if (busy || tile.placed !== null) return;
+    if (!turn.open() || tile.placed !== null) return;
     const at = slots.findIndex((s) => s === null);
     if (at < 0) return;
     sfx.tap();
@@ -211,7 +213,7 @@ export function mount(root: HTMLElement): () => void {
   /** a tile back out of its slot, unless it is already locked in as right */
   function takeBack(i: number): void {
     const tile = slots[i];
-    if (busy || !tile || locked[i]) return;
+    if (!turn.open() || !tile || locked[i]) return;
     tile.placed = null;
     slots[i] = null;
     drawSlots();
@@ -219,8 +221,7 @@ export function mount(root: HTMLElement): () => void {
 
   function check(): void {
     const item = current;
-    if (!item) return;
-    busy = true;
+    if (!item || !turn.take()) return;
     const right = slots.every((t, i) => t?.text === answer[i]);
     if (right) {
       locked = answer.map(() => true);
@@ -234,8 +235,8 @@ export function mount(root: HTMLElement): () => void {
       note.className = 'bw-note good';
       /* for a sight word, this is where the part that lies lights up */
       note.replaceChildren(marked(item.text, item.spans, { tones: item.tones }), ' ✓');
-      say(item.text);
-      later(() => { slotsEl.classList.remove('done'); index += 1; next(); }, 1400);
+      /* the next word once this one has been said */
+      turn.after(() => { slotsEl.classList.remove('done'); index += 1; next(); }, { say: item.text, min: 1400 });
       return;
     }
 
@@ -256,7 +257,7 @@ export function mount(root: HTMLElement): () => void {
       note.className = 'bw-note';
       note.textContent = 'Nearly! The green ones are right. Listen again and try the rest.';
       drawSlots();
-      busy = false;
+      turn.ask();
       say(item.text);
     }, 600);
   }
@@ -274,8 +275,8 @@ export function mount(root: HTMLElement): () => void {
     log.push({ item, ok: false });
     note.className = 'bw-note';
     note.replaceChildren('It is spelled ', marked(item.text, item.spans, { tones: item.tones }), '.');
-    say(item.text);
-    later(() => { index += 1; next(); }, 2200);
+    /* said, and the spelling given time to be read */
+    turn.after(() => { index += 1; next(); }, { say: item.text, read: `It is spelled ${item.text}.`, min: 2200 });
   }
 
   /* ── the round ───────────────────────────────────────────────────────── */
@@ -302,6 +303,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function finish(): void {
+    turn.finish();
     current = null;
     board.hidden = true;
     resultList.replaceChildren();
