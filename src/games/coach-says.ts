@@ -20,7 +20,7 @@
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
-import { sayInTurn, speakingMs } from '../lib/speech';
+import { sayInTurn } from '../lib/speech';
 import { pro, settings } from '../lib/settings';
 import { TOP_LEVEL } from '../content/index';
 import {
@@ -90,7 +90,7 @@ function build(kit: Kit) {
           if (a.kind === 'put') placeBtns[a.place].classList.add('meant');
         }
         kit.note(`The coach said: ${q.text}`);
-        await kit.said((end) => sayInTurn(q.said, { onEnd: end }), 4200, speakingMs(q.said.join(' ')));
+        await kit.heard(sayInTurn(q.said), 4200);
         resolve(false);
       }
 

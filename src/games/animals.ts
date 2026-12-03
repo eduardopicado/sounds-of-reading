@@ -20,7 +20,8 @@ import { continentsIn, findSays, place, seaSays, type PlaceId } from '../content
 import type { Both } from '../content/pt';
 import { mountMaths, type Kit } from './maths-kit';
 import { isSea, worldMap } from './world-kit';
-import { GEO_LANG, langSwitch, speak, talkMs } from './lang-kit';
+import { GEO_LANG, langSwitch, speak } from './lang-kit';
+import { inOrder } from '../lib/speech';
 
 export function mount(root: HTMLElement): () => void {
   return mountMaths<AnimalStep>({
@@ -69,7 +70,7 @@ function build(kit: Kit) {
         kit.note(`${SAYS.yes[lang()]} ${fact[lang()]}`, true);
       };
       retext();
-      await kit.said((end) => speak(fact, lang(), end), 3000, talkMs([fact]));
+      await kit.heard(speak(fact, lang()), 3000);
       return true;
     }
     sfx.wrong();
@@ -82,7 +83,7 @@ function build(kit: Kit) {
     };
     retext();
     const now = lang();
-    await kit.said((end) => (first ? speak(first, now, () => speak(fact, now, end)) : speak(fact, now, end)), 5200, talkMs(first ? [first, fact] : [fact]));
+    await kit.heard(first ? inOrder(() => speak(first, now), () => speak(fact, now)) : speak(fact, now), 5200);
     return false;
   }
 

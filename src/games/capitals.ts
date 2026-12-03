@@ -23,7 +23,8 @@ import {
 import { country } from '../content/flags';
 import { of, type Both, type Lang } from '../content/pt';
 import { mountMaths, type Kit } from './maths-kit';
-import { GEO_LANG, langSwitch, speak, talkMs } from './lang-kit';
+import { GEO_LANG, langSwitch, speak } from './lang-kit';
+import { inOrder } from '../lib/speech';
 
 export function mount(root: HTMLElement): () => void {
   return mountMaths<CapitalStep>({
@@ -172,7 +173,7 @@ function build(kit: Kit) {
       sfx.cheer();
       retext = () => kit.note(`${lang() === 'pt' ? 'Isso!' : 'Yes!'} ${why[lang()]}`, true);
       retext();
-      await kit.said((end) => speak(why, lang(), end), 2600, talkMs([why]));
+      await kit.heard(speak(why, lang()), 2600);
       return true;
     }
     sfx.wrong();
@@ -198,7 +199,7 @@ function build(kit: Kit) {
     retext = () => kit.note(said ? `${said[lang()]} ${then[lang()]}` : then[lang()]);
     retext();
     const now = lang();
-    await kit.said((end) => (said ? speak(said, now, () => speak(then, now, end)) : speak(then, now, end)), 5200, talkMs(said ? [said, then] : [then]));
+    await kit.heard(said ? inOrder(() => speak(said, now), () => speak(then, now)) : speak(then, now), 5200);
     return false;
   }
 

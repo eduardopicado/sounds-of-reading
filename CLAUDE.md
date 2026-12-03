@@ -29,8 +29,10 @@ the prototypes it came from are in `docs/original-games/`.
 - A game schedules its timers through `lifetime()` (`src/lib/life.ts`) and
   ends it on unmount, so nothing it planned — a word, a fanfare, a
   microphone — happens after he has left the game. Leaving also cancels
-  speech (whose `onEnd` then never runs) and stops sound effects still
-  playing; the router does both.
+  speech (whose `onEnd` then never runs, and whose `done` settles as
+  stopped) and stops sound effects still playing; the router does both.
+  Anything that carries on after speech goes through the game's lifetime,
+  so it never carries on once he has left.
 - A round never shows the same word twice (`uniqueWords`), and a word offered
   between several sounds must fit only one of them (`fitsAnother`).
 
@@ -172,7 +174,10 @@ src/content/commentary.ts what the football commentator shouts, both languages
 src/content/pt.ts      Portuguese names in sentences: each name's article, joined
                        to "de" ("da Austrália", "de Portugal", "dos Estados
                        Unidos"); the geography games speak Portuguese through it
-src/lib/               speech.ts (voices, and saying things), sfx.ts (sound
+src/lib/               speech.ts (voices, and saying things: every line, and
+                       every run of lines, settles once as said, stopped or
+                       timeout; wait on its `done`, never a timer of your own),
+                       sfx.ts (sound
                        effects, made from tones or recorded, and the music
                        game's claps, drum and whistle on the audio clock), audio.ts and
                        clip-id.ts (recorded words, and which voice says

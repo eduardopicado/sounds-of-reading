@@ -11,7 +11,7 @@
  * lines themselves are in src/content/commentary.ts. */
 
 import { pick } from '../lib/random';
-import { canSpeak, say } from '../lib/speech';
+import { canSpeak, followedBy, say, silence, type Utterance } from '../lib/speech';
 import { hasClip } from '../lib/audio';
 import { read, write } from '../lib/storage';
 import {
@@ -50,21 +50,21 @@ export function callFor(moment: Moment, team: Team, lang: 'pt' | 'en'): string {
 
 /**
  * Shout the moment, then whatever comes next: the word he read, or what
- * the game has to say. `then` runs once the call is
- * over — or after a short wait, since some speech engines never say they
- * have finished — so the word is never lost.
+ * the game has to say. `then` runs once the call is over, however it ended
+ * (a voice that never says it has finished is given as long as the call
+ * could take), so the word is never lost; and never once he has left the
+ * game, since `later` belongs to its lifetime. The whole is said when what
+ * `then` says is.
  */
-export function narrate(moment: Moment, team: Team, then: () => void, later: (fn: () => void, ms: number) => void): void {
+export function narrate(moment: Moment, team: Team, then: () => Utterance | void, later: (fn: () => void, ms: number) => void): Utterance {
   const choice = narrationChoice();
-  if (choice === 'off') { then(); return; }
-  let done = false;
-  const next = (): void => { if (!done) { done = true; then(); } };
   /* in Portuguese when there is a recording of the line or a voice to say it,
      and in English otherwise */
   const pt = choice === 'pt' ? callFor(moment, team, 'pt') : '';
-  if (pt && (hasClip(pt) || canSpeak(PT))) say(pt, { lang: PT, onEnd: next });
-  else say(callFor(moment, team, 'en'), { onEnd: next });
-  later(next, 2400);
+  const call = choice === 'off' ? silence()
+    : pt && (hasClip(pt) || canSpeak(PT)) ? say(pt, { lang: PT })
+      : say(callFor(moment, team, 'en'));
+  return followedBy(call, then, (fn) => later(fn, 0));
 }
 
 /** the setup row: who does the commentary */

@@ -12,7 +12,7 @@
 
 import { el } from '../lib/dom';
 import { read, write } from '../lib/storage';
-import { canSpeak, say, sayInTurn, speakingMs } from '../lib/speech';
+import { canSpeak, say, sayInTurn, type Utterance } from '../lib/speech';
 import { hasClip } from '../lib/audio';
 import { sfx } from '../lib/sfx';
 import type { Both, Lang } from '../content/pt';
@@ -62,21 +62,15 @@ export function langSwitch(key: string): LangSwitch {
 
 /** say this in the chosen language, or in English where there is neither a
     recording of it nor a Portuguese voice installed */
-export function speak(text: Both, lang: Lang, onEnd?: () => void): void {
-  if (lang === 'pt' && (hasClip(text.pt) || canSpeak(PT))) say(text.pt, { lang: PT, onEnd });
-  else say(text.en, { onEnd });
-}
-
-/** about as long as saying these takes, for waiting on a voice that never
-    says it has finished: the longer language of each (speakingMs) */
-export function talkMs(lines: readonly Both[]): number {
-  return lines.reduce((ms, l) => ms + speakingMs(l.en.length > l.pt.length ? l.en : l.pt), 0);
+export function speak(text: Both, lang: Lang, onEnd?: () => void): Utterance {
+  if (lang === 'pt' && (hasClip(text.pt) || canSpeak(PT))) return say(text.pt, { lang: PT, onEnd });
+  return say(text.en, { onEnd });
 }
 
 /** several phrases, one after another, in the chosen language: Portuguese
     where every phrase is recorded or there is a Portuguese voice, English
     otherwise (sayInTurn: never two voices in one sentence) */
-export function speakTurn(lines: readonly Both[], lang: Lang, onEnd?: () => void): void {
-  if (lang === 'pt' && (lines.every((l) => hasClip(l.pt)) || canSpeak(PT))) sayInTurn(lines.map((l) => l.pt), { lang: PT, onEnd });
-  else sayInTurn(lines.map((l) => l.en), { onEnd });
+export function speakTurn(lines: readonly Both[], lang: Lang, onEnd?: () => void): Utterance {
+  if (lang === 'pt' && (lines.every((l) => hasClip(l.pt)) || canSpeak(PT))) return sayInTurn(lines.map((l) => l.pt), { lang: PT, onEnd });
+  return sayInTurn(lines.map((l) => l.en), { onEnd });
 }

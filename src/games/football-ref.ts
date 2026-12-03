@@ -16,7 +16,7 @@ import { CALLS, FOOTBALL_STEPS, footballQuestion, type Call, type FootballQuesti
 import type { Both } from '../content/pt';
 import { mountMaths, type Kit } from './maths-kit';
 import { pitchPicture, sidesKey, signalPicture } from './football-art';
-import { langSwitch, speak, speakTurn, talkMs } from './lang-kit';
+import { langSwitch, speak, speakTurn } from './lang-kit';
 
 export const REF_LANG = 'football-lang';
 
@@ -87,7 +87,7 @@ function build(kit: Kit) {
         if (q.scene) draw(true);
       };
       retext();
-      await kit.said((end) => speak(q.why, lang(), end), ok ? 2600 : 4200, talkMs([q.why]));
+      await kit.heard(speak(q.why, lang()), ok ? 2600 : 4200);
       return ok;
     },
   };

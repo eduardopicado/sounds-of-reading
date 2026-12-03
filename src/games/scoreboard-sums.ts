@@ -24,7 +24,7 @@
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
-import { say, speakingMs } from '../lib/speech';
+import { say } from '../lib/speech';
 import { SUM_STEPS, bigSumChoices, choices, crosses, lineText, sumQuestion, sumWhy, type SumQuestion, type SumStep } from '../content/maths';
 import { mountMaths, type Kit } from './maths-kit';
 import { narrate } from './narration';
@@ -142,7 +142,7 @@ function build(kit: Kit) {
         sfx.goal();
         kit.note(`Yes! ${sentence}`, true);
         /* his goal, called by the commentator, then the sum said */
-        await kit.said((end) => narrate('goal', us, () => say(sentence, { onEnd: end }), kit.life.later), 3200, 2400 + speakingMs(sentence));
+        await kit.heard(narrate('goal', us, () => say(sentence), kit.life.later), 3200);
         return true;
       }
       sfx.groan();

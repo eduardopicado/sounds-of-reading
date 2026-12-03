@@ -5,11 +5,21 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-/** what was said, each with the end the game is waiting for */
-const spoken: { text: string; end: () => void }[] = [];
+type Outcome = 'said' | 'stopped' | 'timeout';
+/** a line being said, and how to end it */
+const line = () => {
+  let end: (o: Outcome) => void = () => undefined;
+  const done = new Promise<Outcome>((r) => { end = r; });
+  return { done, outcome: () => null, end };
+};
+/** what was said, each with how the test ends it */
+const spoken: { text: string; end: (o?: Outcome) => void }[] = [];
 vi.mock('../../src/lib/speech', () => ({
-  say: (text: string, options: { onEnd?: () => void } = {}) => { spoken.push({ text, end: () => options.onEnd?.() }); },
-  speakingMs: (text: string) => 600 + 80 * text.length,
+  say: (text: string) => {
+    const l = line();
+    spoken.push({ text, end: (o = 'said') => l.end(o) });
+    return l;
+  },
 }));
 
 async function setUp() {
@@ -72,34 +82,37 @@ describe('the turn', () => {
     vi.advanceTimersByTime(1000);
     expect(then).not.toHaveBeenCalled();
     spoken[0].end();
-    vi.advanceTimersByTime(399);
+    await vi.advanceTimersByTimeAsync(399);
     expect(then).not.toHaveBeenCalled();
-    vi.advanceTimersByTime(1);
+    await vi.advanceTimersByTimeAsync(1);
     expect(then).toHaveBeenCalledTimes(1);
   });
 
-  it('a voice that never says it has finished is waited for only so long', async () => {
+  it('a voice that never says it has finished moves on when speech gives up on it, and only once', async () => {
     const { turn } = await setUp();
     const then = vi.fn();
     turn.take();
     turn.after(then, { say: 'ship', min: 500 });
-    vi.advanceTimersByTime(500 + 600 + 80 * 4 + 400);
+    vi.advanceTimersByTime(5000);
+    expect(then).not.toHaveBeenCalled();
+    spoken[0].end('timeout');
+    await vi.advanceTimersByTimeAsync(400);
     expect(then).toHaveBeenCalledTimes(1);
-    spoken[0].end();
-    vi.advanceTimersByTime(2000);
+    spoken[0].end('said');
+    await vi.advanceTimersByTimeAsync(2000);
     expect(then).toHaveBeenCalledTimes(1);
   });
 
   it('something said another way (the commentator, then the word) is waited for too', async () => {
     const { turn } = await setUp();
     const then = vi.fn();
-    let end: () => void = () => undefined;
+    const call = line();
     turn.take();
-    turn.after(then, { speak: (e) => { end = e; }, min: 3400, max: 6000 });
+    turn.after(then, { speak: () => call, min: 3400 });
     vi.advanceTimersByTime(4000);
     expect(then).not.toHaveBeenCalled();
-    end();
-    vi.advanceTimersByTime(400);
+    call.end('said');
+    await vi.advanceTimersByTimeAsync(400);
     expect(then).toHaveBeenCalledTimes(1);
   });
 
@@ -112,7 +125,7 @@ describe('the turn', () => {
     life.clear();
     turn.ask();
     spoken[0].end();
-    vi.advanceTimersByTime(5000);
+    await vi.advanceTimersByTimeAsync(5000);
     expect(then).not.toHaveBeenCalled();
     expect(turn.state()).toBe('asking');
   });
@@ -132,7 +145,7 @@ describe('the turn', () => {
     turn.after(then, { say: 'ship', min: 500 });
     life.end();
     spoken[0].end();
-    vi.advanceTimersByTime(10_000);
+    await vi.advanceTimersByTimeAsync(10_000);
     expect(then).not.toHaveBeenCalled();
   });
 });
