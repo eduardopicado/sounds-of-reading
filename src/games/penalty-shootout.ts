@@ -37,7 +37,14 @@ import { read, write } from '../lib/storage';
 import { RIVALS, TEAMS, YOU, kit, label, player, real, teamById, type Team } from './teams';
 import { narrate, narrationSelect } from './narration';
 
-type Phase = 'kickoff' | 'shoot' | 'save' | 'over';
+/* Where the shootout is, as one value: waiting for kick-off; his kick,
+   aiming (a word tapped, or the ball flicked); in goal, listening while the
+   word is said, before a dive could be anything but a guess; in goal,
+   diving; a kick in flight, the ball in the air and what is said about it,
+   when nothing counts; and full time. A tap counts only aiming or diving.
+   The flight and the listening used to be a busy flag beside the phase,
+   the listening only because the kick before had left it set */
+type Phase = 'kickoff' | 'shoot' | 'listen' | 'save' | 'flight' | 'over';
 
 interface Kick { word: Word; phase: 'shoot' | 'save'; ok: boolean }
 
@@ -47,8 +54,6 @@ const SUDDEN_DEATH = 5;
 /** how long the goal or the save is left on screen before the next kick:
     long enough for the commentator's shout and then the word */
 const LINGER_MS = 3300;
-/** a hedge for speech engines that never report the end of a word */
-const HEARD_BY_MS = 2600;
 
 export function mount(root: HTMLElement): () => void {
   const kicksSel = el('select', { 'aria-label': 'Kicks each' },
@@ -186,7 +191,6 @@ export function mount(root: HTMLElement): () => void {
   let log: Kick[] = [];
   let current: Word | null = null;
   let options: Word[] = [];
-  let busy = false;
   let us: Team = YOU;
   let rival: Team = YOU;
   let shootBag: Word[] = [];
@@ -296,19 +300,19 @@ export function mount(root: HTMLElement): () => void {
     });
   }
 
-  function ready(): void {
-    busy = false;
-    spots.forEach((btn, i) => { btn.disabled = i >= options.length; });
-    pitch.dataset.ready = '1';
+  /** move on to `next`: what is on the pitch, and whether a tap counts, follow from it */
+  function go(next: Phase): void {
+    phase = next;
+    pitch.dataset.phase = next;
+    const taps = next === 'shoot' || next === 'save';
+    spots.forEach((btn, i) => { btn.disabled = !taps || i >= options.length; });
+    if (taps) pitch.dataset.ready = '1'; else delete pitch.dataset.ready;
   }
 
   /** the wrong words in the goal: two, or three in Pro mode */
   const decoyCount = (): number => (pro() ? 3 : 2);
 
   function startShoot(): void {
-    phase = 'shoot';
-    pitch.dataset.phase = phase;
-    delete pitch.dataset.ready;
     banner.hidden = true;
     resetBall();
     resetKeeper();
@@ -322,13 +326,10 @@ export function mount(root: HTMLElement): () => void {
     cueText.textContent = 'Your kick! Shoot at';
     cuePic.textContent = word.picture ?? '';
     cuePic.hidden = false;
-    ready();
+    go('shoot');
   }
 
   function startSave(): void {
-    phase = 'save';
-    pitch.dataset.phase = phase;
-    delete pitch.dataset.ready;
     banner.hidden = true;
     resetBall();
     resetKeeper();
@@ -345,17 +346,18 @@ export function mount(root: HTMLElement): () => void {
       /* an ear, not a picture: this one is heard, not seen */
       cuePic.textContent = '👂';
       cuePic.hidden = false;
-      /* the dive waits until the word has been said: a tap before it would be
-         a guess, and a guess is not a save */
-      let done = false;
-      const heardIt = () => { if (!done && current === word) { done = true; ready(); } };
-      later(() => say(word.text, { onEnd: heardIt }), 450);
-      later(heardIt, 450 + HEARD_BY_MS);
+      /* the dive waits until the word has been said, however that ended (a
+         voice that never says it has finished is given as long as it could
+         take): a tap before it would be a guess, and a guess is not a save */
+      go('listen');
+      later(() => {
+        void say(word.text).done.then(() => later(() => { if (phase === 'listen' && current === word) go('save'); }, 0));
+      }, 450);
     } else {
       cueText.textContent = `You're in goal! Dive to the word for`;
       cuePic.textContent = word.picture ?? '';
       cuePic.hidden = false;
-      ready();
+      go('save');
     }
   }
 
@@ -369,14 +371,12 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function choose(i: number): void {
-    if (busy || !current || (phase !== 'shoot' && phase !== 'save')) return;
-    busy = true;
-    for (const btn of spots) btn.disabled = true;
-    delete pitch.dataset.ready;
+    if ((phase !== 'shoot' && phase !== 'save') || !current) return;
+    const kind = phase;
+    go('flight');
     const word = current;
     const answer = options.indexOf(word);
     const right = i === answer;
-    const kind = phase;
     sfx.kick();
 
     if (kind === 'shoot') {
@@ -428,7 +428,7 @@ export function mount(root: HTMLElement): () => void {
     life.clear();
     kicksEach = Number(kicksSel.value);
     rounds = 0; ours = []; theirs = []; log = [];
-    current = null; busy = false;
+    current = null;
     shootBag = []; saveBag = [];
     us = teamById(ourSel.value) ?? YOU;
     /* a named opponent if he chose one, and never his own side */
@@ -447,9 +447,7 @@ export function mount(root: HTMLElement): () => void {
     results.hide();
     if (none) return;
 
-    phase = 'kickoff';
-    pitch.dataset.phase = phase;
-    delete pitch.dataset.ready;
+    go('kickoff');
     banner.hidden = true;
     resetBall();
     resetKeeper();
@@ -475,8 +473,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function finish(): void {
-    phase = 'over';
-    pitch.dataset.phase = phase;
+    go('over');
     current = null;
     const a = count(ours);
     const b = count(theirs);
@@ -518,9 +515,9 @@ export function mount(root: HTMLElement): () => void {
   /* one finger flicks it (src/lib/drag.ts): another landing on the ball is
      ignored, and lifting that one does not shoot */
   drag(ball, {
-    press: () => phase === 'shoot' && !busy,
+    press: () => phase === 'shoot',
     release: (e, _dragging, from) => {
-      if (phase !== 'shoot' || busy) return;
+      if (phase !== 'shoot') return;
       const up = from.y - e.clientY;
       if (up < 30) return;
       /* the lean, from hard left to hard right, spread across however many

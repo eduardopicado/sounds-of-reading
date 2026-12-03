@@ -879,6 +879,23 @@ test.describe('Penalty Shootout', () => {
     noProblems(watch);
   });
 
+  test('a kick is in flight until the next one, and in goal the dive waits for the word', async ({ page }) => {
+    const watch = watchPage(page);
+    await startShootout(page);
+    const pitch = page.locator('.pk-pitch');
+    await takeKick(page, true);
+    /* the ball in the air: nothing counts */
+    await expect(pitch).toHaveAttribute('data-phase', 'flight');
+    expect(await pitch.getAttribute('data-ready')).toBeNull();
+    await expect(page.locator('.pk-spot:not([hidden])').first()).toBeDisabled();
+    /* in goal, the word is said before he may dive */
+    await expect(pitch).toHaveAttribute('data-phase', /listen|save/, { timeout: 6000 });
+    await expect(pitch).toHaveAttribute('data-phase', 'save', { timeout: 4000 });
+    await expect(pitch).toHaveAttribute('data-ready', '1');
+    await expect(page.locator('.pk-spot:not([hidden])').first()).toBeEnabled();
+    noProblems(watch);
+  });
+
   test('never offers two words in goal that sound alike', async ({ page }) => {
     await startShootout(page);
     await takeKick(page, true);
