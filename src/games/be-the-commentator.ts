@@ -44,7 +44,14 @@ const MOODS: Record<Mood, { face: string; say: string }> = {
   calm: { face: '😌', say: 'Say it calmly' },
 };
 
-type Phase = 'ready' | 'recording' | 'recorded' | 'nomic' | 'over';
+/* Every state the game is in, so each button and the line under the card
+   follow from one value: ready to record; asking for the microphone (iOS's
+   question is up, and nothing happens until a grown-up answers it);
+   recording; recorded, the take there to hear; playing it back; no
+   microphone, so he reads to a grown-up; and the match over, its
+   highlights playing in reel. Asking and playing used to be a busy flag,
+   so the screen still said "Press record" while iOS was asking */
+type Phase = 'ready' | 'asking' | 'recording' | 'recorded' | 'playing' | 'nomic' | 'over' | 'reel';
 
 export function mount(root: HTMLElement): () => void {
   const life = lifetime();
@@ -98,12 +105,13 @@ export function mount(root: HTMLElement): () => void {
   let index = 0;
   let takes: (Take | null)[] = [];
   let phase: Phase = 'ready';
+  /** the phase as it is now, read afresh after a wait (it can move on meanwhile) */
+  const phaseNow = (): Phase => phase;
   let mic: MediaStream | null = null;
   let micRefused = !canRecord();
   let recording: Recording | null = null;
   let us = 'the Reds';
   let them = 'the Blues';
-  let busy = false;
 
   /** every level up to the top one chosen: a level 5 reader can read level 1 lines */
   function upTo(): Level[] {
@@ -146,18 +154,26 @@ export function mount(root: HTMLElement): () => void {
     phase = p;
     node.dataset.phase = p;
     const has = !!takes[index];
-    recordBtn.hidden = p !== 'ready';
+    const heard = p === 'recorded' || p === 'playing';
+    /* while iOS asks, the button stays where he pressed it, but off */
+    recordBtn.hidden = p !== 'ready' && p !== 'asking';
+    recordBtn.disabled = p === 'asking';
     stopBtn.hidden = p !== 'recording';
-    playBtn.hidden = p !== 'recorded' || !has;
-    againBtn.hidden = p !== 'recorded';
-    nextBtn.hidden = p !== 'recorded';
+    playBtn.hidden = !heard || !has;
+    playBtn.disabled = p === 'playing';
+    againBtn.hidden = !heard;
+    nextBtn.hidden = !heard;
+    nextBtn.disabled = p === 'playing';
     readBtn.hidden = p !== 'nomic';
+    reelBtn.disabled = p === 'reel';
     card.classList.toggle('live', p === 'recording');
     status.textContent = p === 'ready' ? 'Press record, then read the line out loud.'
-      : p === 'recording' ? '🔴 Recording… press stop when you finish.'
-        : p === 'recorded' ? (has ? 'Listen back. Want another go? Try it even more like a commentator!' : 'Nothing was recorded that time. Try again?')
-          : p === 'nomic' ? 'No microphone here, so read it out loud to a grown-up.'
-            : '';
+      : p === 'asking' ? 'Waiting for the microphone. A grown-up may need to tap Allow.'
+        : p === 'recording' ? '🔴 Recording… press stop when you finish.'
+          : p === 'playing' ? '🔊 Here you are on the telly…'
+            : p === 'recorded' ? (has ? 'Listen back. Want another go? Try it even more like a commentator!' : 'Nothing was recorded that time. Try again?')
+              : p === 'nomic' ? 'No microphone here, so read it out loud to a grown-up.'
+                : '';
   }
 
   /* ── one line ────────────────────────────────────────────────────────── */
@@ -170,18 +186,20 @@ export function mount(root: HTMLElement): () => void {
   }
 
   async function startRecording(): Promise<void> {
-    if (busy || phase !== 'ready') return;
-    busy = true;
+    if (phase !== 'ready') return;
     /* the first press asks for the microphone, inside his tap, which is what
        iOS needs to allow it */
     if (!mic) {
+      show('asking');
       const opened = await openMic();
       /* the permission prompt can sit there while he leaves the game; a
          microphone granted after that must be let go at once, not left on */
       if (!life.alive()) { closeMic(opened); return; }
       mic = opened;
+      /* a new match started while it was asking: keep the microphone for
+         later, but this press is over */
+      if (phaseNow() !== 'asking') { if (!mic) { micRefused = true; show('nomic'); } return; }
     }
-    busy = false;
     if (!mic) { micRefused = true; show('nomic'); return; }
     recording = record(mic, TAKE_LIMIT, () => { void stopRecording(); });
     if (!recording) { micRefused = true; show('nomic'); return; }
@@ -201,47 +219,43 @@ export function mount(root: HTMLElement): () => void {
     if (take) void playBack();
   }
 
-  /** the take playing back, and a count of play-backs, so one cut short
-      knows it was */
+  /** the take playing back, so another go can cut it short and wait for it */
   let playingNow: Promise<void> | null = null;
-  let playTurn = 0;
 
   /** his take, with the crowd under it, and a roar after an exclamation */
   async function playBack(): Promise<void> {
     const take = takes[index];
-    if (!take || busy) return;
-    busy = true;
-    playBtn.disabled = true;
-    const mine = (playTurn += 1);
+    if (!take || phase !== 'recorded') return;
+    show('playing');
     sfx.crowd(take.seconds + 0.6);
     playingNow = play(take);
     await playingNow;
     playingNow = null;
-    if (!life.alive()) return;
-    if (mine === playTurn && lines[index]?.mood === 'excited') sfx.goal();
-    playBtn.disabled = false;
-    busy = false;
+    /* cut short by another go, or by leaving: no roar, and the state has
+       already moved on */
+    if (!life.alive() || phaseNow() !== 'playing') return;
+    if (lines[index]?.mood === 'excited') sfx.goal();
+    show('recorded');
   }
 
   /** another go: recording again straight away, as there is nothing else
       the button could mean, cutting short the take still playing back */
   async function recordAgain(): Promise<void> {
-    if (phase !== 'recorded') return;
+    if (phase !== 'recorded' && phase !== 'playing') return;
+    /* ready first, so the take being cut short knows it was */
+    show('ready');
     if (playingNow) {
-      playTurn += 1;
       hushSfx();
       const cut = playingNow;
       stopPlaying();
       await cut;
       if (!life.alive()) return;
     }
-    busy = false;
-    show('ready');
     await startRecording();
   }
 
   function nextLine(): void {
-    if (busy) return;
+    if (phase !== 'recorded' && phase !== 'nomic') return;
     index += 1;
     if (index >= lines.length) { finish(); return; }
     showLine();
@@ -278,7 +292,11 @@ export function mount(root: HTMLElement): () => void {
     lines = shuffle([...chosen, ...fresh, ...rest].slice(0, want));
     takes = lines.map(() => null);
     index = 0;
-    busy = false;
+    /* a take still being recorded or played from the match before is
+       finished and thrown away */
+    void recording?.stop().then(forget);
+    recording = null;
+    stopPlaying();
     const team = ourTeam();
     us = team === YOU ? 'the Reds' : team.short;
     them = rivalFor(team).short;
@@ -305,9 +323,8 @@ export function mount(root: HTMLElement): () => void {
 
   /** every take in order, a breath between, the crowd all the way through */
   reelBtn.addEventListener('click', async () => {
-    if (busy) return;
-    busy = true;
-    reelBtn.disabled = true;
+    if (phase !== 'over') return;
+    show('reel');
     sfx.whistle();
     for (let i = 0; i < lines.length; i += 1) {
       /* leaving mid-reel stops the reel */
@@ -324,8 +341,7 @@ export function mount(root: HTMLElement): () => void {
       await new Promise<void>((r) => { life.later(r, 450); });
     }
     sfx.whistle();
-    reelBtn.disabled = false;
-    busy = false;
+    show('over');
   });
 
   root.append(node);
