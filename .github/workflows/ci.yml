@@ -34,6 +34,30 @@ jobs:
       - name: Typecheck and build
         run: npm run build
 
+  # Which Playwright package-lock.json pins, so the browser tests below run
+  # in the image made for it. Dependabot bumps @playwright/test but cannot
+  # reach an image tag written in this file, so a tag pinned by hand failed
+  # every e2e job on each of its bumps (the check that the two match did its
+  # job, and stopped them). Read from the lockfile, the two always move
+  # together.
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.lock.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: package-lock.json
+          sparse-checkout-cone-mode: false
+      - id: lock
+        name: Read the version from the lockfile
+        run: |
+          version="$(jq -r '.packages["node_modules/@playwright/test"].version' package-lock.json)"
+          # nothing but a plain version goes into the image's name
+          echo "$version" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+' || { echo "::error::no plain @playwright/test version in package-lock.json: $version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   # The browser tests, each device in parts, side by side. In one job
   # they took 22 minutes: every test runs at four sizes, and a whole round
   # of a game waits out its own pauses. Run apart they finish in the time of
@@ -41,13 +65,14 @@ jobs:
   # nothing (the free plan runs 20 jobs at once; this is 10).
   e2e:
     name: e2e (${{ matrix.name }})
+    needs: playwright
     runs-on: ubuntu-latest
     # Playwright's own image, with the browsers and everything they need
     # already in it. Installing them on a bare runner went through apt, which
-    # now and then hung until the job timed out. Its version must match
-    # @playwright/test in package-lock.json: bump the two together.
+    # now and then hung until the job timed out. It must be the version of
+    # @playwright/test in package-lock.json, which the job above reads.
     container:
-      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright.outputs.version }}-noble
     # a healthy job takes about five minutes; this only catches a genuine hang
     timeout-minutes: 30
     strategy:
@@ -77,9 +102,10 @@ jobs:
       - name: Build
         run: npm run build
 
-      # the image only works with the Playwright it was made for
+      # the image only works with the Playwright it was made for: the one
+      # installed must be the one the image was chosen by
       - name: Check the image matches Playwright
-        run: test "$(node -p "require('@playwright/test/package.json').version")" = 1.64.1
+        run: test "$(node -p "require('@playwright/test/package.json').version")" = "${{ needs.playwright.outputs.version }}"
 
       - name: End to end
         run: npx playwright test --project ${{ matrix.project }} --shard ${{ matrix.shard }}
