@@ -1346,3 +1346,113 @@ describe('the English games\' words', () => {
     }
   });
 });
+
+/* ── Match Report ───────────────────────────────────────────────────────── */
+
+import { BREAKERS, FAMILIES as VERB_FAMILIES, FOLLOWERS, REPORTS, ruled, trapOf, type Family } from '../src/content/verbs';
+import { PAST_TENSE_OLD_TRAPS, PAST_TENSE_REAL_TRAPS } from '../src/content/words';
+
+/** the lowest level a word can be sounded out at, with the spellings taught by
+    then; undefined if it never can be. Letters that make one sound together
+    are never read apart: two vowels (f·ee·d), a vowel and the w, y or r after
+    it (s·aw, h·ur·t), sh, ch, th, ph, wh, ck, ng and qu, kn and wr at the
+    start and mb at the end. A word ending in a vowel, one consonant and an e
+    needs the split spelling (came is c·a_e·m, never c·a·m·e). */
+function soundedOutAt(word: string): number | undefined {
+  const vowel = (ch: string | undefined): boolean => !!ch && 'aeiou#'.includes(ch);
+  for (let level = 1; level <= 10; level += 1) {
+    const known = ALL_SOUNDS.filter((s) => s.level <= level).flatMap((s) => s.spellings);
+    let text = word;
+    const split = /([aeiou])[^aeiou]e$/.exec(word);
+    if (split) {
+      if (!known.includes(`${split[1]}_e`)) continue;
+      /* the split vowel stands in as one letter of its own */
+      text = `${word.slice(0, split.index)}#${word.at(-2)}`;
+    }
+    /** may a reading cut the word between letter c - 1 and letter c */
+    const cuts = (c: number): boolean => {
+      const [a, b, next] = [text[c - 1], text[c], text[c + 1]];
+      if (vowel(a) && a !== '#' && (vowel(b) || ('wyr'.includes(b) && !vowel(next)))) return false;
+      if (['sh', 'ch', 'th', 'ph', 'wh', 'ck', 'ng', 'qu'].includes(a + b)) return false;
+      if (c === 1 && ['kn', 'wr'].includes(a + b)) return false;
+      return !(c === text.length - 1 && a + b === 'mb');
+    };
+    const pieces = [...known.filter((k) => !k.includes('_')), '#'];
+    const reach = new Set([0]);
+    for (let i = 0; i < text.length; i += 1) {
+      if (!reach.has(i)) continue;
+      for (const k of pieces) {
+        const j = i + k.length;
+        if (text.startsWith(k, i) && (j === text.length || cuts(j))) reach.add(j);
+      }
+    }
+    if (reach.has(text.length)) return level;
+  }
+  return undefined;
+}
+
+describe('match report', () => {
+  it('every doing word and its word for yesterday is a real word, each word once', () => {
+    expect(BREAKERS.flatMap((p) => [p.present, p.past]).filter((w) => !isRealWord(w))).toEqual([]);
+    expect(new Set(BREAKERS.map((p) => p.present)).size).toBe(BREAKERS.length);
+    /* never one that follows the rule as well, in Word Parts */
+    expect(BREAKERS.filter((p) => FOLLOWERS.some((f) => f.present === p.present)).map((p) => p.present)).toEqual([]);
+  });
+
+  it('never gives a pair a level lower than its spellings allow', () => {
+    const wrong: string[] = [];
+    for (const p of BREAKERS) {
+      for (const w of [p.present, p.past]) {
+        const at = Math.min(readableWithEnding(w) ?? 99, soundedOutAt(w) ?? 99);
+        if (at > p.level) wrong.push(`${p.present} ${p.past} @${p.level}: ${w} is read at ${at === 99 ? 'no level' : at}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+    /* the check itself: came needs a_e, taught at 7, feed ee at 5, sang ng
+       at 4, saw aw at 8, and knew kn at 10 */
+    expect(['came', 'sat', 'slept', 'feed', 'sang', 'saw', 'knew'].map(soundedOutAt)).toEqual([7, 1, 3, 5, 4, 8, 10]);
+  });
+
+  it('puts the families together by the way they really change', () => {
+    const sameWay: Record<Exclude<Family, 'own'>, (now: string, then: string) => boolean> = {
+      'i to a': (n, t) => n.includes('i') && n.replace('i', 'a') === t,
+      'i to u': (n, t) => n.includes('i') && n.replace('i', 'u') === t,
+      'no change': (n, t) => n === t,
+      'ee to e': (n, t) => n.includes('ee') && [n.replace('ee', 'e'), `${n.replace('ee', 'e').slice(0, -1)}t`, `${n.replace('ee', 'e')}t`].includes(t),
+      'i to o': (n, t) => /i[^aeiou]e$/.test(n) && n.replace('i', 'o') === t,
+      'to ew': (n, t) => t.endsWith('ew') && [1, 2].some((k) => `${n.slice(0, -k)}ew` === t),
+    };
+    const wrong = BREAKERS.filter((p) => p.family && !sameWay[p.family as Exclude<Family, 'own'>](p.present, p.past));
+    expect(wrong.map((p) => `${p.family}: ${p.present} ${p.past}`)).toEqual([]);
+    /* and no word of its own that would fit a family */
+    for (const p of BREAKERS.filter((x) => !x.family)) {
+      for (const [f, fits] of Object.entries(sameWay)) expect(fits(p.present, p.past), `${p.present} ${p.past} is ${f}`).toBe(false);
+    }
+    expect(VERB_FAMILIES.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('offers the rule as the mistake only where it makes no real word', () => {
+    const real = new Set(PAST_TENSE_REAL_TRAPS);
+    const old = new Set(PAST_TENSE_OLD_TRAPS);
+    const made = BREAKERS.map(ruled);
+    /* every listed word is one the rule makes, and in the dictionary */
+    expect([...real, ...old].filter((w) => !made.includes(w) || !isRealWord(w))).toEqual([]);
+    /* every mistake offered is not a word, or a word only in old books */
+    const offered = BREAKERS.map(trapOf).filter((t): t is string => !!t);
+    expect(offered.filter((t) => isRealWord(t) && !old.has(t))).toEqual([]);
+    expect(offered.filter((t) => real.has(t))).toEqual([]);
+    expect(offered.filter((t) => blocked(t) || BLOCKLIST.some((b) => b.length > 3 && t.includes(b)))).toEqual([]);
+    /* the ones a child really says */
+    expect(['run', 'go', 'swim', 'eat'].map((w) => trapOf(BREAKERS.find((p) => p.present === w)!))).toEqual(['runned', 'goed', 'swimmed', 'eated']);
+    expect(trapOf(BREAKERS.find((p) => p.present === 'see')!)).toBeNull();
+  });
+
+  it('writes the report in words he can read at its level, each sentence with a mistake to find', () => {
+    expect(REPORTS.filter((r) => r.level > 10).map((r) => r.words.join(' '))).toEqual([]);
+    expect(REPORTS.filter((r) => !trapOf(r.pair)).map((r) => r.words.join(' '))).toEqual([]);
+    expect(new Set(REPORTS.map((r) => r.words.join(' '))).size).toBe(REPORTS.length);
+    for (const r of REPORTS) expect(r.words[0], r.words.join(' ')).toMatch(/^[A-Z]/);
+    /* every level from 2 has some */
+    for (const level of [2, 3, 5, 7, 8]) expect(REPORTS.filter((r) => r.level <= level).length, `level ${level}`).toBeGreaterThanOrEqual(4);
+  });
+});

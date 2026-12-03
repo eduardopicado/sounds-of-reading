@@ -852,6 +852,56 @@ export const DOING_WORDS =
   'play | yell | rain | snow | clean | land | rest | paint | shout | float | count | wait | ' +
   'hop | stop | skip | jog | hug | tap | nap | chop | shop | trip | wag | mop | zip | ' +
   'smile | race | joke | share | care | name | cry | try | dry | spy';
+/*  Match Report — the doing words that break the -ed rule.
+ *
+ *  Each is "now then @level": the word, what it becomes for yesterday, and
+ *  the level both can be read at, the harder of the two. The content test
+ *  checks the level is never lower than their spellings allow (came cannot
+ *  be level 2: a_e is taught at 7). They come in families that change the
+ *  same way, so they are learnt as patterns; "own" is the ones with no
+ *  family, each a change of its own. Left out: catch, think, bring and
+ *  fight, whose augh and ough are not taught here.
+ */
+export const PAST_TENSES: string[] = [
+  'i to a: sit sat @1 | swim swam @3 | drink drank @2 | sink sank @2 | sing sang @4 | ring rang @4 | give gave @7',
+  'i to u: dig dug @2 | stick stuck @2 | spin spun @2 | swing swung @4 | sting stung @4',
+  'no change: cut cut @2 | hit hit @3 | put put @3 | let let @3 | shut shut @4 | hurt hurt @6',
+  'ee to e: keep kept @5 | sleep slept @5 | meet met @5 | feed fed @5 | feel felt @5 | sweep swept @5',
+  'i to o: ride rode @7 | drive drove @7 | write wrote @10',
+  'to ew: grow grew @8 | throw threw @8 | blow blew @8 | fly flew @8 | draw drew @8 | know knew @8',
+  'own: go went @2 | do did @2 | get got @2 | run ran @2 | have had @3 | say said @6 | shoot shot @6 | ' +
+    'come came @7 | make made @7 | take took @7 | eat ate @7 | find found @7 | tell told @7 | ' +
+    'hold held @7 | see saw @8 | fall fell @8 | win won @10',
+];
+
+/*  The rule put on a rule-breaker usually makes a word that is not one
+ *  (runned, goed): the mistake a child makes, offered and crossed out. A few
+ *  make a real word, and those are never offered as a mistake, since they
+ *  are not one (see, seed). Others are in the dictionary only as old or
+ *  dialect words (digged, in old Bibles): for him they are the mistake. The
+ *  content test checks every one against the dictionary, both lists included.
+ */
+export const PAST_TENSE_REAL_TRAPS = ['seed', 'singed', 'ringed', 'putted', 'flied'];
+export const PAST_TENSE_OLD_TRAPS = ['digged', 'sticked', 'letted', 'sayed', 'gived', 'winned', 'blowed', 'swinged', 'stinged'];
+
+/*  The match report he puts right: each sentence written right, the word
+ *  that breaks the rule in braces. The game swaps it for the mistake a
+ *  child makes (we goed), and he finds it. A sentence is read at the level
+ *  of its hardest word, the doing word's own level included.
+ */
+export const MATCH_REPORT_SENTENCES: string[] = [
+  'I {sat} on the mat.', 'He {ran} to the net.', 'She {did} a big kick.', 'He {spun} the top.',
+  'We {got} the cup.', 'She {hit} the net.', 'We {dug} in the mud.', 'I {swam} in the pond.',
+  'He {cut} the log.', 'The bus got {stuck} in the mud.', 'We {went} up the hill.', 'I {had} a red cap.',
+  'I {drank} my milk.', 'I {let} him in.', 'A bee {stung} me.', 'The ship {sank}.', 'She {shut} the shed.',
+  'We {slept} in a tent.', 'He {kept} the cup.', 'We {met} at the pond.', 'I {fed} the cat.', 'I {felt} sick.',
+  'We {swept} the shed.', 'He {shot} at the goal.', 'He {said} yes.', 'He {hurt} his leg.',
+  'We {came} home late.', 'He {made} a cake.', 'She {rode} her bike.', 'I {ate} my lunch.', 'She {gave} me the cup.',
+  'I {took} my kit.', 'He {drove} the bus.', 'I {found} my cap.', 'I {held} the cup.', 'He {told} us to run.',
+  'I {swung} on the rope.', 'The cap {blew} off.', 'I {grew} big.', 'He {drew} a dog.', 'She {fell} in the mud.', 'He {threw} the ball.',
+  'I {knew} it!', 'We {won} the game.', 'She {wrote} it.',
+];
+
 export const DESCRIBING_WORDS =
   'fast | long | short | cold | quick | dark | loud | high | kind | deep | slow | ' +
   'big | hot | wet | sad | thin | flat | late | wide | cute | ' +
