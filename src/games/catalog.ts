@@ -22,6 +22,7 @@ import { SEARCH_STEPS } from '../content/word-search';
 import { FOOS_STEPS } from '../content/foosball';
 import { PHRASE_STEPS } from '../content/flash-phrases';
 import { PART_STEPS } from '../content/word-parts';
+import { VERB_STEPS } from '../content/verbs';
 import { BOTAO_STEPS } from '../content/botao';
 import { BALL_STEPS, CAPTURE_STEPS, CHECK_STEPS, MATE_STEPS, PAWN_STEPS, PIECE_STEPS, SETUP_STEPS, SQUARE_STEPS } from '../content/chess';
 import { MAP_STEPS } from '../content/world';
@@ -127,6 +128,8 @@ export const GAMES: Game[] = [
     load: () => import('./flash-phrases') },
   { path: 'word-parts', name: 'Word Parts', emoji: '🧩', what: 'Endings and fronts: jump·ing, un·happy', tone: '#C0679A', section: 'reading', ladder: PART_STEPS,
     load: () => import('./word-parts') },
+  { path: 'match-report', name: 'Match Report', emoji: '📰', what: 'Today I run, yesterday I ran', tone: '#4F7FA8', section: 'reading', ladder: VERB_STEPS,
+    load: () => import('./match-report') },
   { path: 'punctuation-ref', name: 'Punctuation Ref', emoji: '🟨', what: 'Capitals, full stops, ? and !, commas', tone: '#C9A227', section: 'reading', ladder: PUNCTUATION_STEPS,
     load: () => import('./punctuation-ref') },
   { path: 'word-positions', name: 'Word Positions', emoji: '🧱', what: 'Naming, doing and describing words', tone: '#5B6FB5', section: 'reading', ladder: WORD_STEPS,

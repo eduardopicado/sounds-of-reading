@@ -91,6 +91,12 @@ src/content/flash-phrases.ts Flash Phrases: the steps, the phrases for his level
 src/content/punctuation.ts Punctuation Ref: the sentences (PUNCTUATION_SENTENCES
                        and the lists, short words and owners in words.ts, written
                        right) with one mistake taken out, and the rule for each
+src/content/verbs.ts   Match Report: the doing words that break the -ed rule
+                       (PAST_TENSES in words.ts, run ran @2, in families that
+                       change the same way), the mistake a child makes (runned,
+                       goed; never one that is a word, PAST_TENSE_REAL_TRAPS),
+                       and the report's sentences (MATCH_REPORT_SENTENCES), each
+                       read at the level of its hardest word
 src/content/english.ts Word Positions (naming, doing, describing words tagged in
                        WORD_KIND_SENTENCES), Opposites and Same (OPPOSITES,
                        SAME_MEANING, COMPOUND_WORDS; never a wrong choice that is
