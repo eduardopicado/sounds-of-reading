@@ -5,7 +5,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { noProblems, noRecordings, openGame, openSetup, watchPage } from './helpers';
 
-type Mic = 'yes' | 'refused' | 'none';
+/** 'slow': iOS's question stays up until the test answers it (__allow) */
+type Mic = 'yes' | 'refused' | 'none' | 'slow';
 
 /** a pretend microphone and recorder, and a player that counts what it plays */
 async function fakeMic(page: Page, mic: Mic): Promise<void> {
@@ -45,7 +46,9 @@ async function fakeMic(page: Page, mic: Mic): Promise<void> {
       value: {
         getUserMedia: async () => {
           if (mode === 'refused') throw new DOMException('no', 'NotAllowedError');
-          return { getTracks: () => [{ stop: () => { w.__micClosed = true; } }] };
+          const stream = { getTracks: () => [{ stop: () => { w.__micClosed = true; } }] };
+          if (mode === 'slow') return new Promise((resolve) => { w.__allow = () => resolve(stream); });
+          return stream;
         },
       },
     });
@@ -87,6 +90,28 @@ test.describe('Be the Commentator', () => {
     const before = await played(page);
     await page.getByRole('button', { name: '▶ Play the highlights' }).click();
     await expect.poll(() => played(page), { timeout: 10_000 }).toBe(before + 5);
+    noProblems(watch);
+  });
+
+  test('while iOS asks for the microphone, it says so and the button is off', async ({ page }) => {
+    const watch = watchPage(page);
+    await fakeMic(page, 'slow');
+    await openGame(page, 'be-the-commentator');
+    await page.getByRole('button', { name: '🎙 Record' }).click();
+    await expect(page.locator('.wrap')).toHaveAttribute('data-phase', 'asking');
+    await expect(page.locator('.cm-status')).toContainText('Waiting for the microphone');
+    await expect(page.getByRole('button', { name: '🎙 Record' })).toBeDisabled();
+    /* a second press while it asks does nothing */
+    await page.getByRole('button', { name: '🎙 Record' }).click({ force: true });
+    await page.evaluate(() => (window as unknown as { __allow: () => void }).__allow());
+    await expect(page.locator('.cm-card')).toHaveClass(/live/);
+    await expect(page.getByRole('button', { name: '⏹ Stop' })).toBeVisible();
+    await page.getByRole('button', { name: '⏹ Stop' }).click();
+    /* playing it back: its own state, and Next waits for it */
+    await expect(page.getByRole('button', { name: 'Next line ➡' })).toBeVisible();
+    await expect(page.locator('.wrap')).toHaveAttribute('data-phase', /recorded|playing/);
+    await expect(page.locator('.wrap')).toHaveAttribute('data-phase', 'recorded');
+    await expect(page.getByRole('button', { name: 'Next line ➡' })).toBeEnabled();
     noProblems(watch);
   });
 

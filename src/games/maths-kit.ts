@@ -16,7 +16,7 @@ import { pro } from '../lib/settings';
 import { read, write } from '../lib/storage';
 import { hushSfx, sfx } from '../lib/sfx';
 import { praise } from '../lib/name';
-import { cancelSpeech, say, speakingMs, type SayOptions } from '../lib/speech';
+import { cancelSpeech, say, type SayOptions, type Utterance } from '../lib/speech';
 import { awardFace } from '../lib/stickers';
 import { markPlayed } from '../lib/played';
 import { climb, signed, type Climb, type Step } from '../content/maths';
@@ -32,13 +32,13 @@ export interface Kit {
   /** wait, cancelled if he leaves the game */
   wait: (ms: number) => Promise<void>;
   /**
-   * say something and wait until it has been said, and at least `min` ms,
-   * so the next question never talks over the end of this one's answer.
-   * `start` begins the speech and calls its end when it has finished; a
-   * voice that never says it has finished is waited for `max` ms at most.
+   * wait until this has been said, however it ended, and at least `min`
+   * ms, then a breath, so the next question never talks over the end of
+   * this one's answer. Never resolves once he has left the game. How long a
+   * voice that never says it has finished is waited for is speech.ts's.
    */
-  said: (start: (end: () => void) => void, min: number, max: number) => Promise<void>;
-  /** say one line and wait until it has been said, and at least `min` ms (kit.said for one line) */
+  heard: (line: Utterance, min: number) => Promise<void>;
+  /** say one line and wait until it has been said, and at least `min` ms */
   say: (text: string, min: number, options?: SayOptions) => Promise<void>;
   /** the number buttons under the question */
   choices: ChoiceRow;
@@ -177,18 +177,16 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
   const kit: Kit = {
     life,
     wait: (ms) => new Promise((resolve) => life.later(resolve, ms)),
-    said: (start, min, max) => new Promise((resolve) => {
+    heard: (line, min) => new Promise((resolve) => {
       let spoken = false;
       let waited = false;
-      let done = false;
-      const finish = (): void => { if (!done) { done = true; resolve(); } };
-      const check = (): void => { if (spoken && waited) finish(); };
+      const check = (): void => { if (spoken && waited) resolve(); };
       life.later(() => { waited = true; check(); }, min);
-      life.later(finish, Math.max(min, max));
-      /* a breath after the last word before anything else is said */
-      start(() => life.later(() => { spoken = true; check(); }, SAID_GAP_MS));
+      /* a breath after the last word before anything else is said; through
+         the lifetime, so nothing carries on once he has left */
+      void line.done.then(() => life.later(() => { spoken = true; check(); }, SAID_GAP_MS));
     }),
-    say: (text, min, options = {}) => kit.said((end) => say(text, { ...options, onEnd: end }), min, speakingMs(text)),
+    say: (text, min, options = {}) => kit.heard(say(text, options), min),
     choices,
     note: (text, good = false) => { noteEl.textContent = text; noteEl.classList.toggle('good', good); },
     us: ourTeam,

@@ -253,7 +253,14 @@ test.describe('Roll & Read', () => {
   });
 });
 
+/** the next word is up, or the round is over: the answer stays until its
+    word has been said and its verdict read, so a fixed wait would drift */
+const nextWordUp = (page: Page) => expect(page.locator('.verdict.idle, .results:not([hidden])').first()).toBeVisible({ timeout: 8000 });
+
 test.describe('Real or Silly?', () => {
+  /* a voice that says at once when it has finished, as an iPad's does */
+  test.beforeEach(async ({ page }) => { await recordSpeech(page); });
+
   test('plays a full round and lists every word at the end', async ({ page }) => {
     const watch = watchPage(page);
     await openGame(page, 'real-or-silly');
@@ -266,8 +273,8 @@ test.describe('Real or Silly?', () => {
     await expect(page.locator('.reveal')).toHaveText('');
 
     for (let i = 0; i < 8; i += 1) {
-      await page.locator('.ans.real').click({ timeout: 5000 }).catch(() => undefined);
-      await page.waitForTimeout(1750);
+      await page.locator('.ans.real').click({ timeout: 5000 });
+      await nextWordUp(page);
     }
     await expect(page.locator('.results')).toBeVisible();
     await expect(page.locator('.results li')).toHaveCount(8);
@@ -282,10 +289,10 @@ test.describe('Real or Silly?', () => {
 
     await page.getByRole('button', { name: 'Sound it out for me' }).click();
     await page.locator('.ans.real').click();
-    await page.waitForTimeout(1750);
+    await nextWordUp(page);
     for (let i = 0; i < 7; i += 1) {
-      await page.locator('.ans.silly').click({ timeout: 5000 }).catch(() => undefined);
-      await page.waitForTimeout(1750);
+      await page.locator('.ans.silly').click({ timeout: 5000 });
+      await nextWordUp(page);
     }
     await expect(page.locator('.results li .mk', { hasText: 'heard it' })).toHaveCount(1);
   });
@@ -433,8 +440,12 @@ async function pickTricky(page: Page): Promise<void> {
   const before = await page.locator('.score b').first().textContent();
   for (let i = 0; i < 4; i += 1) {
     await page.locator('.choices .bin').nth(i).click();
-    await page.waitForTimeout(1050);
-    if ((await page.locator('.score b').first().textContent()) !== before) return;
+    if ((await page.locator('.score b').first().textContent()) !== before) {
+      /* found: it stays up until it has been said and seen, then the next
+         word comes (or the results) */
+      await expect(page.locator('.hand.right:visible')).toHaveCount(0, { timeout: 8000 });
+      return;
+    }
   }
 }
 
@@ -865,6 +876,23 @@ test.describe('Penalty Shootout', () => {
     /* and a rematch is one tap away */
     await page.getByRole('button', { name: 'Rematch' }).click();
     await expect(page.getByRole('button', { name: 'Kick off ⚽' })).toBeVisible();
+    noProblems(watch);
+  });
+
+  test('a kick is in flight until the next one, and in goal the dive waits for the word', async ({ page }) => {
+    const watch = watchPage(page);
+    await startShootout(page);
+    const pitch = page.locator('.pk-pitch');
+    await takeKick(page, true);
+    /* the ball in the air: nothing counts */
+    await expect(pitch).toHaveAttribute('data-phase', 'flight');
+    expect(await pitch.getAttribute('data-ready')).toBeNull();
+    await expect(page.locator('.pk-spot:not([hidden])').first()).toBeDisabled();
+    /* in goal, the word is said before he may dive */
+    await expect(pitch).toHaveAttribute('data-phase', /listen|save/, { timeout: 6000 });
+    await expect(pitch).toHaveAttribute('data-phase', 'save', { timeout: 4000 });
+    await expect(pitch).toHaveAttribute('data-ready', '1');
+    await expect(page.locator('.pk-spot:not([hidden])').first()).toBeEnabled();
     noProblems(watch);
   });
 

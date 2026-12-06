@@ -21,7 +21,8 @@ import { MAP_STEPS, continentsIn, findSays, mapClimb, mapQuestion, nameIn, place
 import type { Both } from '../content/pt';
 import { mountMaths, type Kit } from './maths-kit';
 import { isSea, worldMap } from './world-kit';
-import { GEO_LANG, langSwitch, speak, talkMs } from './lang-kit';
+import { GEO_LANG, langSwitch, speak } from './lang-kit';
+import { inOrder } from '../lib/speech';
 
 export function mount(root: HTMLElement): () => void {
   return mountMaths<MapStep>({
@@ -61,7 +62,7 @@ function build(kit: Kit) {
       sfx.cheer();
       retext = () => kit.note(`${lang() === 'pt' ? 'Isso!' : 'Yes!'} ${why[lang()]}`, true);
       retext();
-      await kit.said((end) => speak(why, lang(), end), 2600, talkMs([why]));
+      await kit.heard(speak(why, lang()), 2600);
       return true;
     }
     sfx.wrong();
@@ -73,7 +74,7 @@ function build(kit: Kit) {
     retext = () => kit.note(`${first[lang()]} ${right[lang()]}`);
     retext();
     const now = lang();
-    await kit.said((end) => speak(first, now, () => speak(right, now, end)), 4600, talkMs([first, right]));
+    await kit.heard(inOrder(() => speak(first, now), () => speak(right, now)), 4600);
     return false;
   }
 

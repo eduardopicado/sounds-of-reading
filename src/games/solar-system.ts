@@ -18,7 +18,7 @@ import {
 } from '../content/space';
 import type { Both } from '../content/pt';
 import { mountMaths, type Kit } from './maths-kit';
-import { GEO_LANG, langSwitch, speak, speakTurn, talkMs } from './lang-kit';
+import { GEO_LANG, langSwitch, speak, speakTurn } from './lang-kit';
 import { dayNightPicture, planetPicture, sunPicture } from './space-art';
 
 export function mount(root: HTMLElement): () => void {
@@ -74,7 +74,7 @@ function build(kit: Kit) {
     const was = retext;
     retext = () => { was(); show(); };
     const now = lang();
-    await kit.said((end) => speakTurn(lines, now, end), min, talkMs(lines));
+    await kit.heard(speakTurn(lines, now), min);
     return ok;
   }
 

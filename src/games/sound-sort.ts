@@ -14,6 +14,7 @@
 import { el, replay } from '../lib/dom';
 import { lifetime } from '../lib/life';
 import { drag } from '../lib/drag';
+import { answers } from '../lib/answers';
 import { shuffle, spreadAcross } from '../lib/random';
 import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
@@ -81,7 +82,8 @@ export function mount(root: HTMLElement): () => void {
   let tries = 0;
   let sorted = 0;
   let firstTry = 0;
-  let busy = false;
+  /* asking, or showing the answer, or done (src/lib/answers.ts) */
+  const turn = answers(life);
   let log: { word: Word; firstTry: boolean }[] = [];
   let binSounds: Sound[] = [];
   /** the word hidden until it is sorted */
@@ -144,7 +146,7 @@ export function mount(root: HTMLElement): () => void {
     const wanted = Number(lenSel.value);
     queue = shuffle(spreadAcross(groups.filter((g) => g.length), wanted));
 
-    sorted = 0; firstTry = 0; log = []; busy = false; current = null;
+    sorted = 0; firstTry = 0; log = []; current = null;
     done.set(0); rightFirst.set(0); totalEl.textContent = String(queue.length);
     results.hide();
     resultList.replaceChildren();
@@ -166,6 +168,7 @@ export function mount(root: HTMLElement): () => void {
   function next(): void {
     const word = queue.pop();
     if (!word) { finish(); return; }
+    turn.ask();
     current = word;
     tries = 0;
     hand.classList.remove('right', 'wrong');
@@ -182,7 +185,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function drop(soundId: string, bin: HTMLElement): void {
-    if (busy || !current) return;
+    if (!turn.open() || !current) return;
     tries += 1;
     const word = current;
     const s = sound(word.sound);
@@ -191,7 +194,7 @@ export function mount(root: HTMLElement): () => void {
     if (tries === 1) mark(word, soundId === word.sound);
 
     if (soundId === word.sound) {
-      busy = true;
+      turn.take();
       sfx.cheer();
       hand.classList.add('right');
       hand.style.setProperty('--tone', s.tones.deep);
@@ -207,7 +210,8 @@ export function mount(root: HTMLElement): () => void {
       sorted += 1;
       done.set(sorted);
       current = null;
-      life.later(() => { busy = false; next(); }, 780);
+      /* the word, written now, stays up long enough to read */
+      turn.after(next, { read: word.text, min: 780 });
     } else {
       sfx.wrong();
       replay(hand, 'wrong');
@@ -227,6 +231,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function finish(): void {
+    turn.finish();
     current = null;
     hand.style.display = 'none';
     resultList.replaceChildren();
@@ -268,7 +273,7 @@ export function mount(root: HTMLElement): () => void {
     for (const b of bins.querySelectorAll('.bin')) b.classList.remove('over');
   };
   drag(hand, {
-    press: () => !!current && !busy,
+    press: () => !!current && turn.open(),
     move: (e, dragging, from) => {
       if (!dragging) return;
       const dx = e.clientX - from.x;

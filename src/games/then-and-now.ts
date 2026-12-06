@@ -11,7 +11,7 @@ import { sfx } from '../lib/sfx';
 import { HISTORY_STEPS, SAYS, historyQuestion, type HistoryQuestion, type HistoryStep, type Thing } from '../content/history';
 import type { Both } from '../content/pt';
 import { mountMaths, type Kit } from './maths-kit';
-import { GEO_LANG, langSwitch, speak, speakTurn, talkMs } from './lang-kit';
+import { GEO_LANG, langSwitch, speak, speakTurn } from './lang-kit';
 
 export function mount(root: HTMLElement): () => void {
   return mountMaths<HistoryStep>({
@@ -94,7 +94,7 @@ function build(kit: Kit) {
     const was = retext;
     retext = () => { was(); show(); };
     const now = lang();
-    await kit.said((end) => speakTurn(lines, now, end), ok ? 2600 : 4200, talkMs(lines));
+    await kit.heard(speakTurn(lines, now), ok ? 2600 : 4200);
     return ok;
   }
 

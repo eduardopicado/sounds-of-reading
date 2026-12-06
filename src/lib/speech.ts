@@ -23,6 +23,104 @@ import { duckSfx } from './sfx';
 
 export { hasSound };
 
+/* ── a line, from asking to the end ──────────────────────────────────── */
+
+/**
+ * How a line ended, once it has. Said: it finished, or there was nothing to
+ * say (speech off, no voice). Stopped: something else was said over it,
+ * speech was turned off, or he left the game. Timeout: the voice never said
+ * it had finished, and it has had as long as saying it could take.
+ *
+ * A game used to hear only the first of these, through onEnd, and kept a
+ * timer of its own for the third; now every line settles exactly once, and
+ * the timer is here.
+ */
+export type Outcome = 'said' | 'stopped' | 'timeout';
+
+/** a line being said, or a run of them said one after another */
+export interface Utterance {
+  /** settles once, with how it ended */
+  readonly done: Promise<Outcome>;
+  /** how it ended, or null while it is still being said */
+  outcome: () => Outcome | null;
+}
+
+class Line implements Utterance {
+  readonly done: Promise<Outcome>;
+  private ended: Outcome | null = null;
+  private resolve: (o: Outcome) => void = () => undefined;
+  private timer: number | undefined;
+  constructor() {
+    this.done = new Promise((r) => { this.resolve = r; });
+  }
+  outcome(): Outcome | null { return this.ended; }
+  /** the first end is the one that counts */
+  settle(o: Outcome): void {
+    if (this.ended) return;
+    this.ended = o;
+    if (this.timer !== undefined) {
+      try { window.clearTimeout(this.timer); } catch { /* no timers here */ }
+    }
+    this.resolve(o);
+  }
+  /** a voice that never says it has finished is given this long */
+  limit(ms: number): void {
+    try { this.timer = window.setTimeout(() => this.settle('timeout'), ms); } catch { /* no timers here */ }
+  }
+}
+
+/** the line being said now: only one at a time */
+let current: Line | null = null;
+
+/** a new line, stopping the one before */
+function begin(ms: number): Line {
+  current?.settle('stopped');
+  const line = new Line();
+  current = line;
+  line.limit(ms);
+  return line;
+}
+
+/** a line with nothing to say, which is over at once */
+export function silence(): Utterance {
+  const line = new Line();
+  line.settle('said');
+  return line;
+}
+
+/**
+ * Lines one after another, each when the one before has been said: the whole
+ * ends as the last does, or as soon as one is stopped or never says it has
+ * finished (and the rest are not said). A part may say nothing.
+ */
+export function inOrder(...parts: (() => Utterance | void)[]): Utterance {
+  const whole = new Line();
+  const step = (i: number): void => {
+    if (i === parts.length) { whole.settle('said'); return; }
+    const u = parts[i]();
+    if (!u) { step(i + 1); return; }
+    void u.done.then((o) => { if (o === 'said') step(i + 1); else whole.settle(o); });
+  };
+  step(0);
+  return whole;
+}
+
+/**
+ * A line, then what comes next however the first ended: said, stopped, or
+ * never saying it had finished. The commentator's call, then the word.
+ * `schedule` starts the next part, through a game's lifetime, so nothing
+ * follows once he has left the game. The whole ends as the next part does.
+ */
+export function followedBy(first: Utterance, next: () => Utterance | void, schedule: (fn: () => void) => void): Utterance {
+  const whole = new Line();
+  void first.done.then(() => schedule(() => {
+    const u = next();
+    if (!u) { whole.settle('said'); return; }
+    void u.done.then((o) => whole.settle(o));
+  }));
+  return whole;
+}
+
 let cached: SpeechSynthesisVoice | null = null;
 /**
  * The utterance being said now, if any.
@@ -248,6 +346,14 @@ export function onVoicesChanged(fn: () => void): () => void {
 /** silence: the device voice and any recording. Called when a game is left.
  *  Whatever was being said is dropped, not finished: its onEnd never runs */
 export function cancelSpeech(): void {
+  current?.settle('stopped');
+  current = null;
+  quiet();
+}
+
+/** stop whatever is coming out, the device voice or a recording, without
+    ending the line that is about to take over */
+function quiet(): void {
   speaking = null;
   asked += 1;
   stopClips();
@@ -296,8 +402,9 @@ export interface SayOptions {
    * Not called when it is stopped — by leaving the game, by turning speech
    * off, or by something else being said over it — so a game never carries
    * on from speech it did not hear the end of. Some engines never report an
-   * end even for speech that finished, so anything that has to happen next
-   * keeps a timer of its own as well (see narrate in src/games/narration.ts).
+   * end even for speech that finished: a game that has to carry on whatever
+   * happens waits on the Utterance's `done` instead, which settles once
+   * however it ended, the timeout included.
    */
   onEnd?: () => void;
 }
@@ -345,22 +452,27 @@ let asked = 0;
 /** how long a word waits for the list of recordings before the device voice says it */
 const LIST_WAIT_MS = 1500;
 
-export function say(text: string, options: SayOptions = {}): void {
-  if (!enabled || !text) { options.onEnd?.(); return; }
+export function say(text: string, options: SayOptions = {}): Utterance {
+  if (!enabled || !text) { options.onEnd?.(); return silence(); }
   /* A game opened straight from the home-screen icon says its first word at
      once, often before the list of recordings has loaded, and that word went
      to the device voice. It waits for the list (briefly) instead; anything
      said or stopped meanwhile takes its place. */
   const mine = (asked += 1);
   const pending = options.deviceVoiceOnly || options.voiceURI ? null : clipsPending();
+  /* as long as saying it could take (twice that slowed down), and the wait
+     for the list */
+  const line = begin(speakingMs(text) * (options.slow ? 2 : 1) + (pending ? LIST_WAIT_MS : 0));
+  const said: SayOptions = { ...options, onEnd: () => { line.settle('said'); options.onEnd?.(); } };
   if (pending) {
     const late = new Promise<void>((done) => { window.setTimeout(done, LIST_WAIT_MS); });
     void Promise.race([pending, late]).then(() => {
-      if (mine === asked) sayNow(text, options);
+      if (mine === asked) sayNow(text, said);
     });
-    return;
+    return line;
   }
-  sayNow(text, options);
+  sayNow(text, said);
+  return line;
 }
 
 function sayNow(text: string, options: SayOptions): void {
@@ -371,7 +483,7 @@ function sayNow(text: string, options: SayOptions): void {
      always gets the real thing rather than a clip that would sound the same
      in every row. */
   if (!options.deviceVoiceOnly && !options.voiceURI && hasClip(text)) {
-    cancelSpeech();
+    quiet();
     void playClip(text, { slow: options.slow, onEnd: options.onEnd })
       .then((played) => { if (!played) speakAloud(text, options); });
     return;
@@ -394,30 +506,33 @@ function sayNow(text: string, options: SayOptions): void {
  * All recorded or none: with a phrase missing, the device voice says the
  * whole sentence, rather than two voices taking turns inside it.
  */
-export function sayInTurn(lines: readonly string[], options: SayOptions = {}): void {
-  if (lines.length > 1 && !lines.every((l) => hasClip(l))) { say(lines.join(' '), options); return; }
-  inTurn(lines, options);
+export function sayInTurn(lines: readonly string[], options: SayOptions = {}): Utterance {
+  if (!lines.length) { options.onEnd?.(); return silence(); }
+  if (lines.length > 1 && !lines.every((l) => hasClip(l))) return say(lines.join(' '), options);
+  const { onEnd, ...each } = options;
+  return inOrder(...lines.map((l, i) => () => say(l, i === lines.length - 1 ? { ...each, onEnd } : each)));
 }
 
-function inTurn([line, ...rest]: readonly string[], options: SayOptions): void {
-  if (!line) { options.onEnd?.(); return; }
-  say(line, { ...options, onEnd: rest.length ? () => inTurn(rest, options) : options.onEnd });
-}
+/** a sound on its own is short: this long, at most */
+const SOUND_MS = 1500;
 
-export function saySound(phoneme: string, options: { onEnd?: () => void } = {}): void {
-  if (!enabled || !hasSound(phoneme)) { options.onEnd?.(); return; }
+export function saySound(phoneme: string, options: { onEnd?: () => void } = {}): Utterance {
+  if (!enabled || !hasSound(phoneme)) { options.onEnd?.(); return silence(); }
+  const line = begin(SOUND_MS);
+  const end = (): void => { line.settle('said'); options.onEnd?.(); };
   duckSfx();
-  cancelSpeech();
-  void playSound(phoneme, { onEnd: options.onEnd }).then((played) => { if (!played) options.onEnd?.(); });
+  quiet();
+  void playSound(phoneme, { onEnd: end }).then((played) => { if (!played) end(); });
+  return line;
 }
 
 /**
  * A sound, then a word it is in: "sh … ship". With no recording of the sound
  * (or no sound given), just the word, as before there were any.
  */
-export function saySoundThen(phoneme: string | undefined, text: string, options: SayOptions = {}): void {
-  if (!enabled || !phoneme || !hasSound(phoneme)) { say(text, options); return; }
-  saySound(phoneme, { onEnd: () => say(text, options) });
+export function saySoundThen(phoneme: string | undefined, text: string, options: SayOptions = {}): Utterance {
+  if (!enabled || !phoneme || !hasSound(phoneme)) return say(text, options);
+  return inOrder(() => saySound(phoneme), () => say(text, options));
 }
 
 /**
@@ -428,14 +543,9 @@ export function saySoundThen(phoneme: string | undefined, text: string, options:
  * False, and nothing said, unless every sound is recorded: half a word
  * sounded out and half spelt in letter names would be worse than the word.
  */
-export function soundOut(phonemes: readonly string[] | null, word: string, options: SayOptions = {}): boolean {
-  if (!enabled || !phonemes?.length || !phonemes.every(hasSound)) return false;
-  const step = (i: number): void => {
-    if (i === phonemes.length) { say(word, options); return; }
-    saySound(phonemes[i], { onEnd: () => step(i + 1) });
-  };
-  step(0);
-  return true;
+export function soundOut(phonemes: readonly string[] | null, word: string, options: SayOptions = {}): Utterance | null {
+  if (!enabled || !phonemes?.length || !phonemes.every(hasSound)) return null;
+  return inOrder(...phonemes.map((p) => () => saySound(p)), () => say(word, options));
 }
 
 function speakAloud(text: string, options: SayOptions): void {

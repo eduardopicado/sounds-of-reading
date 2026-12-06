@@ -22,7 +22,8 @@ import { continentsIn, findSays, place, seaSays } from '../content/world';
 import { of, type Both } from '../content/pt';
 import { mountMaths, type Kit } from './maths-kit';
 import { isPlace, isSea, worldMap } from './world-kit';
-import { GEO_LANG, langSwitch, speak, talkMs } from './lang-kit';
+import { GEO_LANG, langSwitch, speak } from './lang-kit';
+import { inOrder } from '../lib/speech';
 
 export function mount(root: HTMLElement): () => void {
   return mountMaths<FlagStep>({
@@ -73,7 +74,7 @@ function build(kit: Kit) {
       const good = q.task === 'map' ? says(q.answer, 'there') : why;
       retext = () => kit.note(`${lang() === 'pt' ? 'Isso!' : 'Yes!'} ${good[lang()]}`, true);
       retext();
-      await kit.said((end) => speak(good, lang(), end), 2600, talkMs([good]));
+      await kit.heard(speak(good, lang()), 2600);
       return true;
     }
     sfx.wrong();
@@ -91,7 +92,7 @@ function build(kit: Kit) {
     retext = () => kit.note(`${first[lang()]} ${then[lang()]}`);
     retext();
     const now = lang();
-    await kit.said((end) => speak(first, now, () => speak(then, now, end)), q.task === 'map' ? 4200 : 5200, talkMs([first, then]));
+    await kit.heard(inOrder(() => speak(first, now), () => speak(then, now)), q.task === 'map' ? 4200 : 5200);
     return false;
   }
 

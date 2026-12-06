@@ -20,6 +20,7 @@
 
 import { el, replay } from '../lib/dom';
 import { lifetime } from '../lib/life';
+import { answers } from '../lib/answers';
 import { pick, shuffle } from '../lib/random';
 import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
@@ -115,7 +116,6 @@ export function mount(root: HTMLElement): () => void {
   let players: HTMLButtonElement[] = [];
   let passed = 0;
   let options: Word[] = [];
-  let busy = false;
   let scored = 0;
   let log: { word: Word; ok: boolean }[] = [];
   let us: Team = YOU;
@@ -123,6 +123,8 @@ export function mount(root: HTMLElement): () => void {
   /* everything it plans goes through its lifetime, which leaving ends */
   const life = lifetime();
   const later = life.later;
+  /* asking (passing, then shooting), or the shot and what is said about it, or done (src/lib/answers.ts) */
+  const turn = answers(life);
 
   function levelsUpTo(): Level[] {
     const chosen = setup.filter().levels;
@@ -202,7 +204,7 @@ export function mount(root: HTMLElement): () => void {
     const word = queue.pop();
     if (!word) { finish(); return; }
     current = word;
-    busy = false;
+    turn.ask();
     banner.hidden = true;
     made.replaceChildren();
     resetKeeper();
@@ -218,7 +220,7 @@ export function mount(root: HTMLElement): () => void {
 
   /** a pass to player i: only ever the next one along, so it reads left to right */
   function pass(i: number): void {
-    if (busy || !current || pitch.dataset.phase !== 'pass') return;
+    if (!turn.open() || !current || pitch.dataset.phase !== 'pass') return;
     if (i !== passed) {
       replay(players[passed], 'nudge');
       return;
@@ -256,8 +258,8 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function shoot(i: number): void {
-    if (busy || !current || pitch.dataset.phase !== 'shoot') return;
-    busy = true;
+    if (!turn.open() || !current || pitch.dataset.phase !== 'shoot') return;
+    turn.take();
     pitch.dataset.phase = 'shot';
     for (const t of targets) t.disabled = true;
     const word = current;
@@ -280,10 +282,14 @@ export function mount(root: HTMLElement): () => void {
       made.replaceChildren(marked(word.text, word.spans, { tones: sound(word.sound).tones }));
       if (right) sfx.goal();
       else sfx.groan();
-      /* the commentator calls it, then the word he made is said */
-      narrate(right ? 'goal' : 'save', us, () => say(word.text), later);
+      /* the commentator calls it, then the word he made is said, and the
+         next word comes once both have been heard: a long call no longer
+         runs into the next word */
+      turn.after(next, {
+        speak: () => narrate(right ? 'goal' : 'save', us, () => say(word.text), later),
+        min: LINGER_MS,
+      });
     }, 450);
-    later(next, 450 + LINGER_MS);
   }
 
   /* ── the round ───────────────────────────────────────────────────────── */
@@ -294,7 +300,7 @@ export function mount(root: HTMLElement): () => void {
     queue = coachPick(pool, Number(lenSel.value));
     us = teamById(teamSel.value) ?? YOU;
     rival = rivalFor(us, rival);
-    scored = 0; log = []; current = null; busy = false;
+    scored = 0; log = []; current = null;
     goals.set(0);
     totalEl.textContent = String(queue.length);
     results.hide();
@@ -306,6 +312,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function finish(): void {
+    turn.finish();
     current = null;
     pitch.dataset.phase = 'over';
     pitch.hidden = true;

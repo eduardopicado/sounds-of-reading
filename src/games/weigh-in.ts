@@ -144,7 +144,7 @@ function build(kit: Kit) {
   langs.onChange(() => { retext(); });
   const lang = () => langs.lang();
   /** said in the chosen language, with "kg" and "g" said as words */
-  const talk = (text: Both): void => speak({ en: unitsSaid(text.en, 'en'), pt: unitsSaid(text.pt, 'pt') }, lang());
+  const talk = (text: Both): void => { speak({ en: unitsSaid(text.en, 'en'), pt: unitsSaid(text.pt, 'pt') }, lang()); };
   /** the buttons for an amount show its unit */
   const inUnit = (unit: 'g' | 'kg') => (n: string): string => `${n} ${unit}`;
 

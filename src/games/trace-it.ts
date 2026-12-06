@@ -30,6 +30,7 @@
 
 import { el, prefersReducedMotion } from '../lib/dom';
 import { lifetime } from '../lib/life';
+import { answers } from '../lib/answers';
 import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
 import { awardFace } from '../lib/stickers';
@@ -211,10 +212,11 @@ export function mount(root: HTMLElement): () => void {
   let strokeAt = 0;
   let misses = 0;
   let log: { item: string; ok: boolean }[] = [];
-  let busy = false;
   /* everything it plans goes through its lifetime, which leaving ends */
   const life = lifetime();
   const later = life.later;
+  /* drawing, or the cheer for a finished letter, or done (src/lib/answers.ts) */
+  const turn = answers(life);
   const goes = (): Go[] => GOES.slice(0, pro() ? 3 : 2);
 
   /* ── drawing ─────────────────────────────────────────────────────────── */
@@ -263,7 +265,7 @@ export function mount(root: HTMLElement): () => void {
     go = 0;
     strokeAt = 0;
     misses = 0;
-    busy = false;
+    turn.ask();
     pos.set(index + 1);
     note.textContent = '';
     note.className = 'tr-note';
@@ -300,15 +302,15 @@ export function mount(root: HTMLElement): () => void {
       return;
     }
     /* the whole letter */
-    busy = true;
+    turn.take();
     sfx.cheer();
     pad.classList.add('good');
     note.className = 'tr-note good';
     note.textContent = go === goes().length - 1 ? 'Beautiful!' : 'Yes! Again, a bit harder.';
     drawLetter();
-    later(() => {
+    turn.after(() => {
       pad.classList.remove('good');
-      busy = false;
+      turn.ask();
       note.className = 'tr-note';
       note.textContent = '';
       go += 1;
@@ -317,7 +319,7 @@ export function mount(root: HTMLElement): () => void {
       log.push({ item: queue[index], ok: misses === 0 });
       index += 1;
       next();
-    }, 900);
+    }, { read: note.textContent ?? '', min: 900 });
   }
 
   function strokeMissed(why: string): void {
@@ -353,7 +355,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function begin(e: PointerEvent): void {
-    if (busy || !lay || !lay.strokes[strokeAt]) return;
+    if (!turn.open() || !lay || !lay.strokes[strokeAt]) return;
     const p = toLetter(e.clientX, e.clientY);
     if (!p) return;
     if (active !== null && e.pointerId !== active) {
@@ -490,6 +492,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function finish(): void {
+    turn.finish();
     lay = null;
     board.hidden = true;
     resultList.replaceChildren(...log.map((entry) =>

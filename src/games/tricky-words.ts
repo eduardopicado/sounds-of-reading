@@ -28,8 +28,8 @@
 
 import { el, prefersReducedMotion, replay } from '../lib/dom';
 import { lifetime } from '../lib/life';
+import { answers } from '../lib/answers';
 import { shuffle } from '../lib/random';
-import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
 import { awardFace } from '../lib/stickers';
 import { marked, setMarked } from '../lib/highlight';
@@ -114,7 +114,8 @@ export function mount(root: HTMLElement): () => void {
   let tries = 0;
   let found = 0;
   let firstTry = 0;
-  let busy = false;
+  /* asking, or showing the answer, or done (src/lib/answers.ts) */
+  const turn = answers(life);
   let log: { word: SightWord; firstTry: boolean }[] = [];
   /** cancels the word disappearing, when it no longer should */
   let keepWord: () => void = () => undefined;
@@ -127,7 +128,7 @@ export function mount(root: HTMLElement): () => void {
     const words = pool();
     queue = shuffle(words).slice(0, Number(lenSel.value));
 
-    found = 0; firstTry = 0; log = []; busy = false; current = null;
+    found = 0; firstTry = 0; log = []; current = null;
     done.set(0); rightFirst.set(0); totalEl.textContent = String(queue.length);
     results.hide();
     resultList.replaceChildren();
@@ -177,6 +178,7 @@ export function mount(root: HTMLElement): () => void {
   function next(): void {
     const word = queue.pop();
     if (!word) { finish(); return; }
+    turn.ask();
     current = word;
     tries = 0;
     hand.classList.remove('right', 'wrong');
@@ -185,12 +187,12 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function choose(picked: SightWord, btn: HTMLElement): void {
-    if (busy || !current || choices.classList.contains('waiting')) return;
+    if (!turn.open() || !current || choices.classList.contains('waiting')) return;
     tries += 1;
     const word = current;
 
     if (picked.text === word.text) {
-      busy = true;
+      turn.take();
       keepWord();
       sfx.cheer();
       hand.classList.add('right');
@@ -199,14 +201,14 @@ export function mount(root: HTMLElement): () => void {
          distrust, not merely that the word is odd */
       wordEl.classList.remove('gone');
       setMarked(wordEl, word.text, word.spans, { tones: TRICKY });
-      /* spoken only now, where it can confirm and not give the answer */
-      say(word.text);
       if (tries === 1) { firstTry += 1; rightFirst.set(firstTry); }
       log.push({ word, firstTry: tries === 1 });
       found += 1;
       done.set(found);
       current = null;
-      life.later(() => { busy = false; next(); }, 950);
+      /* spoken only now, where it can confirm and not give the answer, and
+         the next word only once it has been said and the lit word seen */
+      turn.after(next, { say: word.text, min: 950 });
       return;
     }
 
@@ -219,6 +221,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function finish(): void {
+    turn.finish();
     current = null;
     keepWord();
     hand.style.display = 'none';

@@ -15,6 +15,7 @@
 
 import { el, replay } from '../lib/dom';
 import { lifetime } from '../lib/life';
+import { answers } from '../lib/answers';
 import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
 import { awardFace } from '../lib/stickers';
@@ -88,13 +89,13 @@ export function mount(root: HTMLElement): () => void {
   let index = 0;
   let firsts = 0;
   let missed = false;
-  let busy = false;
   let missedLetters: string[] = [];
   let huntMisses = 0;
   let huntTarget = '';
   /* everything it plans goes through its lifetime, which leaving ends */
   const life = lifetime();
-  const later = life.later;
+  /* asking, or showing the answer, or done (src/lib/answers.ts) */
+  const turn = answers(life);
 
   /* ── tall, small or tail ─────────────────────────────────────────────── */
 
@@ -108,7 +109,7 @@ export function mount(root: HTMLElement): () => void {
   function showLetter(): void {
     const ch = queue[index];
     missed = false;
-    busy = false;
+    turn.ask();
     pos.set(index + 1);
     card.replaceChildren(letterCard(ch, { minWidth: 150, label: `The letter ${ch} on the writing lines` }));
     card.dataset.h = '';
@@ -119,7 +120,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function answer(h: Height): void {
-    if (busy || !queue.length) return;
+    if (!turn.open() || !queue.length) return;
     const ch = queue[index];
     const truth = heightOf(ch);
     const kind = KINDS.find((k) => k.h === truth);
@@ -132,25 +133,26 @@ export function mount(root: HTMLElement): () => void {
       note.textContent = `Look again: does ${ch} reach the top line, or hang below it?`;
       return;
     }
-    busy = true;
+    turn.take();
     if (!missed) { firsts += 1; right.set(firsts); } else missedLetters.push(ch);
     sfx.cheer();
     btn?.classList.add('right');
     card.dataset.h = truth;
     note.className = 'ts-note good';
     note.textContent = `${ch} is ${truth}: it ${kind?.why ?? ''}.`;
-    later(() => {
+    /* why it is that height stays up long enough to read */
+    turn.after(() => {
       index += 1;
       if (index < queue.length) showLetter();
       else if (partSel.value === 'both') startHunt();
       else finish();
-    }, 1300);
+    }, { read: note.textContent, min: 1300 });
   }
 
   /* ── find the b ──────────────────────────────────────────────────────── */
 
   function startHunt(): void {
-    busy = false;
+    turn.ask();
     heights.hidden = true;
     hunt.hidden = false;
     score.hidden = true;
@@ -174,7 +176,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function tap(b: HTMLButtonElement, ch: string): void {
-    if (b.classList.contains('found') || busy) return;
+    if (b.classList.contains('found') || !turn.open()) return;
     if (ch !== huntTarget) {
       huntMisses += 1;
       sfx.wrong();
@@ -189,7 +191,7 @@ export function mount(root: HTMLElement): () => void {
     const left = grid.querySelectorAll(`[data-ch="${huntTarget}"]:not(.found)`).length;
     huntNote.className = left ? 'ts-note' : 'ts-note good';
     huntNote.textContent = left ? `${left} more to find.` : `You found every ${huntTarget}!`;
-    if (!left) { busy = true; later(finish, 1000); }
+    if (!left) { turn.take(); turn.after(finish, { read: huntNote.textContent, min: 1000 }); }
   }
 
   /* ── the round ───────────────────────────────────────────────────────── */
@@ -209,7 +211,7 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function finish(): void {
-    busy = true;
+    turn.finish();
     heights.hidden = true;
     hunt.hidden = true;
     const bits: string[] = [];

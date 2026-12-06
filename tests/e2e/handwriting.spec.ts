@@ -318,6 +318,23 @@ test.describe('Tall, Small, Tail', () => {
     noProblems(watch);
   });
 
+  test('why it is that height stays up long enough to read before the next letter', async ({ page }) => {
+    const watch = watchPage(page);
+    await openGame(page, 'tall-small-tail');
+    await expect(page.locator('.score')).toContainText('Letter 1');
+    const ch = (await page.locator('.ts-card').getAttribute('data-letter')) ?? '';
+    await page.getByRole('button', { name: kindOf(ch), exact: true }).click();
+    const note = page.locator('.ts-board:not([hidden]) .ts-note');
+    await expect(note).toContainText(`${ch} is ${kindOf(ch).toLowerCase()}`);
+    /* a sentence of seven or eight words: well past the old 1.3 s, it is
+       still up, the letter with it */
+    await page.waitForTimeout(2000);
+    await expect(page.locator('.ts-card')).toHaveAttribute('data-letter', ch);
+    await expect(note).toContainText(`${ch} is ${kindOf(ch).toLowerCase()}`);
+    await expect(page.locator('.score')).toContainText('Letter 2', { timeout: 3000 });
+    noProblems(watch);
+  });
+
   test('a wrong height gets a nudge, and does not count as first try', async ({ page }) => {
     await openGame(page, 'tall-small-tail');
     const ch = (await page.locator('.ts-card').getAttribute('data-letter')) ?? '';

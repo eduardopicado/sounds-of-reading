@@ -395,16 +395,21 @@ describe('a sound, then a word', () => {
   it('sounds a word out one sound after another, then says it whole', async () => {
     const speech = await load();
     const played = await withSounds(['sh', 'i', 'p']);
-    expect(speech.soundOut(['sh', 'i', 'p'], 'ship')).toBe(true);
+    const line = speech.soundOut(['sh', 'i', 'p'], 'ship');
+    expect(line).not.toBeNull();
     for (let i = 0; i < 8; i += 1) await settle();
     expect(played).toEqual(['sh', 'i', 'p'].map((p) => `./audio/sounds/${p}.mp3`));
     expect(engine.said.map((u) => u.text)).toEqual(['ship']);
+    /* the whole is said once the word is */
+    expect(line!.outcome()).toBeNull();
+    engine.finish();
+    expect(await line!.done).toBe('said');
   });
 
   it('sounds out nothing when one sound is missing, rather than spell it in letter names', async () => {
     const speech = await load();
     const played = await withSounds(['d', 'g']);
-    expect(speech.soundOut(['d', 'o', 'g'], 'dog')).toBe(false);
+    expect(speech.soundOut(['d', 'o', 'g'], 'dog')).toBeNull();
     await settle();
     expect(played).toEqual([]);
     expect(engine.said).toEqual([]);
@@ -520,5 +525,124 @@ describe('a word said before the list of recordings has loaded', () => {
     await list.arrive();
     expect(list.played).toHaveLength(1);
     expect(list.played[0]).not.toContain(((await import('../../src/lib/clip-id')).clipId('cat')));
+  });
+});
+
+describe('how a line ended', () => {
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  it('said, once the engine finishes it', async () => {
+    const speech = await load();
+    const line = speech.say('dog');
+    expect(line.outcome()).toBeNull();
+    engine.finish();
+    expect(await line.done).toBe('said');
+  });
+
+  it('stopped, when the next line is said over it, which carries on', async () => {
+    const speech = await load();
+    const first = speech.say('dog');
+    const second = speech.say('cat');
+    expect(await first.done).toBe('stopped');
+    await settle();
+    expect(second.outcome()).toBeNull();
+    engine.finish();
+    expect(await second.done).toBe('said');
+  });
+
+  it('stopped, when he leaves the game; and its onEnd is still never called', async () => {
+    const speech = await load();
+    const onEnd = vi.fn();
+    const line = speech.say('dog', { onEnd });
+    speech.cancelSpeech();
+    expect(await line.done).toBe('stopped');
+    await settle();
+    expect(onEnd).not.toHaveBeenCalled();
+  });
+
+  it('said at once, when speech is off: there is nothing to wait for', async () => {
+    const speech = await load();
+    speech.setSpeechEnabled(false);
+    expect(await speech.say('dog').done).toBe('said');
+  });
+
+  it('timeout, when the voice never says it has finished, after as long as saying it could take', async () => {
+    vi.useFakeTimers();
+    const speech = await load();
+    const line = speech.say('ship');
+    await vi.advanceTimersByTimeAsync(speech.speakingMs('ship') - 1);
+    expect(line.outcome()).toBeNull();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(line.outcome()).toBe('timeout');
+  });
+
+  it('twice as long for one said slowly', async () => {
+    vi.useFakeTimers();
+    const speech = await load();
+    const line = speech.say('ship', { slow: true });
+    await vi.advanceTimersByTimeAsync(speech.speakingMs('ship') + 10);
+    expect(line.outcome()).toBeNull();
+    await vi.advanceTimersByTimeAsync(speech.speakingMs('ship'));
+    expect(line.outcome()).toBe('timeout');
+  });
+
+  it('settles once: an end after the timeout changes nothing, though onEnd still comes', async () => {
+    vi.useFakeTimers();
+    const speech = await load();
+    const onEnd = vi.fn();
+    const line = speech.say('ship', { onEnd });
+    await vi.advanceTimersByTimeAsync(speech.speakingMs('ship'));
+    engine.finish();
+    expect(await line.done).toBe('timeout');
+    expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('lines one after another', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it('in order: each when the last is said, the whole when the last one is', async () => {
+    const speech = await load();
+    const whole = speech.inOrder(() => speech.say('one'), () => speech.say('two'));
+    expect(engine.said.map((u) => u.text)).toEqual(['one']);
+    engine.finish();
+    await settle();
+    expect(engine.said.map((u) => u.text)).toEqual(['one', 'two']);
+    expect(whole.outcome()).toBeNull();
+    engine.finish();
+    expect(await whole.done).toBe('said');
+  });
+
+  it('in order: stopped part way, the rest is not said', async () => {
+    const speech = await load();
+    const whole = speech.inOrder(() => speech.say('one'), () => speech.say('two'));
+    speech.cancelSpeech();
+    expect(await whole.done).toBe('stopped');
+    await settle();
+    expect(engine.said.map((u) => u.text)).toEqual(['one']);
+  });
+
+  it('followed by: the next part comes however the first ended, through the game\'s own timer', async () => {
+    const speech = await load();
+    const first = speech.say('Gooool!');
+    const scheduled: (() => void)[] = [];
+    const whole = speech.followedBy(first, () => speech.say('ship'), (fn) => { scheduled.push(fn); });
+    /* stopped, not said: the word still follows, once the game says so */
+    speech.cancelSpeech();
+    await settle();
+    expect(scheduled).toHaveLength(1);
+    scheduled[0]();
+    expect(engine.said.map((u) => u.text)).toEqual(['Gooool!', 'ship']);
+    engine.finish();
+    expect(await whole.done).toBe('said');
+  });
+
+  it('followed by: nothing follows if the game has gone (its timer never runs)', async () => {
+    const speech = await load();
+    const whole = speech.followedBy(speech.say('Gooool!'), () => speech.say('ship'), () => undefined);
+    speech.cancelSpeech();
+    await settle();
+    expect(engine.said.map((u) => u.text)).toEqual(['Gooool!']);
+    expect(whole.outcome()).toBeNull();
   });
 });
