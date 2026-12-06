@@ -39,3 +39,52 @@ export function write(key: string, value: unknown): void {
     /* nothing saved, nothing broken */
   }
 }
+
+/* ── the whole lot, for a backup (src/lib/backup.ts) ─────────────────────
+   Only the app's own keys: the site's address is shared with other pages on
+   GitHub Pages, and their saved values are none of ours. */
+
+const ours = (s: Storage): string[] => {
+  const keys: string[] = [];
+  for (let i = 0; i < s.length; i += 1) {
+    const k = s.key(i);
+    if (k?.startsWith(PREFIX)) keys.push(k);
+  }
+  return keys;
+};
+
+/** every saved value, exactly as it was saved, by its key */
+export function everything(): Record<string, string> {
+  const out: Record<string, string> = {};
+  try {
+    const s = window.localStorage;
+    for (const k of ours(s)) {
+      const v = s.getItem(k);
+      if (v !== null) out[k.slice(PREFIX.length)] = v;
+    }
+  } catch {
+    /* nothing that can be read */
+  }
+  return out;
+}
+
+/** every saved value replaced by these, all or nothing: if they will not all
+    go in (a full iPad), what was there before is put back. True when they did */
+export function replaceEverything(items: Record<string, string>): boolean {
+  const before = everything();
+  const putIn = (s: Storage, values: Record<string, string>): void => {
+    for (const k of ours(s)) s.removeItem(k);
+    for (const [k, v] of Object.entries(values)) s.setItem(PREFIX + k, v);
+  };
+  try {
+    putIn(window.localStorage, items);
+    return true;
+  } catch {
+    try {
+      putIn(window.localStorage, before);
+    } catch {
+      /* as much as would go back */
+    }
+    return false;
+  }
+}

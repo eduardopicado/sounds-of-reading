@@ -5,7 +5,8 @@
  * its own page, reached from the home screen by holding a button for three
  * seconds (src/games/home.ts) — not a lock, just enough that a six-year-old
  * tapping about does not change his week. Grouped into cards, one question
- * each: which sounds this week, how it is going, how hard, how it sounds. */
+ * each: which sounds this week, how it is going, how hard, how it sounds,
+ * and his progress saved to a file and back (src/lib/backup.ts). */
 
 import { el } from '../lib/dom';
 import { read } from '../lib/storage';
@@ -18,6 +19,7 @@ import { cleanName, settings, updateSettings } from '../lib/settings';
 import { RECORDED_NAMES, sayName } from '../lib/name';
 import { strongSounds, weakSounds } from '../lib/coach';
 import { clearCrest, crestFromFile, crestOf, setCrest } from '../lib/crests';
+import { MAX_BYTES, SAYS as BACKUP_SAYS, backupFile, fileName, makeBackup, openBackup, restoreBackup, saveFile, summarise, type Backup } from '../lib/backup';
 import { GAMES } from './catalog';
 import { TEAMS } from './teams';
 
@@ -331,6 +333,65 @@ export function mount(root: HTMLElement): () => void {
     })),
     el('p', { class: 'tag', text: `Said after a round, and on his football team. ${RECORDED_NAMES.join(' and ')} are recorded in Portuguese; any other name is read by this iPad's own voice. It stays on this iPad.` }));
 
+  /* ── save and restore ─────────────────────────────────────────────── */
+
+  const backupSaid = el('p', { class: 'gu-backup-said', 'aria-live': 'polite' });
+  const saveButton = el('button', { class: 'btn ghost small', type: 'button', text: '💾 Save progress' });
+  saveButton.addEventListener('click', () => {
+    const backup = makeBackup();
+    /* straight from the tap: the share sheet needs it */
+    void saveFile(backupFile(backup)).then((how) => {
+      backupSaid.textContent = how === 'cancelled' ? BACKUP_SAYS.cancelled : how === 'failed' ? BACKUP_SAYS.failed : BACKUP_SAYS.saved(fileName(backup));
+    });
+  });
+  /* the picker opens from the label round it, which is what a finger taps;
+     no accept filter, which on the iPad can grey out the very file wanted */
+  const restoreFile = el('input', { type: 'file', class: 'gu-backup-file', 'aria-label': 'Choose a saved progress file' }) as HTMLInputElement;
+  const restorePick = el('label', { class: 'btn ghost small gu-backup-pick' }, '📂 Restore progress', restoreFile);
+  let pending: Backup | null = null;
+  const pendingSaid = el('p', { class: 'gu-backup-summary' });
+  const confirmRow = el('div', { class: 'gu-backup-confirm' }, pendingSaid,
+    el('div', { class: 'row' },
+      el('button', {
+        class: 'btn small gu-backup-go', type: 'button', text: 'Restore',
+        on: {
+          click: () => {
+            if (!pending) return;
+            const done = restoreBackup(pending);
+            pending = null;
+            confirmRow.hidden = true;
+            backupSaid.textContent = done ? BACKUP_SAYS.restored : BACKUP_SAYS.full;
+            /* every game and setting reads it afresh */
+            if (done) window.location.reload();
+          },
+        },
+      }),
+      el('button', {
+        class: 'btn ghost small', type: 'button', text: 'Cancel',
+        on: { click: () => { pending = null; confirmRow.hidden = true; backupSaid.textContent = ''; } },
+      })));
+  confirmRow.hidden = true;
+  restoreFile.addEventListener('change', () => {
+    const chosen = restoreFile.files?.[0];
+    restoreFile.value = '';
+    if (!chosen) return;
+    pending = null;
+    confirmRow.hidden = true;
+    if (chosen.size > MAX_BYTES) { backupSaid.textContent = BACKUP_SAYS.big; return; }
+    chosen.text().then((text) => {
+      const opened = openBackup(text);
+      if (!opened.ok) { backupSaid.textContent = opened.why; return; }
+      pending = opened.backup;
+      pendingSaid.textContent = `${summarise(opened.backup)} ${BACKUP_SAYS.replaces}`;
+      backupSaid.textContent = '';
+      confirmRow.hidden = false;
+    }, () => { backupSaid.textContent = BACKUP_SAYS.unreadable; });
+  });
+  const backupCard = card('Save and restore', 'backup',
+    el('p', { class: 'tag', text: 'His settings, levels, stickers, crests and how far he has got, in one file. Save it before taking the app off the home screen (removing it deletes everything it has saved), to move to a new iPad, or just to keep a copy. Save to Files or AirDrop it to a phone: the app never sends it anywhere.' }),
+    el('div', { class: 'row' }, saveButton, restorePick),
+    confirmRow, backupSaid);
+
   function draw(): void {
     drawWeek();
     drawReport();
@@ -360,6 +421,7 @@ export function mount(root: HTMLElement): () => void {
     card('Stickers', 'stickers',
       el('div', { class: 'row' },
         confirmButton('Start a new sticker book', 'Tap again to clear every sticker', () => { clearStickers(); }))),
+    backupCard,
   );
 
   draw();
