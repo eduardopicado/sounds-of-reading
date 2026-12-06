@@ -198,7 +198,10 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        then the answer shown until what is said has finished
                        and what is written has been read), recorder.ts (the
                        microphone, for Be the Commentator), dom.ts, random.ts,
-                       update.ts (the "new version, tap to update" button)
+                       update.ts (the "new version, tap to update" button),
+                       backup.ts (his progress saved to a file from Grown-ups
+                       and put back, all or nothing; storage.ts reads and
+                       replaces the lot)
 src/ui/components.ts   header, setup panel, chips, win overlay
 src/ui/writing.ts      letters on writing lines, for the screen and the printed sheet
 src/games/catalog.ts   every game, once: its address, tile, section, ladder and

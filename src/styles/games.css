@@ -1636,6 +1636,15 @@
 /* the file input stays in the page, for the label and for a keyboard, but unseen */
 .grown-ups .gu-crest-file { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 .grown-ups .gu-crest-said:empty { display: none; }
+/* Save and restore: the file picker opens from the label round it */
+.grown-ups .gu-card.backup .tag { margin-bottom: 12px; }
+.grown-ups .gu-backup-pick { position: relative; overflow: hidden; }
+.grown-ups .gu-backup-file { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.grown-ups .gu-backup-confirm { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 246, 231, .1); border: 1px solid rgba(255, 246, 231, .35); }
+.grown-ups .gu-backup-confirm[hidden] { display: none; }
+.grown-ups .gu-backup-summary { margin: 0 0 8px; }
+.grown-ups .gu-backup-said { margin: 10px 0 0; }
+.grown-ups .gu-backup-said:empty { display: none; }
 .grown-ups .gu-crest-said { margin: 0; }
 /* one slot per side: the crest on the left, who it is for beside it, then its buttons */
 .grown-ups .gu-crest-slot {
