@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**3310 clips, about 116774 characters.**
+**3601 clips, about 126028 characters.**
 
-## English (Stuart, Australian): 2477
+## English (Stuart, Australian): 2768
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -241,6 +241,9 @@ exactly these, with the voices in public/audio/README.md.
 - Biscuits are a sometimes food. Swap them for an everyday one.
 - Bison live in North America, and a smaller kind lives in the forests of Europe.
 - Bison live on the grassland.
+- Blow is a rule-breaker: yesterday I blew.
+- Blow, blew: the end changes to ew.
+- Blow, blew.
 - Blueberries are an everyday food: it helps you grow, run and play.
 - Blueberries are in the fruit group. Fruit is sweet and full of goodness.
 - Both arms forward: play on. The team that was fouled keeps the ball.
@@ -264,6 +267,7 @@ exactly these, with the voices in public/audio/README.md.
 - Can I have a hot dog?
 - Can Max play?
 - Can you kick the ball?
+- Care follows the rule: yesterday I cared.
 - Central America is here.
 - Central America is north of South America.
 - Central America is south of North America.
@@ -279,21 +283,32 @@ exactly these, with the voices in public/audio/README.md.
 - chipmunk
 - Chocolate is a sometimes food: a treat for a party, not for every day.
 - Chocolate is a sometimes food. Swap it for an everyday one.
+- Chop follows the rule: yesterday I chopped.
 - Chopsticks is made of wood.
 - Clap along with the drum, on every beat.
 - Clap at least four times: slow at first, then quicker.
+- Clean follows the rule: yesterday I cleaned.
 - Close and shut mean the same.
 - cob, web, cobweb
 - cobweb
 - Cold and hot are opposites.
 - Come and go are opposites.
+- Come is a rule-breaker: yesterday I came.
+- Come, came.
+- Cook follows the rule: yesterday I cooked.
 - Corn is an everyday food: it helps you grow, run and play.
 - Corn is in the vegetable group. Vegetables keep you well and help you grow.
+- Count follows the rule: yesterday I counted.
 - cow, boy, cowboy
+- Crash follows the rule: yesterday I crashed.
 - Crocodiles live in rivers and swamps in Africa, Asia, Australia and the Americas.
 - Crocodiles live in rivers.
+- Cry follows the rule: yesterday I cried.
 - Cup and cake make cupcake.
 - Cupcake is cup and cake.
+- Cut is a rule-breaker: it does not change. Yesterday I cut.
+- Cut, cut: it does not change at all.
+- Cut, cut.
 - Dan has a bike.
 - Dark and light are opposites.
 - Day and night are opposites.
@@ -305,8 +320,14 @@ exactly these, with the voices in public/audio/README.md.
 - dentist
 - Did Ted get a goal?
 - Did we win the match?
+- Dig is a rule-breaker: yesterday I dug.
+- Dig, dug: the i changes to u.
+- Dig, dug.
+- Do is a rule-breaker: yesterday I did.
 - Do people live there? No.
 - Do people live there? Yes!
+- Do, did.
+- Does it follow the rule, or break it?
 - Does it have a moon? No.
 - Does it have a moon? Yes!
 - Does it have big, bright rings? No.
@@ -320,10 +341,21 @@ exactly these, with the voices in public/audio/README.md.
 - Drag a sled up a hill: It comes towards you: that is a pull.
 - drag, on, dragon
 - dragon
+- Draw is a rule-breaker: yesterday I drew.
+- Draw, drew: the end changes to ew.
+- Draw, drew.
+- Drink is a rule-breaker: yesterday I drank.
 - Drink water before, during and after the game: you lose water when you sweat.
+- Drink, drank: the i changes to a.
+- Drink, drank.
+- drive
+- Drive is a rule-breaker: yesterday I drove.
+- Drive, drove: the i changes to o.
+- Drive, drove.
 - drum, stick, drumstick
 - drumstick
 - Dry and wet are opposites.
+- Dry follows the rule: yesterday I dried.
 - Dust and bin make dustbin.
 - Dustbin is dust and bin.
 - Each square is 10 metres.
@@ -344,6 +376,9 @@ exactly these, with the voices in public/audio/README.md.
 - Earth is nearer to the Sun than Saturn.
 - Earth is nearer to the Sun than Uranus.
 - Earth is our home, the only planet we know with living things.
+- eat
+- Eat is a rule-breaker: yesterday I ate.
+- Eat, ate.
 - Elephants live in Africa and Asia, and African elephants have the bigger ears.
 - End and start are opposites.
 - Every animal needs food, water and air.
@@ -351,7 +386,12 @@ exactly these, with the voices in public/audio/README.md.
 - Every bib in the bag is green, so you will pick green for sure: certain.
 - Every bib in the bag is red, so you will pick red for sure: certain.
 - Every bib in the bag is yellow, so you will pick yellow for sure: certain.
+- Every pair found!
+- Every pair found. Look again at the ones you missed.
 - Fabric is soft and bendy.
+- fall
+- Fall is a rule-breaker: yesterday I fell.
+- Fall, fell.
 - Farm and yard make farmyard.
 - farm, er, farmer
 - farmer
@@ -363,11 +403,27 @@ exactly these, with the voices in public/audio/README.md.
 - February comes before March.
 - February has 28 days, or 29 in a leap year. This year it has 28.
 - February has 28 days, or 29 in a leap year. This year it has 29.
+- feed
+- Feed is a rule-breaker: yesterday I fed.
+- Feed, fed: the ee changes to e.
+- Feed, fed.
+- Feel is a rule-breaker: yesterday I felt.
+- Feel, felt: the ee changes to e.
+- Feel, felt.
+- Find is a rule-breaker: yesterday I found.
+- Find the pairs: a word, and what it is for yesterday.
+- Find, found.
 - First and last are opposites.
+- Fish follows the rule: yesterday I fished.
 - Fish is an everyday food: it helps you grow, run and play.
 - Fish is in the protein group. Protein helps your muscles grow strong.
 - Five.
+- Fix follows the rule: yesterday I fixed.
+- Float follows the rule: yesterday I floated.
 - Flour and water combine to make dough.
+- Fly is a rule-breaker: yesterday I flew.
+- Fly, flew: the end changes to ew.
+- Fly, flew.
 - Folding bends the paper into a new shape; it is still paper.
 - Foot and ball make football.
 - Football is foot and ball.
@@ -375,12 +431,17 @@ exactly these, with the voices in public/audio/README.md.
 - Friday comes before Saturday.
 - From the side, we see half of its lit half: a half moon.
 - Front and back are opposites.
+- Get is a rule-breaker: yesterday I got.
 - Get the ball, then take it into the goal!
 - Get the player to the ball. You will need to turn a corner!
 - Get to the ball, but do not bump into the cones!
+- Get, got.
 - Giraffes live in Africa, and they are the tallest animals in the world.
 - Giraffes live on the grassland.
 - Girl and boy are opposites.
+- Give is a rule-breaker: yesterday I gave.
+- Give, gave: the i changes to a.
+- Give, gave.
 - Glass is see-through, so the light comes in.
 - Glass is see-through.
 - Gloves keep your hands warm in the snow.
@@ -417,6 +478,8 @@ exactly these, with the voices in public/audio/README.md.
 - Go 3 squares west,
 - Go 3 squares west.
 - Go and come are opposites.
+- Go is a rule-breaker: yesterday I went.
+- Go, went.
 - Goal and post make goalpost.
 - Goal!
 - Goal! The program worked.
@@ -446,6 +509,9 @@ exactly these, with the voices in public/audio/README.md.
 - Great listening!
 - Grin and smile mean the same.
 - Grip the gi in jiu-jitsu: It comes towards you: that is a pull.
+- Grow is a rule-breaker: yesterday I grew.
+- Grow, grew: the end changes to ew.
+- Grow, grew.
 - Half time! What is the best drink?
 - Half time! Which snack does the team share?
 - ham, ster, hamster
@@ -454,6 +520,8 @@ exactly these, with the voices in public/audio/README.md.
 - Handbag is hand and bag.
 - Happy and sad are opposites.
 - Hard plastic is strong, and stops a kick from hurting.
+- Have is a rule-breaker: yesterday I had.
+- Have, had.
 - He argued with the referee.
 - He got his second yellow card.
 - He made a dangerous tackle that could badly hurt someone.
@@ -472,6 +540,7 @@ exactly these, with the voices in public/audio/README.md.
 - hel, met, helmet
 - helmet
 - Help a friend go higher on the swing: It moves away from you: that is a push.
+- Help follows the rule: yesterday I helped.
 - Help!
 - Here is a lunch. Which food group is missing?
 - Here is a program that works. Watch!
@@ -481,8 +550,14 @@ exactly these, with the voices in public/audio/README.md.
 - Hippos live in Africa, and spend their days in rivers and lakes.
 - Hippos live in rivers.
 - Hit a ball with a bat: It moves away from you: that is a push.
+- Hit is a rule-breaker: it does not change. Yesterday I hit.
+- Hit, hit: it does not change at all.
+- Hit, hit.
+- Hold is a rule-breaker: yesterday I held.
+- Hold, held.
 - Home and work make homework.
 - Homework is home and work.
+- Hop follows the rule: yesterday I hopped.
 - Hot and cold are opposites.
 - Hot chips are a sometimes food: a treat for a party, not for every day.
 - Hot chips are a sometimes food. Swap them for an everyday one.
@@ -535,6 +610,10 @@ exactly these, with the voices in public/audio/README.md.
 - How many moons does the Earth have?
 - How many of us were in the race?
 - How many squares does the shape cover?
+- Hug follows the rule: yesterday I hugged.
+- Hurt is a rule-breaker: it does not change. Yesterday I hurt.
+- Hurt, hurt: it does not change at all.
+- Hurt, hurt.
 - I am thinking of a planet. Ask me questions to find it!
 - I cut my leg.
 - I fell off my bike.
@@ -714,6 +793,51 @@ exactly these, with the voices in public/audio/README.md.
 - It is west.
 - It moves and changes, but it is not alive.
 - It moves, but it does not grow, eat or have young.
+- It should be ate. I ate my lunch.
+- It should be blew. The cap blew off.
+- It should be came. We came home late.
+- It should be cut. He cut the log.
+- It should be did. She did a big kick.
+- It should be drank. I drank my milk.
+- It should be drew. He drew a dog.
+- It should be drove. He drove the bus.
+- It should be dug. We dug in the mud.
+- It should be fed. I fed the cat.
+- It should be fell. She fell in the mud.
+- It should be felt. I felt sick.
+- It should be found. I found my cap.
+- It should be gave. She gave me the cup.
+- It should be got. We got the cup.
+- It should be grew. I grew big.
+- It should be had. I had a red cap.
+- It should be held. I held the cup.
+- It should be hit. She hit the net.
+- It should be hurt. He hurt his leg.
+- It should be kept. He kept the cup.
+- It should be knew. I knew it!
+- It should be let. I let him in.
+- It should be made. He made a cake.
+- It should be met. We met at the pond.
+- It should be ran. He ran to the net.
+- It should be rode. She rode her bike.
+- It should be said. He said yes.
+- It should be sank. The ship sank.
+- It should be sat. I sat on the mat.
+- It should be shot. He shot at the goal.
+- It should be shut. She shut the shed.
+- It should be slept. We slept in a tent.
+- It should be spun. He spun the top.
+- It should be stuck. The bus got stuck in the mud.
+- It should be stung. A bee stung me.
+- It should be swam. I swam in the pond.
+- It should be swept. We swept the shed.
+- It should be swung. I swung on the rope.
+- It should be threw. He threw the ball.
+- It should be told. He told us to run.
+- It should be took. I took my kit.
+- It should be went. We went up the hill.
+- It should be won. We won the game.
+- It should be wrote. She wrote it.
 - It stayed the same: all three notes were the same.
 - It tells you something, so it ends with a full stop.
 - It went down: each note was lower than the one before.
@@ -727,9 +851,12 @@ exactly these, with the voices in public/audio/README.md.
 - January comes after December.
 - January comes before February.
 - January has 31 days.
+- Jog follows the rule: yesterday I jogged.
+- Joke follows the rule: yesterday I joked.
 - July comes after June.
 - July comes before August.
 - July has 31 days.
+- Jump follows the rule: yesterday I jumped.
 - June comes after May.
 - June comes before July.
 - June has 30 days.
@@ -757,16 +884,24 @@ exactly these, with the voices in public/audio/README.md.
 - Kangaroos live on the grassland.
 - Kangaroos live only in Australia, and carry their babies, called joeys, in a pouch.
 - Keep clapping with every drum, all the way to the end.
+- Keep is a rule-breaker: yesterday I kept.
 - Keep the claps steady, all the same speed.
+- Keep, kept: the ee changes to e.
+- Keep, kept.
 - ketch, up, ketchup
 - ketchup
 - Kick a ball: It moves away from you: that is a push.
+- Kick follows the rule: yesterday I kicked.
 - Kid and child mean the same.
 - King and queen are opposites.
 - kit, ten, kitten
 - kitten
+- Know is a rule-breaker: yesterday I knew.
+- Know, knew: the end changes to ew.
+- Know, knew.
 - Koalas live in Australia's gum trees, and eat their leaves.
 - Koalas live in the forest.
+- Land follows the rule: yesterday I landed.
 - lap, top, laptop
 - laptop
 - Large and big mean the same.
@@ -774,6 +909,10 @@ exactly these, with the voices in public/audio/README.md.
 - Left and right are opposites.
 - lem, on, lemon
 - lemon
+- let
+- Let is a rule-breaker: it does not change. Yesterday I let.
+- Let, let: it does not change at all.
+- Let, let.
 - Light and dark are opposites.
 - Light and house make lighthouse.
 - Lighthouse is light and house.
@@ -825,10 +964,12 @@ exactly these, with the voices in public/audio/README.md.
 - Make a slow chant with 4 claps.
 - Make a slow chant with 5 claps.
 - Make a slow chant with 6 claps.
+- Make is a rule-breaker: yesterday I made.
 - Make your own chant with 3 claps.
 - Make your own chant with 4 claps.
 - Make your own chant with 5 claps.
 - Make your own chant with 6 claps.
+- Make, made.
 - March comes after February.
 - March comes before April.
 - March has 31 days.
@@ -853,6 +994,10 @@ exactly these, with the voices in public/audio/README.md.
 - May has 31 days.
 - Meat is an everyday food: it helps you grow, run and play.
 - Meat is in the protein group. Protein helps your muscles grow strong.
+- meet
+- Meet is a rule-breaker: yesterday I met.
+- Meet, met: the ee changes to e.
+- Meet, met.
 - Meg got a kite.
 - Meg, Ben and I play in the park.
 - mel, on, melon
@@ -878,18 +1023,22 @@ exactly these, with the voices in public/audio/README.md.
 - Milk is in the dairy group. Dairy makes your bones and teeth strong.
 - mit, ten, mitten
 - mitten
+- Mix follows the rule: yesterday I mixed.
 - mon, ster, monster
 - Monday comes after Sunday.
 - Monday comes before Tuesday.
 - monster
 - Moon and light make moonlight.
 - Moonlight is moon and light.
+- Mop follows the rule: yesterday I mopped.
 - Most lions live in Africa, and a few live in a forest in India, in Asia.
 - Mother hugged me.
 - mush, room, mushroom
 - mushroom
+- Name follows the rule: yesterday I named.
 - Names start with a capital letter.
 - Nap and sleep mean the same.
+- Nap follows the rule: yesterday I napped.
 - nap, kin, napkin
 - napkin
 - Nearly! Listen for the drum and clap along with it.
@@ -916,6 +1065,7 @@ exactly these, with the voices in public/audio/README.md.
 - North America is north of Central America.
 - Not enough claps. Listen again and count them. Listen again.
 - Not quite. Listen for the quick claps and the long ones. Listen again.
+- Not quite. Try again.
 - Not there. Try again.
 - November comes after October.
 - November comes before December.
@@ -941,6 +1091,7 @@ exactly these, with the voices in public/audio/README.md.
 - on the ship,
 - on the ship.
 - One arm out, the way the kick goes: free kick.
+- One word in the match report is wrong. Tap it.
 - Oops, off the pitch! Fix the program and try again.
 - Open a Christmas cracker with a friend: It comes towards you: that is a pull.
 - Open a drawer by its handle: It comes towards you: that is a pull.
@@ -955,8 +1106,10 @@ exactly these, with the voices in public/audio/README.md.
 - Over and under are opposites.
 - Pack a hat, a cup and a ball.
 - Pack a lunchbox for training: one food from each group.
+- Pack follows the rule: yesterday I packed.
 - pad, lock, padlock
 - padlock
+- Paint follows the rule: yesterday I painted.
 - Pan and cake make pancake.
 - Pancake is pan and cake.
 - Pandas live in the forest.
@@ -989,6 +1142,7 @@ exactly these, with the voices in public/audio/README.md.
 - Plastic is waterproof: the rain runs off it.
 - Plastic is waterproof.
 - Play and ground make playground.
+- Play follows the rule: yesterday I played.
 - Playground is play and ground.
 - Polar bears live on the Arctic ice, in the far north of North America, Europe and Asia.
 - Polar bears live on the ice.
@@ -1004,12 +1158,14 @@ exactly these, with the voices in public/audio/README.md.
 - pump, kin, pumpkin
 - pumpkin
 - Push and pull are opposites.
+- Push follows the rule: yesterday I pushed.
 - Put Africa on the map.
 - Put Antarctica on the map.
 - Put Asia on the map.
 - Put Australia on the map.
 - Put Central America on the map.
 - Put Europe on the map.
+- Put is a rule-breaker: it does not change. Yesterday I put.
 - Put New South Wales on the map.
 - Put North America on the map.
 - Put Queensland on the map.
@@ -1065,25 +1221,36 @@ exactly these, with the voices in public/audio/README.md.
 - Put the zebra,
 - Put Victoria on the map.
 - Put Western Australia on the map.
+- Put, put: it does not change at all.
+- Put, put.
 - Queen and king are opposites.
 - Quick and fast mean the same.
 - Quiet and loud are opposites.
 - rab, bit, rabbit
 - Raccoons come from North America, and wash their food with their front paws.
 - Raccoons live in the forest.
+- Race follows the rule: yesterday I raced.
 - rail, way, railway
 - railway
 - Rain and coat make raincoat.
+- Rain follows the rule: yesterday I rained.
 - rain, bow, rainbow
 - Raincoat is rain and coat.
 - Read the name. Where does this animal live?
 - Ready for the match!
 - Ready, set, go!
 - Reel in a fish: It comes towards you: that is a pull.
+- Rest follows the rule: yesterday I rested.
 - Rice is an everyday food: it helps you grow, run and play.
 - Rice is in the grain group. Grains give you energy to run.
 - Ride a scooter, one foot on the ground: It moves away from you: that is a push.
+- Ride is a rule-breaker: yesterday I rode.
+- Ride, rode: the i changes to o.
+- Ride, rode.
 - Right and left are opposites.
+- Ring is a rule-breaker: yesterday I rang.
+- Ring, rang: the i changes to a.
+- Ring, rang.
 - Rock and stone mean the same.
 - rock, et, rocket
 - rub, bish, rubbish
@@ -1092,6 +1259,8 @@ exactly these, with the voices in public/audio/README.md.
 - Rubber is stretchy: it goes back to its shape.
 - Rubber is waterproof and bendy.
 - rubbish
+- Run is a rule-breaker: yesterday I ran.
+- Run, ran.
 - Sad and happy are opposites.
 - sail, boat, sailboat
 - sailboat
@@ -1119,24 +1288,49 @@ exactly these, with the voices in public/audio/README.md.
 - Saturn is here.
 - Saturn is nearer to the Sun than Neptune.
 - Saturn is nearer to the Sun than Uranus.
+- Say is a rule-breaker: yesterday I said.
+- Say, said.
 - sea, weed, seaweed
 - seaweed
+- See is a rule-breaker: yesterday I saw.
 - see, saw, seesaw
+- See, saw.
 - Seek shade, out of the sun.
 - Seek some what?
 - September comes after August.
 - September comes before October.
 - September has 30 days.
+- Share follows the rule: yesterday I shared.
 - Sharks live in every ocean, and there were sharks before there were dinosaurs.
 - Sharks live in the ocean.
+- Shoot is a rule-breaker: yesterday I shot.
+- Shoot, shot.
 - Shop and store mean the same.
+- Shop follows the rule: yesterday I shopped.
 - Short and long are opposites.
 - Shout and yell mean the same.
+- Shout follows the rule: yesterday I shouted.
 - Shut and close mean the same.
 - Shut and open are opposites.
+- Shut is a rule-breaker: it does not change. Yesterday I shut.
+- Shut, shut: it does not change at all.
+- Shut, shut.
+- Sing is a rule-breaker: yesterday I sang.
+- Sing, sang: the i changes to a.
+- Sing, sang.
+- Sink is a rule-breaker: yesterday I sank.
+- Sink, sank: the i changes to a.
+- Sink, sank.
+- Sit is a rule-breaker: yesterday I sat.
+- Sit, sat: the i changes to a.
+- Sit, sat.
+- Skip follows the rule: yesterday I skipped.
 - Slap on a hat that shades your face, ears and neck.
 - Slap on a what?
 - Sleep and nap mean the same.
+- Sleep is a rule-breaker: yesterday I slept.
+- Sleep, slept: the ee changes to e.
+- Sleep, slept.
 - Slide on some what?
 - Slide on sunglasses to keep your eyes safe.
 - Slip on a shirt that covers your shoulders.
@@ -1147,7 +1341,9 @@ exactly these, with the voices in public/audio/README.md.
 - Sloths live in the rainforests of South America and the south of North America, and move very slowly.
 - Slow and fast are opposites.
 - Smile and grin mean the same.
+- Smile follows the rule: yesterday I smiled.
 - Snow and man make snowman.
+- Snow follows the rule: yesterday I snowed.
 - snow, man, snowman
 - snowman
 - Snowman is snow and man.
@@ -1157,7 +1353,13 @@ exactly these, with the voices in public/audio/README.md.
 - Some and thing make something.
 - Something is some and thing.
 - South America is south of Central America.
+- Spell it.
+- Spin is a rule-breaker: yesterday I spun.
+- Spin, spun: the i changes to u.
+- Spin, spun.
+- Splash follows the rule: yesterday I splashed.
 - Spring is September, October and November.
+- Spy follows the rule: yesterday I spied.
 - Square A1 is here.
 - Square A2 is here.
 - Square A3 is here.
@@ -1205,7 +1407,14 @@ exactly these, with the voices in public/audio/README.md.
 - Start at the tent.
 - Start at the tree.
 - Start with slow claps, then make them quicker.
+- Stick is a rule-breaker: yesterday I stuck.
+- Stick, stuck: the i changes to u.
+- Stick, stuck.
+- Sting is a rule-breaker: yesterday I stung.
+- Sting, stung: the i changes to u.
+- Sting, stung.
 - Stone and rock mean the same.
+- Stop follows the rule: yesterday I stopped.
 - Stop!
 - Stopping a goal with your hand is a red card, and a penalty.
 - Stopping an attack on purpose is a yellow card: a warning.
@@ -1224,8 +1433,20 @@ exactly these, with the voices in public/audio/README.md.
 - Sunlight is sun and light.
 - sunset
 - Sunshine is sun and shine.
+- Sweep is a rule-breaker: yesterday I swept.
+- Sweep, swept: the ee changes to e.
+- Sweep, swept.
+- Swim is a rule-breaker: yesterday I swam.
+- Swim, swam: the i changes to a.
+- Swim, swam.
+- Swing is a rule-breaker: yesterday I swung.
+- Swing, swung: the i changes to u.
+- Swing, swung.
+- take
 - Take a carrot out of the ground: It comes towards you: that is a pull.
+- Take is a rule-breaker: yesterday I took.
 - Take off a sock: It comes towards you: that is a pull.
+- Take, took.
 - Taking your shirt off is a yellow card, even after a goal.
 - Tap every continent where bison live.
 - Tap every continent where camels live.
@@ -1238,6 +1459,7 @@ exactly these, with the voices in public/audio/README.md.
 - Tap every continent where raccoons live.
 - Tap every continent where sloths live.
 - Tap every naming word, then press Done.
+- Tap follows the rule: yesterday I tapped.
 - Tap square A1.
 - Tap square A2.
 - Tap square A3.
@@ -1443,6 +1665,8 @@ exactly these, with the voices in public/audio/README.md.
 - Tap where the treasure is.
 - tea, pot, teapot
 - teapot
+- Tell is a rule-breaker: yesterday I told.
+- Tell, told.
 - Ten bibs were picked, each put back before the next. Which colour came up most?
 - ten, nis, tennis
 - tennis
@@ -1755,6 +1979,9 @@ exactly these, with the voices in public/audio/README.md.
 - Three reads! Great reading.
 - Three reads! Look how much faster you got.
 - Throw a ball: It moves away from you: that is a push.
+- Throw is a rule-breaker: yesterday I threw.
+- Throw, threw: the end changes to ew.
+- Throw, threw.
 - thun, der, thunder
 - thunder
 - Thursday comes after Wednesday.
@@ -1763,6 +1990,56 @@ exactly these, with the voices in public/audio/README.md.
 - ticket
 - Tigers live in Asia, and they are the biggest cats in the world.
 - Tigers live in the forest.
+- Today I blow. Yesterday I…
+- Today I come. Yesterday I…
+- Today I cut. Yesterday I…
+- Today I dig. Yesterday I…
+- Today I do. Yesterday I…
+- Today I draw. Yesterday I…
+- Today I drink. Yesterday I…
+- Today I drive. Yesterday I…
+- Today I eat. Yesterday I…
+- Today I fall. Yesterday I…
+- Today I feed. Yesterday I…
+- Today I feel. Yesterday I…
+- Today I find. Yesterday I…
+- Today I fly. Yesterday I…
+- Today I get. Yesterday I…
+- Today I give. Yesterday I…
+- Today I go. Yesterday I…
+- Today I grow. Yesterday I…
+- Today I have. Yesterday I…
+- Today I hit. Yesterday I…
+- Today I hold. Yesterday I…
+- Today I hurt. Yesterday I…
+- Today I keep. Yesterday I…
+- Today I know. Yesterday I…
+- Today I let. Yesterday I…
+- Today I make. Yesterday I…
+- Today I meet. Yesterday I…
+- Today I put. Yesterday I…
+- Today I ride. Yesterday I…
+- Today I ring. Yesterday I…
+- Today I run. Yesterday I…
+- Today I say. Yesterday I…
+- Today I see. Yesterday I…
+- Today I shoot. Yesterday I…
+- Today I shut. Yesterday I…
+- Today I sing. Yesterday I…
+- Today I sink. Yesterday I…
+- Today I sit. Yesterday I…
+- Today I sleep. Yesterday I…
+- Today I spin. Yesterday I…
+- Today I stick. Yesterday I…
+- Today I sting. Yesterday I…
+- Today I sweep. Yesterday I…
+- Today I swim. Yesterday I…
+- Today I swing. Yesterday I…
+- Today I take. Yesterday I…
+- Today I tell. Yesterday I…
+- Today I throw. Yesterday I…
+- Today I win. Yesterday I…
+- Today I write. Yesterday I…
 - Today the referee can watch a video of the goal. Long ago, there was no video.
 - Today we use a computer to write.
 - Today we use a fridge to keep food cold.
@@ -1781,6 +2058,8 @@ exactly these, with the voices in public/audio/README.md.
 - tooth, brush, toothbrush
 - toothbrush
 - Toothbrush is tooth and brush.
+- Trip follows the rule: yesterday I tripped.
+- Try follows the rule: yesterday I tried.
 - Tuesday comes after Monday.
 - Tuesday comes before Wednesday.
 - Tug of war: It comes towards you: that is a pull.
@@ -1827,6 +2106,8 @@ exactly these, with the voices in public/audio/README.md.
 - Venus is nearer to the Sun than Saturn.
 - Venus is nearer to the Sun than Uranus.
 - Venus is the hottest planet, even hotter than Mercury.
+- Wag follows the rule: yesterday I wagged.
+- Wait follows the rule: yesterday I waited.
 - Water is the best drink when you are thirsty from running.
 - Watermelon is an everyday food: it helps you grow, run and play.
 - Watermelon is in the fruit group. Fruit is sweet and full of goodness.
@@ -1855,6 +2136,7 @@ exactly these, with the voices in public/audio/README.md.
 - Whales live in the ocean.
 - What a big cake!
 - What a good goal!
+- What a match report!
 - What comes next?
 - What day comes after Friday?
 - What day comes after Monday?
@@ -2201,6 +2483,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which kick sends the ball further?
 - Which of these goes round the Sun fastest?
 - Which of these goes round the Sun slowest?
+- Which one changes the same way?
 - Which one is in a different food group?
 - Which planet comes after Earth?
 - Which planet comes after Jupiter?
@@ -2329,9 +2612,12 @@ exactly these, with the voices in public/audio/README.md.
 - Who fell in the pond?
 - Who took the football?
 - Will you come with me?
+- Win is a rule-breaker: yesterday I won.
 - win, ter, winter
+- Win, won.
 - Winter is June, July and August.
 - Winter is the coldest season.
+- Wish follows the rule: yesterday I wished.
 - With the Moon here, what shape do we see from the Earth?
 - Wood is hard and not bendy: bent too far, it breaks.
 - Wood is hard.
@@ -2343,7 +2629,11 @@ exactly these, with the voices in public/audio/README.md.
 - Would you measure a school bus in metres or centimetres?
 - Would you measure a shin pad in metres or centimetres?
 - Would you measure a swimming pool in metres or centimetres?
+- Write is a rule-breaker: yesterday I wrote.
+- Write, wrote: the i changes to o.
+- Write, wrote.
 - Yell and shout mean the same.
+- Yell follows the rule: yesterday I yelled.
 - Yes and no are opposites.
 - Yes! A banana gives you quick energy, and it is easy on your tummy before you run.
 - Yes! A banana is an everyday food: it helps you grow, run and play.
@@ -2486,6 +2776,7 @@ exactly these, with the voices in public/audio/README.md.
 - Zebras live in Africa, and every zebra has its own pattern of stripes.
 - Zebras live on the grassland.
 - zig, zag, zigzag
+- Zip follows the rule: yesterday I zipped.
 
 ## Portuguese (Roberto Valença, Brazilian): 833
 
