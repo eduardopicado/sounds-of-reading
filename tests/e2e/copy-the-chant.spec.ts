@@ -28,6 +28,20 @@ async function tapAt(page: Page, at: number[]): Promise<void> {
   }), at);
 }
 
+/** a tap `after` ms past each of these moments on the page's own clock, timed
+    from inside the page. Reading the clock in one call and tapping from the
+    next put every tap late by however long the round trip took, and on
+    WebKit in CI that was more than the game forgives */
+async function tapOnBeats(page: Page, beats: number[], after: number): Promise<void> {
+  await page.evaluate(({ beats, after }) => new Promise<void>((done) => {
+    const pad = document.querySelector('.cc-pad')!;
+    for (const b of beats) {
+      window.setTimeout(() => pad.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })), Math.max(0, b + after - performance.now()));
+    }
+    window.setTimeout(done, Math.max(0, Math.max(...beats) + after - performance.now()) + 50);
+  }), { beats, after });
+}
+
 test.describe('Copy the Chant', () => {
   test.beforeEach(async ({ page }) => { await recordSpeech(page); });
 
@@ -59,9 +73,8 @@ test.describe('Copy the Chant', () => {
     await startAt(page, 'beat');
     await expect(stage(page)).toHaveAttribute('data-beats', /,/, { timeout: 10_000 });
     const beats = (await stage(page).getAttribute('data-beats'))!.split(',').map(Number);
-    const now = await page.evaluate(() => performance.now());
     /* a little after each drum, as a finger on glass is */
-    await tapAt(page, beats.map((b) => b - now + 40));
+    await tapOnBeats(page, beats, 40);
     await expect(page.locator('.mx-note')).toContainText('Yes! You kept the beat!', { timeout: 10_000 });
     await expect(page.locator('.cc-mark')).toHaveCount(beats.length);
     await expect(stage(page)).toHaveAttribute('data-hits', String(beats.length));
