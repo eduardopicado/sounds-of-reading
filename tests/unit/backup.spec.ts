@@ -47,6 +47,7 @@ describe('saving', () => {
     expect(b.items['maths-step:match-report']).toBe(3);
     expect(b.items.settings).toMatchObject({ name: 'Lucas' });
     expect(fileName(b)).toBe('sounds-progress-2026-12-06.json');
+    expect(fileName(b, 'João Pedro')).toBe('sounds-progress-joao-pedro-2026-12-06.json');
   });
 
   it('leaves out a half-written value rather than failing', async () => {
@@ -112,6 +113,18 @@ describe('restoring', () => {
     const ok = restoreBackup({ app: 'sounds-of-reading', version: 1, saved: '2026-12-06T04:40:00Z', items: { a: 1, b: 2, c: 3 } });
     expect(ok).toBe(false);
     expect(items).toEqual({ 'sor:settings': '{"name":"Tom"}', 'sor:stickers': '[1]' });
+  });
+
+  it('restored into a profile, keeps the profile\'s own name when the file\'s is another\'s', async () => {
+    const items: Record<string, string> = { 'sor:settings': '{"name":"Testing"}' };
+    const { restoreBackup } = await load(items);
+    const file = { app: 'sounds-of-reading' as const, version: 1, saved: '2026-12-06T04:40:00Z', items: { settings: { name: 'Lucas', nickname: 'Lu', levels: [3] } } };
+    const mine = { name: 'Testing', nickname: '' };
+    expect(restoreBackup(file, { mine, taken: (n) => n.toLowerCase() === 'lucas' })).toBe(true);
+    expect(JSON.parse(items['sor:settings'])).toEqual({ name: 'Testing', nickname: '', levels: [3] });
+    /* into a fresh app, where nobody else is called Lucas, it is Lucas again */
+    expect(restoreBackup(file, { mine: { name: '', nickname: '' }, taken: () => false })).toBe(true);
+    expect(JSON.parse(items['sor:settings'])).toMatchObject({ name: 'Lucas', nickname: 'Lu' });
   });
 
   it('what it saves, it restores exactly', async () => {

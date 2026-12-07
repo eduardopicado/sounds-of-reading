@@ -23,7 +23,7 @@ async function saveByDownload(page: Page): Promise<string> {
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: '💾 Save progress' }).click();
   const file = await download;
-  expect(file.suggestedFilename()).toMatch(/^sounds-progress-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(file.suggestedFilename()).toMatch(/^sounds-progress-lucas-\d{4}-\d{2}-\d{2}\.json$/);
   const chunks: Buffer[] = [];
   for await (const c of (await file.createReadStream())) chunks.push(c as Buffer);
   return Buffer.concat(chunks).toString('utf8');
@@ -58,7 +58,7 @@ test.describe('Save and restore', () => {
     const reloaded = fresh.waitForEvent('load');
     await fresh.getByRole('button', { name: 'Restore', exact: true }).click();
     await reloaded;
-    await expect(fresh.getByLabel('Name', { exact: true })).toHaveValue('Lucas');
+    await expect(fresh.locator('.gu-profile.playing .gu-profile-name')).toHaveText('Lucas');
     await expect(fresh.locator('.gu-crest-slot.you img')).toHaveAttribute('src', CREST);
     /* exactly what was saved, and the day's own progress replaced */
     expect(await saved(fresh)).toEqual(file.items);
@@ -82,7 +82,7 @@ test.describe('Save and restore', () => {
     await expect.poll(shared).not.toBeNull();
     const got = (await shared())!;
     const cut = got.indexOf('\n');
-    expect(got.slice(0, cut)).toMatch(/^sounds-progress-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(got.slice(0, cut)).toMatch(/^sounds-progress-lucas-\d{4}-\d{2}-\d{2}\.json$/);
     expect(JSON.parse(got.slice(cut + 1)).items).toMatchObject(PROGRESS);
     await expect(page.locator('.gu-backup-said')).toContainText('Saved as sounds-progress-');
   });
@@ -120,6 +120,6 @@ test.describe('Save and restore', () => {
     await page.getByRole('button', { name: 'Cancel' }).click();
     await expect(page.locator('.gu-backup-confirm')).toBeHidden();
     expect(await saved(page)).toEqual(before);
-    await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Lucas');
+    await expect(page.locator('.gu-profile.playing .gu-profile-name')).toHaveText('Lucas');
   });
 });

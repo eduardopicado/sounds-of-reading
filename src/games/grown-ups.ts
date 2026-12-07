@@ -20,7 +20,10 @@ import { cleanName, settings, updateSettings } from '../lib/settings';
 import { RECORDED_NAMES, sayName } from '../lib/name';
 import { strongSounds, weakSounds } from '../lib/coach';
 import { clearCrest, crestFromFile, crestOf, setCrest } from '../lib/crests';
-import { MAX_PROFILES, addProfile, current as currentProfile, profiles, removeProfile, switchTo, type Profile } from '../lib/profiles';
+import {
+  MAX_PROFILES, addProfile, current as currentProfile, defaultName, label as profileLabel, profiles, removable, removeProfile,
+  nameTaken, setNames, several, switchTo, type Profile,
+} from '../lib/profiles';
 import { MAX_BYTES, SAYS as BACKUP_SAYS, backupFile, fileName, makeBackup, openBackup, restoreBackup, saveFile, summarise, type Backup } from '../lib/backup';
 import { GAMES } from './catalog';
 import { TEAMS } from './teams';
@@ -316,81 +319,192 @@ export function mount(root: HTMLElement): () => void {
     drawOthers();
   }
 
-  /* ── his name ─────────────────────────────────────────────────────── */
-
-  const nameField = (label: string, key: 'name' | 'nickname', hint: string): HTMLElement => {
-    const input = el('input', {
-      type: 'text', class: 'gu-name', value: settings()[key], maxlength: '20', autocomplete: 'off',
-      autocapitalize: 'words', spellcheck: 'false', placeholder: hint, 'aria-label': label,
-    }) as HTMLInputElement;
-    input.addEventListener('input', () => updateSettings({ [key]: cleanName(input.value) }));
-    return el('label', { class: 'row' }, el('span', { class: 'lbl', text: label }), input);
-  };
-  const nameCard = card('His name', 'name',
-    nameField('Name', 'name', 'Lucas'),
-    nameField('Nickname', 'nickname', 'Luquinhas'),
-    el('div', { class: 'row' }, el('button', {
-      class: 'btn ghost small', type: 'button', text: '🔊 Hear it',
-      on: { click: () => sayName() },
-    })),
-    el('p', { class: 'tag', text: `Said after a round, and on his football team. ${RECORDED_NAMES.join(' and ')} are recorded in Portuguese; any other name is read by this iPad's own voice. It stays on this iPad.` }));
-
   /* ── who is playing ───────────────────────────────────────────────── */
 
   const profileSaid = el('p', { class: 'gu-profile-said', 'aria-live': 'polite' });
-  const profileList = el('ul', { class: 'gu-profiles' });
-  /* everything reads the profile afresh */
+  const profileList = el('ul', { class: 'gu-profiles', 'aria-label': 'Profiles' });
+  /* at the top of the page while there are several, so a grown-up always
+     sees whose week, levels and crests the cards below change */
+  const playingChip = el('p', { class: 'gu-playing', role: 'status' });
+  /* every game and setting reads the profile afresh */
   const reload = (): void => window.location.reload();
+  /** whose Edit is open, or 'new' for the new profile's form, or none */
+  let open: string | null = null;
+
+  function drawPlaying(): void {
+    const p = currentProfile();
+    playingChip.hidden = !several();
+    playingChip.textContent = `${p.emoji} Playing as ${profileLabel(p)}`;
+  }
+
+  const madeOn = (t?: number): string => (t ? new Date(t).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) : '');
+  function subline(p: Profile, playing: boolean): string {
+    const how = p.from === 'copy' ? `Copy of ${p.copyOf || 'another profile'}` : p.from === 'fresh' ? 'Fresh start' : '';
+    return [playing ? 'Playing now' : '', how, madeOn(p.made)].filter(Boolean).join(' · ');
+  }
+
+  /** a profile's name and nickname, to hear and change, and Remove */
+  function editPanel(p: Profile, title: HTMLElement): HTMLElement {
+    const said = el('p', { class: 'gu-edit-said', 'aria-live': 'polite' });
+    const field = (text: string, key: 'name' | 'nickname'): HTMLElement => {
+      const input = el('input', {
+        type: 'text', class: 'gu-name', value: p[key], maxlength: '20', autocomplete: 'off', autocapitalize: 'words',
+        spellcheck: 'false', 'aria-label': text, ...(key === 'nickname' ? { placeholder: 'Optional' } : {}),
+      }) as HTMLInputElement;
+      input.addEventListener('input', () => {
+        const result = setNames(p.id, { [key]: input.value });
+        if (result === 'ok') {
+          p[key] = cleanName(input.value);
+          said.textContent = '';
+          /* the row's title in place: redrawing the list would lose the field */
+          if (key === 'name') { title.textContent = profileLabel(p); drawPlaying(); }
+          return;
+        }
+        said.textContent = result === 'empty' ? 'A profile needs a name.'
+          : result === 'taken' ? `Another profile is already called ${cleanName(input.value)}.` : 'This iPad wouldn’t keep it. Try again.';
+      });
+      /* a name that was not kept goes back to the one that is */
+      input.addEventListener('blur', () => { if (cleanName(input.value) !== p[key]) input.value = p[key]; said.textContent = ''; });
+      return el('label', { class: 'gu-field' }, el('span', { class: 'lbl', text }), input);
+    };
+    const playing = p.id === currentProfile().id;
+    const removeBlock: Node[] = removable(p.id)
+      ? [
+        confirmButton(`Remove ${profileLabel(p)}`, `Tap again to remove ${profileLabel(p)} for good`, () => {
+          if (!removeProfile(p.id)) { said.textContent = 'This iPad wouldn’t remove it. Try again.'; return; }
+          open = null;
+          profileSaid.textContent = `Removed ${profileLabel(p)}.`;
+          drawProfiles();
+          drawPlaying();
+        }),
+        el('p', { class: 'tag', text: 'This deletes its levels, stickers, crests and progress from this iPad. Other profiles aren’t touched.' }),
+      ]
+      : [el('p', { class: 'tag', text: playing && several() ? 'The profile playing now can’t be removed. Switch to another one first.' : 'The only profile can’t be removed.' })];
+    return el('div', { class: 'gu-edit' },
+      el('div', { class: 'gu-fields' }, field('Name', 'name'), field('Nickname', 'nickname')),
+      el('div', { class: 'row' }, el('button', {
+        class: 'btn ghost small', type: 'button', text: '🔊 Hear it',
+        on: { click: () => sayName({}, { name: p.name, nickname: p.nickname }) },
+      })),
+      said,
+      el('p', { class: 'tag', text: `Shown on the home screen and said after a round. ${RECORDED_NAMES.join(' and ')} are recorded in Portuguese; any other name is read by this iPad’s own voice.` }),
+      el('div', { class: 'gu-remove' }, ...removeBlock));
+  }
+
   function profileRow(p: Profile): HTMLElement {
-    const inUse = p.id === currentProfile().id;
-    const actions: Node[] = [];
-    if (inUse) actions.push(el('span', { class: 'gu-profile-now', text: 'Playing now' }));
-    else {
-      actions.push(el('button', {
-        class: 'btn ghost small', type: 'button', text: 'Play as', 'aria-label': `Play as ${p.name}`,
-        on: { click: () => { if (switchTo(p.id)) reload(); else profileSaid.textContent = 'This iPad would not switch. Try again.'; } },
-      }));
-    }
-    if (!p.main) {
-      actions.push(confirmButton('Remove', 'Tap again to remove it and all it saved', () => {
-        if (!removeProfile(p.id)) { profileSaid.textContent = 'This iPad would not remove it. Try again.'; return; }
-        if (inUse) reload(); else { profileSaid.textContent = `Removed ${p.name}.`; drawProfiles(); }
-      }));
-    }
-    return el('li', { class: `gu-profile${inUse ? ' in-use' : ''}`, dataset: { profile: p.id } },
+    const playing = p.id === currentProfile().id;
+    const editing = open === p.id;
+    const title = el('span', { class: 'gu-profile-name', text: profileLabel(p) });
+    const body = [
+      el('span', { class: 'gu-radio', 'aria-hidden': 'true' }),
       el('span', { class: 'gu-profile-emoji', text: p.emoji, 'aria-hidden': 'true' }),
-      el('span', { class: 'gu-profile-name', text: p.main ? `${p.name} (his)` : p.name }),
-      el('span', { class: 'gu-profile-actions' }, ...actions));
+      el('span', { class: 'gu-profile-text' }, title, el('span', { class: 'gu-profile-sub', text: subline(p, playing) })),
+    ];
+    const pick = playing
+      ? el('div', { class: 'gu-profile-pick', 'aria-current': 'true' }, ...body)
+      : el('button', {
+        class: 'gu-profile-pick', type: 'button', 'aria-label': `Switch to ${profileLabel(p)}`,
+        on: {
+          click: () => {
+            profileSaid.textContent = `Switching to ${profileLabel(p)}…`;
+            if (switchTo(p.id)) reload(); else profileSaid.textContent = 'This iPad wouldn’t switch. Try again.';
+          },
+        },
+      }, ...body);
+    const edit = el('button', {
+      class: 'btn ghost small gu-profile-edit', type: 'button', text: editing ? 'Done' : 'Edit',
+      'aria-label': `${editing ? 'Done editing' : 'Edit'} ${profileLabel(p)}`, 'aria-expanded': String(editing),
+      on: { click: () => { open = editing ? null : p.id; drawProfiles(); } },
+    });
+    const li = el('li', { class: `gu-profile${playing ? ' playing' : ''}${editing ? ' editing' : ''}`, dataset: { profile: p.id } },
+      el('div', { class: 'gu-profile-row' }, pick, edit));
+    if (editing) li.append(editPanel(p, title));
+    return li;
   }
-  const newName = el('input', {
-    type: 'text', class: 'gu-name', maxlength: '20', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false',
-    placeholder: 'Testing', 'aria-label': 'New profile’s name',
-  }) as HTMLInputElement;
-  const addButtons = el('div', { class: 'row' });
-  function add(copyHis: boolean): void {
-    const made = addProfile(newName.value || 'Testing', copyHis);
-    if (!made) {
-      profileSaid.textContent = profiles().length > MAX_PROFILES ? `There can be ${MAX_PROFILES} besides his. Remove one first.` : 'This iPad would not keep a new profile. Free up some space and try again.';
-      return;
-    }
-    newName.value = '';
-    profileSaid.textContent = `Added ${made.emoji} ${made.name}. Tap Play as to use it.`;
-    drawProfiles();
+
+  /** the new profile's form: a name, and what it starts with */
+  function newForm(): HTMLElement {
+    const said = el('p', { class: 'gu-edit-said', 'aria-live': 'polite' });
+    const nameInput = el('input', {
+      type: 'text', class: 'gu-name', value: defaultName(), maxlength: '20', autocomplete: 'off',
+      autocapitalize: 'words', spellcheck: 'false', 'aria-label': 'New profile’s name',
+    }) as HTMLInputElement;
+    nameInput.addEventListener('focus', () => nameInput.select());
+    /* a copy of the profile playing, unless he picks another or a fresh start */
+    let start = currentProfile().id;
+    const choices = [
+      ...profiles().map((p) => ({ key: p.id, title: `A copy of ${profileLabel(p)}`, about: 'Their levels, sounds, stickers, crests and steps, as they are now.' })),
+      { key: 'fresh', title: 'A fresh start', about: 'The starting levels, no stickers, nothing played yet.' },
+    ];
+    const optionButtons = choices.map((c) => el('button', {
+      class: 'gu-start', type: 'button', role: 'radio', 'aria-checked': String(c.key === start), dataset: { start: c.key },
+      on: {
+        click: () => {
+          start = c.key;
+          for (const b of optionButtons) b.setAttribute('aria-checked', String(b.dataset.start === start));
+        },
+      },
+    }, el('span', { class: 'gu-radio', 'aria-hidden': 'true' }),
+    el('span', { class: 'gu-profile-text' }, el('span', { class: 'gu-start-title', text: c.title }), el('span', { class: 'gu-profile-sub', text: c.about }))));
+    const addButton = el('button', {
+      class: 'btn small', type: 'button', text: 'Add and switch',
+      on: {
+        click: () => {
+          const result = addProfile(nameInput.value, start === 'fresh' ? 'fresh' : { copy: start });
+          if (result.ok) {
+            profileSaid.textContent = `Switching to ${profileLabel(result.profile)}…`;
+            reload();
+            return;
+          }
+          said.textContent = result.why === 'empty' ? 'Give it a name.'
+            : result.why === 'taken' ? `Another profile is already called ${cleanName(nameInput.value)}.`
+              : result.why === 'full' ? `${MAX_PROFILES} profiles is the most this iPad keeps. Remove one to add another.`
+                : 'There isn’t room on this iPad for that. Try a fresh start, or remove a crest first.';
+        },
+      },
+    });
+    const cancel = el('button', {
+      class: 'btn ghost small', type: 'button', text: 'Cancel',
+      on: { click: () => { open = null; drawProfiles(); profileList.querySelector<HTMLButtonElement>('.gu-profile-add')?.focus(); } },
+    });
+    return el('li', { class: 'gu-new' },
+      el('p', { class: 'gu-new-head', text: 'New profile' }),
+      el('label', { class: 'gu-field' }, el('span', { class: 'lbl', text: 'Name' }), nameInput),
+      el('p', { class: 'lbl gu-start-head', text: 'Start with' }),
+      el('div', { class: 'gu-starts', role: 'radiogroup', 'aria-label': 'Start with' }, ...optionButtons),
+      el('div', { class: 'row' }, addButton, cancel),
+      said,
+      el('p', { class: 'tag', text: 'You’ll play as the new profile straight away. Every other profile stays exactly as it is.' }));
   }
+
   function drawProfiles(): void {
     const all = profiles();
-    profileList.replaceChildren(...all.map(profileRow));
-    const his = all[0].name;
-    addButtons.replaceChildren(
-      el('button', { class: 'btn ghost small', type: 'button', text: '➕ New, empty', on: { click: () => add(false) } }),
-      el('button', { class: 'btn ghost small', type: 'button', text: `➕ New, a copy of ${his === 'His profile' ? 'his' : `${his}’s`} progress`, on: { click: () => add(true) } }));
+    let last: HTMLElement;
+    if (all.length >= MAX_PROFILES) {
+      last = el('li', {}, el('p', { class: 'tag', text: `${MAX_PROFILES} profiles is the most this iPad keeps. Remove one to add another.` }));
+    } else if (open === 'new') {
+      last = newForm();
+    } else {
+      last = el('li', {}, el('button', {
+        class: 'gu-profile-add', type: 'button',
+        on: {
+          click: () => {
+            open = 'new';
+            drawProfiles();
+            profileList.querySelector<HTMLInputElement>('.gu-new .gu-name')?.focus();
+          },
+        },
+      }, el('span', { class: 'gu-add-plus', text: '＋', 'aria-hidden': 'true' }),
+      el('span', { class: 'gu-profile-text' }, el('span', { class: 'gu-profile-name', text: 'Add a profile' }),
+        el('span', { class: 'gu-profile-sub', text: 'To try the games, or for a friend, without changing anyone else’s progress.' }))));
+    }
+    profileList.replaceChildren(...all.map(profileRow), last);
   }
+
   const profileCard = card('Who’s playing', 'profiles',
+    el('p', { class: 'tag gu-profiles-intro', text: 'Tap a profile to play as it. Each one keeps its own levels, stickers, crests and progress.' }),
     profileList,
-    el('label', { class: 'row' }, el('span', { class: 'lbl', text: 'New profile' }), newName),
-    addButtons,
-    profileSaid,
-    el('p', { class: 'tag', text: 'Each profile keeps its own levels, stickers, crests and progress, so you can try the games without changing his. Everything below is for the profile playing now. Profiles are switched only here; the home screen says when it is not his.' }));
+    profileSaid);
 
   /* ── save and restore ─────────────────────────────────────────────── */
 
@@ -398,9 +512,10 @@ export function mount(root: HTMLElement): () => void {
   const saveButton = el('button', { class: 'btn ghost small', type: 'button', text: '💾 Save progress' });
   saveButton.addEventListener('click', () => {
     const backup = makeBackup();
+    const who = currentProfile().name;
     /* straight from the tap: the share sheet needs it */
-    void saveFile(backupFile(backup)).then((how) => {
-      backupSaid.textContent = how === 'cancelled' ? BACKUP_SAYS.cancelled : how === 'failed' ? BACKUP_SAYS.failed : BACKUP_SAYS.saved(fileName(backup));
+    void saveFile(backupFile(backup, who), who).then((how) => {
+      backupSaid.textContent = how === 'cancelled' ? BACKUP_SAYS.cancelled : how === 'failed' ? BACKUP_SAYS.failed : BACKUP_SAYS.saved(fileName(backup, who));
     });
   });
   /* the picker opens from the label round it, which is what a finger taps;
@@ -416,7 +531,8 @@ export function mount(root: HTMLElement): () => void {
         on: {
           click: () => {
             if (!pending) return;
-            const done = restoreBackup(pending);
+            const mine = currentProfile();
+            const done = restoreBackup(pending, { mine, taken: (n) => nameTaken(n, mine.id) });
             pending = null;
             confirmRow.hidden = true;
             backupSaid.textContent = done ? BACKUP_SAYS.restored : BACKUP_SAYS.full;
@@ -441,13 +557,13 @@ export function mount(root: HTMLElement): () => void {
       const opened = openBackup(text);
       if (!opened.ok) { backupSaid.textContent = opened.why; return; }
       pending = opened.backup;
-      pendingSaid.textContent = `${summarise(opened.backup)} ${BACKUP_SAYS.replaces}`;
+      pendingSaid.textContent = `${summarise(opened.backup)} ${BACKUP_SAYS.replaces(profileLabel(currentProfile()))}`;
       backupSaid.textContent = '';
       confirmRow.hidden = false;
     }, () => { backupSaid.textContent = BACKUP_SAYS.unreadable; });
   });
   const backupCard = card('Save and restore', 'backup',
-    el('p', { class: 'tag', text: 'The settings, levels, stickers, crests and how far he has got of the profile playing now, in one file. Save it before taking the app off the home screen (removing it deletes everything it has saved), to move to a new iPad, or just to keep a copy. Save to Files or AirDrop it to a phone: the app never sends it anywhere.' }),
+    el('p', { class: 'tag', text: `Everything ${profileLabel(currentProfile())} has on this iPad (settings, levels, stickers, crests and progress) in one file. Save it before taking the app off the home screen (removing it deletes everything it has saved), to move to a new iPad, or just to keep a copy. Save to Files or AirDrop it to a phone: the app never sends it anywhere.` }),
     el('div', { class: 'row' }, saveButton, restorePick),
     confirmRow, backupSaid);
 
@@ -458,6 +574,7 @@ export function mount(root: HTMLElement): () => void {
     drawSound();
     drawCrests();
     drawProfiles();
+    drawPlaying();
   }
 
   drawVoices();
@@ -467,12 +584,12 @@ export function mount(root: HTMLElement): () => void {
   const stopWatchingVoices = onVoicesChanged(drawVoices);
 
   const node = el('div', { class: 'wrap grown-ups' },
+    playingChip,
     topbar({ title: 'Grown-ups', swash: 'corner', tagline: 'Set up the week and see how it is going.' }),
     profileCard,
     card("This week's sounds", 'week', summary, levelRow, soundRows, thRow,
       el('p', { class: 'tag', text: 'Every reading game starts from these. A game’s ⚙ can change them for one session.' })),
     card('How it is going', 'progress', reportEl, mathsList),
-    nameCard,
     card('Challenge', 'challenge', challengeRow,
       el('p', { class: 'tag', text: 'Pro mode makes every game a notch harder. The coach gives more practice to the sounds that need it, and moves the week up a level when one is mastered.' })),
     card('Sound', 'sound', soundRow, voiceRow),

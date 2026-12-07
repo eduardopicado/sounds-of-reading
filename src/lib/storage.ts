@@ -15,7 +15,8 @@
    Each profile keeps its own values under a prefix of its own: his, the
    first, under sor: as everything always was, so nothing of his moved when
    profiles came; any other under sor~<id>: (a grown-up testing, a friend).
-   Which is in use, and the list, are kept outside every profile, in
+   Every profile is the same kind of thing: the first only keeps the old
+   place. Which is in use, and the list, are kept outside every profile, in
    sor~profiles; src/lib/profiles.ts looks after the list. The page reloads
    on a switch, so the prefix is worked out once. */
 
@@ -25,22 +26,52 @@ const REGISTRY = 'sor~profiles';
 export const isProfileId = (id: unknown): id is string => typeof id === 'string' && /^[a-z0-9]{1,16}$/.test(id);
 export const prefixOf = (profile: string): string => (profile === MAIN ? 'sor:' : `sor~${profile}:`);
 
-export interface ProfileList { current: string; list: { id: string; name: string; emoji: string }[] }
+/** one profile in the list: its name and nickname are in its own settings */
+export interface ProfileEntry {
+  id: string;
+  emoji: string;
+  /** when it was made, for the list */
+  made?: number;
+  /** how it started: a fresh start, or a copy of another profile (copyOf, its name then) */
+  from?: 'copy' | 'fresh';
+  copyOf?: string;
+  /** a name from before names moved into each profile's settings; read, never written */
+  name?: string;
+}
+export interface ProfileList { current: string; list: ProfileEntry[] }
 
-/** the list of profiles, as saved, or none but his; only well-formed entries */
+/** the first profile, his progress from before profiles came, where it always was */
+const FIRST: ProfileEntry = { id: MAIN, emoji: '⭐' };
+
+function cleanEntry(p: unknown): ProfileEntry | null {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return null;
+  const r = p as Record<string, unknown>;
+  if (!isProfileId(r.id) || typeof r.emoji !== 'string' || !r.emoji || r.emoji.length > 8) return null;
+  const out: ProfileEntry = { id: r.id, emoji: r.emoji };
+  if (typeof r.made === 'number' && Number.isFinite(r.made)) out.made = r.made;
+  if (r.from === 'copy' || r.from === 'fresh') out.from = r.from;
+  if (typeof r.copyOf === 'string') out.copyOf = r.copyOf.slice(0, 40);
+  if (typeof r.name === 'string') out.name = r.name.slice(0, 40);
+  return out;
+}
+
+/** the list of profiles, as saved, never empty: only well-formed entries,
+    each once. A list from before every profile was in it (version 1, his
+    left out) has his put first */
 export function readProfiles(): ProfileList {
-  const none: ProfileList = { current: MAIN, list: [] };
+  const none: ProfileList = { current: MAIN, list: [FIRST] };
   try {
     const raw = window.localStorage.getItem(REGISTRY);
     if (raw === null) return none;
     const data: unknown = JSON.parse(raw);
     if (!data || typeof data !== 'object' || Array.isArray(data)) return none;
-    const { current, list } = data as Record<string, unknown>;
-    const entries = (Array.isArray(list) ? list : []).filter((p): p is ProfileList['list'][number] =>
-      !!p && typeof p === 'object' && isProfileId((p as Record<string, unknown>).id)
-      && typeof (p as Record<string, unknown>).name === 'string' && typeof (p as Record<string, unknown>).emoji === 'string');
-    const known = current === MAIN || entries.some((p) => p.id === current);
-    return { current: known && isProfileId(current) ? current : MAIN, list: entries };
+    const { current, list, version } = data as Record<string, unknown>;
+    const seen = new Set<string>();
+    const entries = (Array.isArray(list) ? list : []).map(cleanEntry)
+      .filter((p): p is ProfileEntry => !!p && !seen.has(p.id) && !!seen.add(p.id));
+    if (version !== 2 && !seen.has(MAIN)) entries.unshift(FIRST);
+    if (!entries.length) return none;
+    return { current: entries.some((p) => p.id === current) ? (current as string) : entries[0].id, list: entries };
   } catch {
     return none;
   }
@@ -48,7 +79,7 @@ export function readProfiles(): ProfileList {
 
 export function writeProfiles(profiles: ProfileList): boolean {
   try {
-    window.localStorage.setItem(REGISTRY, JSON.stringify(profiles));
+    window.localStorage.setItem(REGISTRY, JSON.stringify({ version: 2, ...profiles }));
     active = null;
     return true;
   } catch {
@@ -152,5 +183,15 @@ export function readFrom<T>(profile: string, key: string, fallback: T): T {
     return sameKind(value, fallback) ? (value as T) : fallback;
   } catch {
     return fallback;
+  }
+}
+
+/** one value into a profile that may not be in use; false if it would not keep it */
+export function writeTo(profile: string, key: string, value: unknown): boolean {
+  try {
+    window.localStorage.setItem(prefixOf(profile) + key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
   }
 }

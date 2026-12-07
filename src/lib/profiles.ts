@@ -1,79 +1,142 @@
-/* Who is playing: his profile, and any others a grown-up adds (one to test
- * with, a friend's). Each keeps its own everything: levels, the coach's
- * record, stickers, crests, how far he got in each game, settings. Switched
- * only in the Grown-ups corner, behind the hold, so he cannot wander into
- * someone else's; the home screen says so whenever it is not his.
+/* Who is playing. Each profile is the same kind of thing: a name, a nickname
+ * if wanted, and its own levels, coach's record, stickers, crests, settings
+ * and how far it got in each game. Make one to test the games with, or for a
+ * friend, without changing anyone else's.
  *
- * His profile is the first, and its values are where they always were
- * (storage.ts), so it can be neither removed nor renamed away. A switch
- * reloads the page, so every game and setting reads the new profile afresh. */
+ * A profile's name is the only name the app uses for whoever plays it: in
+ * the list, on the home screen ("Olá, Lucas!"), on the scoreboard and said
+ * after a round. It is kept in that profile's own settings, where his always
+ * was, so the list itself keeps only an id, a badge, and when and how it was
+ * made (storage.ts).
+ *
+ * Switched only in the Grown-ups corner, behind the hold. A switch, an add
+ * and a remove of the one playing reload the page, so every game and setting
+ * reads the profile afresh. The one playing and the last one left cannot be
+ * removed. */
 
-import { MAIN, activeProfile, everything, readFrom, readProfiles, replaceEverything, writeProfiles, type ProfileList } from './storage';
+import { MAIN, activeProfile, everything, readFrom, readProfiles, replaceEverything, writeProfiles, writeTo, type ProfileEntry } from './storage';
+import { cleanName, settings, updateSettings } from './settings';
 
-export { MAIN };
-
-export interface Profile { id: string; name: string; emoji: string; main: boolean }
-
-/** how many a grown-up may add, besides his */
-export const MAX_PROFILES = 6;
-/** the badge each new profile gets, in turn: the first is for testing */
-export const EMOJIS = ['🧪', '🐯', '🚀', '🦘', '🐙', '🦊'];
-
-/** his name, from his own settings, or a stand-in */
-function hisName(): string {
-  const settings = readFrom<Record<string, unknown>>(MAIN, 'settings', {});
-  return typeof settings.name === 'string' && settings.name.trim() ? settings.name.trim() : 'His profile';
+export interface Profile {
+  id: string;
+  /** its name, '' for none yet */
+  name: string;
+  nickname: string;
+  emoji: string;
+  made?: number;
+  from?: 'copy' | 'fresh';
+  /** the name of the profile it was a copy of, then */
+  copyOf?: string;
 }
 
-/** every profile, his first */
-export function profiles(): Profile[] {
-  const { list } = readProfiles();
-  return [{ id: MAIN, name: hisName(), emoji: '⭐', main: true },
-    ...list.map((p) => ({ ...p, main: false }))];
+/** how many profiles there can be */
+export const MAX_PROFILES = 7;
+/** each new profile's badge, the first not taken */
+export const EMOJIS = ['⭐', '🧪', '🐯', '🚀', '🦘', '🐙', '🦊', '🐢'];
+
+function profileOf(e: ProfileEntry): Profile {
+  const own = e.id === activeProfile() ? settings() : readFrom<Record<string, unknown>>(e.id, 'settings', {});
+  const name = typeof own.name === 'string' && own.name ? own.name : cleanName(e.name ?? '');
+  const nickname = typeof own.nickname === 'string' ? own.nickname : '';
+  return { id: e.id, name, nickname, emoji: e.emoji, made: e.made, from: e.from, copyOf: e.copyOf };
 }
 
-/** the profile in use */
+/** every profile, in the order they were made */
+export const profiles = (): Profile[] => readProfiles().list.map(profileOf);
+
+/** the profile playing now */
 export const current = (): Profile => profiles().find((p) => p.id === activeProfile()) ?? profiles()[0];
-export const onMain = (): boolean => activeProfile() === MAIN;
 
-const cleanName = (name: string): string => name.replace(/\s+/g, ' ').trim().slice(0, 20);
+/** is there more than one? Then the home screen says whose it is */
+export const several = (): boolean => readProfiles().list.length > 1;
 
-/** a new profile, empty or a copy of his; null when there are already as
-    many as there can be, the name is empty, or this iPad would not keep it */
-export function addProfile(name: string, copyHis = false): Profile | null {
+/** what a profile is called in the list and on the badge */
+export const label = (p: Pick<Profile, 'name'>): string => p.name || 'No name yet';
+
+/** is this name, or nickname, already another profile's? Letter case aside */
+export function nameTaken(name: string, exceptId?: string): boolean {
+  const n = cleanName(name).toLowerCase();
+  return !!n && profiles().some((p) => p.id !== exceptId && [p.name, p.nickname].some((x) => x.toLowerCase() === n));
+}
+
+/** a name for a new profile, for the form: Testing, then Testing 2, … */
+export function defaultName(): string {
+  for (let i = 1; ; i += 1) {
+    const name = i === 1 ? 'Testing' : `Testing ${i}`;
+    if (!nameTaken(name)) return name;
+  }
+}
+
+export type AddResult = { ok: true; profile: Profile } | { ok: false; why: 'empty' | 'taken' | 'full' | 'space' };
+
+/** a new profile, and play as it straight away: a fresh start, or a copy of
+    another profile (its levels, sounds, stickers, crests and steps), under its
+    own name. The page should reload after */
+export function addProfile(name: string, start: { copy: string } | 'fresh'): AddResult {
   const clean = cleanName(name);
+  if (!clean) return { ok: false, why: 'empty' };
+  if (nameTaken(clean)) return { ok: false, why: 'taken' };
   const saved = readProfiles();
-  if (!clean || saved.list.length >= MAX_PROFILES) return null;
-  /* an id no profile has had: a different one each time, so a removed
-     profile's leftovers can never turn up in a new one */
+  if (saved.list.length >= MAX_PROFILES) return { ok: false, why: 'full' };
+  /* an id no profile has had: a removed profile's leftovers never turn up */
   let id = '';
   do id = `p${Date.now().toString(36)}${Math.floor(Math.random() * 36 ** 3).toString(36)}`.slice(0, 16);
   while (id === MAIN || saved.list.some((p) => p.id === id));
   const emoji = EMOJIS.find((e) => !saved.list.some((p) => p.emoji === e)) ?? EMOJIS[saved.list.length % EMOJIS.length];
-  const next: ProfileList = { ...saved, list: [...saved.list, { id, name: clean, emoji }] };
-  /* his things first, then the profile, so a copy that will not fit leaves no
-     half-made profile behind */
-  if (copyHis && !replaceEverything(everything(MAIN), id)) return null;
-  if (!writeProfiles(next)) {
-    replaceEverything({}, id);
-    return null;
+
+  const from = start === 'fresh' ? null : saved.list.find((p) => p.id === start.copy);
+  let items: Record<string, string>;
+  if (from) {
+    items = everything(from.id);
+    const theirs = from.id === activeProfile() ? settings() : readFrom<Record<string, unknown>>(from.id, 'settings', {});
+    items.settings = JSON.stringify({ ...theirs, name: clean, nickname: '' });
+  } else {
+    items = { settings: JSON.stringify({ name: clean }) };
   }
-  return { id, name: clean, emoji, main: false };
+  /* its things first, then the list: one that will not fit leaves nothing */
+  if (!replaceEverything(items, id)) return { ok: false, why: 'space' };
+  const entry: ProfileEntry = { id, emoji, made: Date.now(), from: from ? 'copy' : 'fresh' };
+  if (from) entry.copyOf = profileOf(from).name;
+  if (!writeProfiles({ current: id, list: [...saved.list, entry] })) {
+    replaceEverything({}, id);
+    return { ok: false, why: 'space' };
+  }
+  return { ok: true, profile: { id, name: clean, nickname: '', emoji, made: entry.made, from: entry.from, copyOf: entry.copyOf } };
 }
 
-export function renameProfile(id: string, name: string): boolean {
-  const clean = cleanName(name);
-  const saved = readProfiles();
-  if (!clean || id === MAIN || !saved.list.some((p) => p.id === id)) return false;
-  return writeProfiles({ ...saved, list: saved.list.map((p) => (p.id === id ? { ...p, name: clean } : p)) });
+export type NameResult = 'ok' | 'empty' | 'taken' | 'failed';
+
+/** a profile's name or nickname changed. Every profile needs a name, and no
+    two share one. The one playing goes through settings, which keeps its
+    settings in memory and would write over a change made behind its back */
+export function setNames(id: string, names: { name?: string; nickname?: string }): NameResult {
+  const patch: { name?: string; nickname?: string } = {};
+  if (names.name !== undefined) {
+    patch.name = cleanName(names.name);
+    if (!patch.name) return 'empty';
+    if (nameTaken(patch.name, id)) return 'taken';
+  }
+  if (names.nickname !== undefined) {
+    patch.nickname = cleanName(names.nickname);
+    if (patch.nickname && nameTaken(patch.nickname, id)) return 'taken';
+  }
+  if (!readProfiles().list.some((p) => p.id === id)) return 'failed';
+  if (id === activeProfile()) {
+    updateSettings(patch);
+    return readFrom<Record<string, unknown>>(id, 'settings', {}).name === settings().name ? 'ok' : 'failed';
+  }
+  const theirs = readFrom<Record<string, unknown>>(id, 'settings', {});
+  return writeTo(id, 'settings', { ...theirs, ...patch }) ? 'ok' : 'failed';
 }
 
-/** a profile and everything it saved; his cannot be. Removing the one in use
-    goes back to his. The page should reload after */
+/** can this profile be removed? Not the one playing, nor the last */
+export const removable = (id: string): boolean => id !== activeProfile() && readProfiles().list.length > 1;
+
+/** a profile and everything it saved */
 export function removeProfile(id: string): boolean {
   const saved = readProfiles();
-  if (id === MAIN || !saved.list.some((p) => p.id === id)) return false;
-  if (!writeProfiles({ current: saved.current === id ? MAIN : saved.current, list: saved.list.filter((p) => p.id !== id) })) return false;
+  if (!removable(id) || !saved.list.some((p) => p.id === id)) return false;
+  if (!writeProfiles({ ...saved, list: saved.list.filter((p) => p.id !== id) })) return false;
   replaceEverything({}, id);
   return true;
 }
@@ -81,6 +144,6 @@ export function removeProfile(id: string): boolean {
 /** play as this profile from now on; the page should reload after */
 export function switchTo(id: string): boolean {
   const saved = readProfiles();
-  if (id !== MAIN && !saved.list.some((p) => p.id === id)) return false;
+  if (!saved.list.some((p) => p.id === id)) return false;
   return writeProfiles({ ...saved, current: id });
 }
