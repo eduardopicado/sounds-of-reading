@@ -1603,6 +1603,11 @@
 .pick-link .why { font-size: 12px; color: var(--ink-soft, #45605D); }
 
 .grown-ups-row { display: flex; justify-content: center; margin: 22px 0 8px; }
+/* on the home screen whenever the profile playing is not his */
+.profile-badge {
+  display: block; width: fit-content; max-width: 100%; margin: 0 auto 12px; padding: 6px 14px; border-radius: 999px;
+  background: var(--mustard); color: var(--ink); font: 700 15px / 1.3 var(--display); text-align: center; overflow-wrap: anywhere;
+}
 .hold-btn {
   position: relative; overflow: hidden;
   display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
@@ -1638,6 +1643,21 @@
 .grown-ups .gu-crest-said:empty { display: none; }
 /* Save and restore: the file picker opens from the label round it */
 .grown-ups .gu-card.backup .tag { margin-bottom: 12px; }
+/* Who's playing: a row a profile, the one playing now marked */
+.grown-ups .gu-profiles { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.grown-ups .gu-profile {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 10px; border-radius: 12px;
+  border: 1px solid rgba(255, 246, 231, .25); background: rgba(255, 246, 231, .06);
+}
+.grown-ups .gu-profile.in-use { border-color: var(--mustard); background: rgba(243, 178, 41, .14); }
+.grown-ups .gu-profile-emoji { font-size: 22px; }
+.grown-ups .gu-profile-name { flex: 1 1 8em; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.grown-ups .gu-profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.grown-ups .gu-profile-now { font-size: 14px; color: var(--mustard); font-weight: 700; }
+.grown-ups .gu-profile-said { margin: 10px 0 0; }
+.grown-ups .gu-profile-said:empty { display: none; }
+.grown-ups .gu-card.profiles .tag { margin-top: 10px; }
+
 .grown-ups .gu-backup-pick { position: relative; overflow: hidden; }
 .grown-ups .gu-backup-file { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 .grown-ups .gu-backup-confirm { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 246, 231, .1); border: 1px solid rgba(255, 246, 231, .35); }

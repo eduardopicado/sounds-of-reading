@@ -16,6 +16,7 @@ import { confetti } from '../ui/components';
 import { stickers } from '../lib/stickers';
 import { played } from '../lib/played';
 import { settings } from '../lib/settings';
+import { current as currentProfile, onMain } from '../lib/profiles';
 import { closeMove, maybeLevelUp, undoMove, unseenMove, weakSounds } from '../lib/coach';
 import { GAMES, SECTIONS, type Game, type Section } from './catalog';
 
@@ -188,7 +189,11 @@ export function mount(root: HTMLElement): () => void {
 
   const grownUps = holdButton('⚙ Grown-ups', () => { sfx.tap(); go('grown-ups'); });
 
+  /* when it is not his profile, say whose it is, so a grown-up testing never
+     hands it back to him still in theirs (src/lib/profiles.ts) */
+  const playing = onMain() ? null : currentProfile();
   const node = el('div', { class: 'wrap wide' },
+    playing ? el('p', { class: 'profile-badge', role: 'status', text: `${playing.emoji} Playing as ${playing.name}` }) : null,
     el('div', { style: { textAlign: 'center', marginBottom: '14px' } },
       el('h1', {}, 'Sounds of ', el('span', { class: 'swash', text: 'Reading' })),
       el('p', { class: 'tag', text: childName() ? `Olá, ${childName()}! Pick a game.` : 'Pick a game.' }),

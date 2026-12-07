@@ -5,8 +5,9 @@
  * its own page, reached from the home screen by holding a button for three
  * seconds (src/games/home.ts) — not a lock, just enough that a six-year-old
  * tapping about does not change his week. Grouped into cards, one question
- * each: which sounds this week, how it is going, how hard, how it sounds,
- * and his progress saved to a file and back (src/lib/backup.ts). */
+ * each: who is playing (src/lib/profiles.ts), which sounds this week, how
+ * it is going, how hard, how it sounds, and his progress saved to a file and
+ * back (src/lib/backup.ts). */
 
 import { el } from '../lib/dom';
 import { read } from '../lib/storage';
@@ -19,6 +20,7 @@ import { cleanName, settings, updateSettings } from '../lib/settings';
 import { RECORDED_NAMES, sayName } from '../lib/name';
 import { strongSounds, weakSounds } from '../lib/coach';
 import { clearCrest, crestFromFile, crestOf, setCrest } from '../lib/crests';
+import { MAX_PROFILES, addProfile, current as currentProfile, profiles, removeProfile, switchTo, type Profile } from '../lib/profiles';
 import { MAX_BYTES, SAYS as BACKUP_SAYS, backupFile, fileName, makeBackup, openBackup, restoreBackup, saveFile, summarise, type Backup } from '../lib/backup';
 import { GAMES } from './catalog';
 import { TEAMS } from './teams';
@@ -333,6 +335,63 @@ export function mount(root: HTMLElement): () => void {
     })),
     el('p', { class: 'tag', text: `Said after a round, and on his football team. ${RECORDED_NAMES.join(' and ')} are recorded in Portuguese; any other name is read by this iPad's own voice. It stays on this iPad.` }));
 
+  /* ── who is playing ───────────────────────────────────────────────── */
+
+  const profileSaid = el('p', { class: 'gu-profile-said', 'aria-live': 'polite' });
+  const profileList = el('ul', { class: 'gu-profiles' });
+  /* everything reads the profile afresh */
+  const reload = (): void => window.location.reload();
+  function profileRow(p: Profile): HTMLElement {
+    const inUse = p.id === currentProfile().id;
+    const actions: Node[] = [];
+    if (inUse) actions.push(el('span', { class: 'gu-profile-now', text: 'Playing now' }));
+    else {
+      actions.push(el('button', {
+        class: 'btn ghost small', type: 'button', text: 'Play as', 'aria-label': `Play as ${p.name}`,
+        on: { click: () => { if (switchTo(p.id)) reload(); else profileSaid.textContent = 'This iPad would not switch. Try again.'; } },
+      }));
+    }
+    if (!p.main) {
+      actions.push(confirmButton('Remove', 'Tap again to remove it and all it saved', () => {
+        if (!removeProfile(p.id)) { profileSaid.textContent = 'This iPad would not remove it. Try again.'; return; }
+        if (inUse) reload(); else { profileSaid.textContent = `Removed ${p.name}.`; drawProfiles(); }
+      }));
+    }
+    return el('li', { class: `gu-profile${inUse ? ' in-use' : ''}`, dataset: { profile: p.id } },
+      el('span', { class: 'gu-profile-emoji', text: p.emoji, 'aria-hidden': 'true' }),
+      el('span', { class: 'gu-profile-name', text: p.main ? `${p.name} (his)` : p.name }),
+      el('span', { class: 'gu-profile-actions' }, ...actions));
+  }
+  const newName = el('input', {
+    type: 'text', class: 'gu-name', maxlength: '20', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false',
+    placeholder: 'Testing', 'aria-label': 'New profile’s name',
+  }) as HTMLInputElement;
+  const addButtons = el('div', { class: 'row' });
+  function add(copyHis: boolean): void {
+    const made = addProfile(newName.value || 'Testing', copyHis);
+    if (!made) {
+      profileSaid.textContent = profiles().length > MAX_PROFILES ? `There can be ${MAX_PROFILES} besides his. Remove one first.` : 'This iPad would not keep a new profile. Free up some space and try again.';
+      return;
+    }
+    newName.value = '';
+    profileSaid.textContent = `Added ${made.emoji} ${made.name}. Tap Play as to use it.`;
+    drawProfiles();
+  }
+  function drawProfiles(): void {
+    const all = profiles();
+    profileList.replaceChildren(...all.map(profileRow));
+    const his = all[0].name;
+    addButtons.replaceChildren(
+      el('button', { class: 'btn ghost small', type: 'button', text: '➕ New, empty', on: { click: () => add(false) } }),
+      el('button', { class: 'btn ghost small', type: 'button', text: `➕ New, a copy of ${his === 'His profile' ? 'his' : `${his}’s`} progress`, on: { click: () => add(true) } }));
+  }
+  const profileCard = card('Who’s playing', 'profiles',
+    profileList,
+    el('label', { class: 'row' }, el('span', { class: 'lbl', text: 'New profile' }), newName),
+    addButtons,
+    profileSaid,
+    el('p', { class: 'tag', text: 'Each profile keeps its own levels, stickers, crests and progress, so you can try the games without changing his. Everything below is for the profile playing now. Profiles are switched only here; the home screen says when it is not his.' }));
+
   /* ── save and restore ─────────────────────────────────────────────── */
 
   const backupSaid = el('p', { class: 'gu-backup-said', 'aria-live': 'polite' });
@@ -388,7 +447,7 @@ export function mount(root: HTMLElement): () => void {
     }, () => { backupSaid.textContent = BACKUP_SAYS.unreadable; });
   });
   const backupCard = card('Save and restore', 'backup',
-    el('p', { class: 'tag', text: 'His settings, levels, stickers, crests and how far he has got, in one file. Save it before taking the app off the home screen (removing it deletes everything it has saved), to move to a new iPad, or just to keep a copy. Save to Files or AirDrop it to a phone: the app never sends it anywhere.' }),
+    el('p', { class: 'tag', text: 'The settings, levels, stickers, crests and how far he has got of the profile playing now, in one file. Save it before taking the app off the home screen (removing it deletes everything it has saved), to move to a new iPad, or just to keep a copy. Save to Files or AirDrop it to a phone: the app never sends it anywhere.' }),
     el('div', { class: 'row' }, saveButton, restorePick),
     confirmRow, backupSaid);
 
@@ -398,6 +457,7 @@ export function mount(root: HTMLElement): () => void {
     drawChallenge();
     drawSound();
     drawCrests();
+    drawProfiles();
   }
 
   drawVoices();
@@ -408,6 +468,7 @@ export function mount(root: HTMLElement): () => void {
 
   const node = el('div', { class: 'wrap grown-ups' },
     topbar({ title: 'Grown-ups', swash: 'corner', tagline: 'Set up the week and see how it is going.' }),
+    profileCard,
     card("This week's sounds", 'week', summary, levelRow, soundRows, thRow,
       el('p', { class: 'tag', text: 'Every reading game starts from these. A game’s ⚙ can change them for one session.' })),
     card('How it is going', 'progress', reportEl, mathsList),
