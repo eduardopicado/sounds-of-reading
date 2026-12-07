@@ -12,7 +12,8 @@ the prototypes it came from are in `docs/original-games/`.
   any other origin; a new kind of resource has to be allowed there.
 - Static site, offline-capable PWA. State in `localStorage` only, through
   `src/lib/storage.ts`, which guards every call and returns the fallback for
-  a saved value of the wrong kind.
+  a saved value of the wrong kind, and keeps each profile's values apart
+  (`src/lib/profiles.ts`).
 - One shared content file: `src/content/words.ts`. Never duplicate word lists
   per game.
 - Grapheme highlights use the explicit positions in the content file, never
@@ -201,7 +202,11 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        update.ts (the "new version, tap to update" button),
                        backup.ts (his progress saved to a file from Grown-ups
                        and put back, all or nothing; storage.ts reads and
-                       replaces the lot)
+                       replaces the lot), profiles.ts (who is playing: his,
+                       and others a grown-up adds to test with, each with its
+                       own saved values; his stay under sor:, every other
+                       under sor~<id>:, chosen in storage.ts; switched only
+                       in Grown-ups, the home screen saying whose it is)
 src/ui/components.ts   header, setup panel, chips, win overlay
 src/ui/writing.ts      letters on writing lines, for the screen and the printed sheet
 src/games/catalog.ts   every game, once: its address, tile, section, ladder and
