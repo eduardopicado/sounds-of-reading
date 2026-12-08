@@ -39,7 +39,7 @@ export const SAYS = {
   unreadable: 'That file would not open. Nothing was changed.',
   full: 'This iPad would not keep it all, so nothing was changed. Free up some space and try again.',
   restored: 'Restored. Starting again…',
-  replaces: 'Restoring replaces everything the app has on this iPad now.',
+  replaces: (who: string) => `Restoring replaces everything ${who} has on this iPad. Other profiles aren’t touched.`,
   saved: (name: string) => `Saved as ${name}. Keep it somewhere you can find it again.`,
   cancelled: 'Not saved.',
   failed: 'This device would not save the file.',
@@ -60,11 +60,16 @@ export function makeBackup(now = new Date()): Backup {
   return { app: APP, version: VERSION, saved: now.toISOString(), items };
 }
 
-/** sounds-progress-2026-12-06.json */
-export const fileName = (b: Backup): string => `sounds-progress-${b.saved.slice(0, 10)}.json`;
+/** a name for a file: lucas, joao-pedro */
+const slug = (name: string): string => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24);
 
-export const backupFile = (b: Backup): File =>
-  new File([JSON.stringify(b, null, 1)], fileName(b), { type: 'application/json' });
+/** sounds-progress-lucas-2026-12-06.json, whose and when */
+export const fileName = (b: Backup, who = ''): string =>
+  `sounds-progress-${slug(who) ? `${slug(who)}-` : ''}${b.saved.slice(0, 10)}.json`;
+
+export const backupFile = (b: Backup, who = ''): File =>
+  new File([JSON.stringify(b, null, 1)], fileName(b, who), { type: 'application/json' });
 
 export type Opened = { ok: true; backup: Backup } | { ok: false; why: string };
 
@@ -88,9 +93,21 @@ export function openBackup(text: string): Opened {
 }
 
 /** put it all back in place of what is there; false when it would not fit,
-    and then nothing has changed */
-export const restoreBackup = (b: Backup): boolean =>
-  replaceEverything(Object.fromEntries(Object.entries(b.items).map(([k, v]) => [k, JSON.stringify(v)])));
+    and then nothing has changed. With `names`, the profile keeps its own name
+    and nickname when the file's are another profile's (Lucas's file put into
+    Testing stays Testing, and there are never two Lucases) */
+export function restoreBackup(b: Backup, names?: { mine: { name: string; nickname: string }; taken: (name: string) => boolean }): boolean {
+  const items = { ...b.items };
+  if (names) {
+    const theirs = isObject(items.settings) ? items.settings : {};
+    const name = typeof theirs.name === 'string' ? theirs.name : '';
+    const nickname = typeof theirs.nickname === 'string' ? theirs.nickname : '';
+    if (!name || names.taken(name) || (nickname && names.taken(nickname))) {
+      items.settings = { ...theirs, name: names.mine.name, nickname: names.mine.nickname };
+    }
+  }
+  return replaceEverything(Object.fromEntries(Object.entries(items).map(([k, v]) => [k, JSON.stringify(v)])));
+}
 
 const plural = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`;
 
@@ -128,10 +145,10 @@ export type Saved = 'shared' | 'downloaded' | 'cancelled' | 'failed';
 /** hand the file to the share sheet where there is one (the iPad: Save to
     Files, AirDrop), or download it. Called straight from the tap, which the
     share sheet needs */
-export async function saveFile(file: File): Promise<Saved> {
+export async function saveFile(file: File, who = ''): Promise<Saved> {
   try {
     if (typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: 'Sounds: his progress' });
+      await navigator.share({ files: [file], title: who ? `Sounds: ${who}’s progress` : 'Sounds: progress' });
       return 'shared';
     }
   } catch (e) {

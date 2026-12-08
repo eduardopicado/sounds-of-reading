@@ -202,11 +202,12 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        update.ts (the "new version, tap to update" button),
                        backup.ts (his progress saved to a file from Grown-ups
                        and put back, all or nothing; storage.ts reads and
-                       replaces the lot), profiles.ts (who is playing: his,
-                       and others a grown-up adds to test with, each with its
-                       own saved values; his stay under sor:, every other
-                       under sor~<id>:, chosen in storage.ts; switched only
-                       in Grown-ups, the home screen saying whose it is)
+                       replaces the lot), profiles.ts (who is playing:
+                       profiles all of one kind, each with its own saved
+                       values and its name in its own settings; the first
+                       keeps his under sor:, every other is under sor~<id>:,
+                       chosen in storage.ts; switched only in Grown-ups, the
+                       home screen saying whose it is when there are several)
 src/ui/components.ts   header, setup panel, chips, win overlay
 src/ui/writing.ts      letters on writing lines, for the screen and the printed sheet
 src/games/catalog.ts   every game, once: its address, tile, section, ladder and

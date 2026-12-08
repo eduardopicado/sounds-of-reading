@@ -16,7 +16,7 @@ import { confetti } from '../ui/components';
 import { stickers } from '../lib/stickers';
 import { played } from '../lib/played';
 import { settings } from '../lib/settings';
-import { current as currentProfile, onMain } from '../lib/profiles';
+import { current as currentProfile, label as profileLabel, several } from '../lib/profiles';
 import { closeMove, maybeLevelUp, undoMove, unseenMove, weakSounds } from '../lib/coach';
 import { GAMES, SECTIONS, type Game, type Section } from './catalog';
 
@@ -76,10 +76,10 @@ const HOLD_MS = 3000;
 
 /** a button that only works when held down for three seconds, with a bar
     that fills while it is held; a tap just says what to do */
-function holdButton(label: string, onDone: () => void): { node: HTMLButtonElement; stop: () => void } {
+function holdButton(label: string, onDone: () => void, rest = 'Hold for 3 seconds', cls = ''): { node: HTMLButtonElement; stop: () => void } {
   let timer = 0;
-  const hint = el('span', { class: 'hold-hint', text: 'Hold for 3 seconds' });
-  const node = el('button', { class: 'hold-btn', type: 'button', vars: { '--hold': `${HOLD_MS}ms` } },
+  const hint = el('span', { class: 'hold-hint', text: rest });
+  const node = el('button', { class: `hold-btn${cls ? ` ${cls}` : ''}`, type: 'button', vars: { '--hold': `${HOLD_MS}ms` } },
     el('span', { class: 'hold-fill', 'aria-hidden': 'true' }), el('span', { class: 'hold-label', text: label }), hint);
   const stop = (): void => {
     window.clearTimeout(timer);
@@ -93,7 +93,7 @@ function holdButton(label: string, onDone: () => void): { node: HTMLButtonElemen
     timer = window.setTimeout(() => { stop(); onDone(); }, HOLD_MS);
   };
   const letGo = (): void => {
-    if (timer) hint.textContent = 'Hold for 3 seconds';
+    if (timer) hint.textContent = rest;
     stop();
   };
   node.addEventListener('pointerdown', (e) => { e.preventDefault(); start(); });
@@ -189,11 +189,14 @@ export function mount(root: HTMLElement): () => void {
 
   const grownUps = holdButton('⚙ Grown-ups', () => { sfx.tap(); go('grown-ups'); });
 
-  /* when it is not his profile, say whose it is, so a grown-up testing never
-     hands it back to him still in theirs (src/lib/profiles.ts) */
-  const playing = onMain() ? null : currentProfile();
+  /* with more than one profile, whose this is, always (src/lib/profiles.ts);
+     held for three seconds it opens Grown-ups, where they are switched */
+  const playing = several() ? currentProfile() : null;
+  const badge = playing
+    ? holdButton(`${playing.emoji} Playing as ${profileLabel(playing)}`, () => { sfx.tap(); go('grown-ups'); }, 'Hold to change', 'profile-badge')
+    : null;
   const node = el('div', { class: 'wrap wide' },
-    playing ? el('p', { class: 'profile-badge', role: 'status', text: `${playing.emoji} Playing as ${playing.name}` }) : null,
+    badge ? el('div', { class: 'profile-row' }, badge.node) : null,
     el('div', { style: { textAlign: 'center', marginBottom: '14px' } },
       el('h1', {}, 'Sounds of ', el('span', { class: 'swash', text: 'Reading' })),
       el('p', { class: 'tag', text: childName() ? `Olá, ${childName()}! Pick a game.` : 'Pick a game.' }),
@@ -208,5 +211,5 @@ export function mount(root: HTMLElement): () => void {
   );
 
   root.append(node);
-  return grownUps.stop;
+  return () => { grownUps.stop(); badge?.stop(); };
 }

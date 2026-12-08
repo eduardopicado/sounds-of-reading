@@ -189,7 +189,7 @@ test.describe('the grown-ups corner', () => {
 
   test('groups the settings into cards', async ({ page }) => {
     await openGame(page, 'grown-ups');
-    await expect(page.locator('.gu-card h2')).toHaveText(['Who’s playing', "This week's sounds", 'How it is going', 'His name', 'Challenge', 'Sound', 'Team crests', 'Stickers', 'Save and restore']);
+    await expect(page.locator('.gu-card h2')).toHaveText(['Who’s playing', "This week's sounds", 'How it is going', 'Challenge', 'Sound', 'Team crests', 'Stickers', 'Save and restore']);
     /* the sounds of the two default levels, one line each */
     await expect(page.locator('.sound-group .group-name')).toHaveText(['Level 4', 'Level 5']);
   });
@@ -268,10 +268,12 @@ test.describe('a game that will not open', () => {
 });
 
 test.describe('his name', () => {
-  test('typed in Grown-ups, it is said, greets him and names his football side', async ({ page }) => {
+  test('typed in Grown-ups under the profile, it is said, greets him and names his football side', async ({ page }) => {
     const watch = watchPage(page);
     await recordSpeech(page);
     await openGame(page, 'grown-ups');
+    /* the profile has no name yet: its Edit, under Who's playing */
+    await page.getByRole('button', { name: 'Edit No name yet' }).click();
     await page.getByLabel('Name', { exact: true }).fill('Tom');
     await page.getByRole('button', { name: '🔊 Hear it' }).click();
     await expect.poll(async () => (await said(page)).at(-1)).toBe('Tom');

@@ -17,16 +17,17 @@ export const RECORDED_NAMES = ['Lucas', 'Luquinhas'];
 /** his name, or empty if none was given: for writing it */
 export const childName = (): string => settings().name || settings().nickname;
 
-/** the one to say this time: his name or his nickname, either, when he has both */
-export function nameToSay(): string {
-  const { name, nickname } = settings();
+/** the one to say this time: his name or his nickname, either, when he has
+    both; the profile playing unless another is given (Grown-ups' Hear it) */
+export function nameToSay(who: { name: string; nickname: string } = settings()): string {
+  const { name, nickname } = who;
   if (name && nickname) return Math.random() < 0.5 ? name : nickname;
   return name || nickname;
 }
 
 /** says his name: the recording where there is one, the device voice otherwise */
-export function sayName(options: SayOptions = {}): void {
-  const n = nameToSay();
+export function sayName(options: SayOptions = {}, who?: { name: string; nickname: string }): void {
+  const n = nameToSay(who);
   if (!n) { options.onEnd?.(); return; }
   if (hasClip(n)) say(n, { ...options, lang: 'pt-BR' });
   else say(n, options);
