@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4009 clips, about 145480 characters.**
+**4142 clips, about 151257 characters.**
 
-## English (Stuart, Australian): 3176
+## English (Stuart, Australian): 3309
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -347,9 +347,14 @@ exactly these, with the voices in public/audio/README.md.
 - Biscuits are a sometimes food. Swap them for an everyday one.
 - Bison live in North America, and a smaller kind lives in the forests of Europe.
 - Bison live on the grassland.
+- Black makes a colour darker.
 - Blow is a rule-breaker: yesterday I blew.
 - Blow, blew: the end changes to ew.
 - Blow, blew.
+- Blue and black make dark blue.
+- Blue and black make dark blue. Let's mix it together.
+- Blue and white make light blue.
+- Blue and white make light blue. Let's mix it together.
 - Blueberries are an everyday food: it helps you grow, run and play.
 - Blueberries are in the fruit group. Fruit is sweet and full of goodness.
 - Both arms forward: play on. The team that was fouled keeps the ball.
@@ -1184,6 +1189,7 @@ exactly these, with the voices in public/audio/README.md.
 - Mercury is the smallest planet, and the nearest to the Sun.
 - Metal is strong and does not melt on the stove.
 - Metal is strong and hard.
+- Mexico play in green. Mix green paint for their kit.
 - Mia scores a goal. How might Mia feel?
 - Milk is a drink and a dairy food: it makes your bones strong.
 - Milk is an everyday drink: it helps you grow, run and play.
@@ -1426,6 +1432,17 @@ exactly these, with the voices in public/audio/README.md.
 - Read the name. Where does this animal live?
 - Ready for the match!
 - Ready, set, go!
+- Red and black make dark red.
+- Red and black make dark red. Let's mix it together.
+- Red and blue make purple.
+- Red and blue make purple. Let's mix it together.
+- Red and white make pink.
+- Red and white make pink. Let's mix it together.
+- Red and yellow make orange.
+- Red and yellow make orange. Let's mix it together.
+- Red, yellow and blue are the primary colours: no other paints mix to make them.
+- Red, yellow and blue make brown.
+- Red, yellow and blue make brown. Let's mix it together.
 - Reel in a fish: It comes towards you: that is a pull.
 - Rest follows the rule: yesterday I rested.
 - Rice is an everyday food: it helps you grow, run and play.
@@ -1836,6 +1853,7 @@ exactly these, with the voices in public/audio/README.md.
 - Tap the pig that is not big.
 - Tap the pig,
 - Tap the pig.
+- Tap the pots to put paint in the bowl, then tap Paint it.
 - Tap the rock.
 - Tap the sentences in order: what happened first?
 - Tap the shark that is not big.
@@ -1945,6 +1963,80 @@ exactly these, with the voices in public/audio/README.md.
 - That is the tree.
 - That is Uranus.
 - That is Venus.
+- That makes a muddy colour. We need brown. Try again.
+- That makes a muddy colour. We need dark blue. Try again.
+- That makes a muddy colour. We need dark red. Try again.
+- That makes a muddy colour. We need green. Try again.
+- That makes a muddy colour. We need grey. Try again.
+- That makes a muddy colour. We need light blue. Try again.
+- That makes a muddy colour. We need orange. Try again.
+- That makes a muddy colour. We need pink. Try again.
+- That makes a muddy colour. We need purple. Try again.
+- That makes black. We need green. Try again.
+- That makes black. We need light blue. Try again.
+- That makes black. We need orange. Try again.
+- That makes black. We need pink. Try again.
+- That makes black. We need purple. Try again.
+- That makes blue. We need green. Try again.
+- That makes blue. We need light blue. Try again.
+- That makes blue. We need orange. Try again.
+- That makes blue. We need pink. Try again.
+- That makes blue. We need purple. Try again.
+- That makes brown. We need green. Try again.
+- That makes brown. We need light blue. Try again.
+- That makes brown. We need orange. Try again.
+- That makes brown. We need pink. Try again.
+- That makes brown. We need purple. Try again.
+- That makes dark blue. We need green. Try again.
+- That makes dark blue. We need light blue. Try again.
+- That makes dark blue. We need orange. Try again.
+- That makes dark blue. We need pink. Try again.
+- That makes dark blue. We need purple. Try again.
+- That makes dark red. We need green. Try again.
+- That makes dark red. We need light blue. Try again.
+- That makes dark red. We need orange. Try again.
+- That makes dark red. We need pink. Try again.
+- That makes dark red. We need purple. Try again.
+- That makes green. We need light blue. Try again.
+- That makes green. We need orange. Try again.
+- That makes green. We need pink. Try again.
+- That makes green. We need purple. Try again.
+- That makes grey. We need green. Try again.
+- That makes grey. We need light blue. Try again.
+- That makes grey. We need orange. Try again.
+- That makes grey. We need pink. Try again.
+- That makes grey. We need purple. Try again.
+- That makes light blue. We need green. Try again.
+- That makes light blue. We need orange. Try again.
+- That makes light blue. We need pink. Try again.
+- That makes light blue. We need purple. Try again.
+- That makes orange. We need green. Try again.
+- That makes orange. We need light blue. Try again.
+- That makes orange. We need pink. Try again.
+- That makes orange. We need purple. Try again.
+- That makes pink. We need green. Try again.
+- That makes pink. We need light blue. Try again.
+- That makes pink. We need orange. Try again.
+- That makes pink. We need purple. Try again.
+- That makes purple. We need green. Try again.
+- That makes purple. We need light blue. Try again.
+- That makes purple. We need orange. Try again.
+- That makes purple. We need pink. Try again.
+- That makes red. We need green. Try again.
+- That makes red. We need light blue. Try again.
+- That makes red. We need orange. Try again.
+- That makes red. We need pink. Try again.
+- That makes red. We need purple. Try again.
+- That makes white. We need green. Try again.
+- That makes white. We need light blue. Try again.
+- That makes white. We need orange. Try again.
+- That makes white. We need pink. Try again.
+- That makes white. We need purple. Try again.
+- That makes yellow. We need green. Try again.
+- That makes yellow. We need light blue. Try again.
+- That makes yellow. We need orange. Try again.
+- That makes yellow. We need pink. Try again.
+- That makes yellow. We need purple. Try again.
 - That was 1 clap. The chant needed 3.
 - That was 1 clap. The chant needed 4.
 - That was 1 clap. The chant needed 5.
@@ -2057,6 +2149,7 @@ exactly these, with the voices in public/audio/README.md.
 - The fox, the hen and the duck sat in the sun.
 - The frog sat on a log.
 - The frog.
+- The goalkeeper wants a pink shirt. Mix pink paint for it.
 - The goat is in the boat.
 - The goat is in the…
 - The green bin is made into compost, food for the soil in gardens and on farms.
@@ -2076,6 +2169,7 @@ exactly these, with the voices in public/audio/README.md.
 - The Moon is on the far side of the Earth from the Sun, so we see all of its lit half: a full moon.
 - The mouse hid in a hole.
 - The nest is here.
+- The Netherlands play in orange. Mix orange paint for their kit.
 - The other team scores a great goal against you. What does a good sport say?
 - The pig, the cow and the duck are on the farm.
 - The player has the ball, but he stopped before the goal. Add some more cards.
@@ -2091,6 +2185,7 @@ exactly these, with the voices in public/audio/README.md.
 - The referee points at the corner flag: corner.
 - The referee points at the goal area: goal kick.
 - The referee points at the penalty spot: penalty.
+- The Rivals play in purple. Mix purple paint for their kit.
 - The rock is here.
 - The second chant was faster: the claps came quickly.
 - The second chant was louder: the crowd clapped hard.
@@ -2348,6 +2443,7 @@ exactly these, with the voices in public/audio/README.md.
 - Uranus is here.
 - Uranus is nearer to the Sun than Neptune.
 - Uranus spins on its side, like a ball rolling around the Sun.
+- Uruguay play in light blue. Mix light blue paint for their kit.
 - Use both sides first. Then it can go in the yellow bin.
 - Use repeat to make one card go further. You can only use 2 cards!
 - Venus comes after Mercury.
@@ -2405,6 +2501,7 @@ exactly these, with the voices in public/audio/README.md.
 - What a good sport!
 - What a lot of rhymes!
 - What a match report!
+- What a painter!
 - What can it be made into?
 - What can they be made into?
 - What comes next?
@@ -2426,7 +2523,22 @@ exactly these, with the voices in public/audio/README.md.
 - What did I sit on?
 - What did we do in the storm?
 - What do all animals need?
+- What do blue and black make?
+- What do blue and white make?
 - What do people need every day?
+- What do red and black make?
+- What do red and blue make?
+- What do red and white make?
+- What do red and yellow make?
+- What do red, yellow and blue make?
+- What do white and black make?
+- What do yellow and blue make?
+- What do you add to make blue darker?
+- What do you add to make blue lighter?
+- What do you add to make red darker?
+- What do you add to make red lighter?
+- What do you add to make yellow darker?
+- What do you add to make yellow lighter?
 - What does a baby grow into?
 - What does a calf grow into?
 - What does a caterpillar grow into?
@@ -2715,6 +2827,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which bin does it go in?
 - Which colour are you least likely to pick?
 - Which colour are you most likely to pick?
+- Which colour can't you make by mixing other paints?
 - Which continent is north of Central America?
 - Which continent is south of Central America?
 - Which food group are blueberries in?
@@ -2809,6 +2922,9 @@ exactly these, with the voices in public/audio/README.md.
 - Which square is the tent in?
 - Which square is the tree in?
 - Which throw goes further?
+- Which two make green?
+- Which two make orange?
+- Which two make purple?
 - Which two rhyme?
 - Which two words make "backpack"?
 - Which two words make "bedroom"?
@@ -2897,6 +3013,9 @@ exactly these, with the voices in public/audio/README.md.
 - Which word means the same as "store"?
 - Which word means the same as "yell"?
 - Which word needs a capital letter? Tap it.
+- White and black make grey.
+- White and black make grey. Let's mix it together.
+- White makes a colour lighter.
 - Who fell in the pond?
 - Who took the football?
 - Will you come with me?
@@ -2924,6 +3043,8 @@ exactly these, with the voices in public/audio/README.md.
 - Write, wrote.
 - Yell and shout mean the same.
 - Yell follows the rule: yesterday I yelled.
+- Yellow and blue make green.
+- Yellow and blue make green. Let's mix it together.
 - Yes and no are opposites.
 - Yes! A banana gives you quick energy, and it is easy on your tummy before you run.
 - Yes! A banana is an everyday food: it helps you grow, run and play.
@@ -2989,6 +3110,9 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Being picked as captain can make you feel proud.
 - Yes! Being pushed on purpose can make you feel angry.
 - Yes! Biscuits are a sometimes food: a treat for a party, not for every day.
+- Yes! Black makes a colour darker.
+- Yes! Blue and black make dark blue.
+- Yes! Blue and white make light blue.
 - Yes! Blueberries are an everyday food: it helps you grow, run and play.
 - Yes! Blueberries are in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Both go one, then another, over and over.
@@ -3073,6 +3197,12 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Porridge with fruit gives you energy that lasts all morning.
 - Yes! Pretending to be hurt is cheating. It is not fair play.
 - Yes! Put recycling in loose. The machines cannot open bags, so bagged recycling goes to the tip.
+- Yes! Red and black make dark red.
+- Yes! Red and blue make purple.
+- Yes! Red and white make pink.
+- Yes! Red and yellow make orange.
+- Yes! Red, yellow and blue are the primary colours: no other paints mix to make them.
+- Yes! Red, yellow and blue make brown.
 - Yes! Rice is an everyday food: it helps you grow, run and play.
 - Yes! Rice is in the grain group. Grains give you energy to run.
 - Yes! Scoring a goal can make you feel proud.
@@ -3130,8 +3260,11 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Watermelon is an everyday food: it helps you grow, run and play.
 - Yes! Watermelon is in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Weeds from the garden go in the green bin, to be made into compost.
+- Yes! White and black make grey.
+- Yes! White makes a colour lighter.
 - Yes! Winning feels good, and being kind feels good too.
 - Yes! Winning the cup with your team feels happy.
+- Yes! Yellow and blue make green.
 - Yes! You copied the chant!
 - Yes! You kept the beat!
 - Yes! Your lunchbox has a food from every group!
