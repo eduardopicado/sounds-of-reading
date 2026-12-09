@@ -172,6 +172,10 @@ src/content/food.ts    Fuel for the Match: the foods, each in one of the five fo
                        groups of the Australian Guide to Healthy Eating or a
                        sometimes food (only foods whose group is plain: no beans,
                        tomatoes or nuts), match day, and the lunchbox check
+src/content/bins.ts    Bin Sort: the yellow, green and red bins and a drop-off,
+                       the things that go in each (only those every council
+                       agrees on: no food scraps, no soft plastics), what each
+                       bin's things become, using things again, and bin night
 src/content/coding.ts  Code the Striker: the pitch, the arrow cards, running a
                        program square by square and saying what went wrong, and
                        puzzles made at random and checked to be solvable

@@ -3395,3 +3395,64 @@
 .rt-line { margin: 0; text-align: center; font-size: clamp(26px, 6.6vw, 40px); line-height: 1.5; }
 .rt-blank { display: inline-block; min-width: 2.4em; border-bottom: 4px solid var(--ink); color: #6B7F7D; text-align: center; }
 .wrap[data-game="rhyme-time"] .mx-choice.word { font-family: var(--reading); text-transform: none; }
+
+/* ── Bin Sort ─────────────────────────────────────────────────────────── */
+
+.bn-stage { display: grid; gap: 10px; justify-items: center; width: 100%; }
+.bn-board { display: grid; gap: 12px; justify-items: center; width: 100%; }
+.bn-board:empty { display: none; }
+.bn-picture { font-size: clamp(72px, 20vw, 120px); line-height: 1.1; }
+.bn-caption { margin: 0; font: 700 clamp(20px, 5vw, 28px) var(--reading); color: var(--on-deep); text-align: center; }
+.wrap[data-game="bin-sort"] .mx-choice.word { font-family: var(--reading); text-transform: none; font-size: clamp(18px, 4.6vw, 26px); }
+
+/* the thing to throw away: a card he drags to a bin */
+.bn-thing {
+  display: grid; place-items: center; min-width: 150px; padding: 10px 16px; border: 0; border-radius: 16px;
+  background: var(--paper); color: var(--ink); box-shadow: 0 5px 0 rgba(0, 0, 0, .22);
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.bn-thing.dragging { cursor: grabbing; position: relative; z-index: 12; box-shadow: 0 14px 26px rgba(0, 0, 0, .4); }
+.bn-thing.gone { opacity: .45; box-shadow: none; }
+.bn-thing.small { min-width: 0; width: 104px; min-height: 96px; padding: 6px; }
+.bn-thing.picked { outline: 4px solid var(--mustard); outline-offset: 2px; }
+.bn-thing.nope { animation: shake .4s; }
+.bn-face { display: grid; justify-items: center; gap: 2px; }
+.bn-pic { font-size: clamp(56px, 14vw, 84px); line-height: 1.1; }
+.bn-name { font: 700 clamp(17px, 4vw, 22px)/1.15 var(--reading); text-align: center; }
+.bn-thing.small .bn-pic { font-size: 40px; }
+.bn-thing.small .bn-name { font-size: 14px; }
+.bn-pile { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 700px; }
+
+/* the bins: a wheelie bin with its coloured lid, its name, what it is for */
+.bn-bins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 640px); }
+.bn-bins.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 800px); }
+.bn-bin {
+  display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 170px; padding: 8px 6px;
+  border: 4px solid var(--lid); border-radius: 18px; background: rgba(255, 246, 231, .07); color: var(--on-deep);
+  cursor: pointer; transition: transform .12s, background .12s;
+}
+.bn-bin:disabled { cursor: default; }
+.bn-bin.over { transform: scale(1.06); background: rgba(255, 246, 231, .2); }
+.bn-bin.right { background: rgba(121, 211, 176, .3); box-shadow: 0 0 0 4px var(--mint); }
+.bn-bin.wrong { background: rgba(228, 87, 46, .28); box-shadow: 0 0 0 4px var(--tomato); }
+.bn-bin.nope { animation: shake .4s; }
+.bn-art { display: block; width: clamp(56px, 12vw, 84px); height: auto; }
+.bn-bin-name { font: 700 clamp(15px, 3.4vw, 19px)/1.15 var(--reading); text-align: center; }
+.bn-bin-for { font: 600 clamp(13px, 2.8vw, 15px)/1.15 var(--reading); color: var(--on-deep-soft); text-align: center; }
+.bn-in { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 30px; }
+.bn-chip { font-size: 26px; line-height: 1.1; animation: pop .3s; }
+.bn-show { display: grid; justify-items: center; gap: 4px; padding: 10px 22px; border: 4px solid var(--lid); border-radius: 18px; color: var(--on-deep); }
+.bn-show .bn-art { width: clamp(90px, 22vw, 120px); }
+
+@media (max-width: 560px) {
+  .bn-bins.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bn-bin { min-height: 140px; }
+  .bn-thing.small { width: 84px; min-height: 84px; }
+  .bn-thing.small .bn-pic { font-size: 32px; }
+  .bn-thing.small .bn-name { font-size: 12px; overflow-wrap: anywhere; hyphens: auto; }
+  .bn-chip { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bn-thing.nope, .bn-bin.nope, .bn-chip { animation: none; }
+  .bn-bin { transition: none; }
+}
