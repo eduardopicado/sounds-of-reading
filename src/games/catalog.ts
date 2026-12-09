@@ -23,6 +23,7 @@ import { FOOS_STEPS } from '../content/foosball';
 import { PHRASE_STEPS } from '../content/flash-phrases';
 import { PART_STEPS } from '../content/word-parts';
 import { VERB_STEPS } from '../content/verbs';
+import { RHYME_STEPS } from '../content/rhyme';
 import { BOTAO_STEPS } from '../content/botao';
 import { BALL_STEPS, CAPTURE_STEPS, CHECK_STEPS, MATE_STEPS, PAWN_STEPS, PIECE_STEPS, SETUP_STEPS, SQUARE_STEPS } from '../content/chess';
 import { MAP_STEPS } from '../content/world';
@@ -128,6 +129,8 @@ export const GAMES: Game[] = [
     load: () => import('./flash-phrases') },
   { path: 'word-parts', name: 'Word Parts', emoji: '🧩', what: 'Endings and fronts: jump·ing, un·happy', tone: '#C0679A', section: 'reading', ladder: PART_STEPS,
     load: () => import('./word-parts') },
+  { path: 'rhyme-time', name: 'Rhyme Time', emoji: '🎤', what: 'Cat, hat, mat: words that end the same', tone: '#9A6FC2', section: 'reading', ladder: RHYME_STEPS,
+    load: () => import('./rhyme-time') },
   { path: 'match-report', name: 'Match Report', emoji: '📰', what: 'Today I run, yesterday I ran', tone: '#4F7FA8', section: 'reading', ladder: VERB_STEPS,
     load: () => import('./match-report') },
   { path: 'punctuation-ref', name: 'Punctuation Ref', emoji: '🟨', what: 'Capitals, full stops, ? and !, commas', tone: '#C9A227', section: 'reading', ladder: PUNCTUATION_STEPS,

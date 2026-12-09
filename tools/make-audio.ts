@@ -82,6 +82,7 @@ import { historyLines } from '../src/content/history';
 import { musicLines } from '../src/content/music';
 import { foodLines } from '../src/content/food';
 import { verbLines } from '../src/content/verbs';
+import { rhymeLines } from '../src/content/rhyme';
 import {
   EN_CLOSE, EN_OWN_GOALS, EN_POSTS, EN_SAVES, PT_CHAMPIONS, PT_CLOSE, PT_OWN_GOALS, PT_POSTS, PT_SAVES, enChampion, enGoal, ptGoals,
 } from '../src/content/commentary';
@@ -203,6 +204,7 @@ export function clips(): Clip[] {
   for (const line of musicLines()) add(line);
   for (const line of foodLines()) add(line);
   for (const line of verbLines()) add(line);
+  for (const line of rhymeLines()) add(line);
   /* and the three in Portuguese, said by the teacher */
   for (const line of [...mapLines('pt'), ...flagLines('pt'), ...capitalLines((code) => country(code).name, (code) => country(code).pt)]) add(line, 'pt');
   for (const line of [...Object.values(HOW), ...watchLines()]) add(line);

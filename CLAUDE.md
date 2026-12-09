@@ -98,6 +98,12 @@ src/content/verbs.ts   Match Report: the doing words that break the -ed rule
                        goed; never one that is a word, PAST_TENSE_REAL_TRAPS),
                        and the report's sentences (MATCH_REPORT_SENTENCES), each
                        read at the level of its hardest word
+src/content/rhyme.ts   Rhyme Time: the word families' words in his reading lists
+                       as rhyming sets (RHYMES_ALIKE joins the families that
+                       rhyme spelt differently, tail and whale), chants with
+                       the rhyme to finish (RHYME_CHANTS), rhymes spelt
+                       differently (RHYME_TWINS); the content test checks them
+                       with an Australian accent (saw rhymes with more)
 src/content/english.ts Word Positions (naming, doing, describing words tagged in
                        WORD_KIND_SENTENCES), Opposites and Same (OPPOSITES,
                        SAME_MEANING, COMPOUND_WORDS; never a wrong choice that is

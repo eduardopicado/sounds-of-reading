@@ -5,15 +5,17 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**3601 clips, about 126028 characters.**
+**3667 clips, about 127571 characters.**
 
-## English (Stuart, Australian): 2768
+## English (Stuart, Australian): 2834
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
 - A banana gives you quick energy, and it is easy on your tummy before you run.
 - A banana is an everyday food: it helps you grow, run and play.
 - A banana is in the fruit group. Fruit is sweet and full of goodness.
+- A bee is in the tree.
+- A bee is in the…
 - A bigger push makes it go faster.
 - A bigger push makes the ball go further.
 - A bigger push makes the swing go higher.
@@ -326,6 +328,7 @@ exactly these, with the voices in public/audio/README.md.
 - Do is a rule-breaker: yesterday I did.
 - Do people live there? No.
 - Do people live there? Yes!
+- Do they rhyme?
 - Do, did.
 - Does it follow the rule, or break it?
 - Does it have a moon? No.
@@ -615,6 +618,8 @@ exactly these, with the voices in public/audio/README.md.
 - Hurt, hurt: it does not change at all.
 - Hurt, hurt.
 - I am thinking of a planet. Ask me questions to find it!
+- I can catch at the match.
+- I can catch at the…
 - I cut my leg.
 - I fell off my bike.
 - I go to the park.
@@ -628,9 +633,13 @@ exactly these, with the voices in public/audio/README.md.
 - I kick the ball to Jack.
 - I put on my boots.
 - I sat at my desk all day.
+- I saw a cat with a big paw.
+- I saw a cat with a big…
 - I was hot.
 - I went to school.
 - I went to sleep.
+- I went to the tent.
+- I went to the…
 - Ice cream is a sometimes food: a treat for a party, not for every day.
 - Ice cream is a sometimes food. Swap it for an everyday one.
 - In a storm, go inside: never under a tree.
@@ -666,6 +675,8 @@ exactly these, with the voices in public/audio/README.md.
 - in the nest.
 - in the net,
 - In the net.
+- In the train, out in the rain.
+- In the train, out in the…
 - in the tree,
 - in the tree.
 - in the truck,
@@ -728,6 +739,7 @@ exactly these, with the voices in public/audio/README.md.
 - Is rice an everyday food or a sometimes food?
 - Is soft drink an everyday drink or a sometimes drink?
 - Is the cake for me?
+- is the odd one out.
 - Is watermelon an everyday food or a sometimes food?
 - It asks something, so it ends with a question mark.
 - It fell in the net!
@@ -892,6 +904,10 @@ exactly these, with the voices in public/audio/README.md.
 - ketchup
 - Kick a ball: It moves away from you: that is a push.
 - Kick follows the rule: yesterday I kicked.
+- Kick it, kick it, quick!
+- Kick it, kick it,…
+- Kick the ball at the wall.
+- Kick the ball at the…
 - Kid and child mean the same.
 - King and queen are opposites.
 - kit, ten, kitten
@@ -950,6 +966,8 @@ exactly these, with the voices in public/audio/README.md.
 - Long ago, what were footballs made of?
 - Long and short are opposites.
 - Look out!
+- Look, look, a book!
+- Look, look, a…
 - Loud and quiet are opposites.
 - Low and high are opposites.
 - mag, net, magnet
@@ -964,6 +982,7 @@ exactly these, with the voices in public/audio/README.md.
 - Make a slow chant with 4 claps.
 - Make a slow chant with 5 claps.
 - Make a slow chant with 6 claps.
+- Make a word that rhymes with
 - Make is a rule-breaker: yesterday I made.
 - Make your own chant with 3 claps.
 - Make your own chant with 4 claps.
@@ -1091,6 +1110,8 @@ exactly these, with the voices in public/audio/README.md.
 - on the ship,
 - on the ship.
 - One arm out, the way the kick goes: free kick.
+- One goal more, what a score!
+- One goal more, what a…
 - One word in the match report is wrong. Tap it.
 - Oops, off the pitch! Fix the program and try again.
 - Open a Christmas cracker with a friend: It comes towards you: that is a pull.
@@ -1136,6 +1157,8 @@ exactly these, with the voices in public/audio/README.md.
 - People used these to wash their clothes. Which one is from longer ago?
 - People used these to write. Which one is from longer ago?
 - pic, nic, picnic
+- Pick up the brick and give it a kick.
+- Pick up the brick and give it a…
 - picnic
 - Plants need light from the Sun to make their food.
 - Plants need water, light and air to grow.
@@ -1143,6 +1166,8 @@ exactly these, with the voices in public/audio/README.md.
 - Plastic is waterproof.
 - Play and ground make playground.
 - Play follows the rule: yesterday I played.
+- Play, play, play all day!
+- Play, play, play all…
 - Playground is play and ground.
 - Polar bears live on the Arctic ice, in the far north of North America, Europe and Asia.
 - Polar bears live on the ice.
@@ -1260,7 +1285,11 @@ exactly these, with the voices in public/audio/README.md.
 - Rubber is waterproof and bendy.
 - rubbish
 - Run is a rule-breaker: yesterday I ran.
+- Run the race, look at my face.
+- Run the race, look at my…
 - Run, ran.
+- Run, run, in the sun!
+- Run, run, in the…
 - Sad and happy are opposites.
 - sail, boat, sailboat
 - sailboat
@@ -1315,6 +1344,8 @@ exactly these, with the voices in public/audio/README.md.
 - Shut is a rule-breaker: it does not change. Yesterday I shut.
 - Shut, shut: it does not change at all.
 - Shut, shut.
+- Sing a song all day long.
+- Sing a song all day…
 - Sing is a rule-breaker: yesterday I sang.
 - Sing, sang: the i changes to a.
 - Sing, sang.
@@ -1670,6 +1701,7 @@ exactly these, with the voices in public/audio/README.md.
 - Ten bibs were picked, each put back before the next. Which colour came up most?
 - ten, nis, tennis
 - tennis
+- That is a made-up word. A real one is
 - That is Central America.
 - That is Earth.
 - That is it!
@@ -1802,10 +1834,14 @@ exactly these, with the voices in public/audio/README.md.
 - The ball went up.
 - The bat.
 - The bench is here.
+- The big pig can dig.
+- The big pig can…
 - The boat is here.
 - The bus is late.
 - The cat jumped at it.
 - The cat sat and was sad.
+- The cat sat on the mat.
+- The cat sat on the…
 - The cat saw a mouse.
 - The crab is here.
 - The crowd clapped this one.
@@ -1813,6 +1849,8 @@ exactly these, with the voices in public/audio/README.md.
 - The dog got wet.
 - The dog is in the mud.
 - The dog jumped in the pond.
+- The dog sat on a log.
+- The dog sat on a…
 - The dog shook, and we got wet too!
 - The duck is here.
 - The ducks had a swim in it.
@@ -1835,9 +1873,15 @@ exactly these, with the voices in public/audio/README.md.
 - The fox, the hen and the duck sat in the sun.
 - The frog sat on a log.
 - The frog.
+- The goat is in the boat.
+- The goat is in the…
 - The hen is in the shed.
 - The hill is here.
 - The hut is here.
+- The king can sing.
+- The king can…
+- The light is so bright.
+- The light is so…
 - The log is here.
 - The match is after lunch. Which lunch helps you run the whole game?
 - The match started.
@@ -1855,6 +1899,8 @@ exactly these, with the voices in public/audio/README.md.
 - The player went past the goal. The player has to stop in it. Try again.
 - The pond got big.
 - The rain fell all day.
+- The red hen is in the den.
+- The red hen is in the…
 - The ref checks the sentences. Which one is right?
 - The referee points at the corner flag: corner.
 - The referee points at the goal area: goal kick.
@@ -1866,10 +1912,16 @@ exactly these, with the voices in public/audio/README.md.
 - The second chant was softer: the crowd clapped gently.
 - The second whistle was higher, like a little bird.
 - The second whistle was lower, like a big drum.
+- The shark is in the dark.
+- The shark is in the…
 - The shell is here.
+- The ship can tip.
+- The ship can…
 - The ship is here.
 - The shop.
 - The snow fell all night.
+- The spoon is on the moon.
+- The spoon is on the…
 - The Sun is a star. It gives us light and keeps us warm.
 - The sun is hot.
 - The sun is strongest in the middle of the day.
@@ -1877,6 +1929,8 @@ exactly these, with the voices in public/audio/README.md.
 - The tent is here.
 - The treasure is here.
 - The tree is here.
+- The whale has a big tail.
+- The whale has a big…
 - The wind took it up.
 - The wire inside bends and stays bent.
 - then 1 square east.
@@ -1946,6 +2000,8 @@ exactly these, with the voices in public/audio/README.md.
 - There are no yellow bibs in the bag: impossible.
 - There are red bibs and other colours too, so red could happen, or not: possible.
 - There are yellow bibs and other colours too, so yellow could happen, or not: possible.
+- There is hair on the chair.
+- There is hair on the…
 - There is lightning. Where should you go?
 - There is no dairy food yet. Swap one for a dairy food.
 - There is no dairy food. Some cheese would fill the gap.
@@ -1958,7 +2014,10 @@ exactly these, with the voices in public/audio/README.md.
 - There is no vegetable food yet. Swap one for a vegetable food.
 - There is no vegetable food. Some carrot sticks would fill the gap.
 - There was no internet: they looked in books, or asked a grown-up.
+- They don’t rhyme.
 - They played records and listened to the radio. Ask them what songs they liked!
+- They rhyme.
+- They sound the same at the end, but they’re spelt differently.
 - They used a camera with film, and waited days to see the photos. Ask to see some!
 - They used the family phone, with a cord, at home. Ask them if they remember the number!
 - They watched on TV, only when the show was on. Ask them which cartoons they liked!
@@ -2073,6 +2132,8 @@ exactly these, with the voices in public/audio/README.md.
 - Two yellow cards make a red card.
 - Under and over are opposites.
 - Up and down are opposites.
+- Up and down, all over town.
+- Up and down, all over…
 - up, set, upset
 - upset
 - Uranus comes after Saturn.
@@ -2136,6 +2197,7 @@ exactly these, with the voices in public/audio/README.md.
 - Whales live in the ocean.
 - What a big cake!
 - What a good goal!
+- What a lot of rhymes!
 - What a match report!
 - What comes next?
 - What day comes after Friday?
@@ -2484,7 +2546,9 @@ exactly these, with the voices in public/audio/README.md.
 - Which of these goes round the Sun fastest?
 - Which of these goes round the Sun slowest?
 - Which one changes the same way?
+- Which one does not rhyme?
 - Which one is in a different food group?
+- Which one rhymes with
 - Which planet comes after Earth?
 - Which planet comes after Jupiter?
 - Which planet comes after Mars?
@@ -2523,6 +2587,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which square is the tent in?
 - Which square is the tree in?
 - Which throw goes further?
+- Which two rhyme?
 - Which two words make "backpack"?
 - Which two words make "bedroom"?
 - Which two words make "bedtime"?
@@ -2564,6 +2629,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which way is the swing?
 - Which way is the tent?
 - Which way is the tree?
+- Which word finishes it?
 - Which word goes with "back" to make a new word?
 - Which word goes with "bed" to make a new word?
 - Which word goes with "cup" to make a new word?
