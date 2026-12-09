@@ -47,6 +47,7 @@ import { MUSIC_STEPS } from '../content/music';
 import { FOOD_STEPS } from '../content/food';
 import { BIN_STEPS } from '../content/bins';
 import { PATTERN_STEPS } from '../content/patterns';
+import { SPORT_STEPS } from '../content/feelings';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'health' | 'bjj' | 'football' | 'chess';
 
@@ -227,6 +228,8 @@ export const GAMES: Game[] = [
     load: () => import('./copy-the-chant') },
   { path: 'fuel-for-the-match', name: 'Fuel for the Match', emoji: '🍎', what: 'Food groups, everyday and sometimes foods', tone: '#3F8A3A', section: 'health', ladder: FOOD_STEPS,
     load: () => import('./fuel-for-the-match') },
+  { path: 'good-sport', name: 'Good Sport', emoji: '🤝', what: 'Feelings, teammates and fair play', tone: '#3A7CA5', section: 'health', ladder: SPORT_STEPS,
+    load: () => import('./good-sport') },
   { path: 'refs-call', name: "Ref's Call", emoji: '🥋', what: 'Jiu-jitsu points', tone: '#3E6FB0', section: 'bjj', ladder: REF_STEPS,
     load: () => import('./refs-call') },
   { path: 'match-maths', name: 'Match Maths', emoji: '🏅', what: 'Add up the jiu-jitsu match', tone: '#2F6FC4', section: 'bjj', ladder: MATCH_STEPS,

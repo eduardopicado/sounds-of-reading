@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**3881 clips, about 138475 characters.**
+**4009 clips, about 145480 characters.**
 
-## English (Stuart, Australian): 3048
+## English (Stuart, Australian): 3176
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -16,6 +16,8 @@ exactly these, with the voices in public/audio/README.md.
 - A banana is in the fruit group. Fruit is sweet and full of goodness.
 - A bee is in the tree.
 - A bee is in the…
+- A big barking dog can make you feel scared.
+- A big dog runs onto the pitch, barking at Noah. How might Noah feel?
 - A bigger push makes it go faster.
 - A bigger push makes the ball go further.
 - A bigger push makes the swing go higher.
@@ -80,6 +82,11 @@ exactly these, with the voices in public/audio/README.md.
 - A glass jar. Which bin does it go in?
 - A goal is about 7 metres wide.
 - A goal is big: metres. A metre is 100 centimetres, about one big step.
+- A good loser says "well played", and tries again next time.
+- A good sport can say well done, even to the other team.
+- A good teammate cheers you up when things go wrong.
+- A good winner is kind to the team that lost.
+- A high five from a teammate feels happy.
 - A horse and cart came before a plane.
 - A horse and cart came before a steam train.
 - A horse and cart, then a steam train, then a plane.
@@ -104,6 +111,7 @@ exactly these, with the voices in public/audio/README.md.
 - A metal spoon can be washed and used again.
 - A mug is not like a glass jar: it cannot be made into a new one. A grown-up wraps it up and puts it in the red bin.
 - A nest is a bird's shelter: living things need somewhere safe.
+- A new kid wants to join the game at lunch. What do you do?
 - A newspaper
 - A newspaper goes in the yellow bin, to be made into something new.
 - A newspaper. What can it be made into?
@@ -124,6 +132,8 @@ exactly these, with the voices in public/audio/README.md.
 - A phone with a cord came before a mobile phone.
 - A pineapple is an everyday food: it helps you grow, run and play.
 - A pineapple is in the fruit group. Fruit is sweet and full of goodness.
+- A player on your team misses a penalty. What would a good teammate say?
+- A player pushes Leo over on purpose. How might Leo feel?
 - A popped balloon
 - A popped balloon goes in the red bin. It can't be made into something new.
 - A popped balloon. Where does it go?
@@ -162,6 +172,7 @@ exactly these, with the voices in public/audio/README.md.
 - A swimming pool is big: metres. A metre is 100 centimetres, about one big step.
 - A T-shirt is made of fabric.
 - A tadpole grows into a frog.
+- A teammate scores a great goal. What do you do?
 - A television came before a tablet or phone.
 - A tin of old paint
 - A tin of old paint. Where does it go?
@@ -303,6 +314,7 @@ exactly these, with the voices in public/audio/README.md.
 - Are peas an everyday food or a sometimes food?
 - Are strawberries an everyday food or a sometimes food?
 - Arguing with the referee is a yellow card.
+- Asking someone to join in helps them feel they belong.
 - At the farm.
 - At three I went home.
 - At three.
@@ -310,6 +322,7 @@ exactly these, with the voices in public/audio/README.md.
 - August comes before September.
 - August has 31 days.
 - Autumn is March, April and May.
+- Ava is picked to be captain. How might Ava feel?
 - Back and front are opposites.
 - Back and pack make backpack.
 - Backpack is back and pack.
@@ -323,6 +336,9 @@ exactly these, with the voices in public/audio/README.md.
 - Bedtime is bed and time.
 - Before television, people listened to the match on the radio.
 - Begin and start mean the same.
+- Being left out can make you feel sad.
+- Being picked as captain can make you feel proud.
+- Being pushed on purpose can make you feel angry.
 - Ben and I play in the park.
 - Big and large mean the same.
 - Bin night! Put each thing in its bin.
@@ -367,6 +383,8 @@ exactly these, with the voices in public/audio/README.md.
 - Central America is north of South America.
 - Central America is south of North America.
 - Central America joins North America to South America, and the Panama Canal goes across it.
+- Changing the goal to suit you is cheating. It is not fair play.
+- Cheering for a teammate makes the whole team stronger.
 - Cheese is an everyday food: it helps you grow, run and play.
 - Cheese is in the dairy group. Dairy makes your bones and teeth strong.
 - chick, en, chicken
@@ -492,6 +510,8 @@ exactly these, with the voices in public/audio/README.md.
 - Every bib in the bag is yellow, so you will pick yellow for sure: certain.
 - Every pair found!
 - Every pair found. Look again at the ones you missed.
+- Everyone gets a turn in goal. Is it fair play?
+- Everyone getting a turn is fair play.
 - Fabric is soft and bendy.
 - fall
 - Fall is a rule-breaker: yesterday I fell.
@@ -639,6 +659,7 @@ exactly these, with the voices in public/audio/README.md.
 - Hard plastic is strong, and stops a kick from hurting.
 - Have is a rule-breaker: yesterday I had.
 - Have, had.
+- Having to own up can make you feel worried. Telling the truth is still the right thing.
 - He argued with the referee.
 - He got his second yellow card.
 - He made a dangerous tackle that could badly hurt someone.
@@ -651,6 +672,7 @@ exactly these, with the voices in public/audio/README.md.
 - He was level with the last defender. Level is not offside.
 - He was not past the last defender when the ball was passed: not offside.
 - He was past the last defender when the ball was passed: offside!
+- Hearing you played well can make you feel proud.
 - Heat melts chocolate. It goes hard again when it cools.
 - Heat melts ice into water.
 - Hedgehogs live in Europe, Asia and Africa, and roll into a prickly ball to stay safe.
@@ -659,6 +681,7 @@ exactly these, with the voices in public/audio/README.md.
 - Help a friend go higher on the swing: It moves away from you: that is a push.
 - Help follows the rule: yesterday I helped.
 - Help!
+- Helping someone who is hurt matters more than the game.
 - Here is a lunch. Which food group is missing?
 - Here is a program that works. Watch!
 - High and low are opposites.
@@ -680,6 +703,7 @@ exactly these, with the voices in public/audio/README.md.
 - Hot chips are a sometimes food. Swap them for an everyday one.
 - hot, dog, hotdog
 - hotdog
+- How does this face feel?
 - How far is it to the bench?
 - How far is it to the boat?
 - How far is it to the crab?
@@ -1009,6 +1033,7 @@ exactly these, with the voices in public/audio/README.md.
 - Just a little past the last defender is still offside.
 - Just one clap for each drum.
 - Just the same! Try again.
+- Kai is left out of the game at lunch. How might Kai feel?
 - Kangaroos live on the grassland.
 - Kangaroos live only in Australia, and carry their babies, called joeys, in a pouch.
 - Keep clapping with every drum, all the way to the end.
@@ -1025,6 +1050,7 @@ exactly these, with the voices in public/audio/README.md.
 - Kick the ball at the wall.
 - Kick the ball at the…
 - Kid and child mean the same.
+- Kind words help a friend feel better.
 - King and queen are opposites.
 - kit, ten, kitten
 - kitten
@@ -1042,10 +1068,12 @@ exactly these, with the voices in public/audio/README.md.
 - Left and right are opposites.
 - lem, on, lemon
 - lemon
+- Leo's team wins the cup. How might Leo feel?
 - let
 - Let is a rule-breaker: it does not change. Yesterday I let.
 - Let, let: it does not change at all.
 - Let, let.
+- Letting everyone join in is fair play.
 - Light and dark are opposites.
 - Light and house make lighthouse.
 - Lighthouse is light and house.
@@ -1085,6 +1113,8 @@ exactly these, with the voices in public/audio/README.md.
 - Look out!
 - Look, look, a book!
 - Look, look, a…
+- Losing a game can make you feel sad.
+- Losing is part of playing. Good sports keep trying.
 - Loud and quiet are opposites.
 - Low and high are opposites.
 - mag, net, magnet
@@ -1154,9 +1184,11 @@ exactly these, with the voices in public/audio/README.md.
 - Mercury is the smallest planet, and the nearest to the Sun.
 - Metal is strong and does not melt on the stove.
 - Metal is strong and hard.
+- Mia scores a goal. How might Mia feel?
 - Milk is a drink and a dairy food: it makes your bones strong.
 - Milk is an everyday drink: it helps you grow, run and play.
 - Milk is in the dairy group. Dairy makes your bones and teeth strong.
+- Missing when you wanted to score feels disappointing.
 - mit, ten, mitten
 - mitten
 - Mix follows the rule: yesterday I mixed.
@@ -1199,7 +1231,9 @@ exactly these, with the voices in public/audio/README.md.
 - No notes this time. Listen, then copy the chant.
 - No. Numbers on shirts came much later, so people could tell the players apart.
 - No. The Moon shines because the Sun lights it up.
+- Noah's grandma comes to watch the match. How might Noah feel?
 - North America is north of Central America.
+- Not being picked after trying hard feels disappointing.
 - Not enough claps. Listen again and count them. Listen again.
 - Not quite. Listen for the quick claps and the long ones. Listen again.
 - Not quite. Try again.
@@ -1247,6 +1281,7 @@ exactly these, with the voices in public/audio/README.md.
 - Out and side make outside.
 - Outside is out and side.
 - Over and under are opposites.
+- Owning up is fair play, even when nobody saw.
 - Pack a hat, a cup and a ball.
 - Pack a lunchbox for training: one food from each group.
 - Pack follows the rule: yesterday I packed.
@@ -1302,6 +1337,7 @@ exactly these, with the voices in public/audio/README.md.
 - Porridge is in the grain group. Grains give you energy to run.
 - Porridge with fruit gives you energy that lasts all morning.
 - Press a button: It moves away from you: that is a push.
+- Pretending to be hurt is cheating. It is not fair play.
 - pud, ding, pudding
 - pudding
 - Pull and push are opposites.
@@ -1410,6 +1446,8 @@ exactly these, with the voices in public/audio/README.md.
 - Rubber is stretchy: it goes back to its shape.
 - Rubber is waterproof and bendy.
 - rubbish
+- Ruby gets a high five after a great pass. How might Ruby feel?
+- Ruby tries really hard, but is not picked for the team. How might Ruby feel?
 - Run is a rule-breaker: yesterday I ran.
 - Run the race, look at my face.
 - Run the race, look at my…
@@ -1421,6 +1459,7 @@ exactly these, with the voices in public/audio/README.md.
 - sailboat
 - Sam has a dog, a cat and a pig.
 - Sam has a red hat.
+- Sam misses a penalty in the shoot-out. How might Sam feel?
 - Sand and water combine into wet sand that holds a shape.
 - sand, wich, sandwich
 - sandwich
@@ -1445,6 +1484,7 @@ exactly these, with the voices in public/audio/README.md.
 - Saturn is nearer to the Sun than Uranus.
 - Say is a rule-breaker: yesterday I said.
 - Say, said.
+- Scoring a goal can make you feel proud.
 - sea, weed, seaweed
 - seaweed
 - See is a rule-breaker: yesterday I saw.
@@ -1455,7 +1495,9 @@ exactly these, with the voices in public/audio/README.md.
 - September comes after August.
 - September comes before October.
 - September has 30 days.
+- Shaking hands after a game is fair play, win or lose.
 - Share follows the rule: yesterday I shared.
+- Sharing a sad feeling with someone helps.
 - Sharks live in every ocean, and there were sharks before there were dinosaurs.
 - Sharks live in the ocean.
 - Shoot is a rule-breaker: yesterday I shot.
@@ -1465,6 +1507,7 @@ exactly these, with the voices in public/audio/README.md.
 - Short and long are opposites.
 - Shout and yell mean the same.
 - Shout follows the rule: yesterday I shouted.
+- Shouting at the referee is not fair play. The referee is doing their best.
 - Shut and close mean the same.
 - Shut and open are opposites.
 - Shut is a rule-breaker: it does not change. Yesterday I shut.
@@ -1497,6 +1540,7 @@ exactly these, with the voices in public/audio/README.md.
 - Sloths live in the rainforest.
 - Sloths live in the rainforests of South America and the south of North America, and move very slowly.
 - Slow and fast are opposites.
+- Slow, deep breaths help an angry body calm down.
 - Small sticks
 - Small sticks go in the green bin, to be made into compost.
 - Small sticks. What can they be made into?
@@ -1514,7 +1558,10 @@ exactly these, with the voices in public/audio/README.md.
 - Soft fabric is comfortable to sleep on.
 - Some and thing make something.
 - Someone else can use them again.
+- Someone on the other team falls over and is hurt. What do you do?
 - Someone smaller can wear it again.
+- Someone you love coming to watch feels happy.
+- Something big to look forward to feels exciting.
 - Something is some and thing.
 - South America is south of Central America.
 - Spell it.
@@ -1611,7 +1658,9 @@ exactly these, with the voices in public/audio/README.md.
 - Take is a rule-breaker: yesterday I took.
 - Take off a sock: It comes towards you: that is a pull.
 - Take, took.
+- Taking turns is fair, so everyone gets a go.
 - Taking your shirt off is a yellow card, even after a goal.
+- Talking about a worry can make it feel smaller.
 - Tap every continent where bison live.
 - Tap every continent where camels live.
 - Tap every continent where crocodiles live.
@@ -1960,6 +2009,7 @@ exactly these, with the voices in public/audio/README.md.
 - The apostrophe goes where the letters were taken out: you are, you're.
 - The assistant holds the flag straight up: offside.
 - The attacker made the foul, so the defending team gets a free kick, even inside the box. A penalty is only for a foul by the defenders.
+- The ball breaks a window, and Mia has to tell a grown-up. How might Mia feel?
 - The ball came from a throw-in. There is no offside from a throw-in.
 - The ball hit his hand by accident.
 - The ball is passed now. Is he offside?
@@ -1976,6 +2026,7 @@ exactly these, with the voices in public/audio/README.md.
 - The cat sat on the mat.
 - The cat sat on the…
 - The cat saw a mouse.
+- The coach says Zara played really well. How might Zara feel?
 - The crab is here.
 - The crowd clapped this one.
 - The days of the week start with a capital letter.
@@ -2025,6 +2076,7 @@ exactly these, with the voices in public/audio/README.md.
 - The Moon is on the far side of the Earth from the Sun, so we see all of its lit half: a full moon.
 - The mouse hid in a hole.
 - The nest is here.
+- The other team scores a great goal against you. What does a good sport say?
 - The pig, the cow and the duck are on the farm.
 - The player has the ball, but he stopped before the goal. Add some more cards.
 - The player missed the ball on the way. Fix the program and try again.
@@ -2168,6 +2220,12 @@ exactly these, with the voices in public/audio/README.md.
 - Things people used to talk to someone far away. Put them in order, oldest first.
 - Things people used to wash their clothes. Put them in order, oldest first.
 - Things people used to write. Put them in order, oldest first.
+- This face looks angry: a frown, with eyebrows pulled down.
+- This face looks happy: a big smile.
+- This face looks sad: a tear and a frown.
+- This face looks scared: wide eyes and a worried mouth.
+- This face looks surprised: eyes wide open and a mouth like an O.
+- This face looks tired: a big yawn.
 - This is Central America.
 - This program has a bug. Fix it, then press Go!
 - Three reads! Great reading.
@@ -2248,17 +2306,21 @@ exactly these, with the voices in public/audio/README.md.
 - Today, what helps the referee check a goal?
 - Tom can kick, run and jump.
 - Tom can run fast.
+- Tomorrow, Kai is going to a real World Cup match! How might Kai feel?
 - Too many cards! Use repeat to make them shorter.
 - Tooth and brush make toothbrush.
 - tooth, brush, toothbrush
 - toothbrush
 - Toothbrush is tooth and brush.
 - Trip follows the rule: yesterday I tripped.
+- Tripping someone on purpose is not fair play: it can hurt them.
 - Try follows the rule: yesterday I tried.
+- Trying, with help, is brave.
 - Tuesday comes after Monday.
 - Tuesday comes before Wednesday.
 - Tug of war: It comes towards you: that is a pull.
 - Turn over the planets it cannot be.
+- Two teammates both want to be the goalie. What is fair?
 - Two teams measured the banner in boots. Which team did it the right way?
 - Two teams measured the bench in boots. Which team did it the right way?
 - Two teams measured the goal in boots. Which team did it the right way?
@@ -2306,6 +2368,7 @@ exactly these, with the voices in public/audio/README.md.
 - Venus is the hottest planet, even hotter than Mercury.
 - Wag follows the rule: yesterday I wagged.
 - Wait follows the rule: yesterday I waited.
+- Walking away and counting gives a big feeling time to settle. Hitting hurts.
 - Water is the best drink when you are thirsty from running.
 - Watermelon is an everyday food: it helps you grow, run and play.
 - Watermelon is in the fruit group. Fruit is sweet and full of goodness.
@@ -2339,6 +2402,7 @@ exactly these, with the voices in public/audio/README.md.
 - Whales live in the ocean.
 - What a big cake!
 - What a good goal!
+- What a good sport!
 - What a lot of rhymes!
 - What a match report!
 - What can it be made into?
@@ -2839,6 +2903,8 @@ exactly these, with the voices in public/audio/README.md.
 - Win is a rule-breaker: yesterday I won.
 - win, ter, winter
 - Win, won.
+- Winning feels good, and being kind feels good too.
+- Winning the cup with your team feels happy.
 - Winter is June, July and August.
 - Winter is the coldest season.
 - Wish follows the rule: yesterday I wished.
@@ -2862,6 +2928,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A banana gives you quick energy, and it is easy on your tummy before you run.
 - Yes! A banana is an everyday food: it helps you grow, run and play.
 - Yes! A banana is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! A big barking dog can make you feel scared.
 - Yes! A broken plastic toy goes in the red bin. Only plastic bottles and containers go in the yellow bin.
 - Yes! A capsicum is an everyday food: it helps you grow, run and play.
 - Yes! A capsicum is in the vegetable group. Vegetables keep you well and help you grow.
@@ -2874,6 +2941,11 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A cupcake is a sometimes food: a treat for a party, not for every day.
 - Yes! A doughnut is a sometimes food: a treat for a party, not for every day.
 - Yes! A glass jar goes in the yellow bin, to be made into something new.
+- Yes! A good loser says "well played", and tries again next time.
+- Yes! A good sport can say well done, even to the other team.
+- Yes! A good teammate cheers you up when things go wrong.
+- Yes! A good winner is kind to the team that lost.
+- Yes! A high five from a teammate feels happy.
 - Yes! A jar can be used again. When you are done with it, it goes in the yellow bin.
 - Yes! A kiwi fruit is an everyday food: it helps you grow, run and play.
 - Yes! A kiwi fruit is in the fruit group. Fruit is sweet and full of goodness.
@@ -2910,8 +2982,12 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! An old toothbrush goes in the red bin. It can't be made into something new.
 - Yes! An orange is an everyday food: it helps you grow, run and play.
 - Yes! An orange is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Asking someone to join in helps them feel they belong.
 - Yes! Batteries can start a fire in the truck. Take them to a battery drop-off.
 - Yes! Batteries never go in a bin: they can start a fire in the truck. Take them to a battery drop-off.
+- Yes! Being left out can make you feel sad.
+- Yes! Being picked as captain can make you feel proud.
+- Yes! Being pushed on purpose can make you feel angry.
 - Yes! Biscuits are a sometimes food: a treat for a party, not for every day.
 - Yes! Blueberries are an everyday food: it helps you grow, run and play.
 - Yes! Blueberries are in the fruit group. Fruit is sweet and full of goodness.
@@ -2925,6 +3001,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Broccoli is an everyday food: it helps you grow, run and play.
 - Yes! Broccoli is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! Cake is a sometimes food: a treat for a party, not for every day.
+- Yes! Changing the goal to suit you is cheating. It is not fair play.
+- Yes! Cheering for a teammate makes the whole team stronger.
 - Yes! Cheese is an everyday food: it helps you grow, run and play.
 - Yes! Cheese is in the dairy group. Dairy makes your bones and teeth strong.
 - Yes! Chicken is an everyday food: it helps you grow, run and play.
@@ -2935,6 +3013,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Dead flowers go in the green bin, to be made into compost.
 - Yes! Drink water before, during and after the game: you lose water when you sweat.
 - Yes! Empty it first: jam left in a jar can spoil the paper in the yellow bin.
+- Yes! Everyone getting a turn is fair play.
 - Yes! Fallen leaves go in the green bin, to be made into compost.
 - Yes! Fill your drink bottle at the tap, again and again.
 - Yes! Find another one.
@@ -2945,6 +3024,9 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Grapes are an everyday food: it helps you grow, run and play.
 - Yes! Grapes are in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Grass clippings go in the green bin, to be made into compost.
+- Yes! Having to own up can make you feel worried. Telling the truth is still the right thing.
+- Yes! Hearing you played well can make you feel proud.
+- Yes! Helping someone who is hurt matters more than the game.
 - Yes! Hot chips are a sometimes food: a treat for a party, not for every day.
 - Yes! Ice cream is a sometimes food: a treat for a party, not for every day.
 - Yes! If you can fix it, you can play with it again.
@@ -2960,18 +3042,25 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! It stayed the same: all three notes were the same.
 - Yes! It went down: each note was lower than the one before.
 - Yes! It went up: each note was higher than the one before.
+- Yes! Kind words help a friend feel better.
 - Yes! Leaves, grass and sticks rot down into compost, food for the soil.
+- Yes! Letting everyone join in is fair play.
 - Yes! Lollies are a sometimes food: a treat for a party, not for every day.
+- Yes! Losing a game can make you feel sad.
+- Yes! Losing is part of playing. Good sports keep trying.
 - Yes! Lovely slow claps.
 - Yes! Meat is an everyday food: it helps you grow, run and play.
 - Yes! Meat is in the protein group. Protein helps your muscles grow strong.
 - Yes! Milk is a drink and a dairy food: it makes your bones strong.
 - Yes! Milk is an everyday drink: it helps you grow, run and play.
 - Yes! Milk is in the dairy group. Dairy makes your bones and teeth strong.
+- Yes! Missing when you wanted to score feels disappointing.
 - Yes! Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
+- Yes! Not being picked after trying hard feels disappointing.
 - Yes! Old paint never goes in a bin, or down the drain. Take it to a drop-off.
 - Yes! Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
 - Yes! Orange quarters at half time: sweet, juicy, and full of water.
+- Yes! Owning up is fair play, even when nobody saw.
 - Yes! Paper and cardboard are made into new paper and boxes.
 - Yes! Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
 - Yes! Pasta is an everyday food: it helps you grow, run and play.
@@ -2982,16 +3071,26 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Porridge is an everyday food: it helps you grow, run and play.
 - Yes! Porridge is in the grain group. Grains give you energy to run.
 - Yes! Porridge with fruit gives you energy that lasts all morning.
+- Yes! Pretending to be hurt is cheating. It is not fair play.
 - Yes! Put recycling in loose. The machines cannot open bags, so bagged recycling goes to the tip.
 - Yes! Rice is an everyday food: it helps you grow, run and play.
 - Yes! Rice is in the grain group. Grains give you energy to run.
+- Yes! Scoring a goal can make you feel proud.
+- Yes! Shaking hands after a game is fair play, win or lose.
+- Yes! Sharing a sad feeling with someone helps.
+- Yes! Shouting at the referee is not fair play. The referee is doing their best.
+- Yes! Slow, deep breaths help an angry body calm down.
 - Yes! Small sticks go in the green bin, to be made into compost.
 - Yes! Soft drink is a sometimes drink: a treat for a party, not for every day.
 - Yes! Someone else can use them again.
 - Yes! Someone smaller can wear it again.
+- Yes! Someone you love coming to watch feels happy.
+- Yes! Something big to look forward to feels exciting.
 - Yes! Strawberries are an everyday food: it helps you grow, run and play.
 - Yes! Strawberries are in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Super fast claps!
+- Yes! Taking turns is fair, so everyone gets a go.
+- Yes! Talking about a worry can make it feel smaller.
 - Yes! That was 3 claps.
 - Yes! That was 4 claps.
 - Yes! That was 5 claps.
@@ -3016,23 +3115,42 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! There is no grain food. Some bread would fill the gap.
 - Yes! There is no protein food. An egg would fill the gap.
 - Yes! There is no vegetable food. Some carrot sticks would fill the gap.
+- Yes! This face looks angry: a frown, with eyebrows pulled down.
+- Yes! This face looks happy: a big smile.
+- Yes! This face looks sad: a tear and a frown.
+- Yes! This face looks scared: wide eyes and a worried mouth.
+- Yes! This face looks surprised: eyes wide open and a mouth like an O.
+- Yes! This face looks tired: a big yawn.
 - Yes! Tins are melted and made into new tins and cans.
+- Yes! Tripping someone on purpose is not fair play: it can hurt them.
+- Yes! Trying, with help, is brave.
 - Yes! Use both sides first. Then it can go in the yellow bin.
+- Yes! Walking away and counting gives a big feeling time to settle. Hitting hurts.
 - Yes! Water is the best drink when you are thirsty from running.
 - Yes! Watermelon is an everyday food: it helps you grow, run and play.
 - Yes! Watermelon is in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Weeds from the garden go in the green bin, to be made into compost.
+- Yes! Winning feels good, and being kind feels good too.
+- Yes! Winning the cup with your team feels happy.
 - Yes! You copied the chant!
 - Yes! You kept the beat!
 - Yes! Your lunchbox has a food from every group!
+- You are angry because the referee says it is not a goal. What can you do?
+- You are sad because your team lost. What can you do?
+- You are scared to be the goalie. What can you do?
+- You are so cross you want to hit someone. What can you do?
 - You beat your time!
 - You bend a wooden stick too far. What happens?
 - You drew on one side of the paper. What is best?
+- You feel worried before the big game. What can you do?
 - You fold a sheet of paper. What changed?
 - You found the treasure!
 - You have a big empty jar. What could you do with it?
+- You let the younger kids have a kick too. Is it fair play?
+- You lose a game of chess to a friend. What does a good sport do?
 - You mix flour and water. What do you get?
 - You mix sand and water. What do you get?
+- You move the cones to make your goal smaller. Is it fair play?
 - You pick one bib without looking. Could it be blue?
 - You pick one bib without looking. Could it be green?
 - You pick one bib without looking. Could it be red?
@@ -3045,14 +3163,24 @@ exactly these, with the voices in public/audio/README.md.
 - You pick one bib without looking. Will it be green?
 - You pick one bib without looking. Will it be red?
 - You pick one bib without looking. Will it be yellow?
+- You pretend to be hurt, so the referee gives you a free kick. Is it fair play?
+- You shake hands with the other team after the game. Is it fair play?
+- You shout at the referee when you do not like a call. Is it fair play?
 - You squash play-dough flat. What changed?
 - You stretch a rubber band, then let go. What happens?
+- You touch the ball with your hand, and you tell the referee. Is it fair play?
+- You trip someone on purpose to get the ball. Is it fair play?
 - You twist a pipe cleaner. What happens when you let go?
+- You win a race at the school carnival. What does a good sport do?
 - Your fastest read ever!
 - Your football boots are too small, but still good. What is best?
+- Your friend is sad after losing. What could you say?
 - Your T-shirt is too small now. What is best?
+- Your team lost. What does a good sport do?
+- Your team won! What does a good sport do?
 - Your turn!
 - Yum!
+- Zara's team loses 5 to 0. How might Zara feel?
 - Zebras live in Africa, and every zebra has its own pattern of stripes.
 - Zebras live on the grassland.
 - zig, zag, zigzag

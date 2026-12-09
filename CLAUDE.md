@@ -176,6 +176,10 @@ src/content/food.ts    Fuel for the Match: the foods, each in one of the five fo
                        groups of the Australian Guide to Healthy Eating or a
                        sometimes food (only foods whose group is plain: no beans,
                        tomatoes or nuts), match day, and the lunchbox check
+src/content/feelings.ts Good Sport: faces and feelings, football moments, being a
+                       good teammate, fair play, big feelings and winning or
+                       losing (a feeling only ever offered beside ones of the
+                       other kind, so two can never both be true)
 src/content/bins.ts    Bin Sort: the yellow, green and red bins and a drop-off,
                        the things that go in each (only those every council
                        agrees on: no food scraps, no soft plastics), what each

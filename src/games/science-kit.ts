@@ -107,7 +107,9 @@ function build(kit: Kit, game: ScienceGame) {
       node.dataset.task = q.task;
       node.dataset.answer = q.answer;
       ask.textContent = q.ask;
-      say(q.caption && q.task !== 'living' && q.task !== 'made-of' && q.task !== 'grows' && q.task !== 'property' ? `${q.caption}. ${q.ask}` : q.ask);
+      /* the words under the picture, then the question; a full stop only where the words have none */
+      say(q.caption && q.task !== 'living' && q.task !== 'made-of' && q.task !== 'grows' && q.task !== 'property'
+        ? `${q.caption}${/[.!?]$/.test(q.caption) ? '' : '.'} ${q.ask}` : q.ask);
       /* the question over a life cycle to put in order, under a picture */
       if (q.order) node.insertBefore(ask, board); else node.insertBefore(board, ask);
       if (q.order) {
