@@ -46,6 +46,7 @@ import { HISTORY_STEPS } from '../content/history';
 import { MUSIC_STEPS } from '../content/music';
 import { FOOD_STEPS } from '../content/food';
 import { BIN_STEPS } from '../content/bins';
+import { PATTERN_STEPS } from '../content/patterns';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'health' | 'bjj' | 'football' | 'chess';
 
@@ -184,6 +185,8 @@ export const GAMES: Game[] = [
     load: () => import('./fact-family') },
   { path: 'kit-shapes', name: 'Kit and Ball Shapes', emoji: '🔷', what: 'Circles, cones and hexagons', tone: '#5B7FD1', section: 'maths', ladder: SHAPE_STEPS,
     load: () => import('./kit-shapes') },
+  { path: 'kit-patterns', name: 'Kit Patterns', emoji: '🎽', what: 'Red, blue, red, blue… what comes next?', tone: '#C2577A', section: 'maths', ladder: PATTERN_STEPS,
+    load: () => import('./kit-patterns') },
   { path: 'coach-whiteboard', name: "Coach's Whiteboard", emoji: '📋', what: 'Left, right, and turns', tone: '#6E7D8C', section: 'maths', ladder: BOARD_STEPS,
     load: () => import('./coach-whiteboard') },
   { path: 'futebol-de-botao', name: 'Futebol de Botão', emoji: '🔘', art: 'icons/futebol-de-botao.svg', what: 'Flick the button, aim through the ball', tone: '#3B8D4A', section: 'maths', ladder: BOTAO_STEPS,

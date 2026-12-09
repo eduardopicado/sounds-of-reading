@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**3862 clips, about 137828 characters.**
+**3881 clips, about 138475 characters.**
 
-## English (Stuart, Australian): 3029
+## English (Stuart, Australian): 3048
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -337,6 +337,11 @@ exactly these, with the voices in public/audio/README.md.
 - Blueberries are an everyday food: it helps you grow, run and play.
 - Blueberries are in the fruit group. Fruit is sweet and full of goodness.
 - Both arms forward: play on. The team that was fouled keeps the ball.
+- Both go one, then another, over and over.
+- Both go one, then two the same.
+- Both go three different ones, over and over.
+- Both go two of one, then two of another.
+- Both go two the same, then a different one.
 - Bounce a basketball: It moves away from you: that is a push.
 - Boy and girl are opposites.
 - Bread is an everyday food: it helps you grow, run and play.
@@ -719,6 +724,7 @@ exactly these, with the voices in public/audio/README.md.
 - How many days are in October?
 - How many days are in September?
 - How many days does the Earth take to go round the Sun?
+- How many in the next one?
 - How many moons does the Earth have?
 - How many of us were in the race?
 - How many squares does the shape cover?
@@ -1226,6 +1232,7 @@ exactly these, with the voices in public/audio/README.md.
 - One arm out, the way the kick goes: free kick.
 - One goal more, what a score!
 - One goal more, what a…
+- One shirt is wrong. Tap it.
 - One word in the match report is wrong. Tap it.
 - Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
 - Oops, off the pitch! Fix the program and try again.
@@ -1255,6 +1262,7 @@ exactly these, with the voices in public/audio/README.md.
 - Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
 - Pasta is an everyday food: it helps you grow, run and play.
 - Pasta is in the grain group. Grains give you energy to run.
+- Pattern spotter!
 - pea, cock, peacock
 - pea, nut, peanut
 - peacock
@@ -2474,6 +2482,7 @@ exactly these, with the voices in public/audio/README.md.
 - What is the opposite of "wet"?
 - What is the opposite of "yes"?
 - What is the referee saying?
+- What is the rule?
 - What is the short way to write "can not"?
 - What is the short way to write "did not"?
 - What is the short way to write "do not"?
@@ -2567,6 +2576,7 @@ exactly these, with the voices in public/audio/README.md.
 - What month comes before November?
 - What month comes before October?
 - What month comes before September?
+- What number comes next?
 - What season is April in?
 - What season is August in?
 - What season is December in?
@@ -2684,6 +2694,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which is shorter?
 - Which kick makes the ball go just a little way?
 - Which kick sends the ball further?
+- Which number is missing?
 - Which of these goes round the Sun fastest?
 - Which of these goes round the Sun slowest?
 - Which one can you use again and again?
@@ -2693,6 +2704,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which one is in a different food group?
 - Which one never goes in any bin?
 - Which one rhymes with
+- Which part repeats?
 - Which planet comes after Earth?
 - Which planet comes after Jupiter?
 - Which planet comes after Mars?
@@ -2713,8 +2725,10 @@ exactly these, with the voices in public/audio/README.md.
 - Which planet takes less than a year to go round the Sun?
 - Which push makes the swing go higher?
 - Which push makes the trolley go faster?
+- Which row has the same pattern?
 - Which season is the coldest?
 - Which season is the hottest?
+- Which shirt is missing?
 - Which square is the bench in?
 - Which square is the boat in?
 - Which square is the crab in?
@@ -2901,6 +2915,11 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Biscuits are a sometimes food: a treat for a party, not for every day.
 - Yes! Blueberries are an everyday food: it helps you grow, run and play.
 - Yes! Blueberries are in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Both go one, then another, over and over.
+- Yes! Both go one, then two the same.
+- Yes! Both go three different ones, over and over.
+- Yes! Both go two of one, then two of another.
+- Yes! Both go two the same, then a different one.
 - Yes! Bread is an everyday food: it helps you grow, run and play.
 - Yes! Bread is in the grain group. Grains give you energy to run.
 - Yes! Broccoli is an everyday food: it helps you grow, run and play.

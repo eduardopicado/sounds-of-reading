@@ -121,6 +121,10 @@ src/content/maths.ts   the maths games' questions and levels (NSW K–Year 2; th
                        Year 2 steps sit at the top of each game's ladder; Times
                        Table Sprint goes on to 12 × 12, Years 3–4), and
                        timeWords(), the one way the app says a time
+src/content/patterns.ts Kit Patterns: repeating patterns of shirts (each its own
+                       colour and look, for a child who can't tell red from
+                       green), the part that repeats, the same pattern in balls
+                       or claps, and number patterns that grow or shrink
 src/content/calendar.ts Fixture Calendar: the days, months and seasons, real
                        calendars (Monday first), and the questions about them
 src/content/measure.ts Measure the Pitch: comparing lengths, boots end to end (and
