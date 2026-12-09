@@ -1035,6 +1035,65 @@ export const SEARCH_LISTS: SearchListSpec[] = [
     'medal 🏅 | points 🔢 | coach 📋 | kimono 🥋 | gym 🏋️' },
 ];
 
+/*  Rhyme Time.
+ *
+ *  The word families above are rhyming sets already: every word built in
+ *  one rhymes with every other, and the game takes the ones in his reading
+ *  lists. RHYMES_ALIKE names the families that rhyme with each other though
+ *  spelt differently (tail, whale; saw, more, the r being silent in
+ *  Australia). They are never offered as a word that does not rhyme, and
+ *  they give pairs for "rhymes spelt differently". The content test finds
+ *  every such pair with an Australian accent, and fails until it is listed.
+ *
+ *  RHYME_TWINS are more rhymes spelt differently, each with a word after the
+ *  | that looks like one of them and does not rhyme: "kite night | kit".
+ *
+ *  RHYME_CHANTS are lines with the last word missing ({mat}), the word it
+ *  rhymes with marked earlier in the line ([cat]), and two words after the |
+ *  that would fit but do not rhyme. Each is read at the level of its
+ *  hardest word.
+ */
+export const RHYMES_ALIKE: string[] = ['ail ale', 'aw ore'];
+
+/*  Family words left out of the rhymes, because they are also said another
+ *  way that does not rhyme: "when" as "win", "that" as a quick "thut". */
+export const RHYME_LEFT_OUT: string[] = ['when', 'that'];
+
+export const RHYME_TWINS: string[] = [
+  'kite night | kit', 'bee sea | bed', 'boat note | bat', 'pie sky | pig', 'day they | dog',
+  'toe snow | ten', 'feet meat | fun', 'blue flew | bus',
+];
+
+export const RHYME_CHANTS: string[] = [
+  'The [cat] sat on the {mat}. | rug bed',
+  'The big [pig] can {dig}. | run hop',
+  '[Run], run, in the {sun}! | mud box',
+  'The [dog] sat on a {log}. | mat rug',
+  'The red [hen] is in the {den}. | box van',
+  'The [ship] can {tip}. | rock go',
+  'I [went] to the {tent}. | shop van',
+  'The [king] can {sing}. | run hop',
+  '[Kick] it, kick it, {quick}! | fast now',
+  'Sing a [song] all day {long}. | now too',
+  'Pick up the [brick] and give it a {kick}. | push hug',
+  'The [goat] is in the {boat}. | van shed',
+  'A [bee] is in the {tree}. | box van',
+  '[Play], play, play all {day}! | night now',
+  'In the [train], out in the {rain}. | sun snow',
+  'The [light] is so {bright}. | big red',
+  'The [spoon] is on the {moon}. | mat box',
+  '[Look], look, a {book}! | box toy',
+  'Up and [down], all over {town}. | park shop',
+  'The [shark] is in the {dark}. | sea pool',
+  'Run the [race], look at my {face}. | hat feet',
+  'The [whale] has a big {tail}. | leg nose',
+  'Kick the [ball] at the {wall}. | net goal',
+  'I [saw] a cat with a big {paw}. | leg tail',
+  'There is [hair] on the {chair}. | mat bed',
+  'I can [catch] at the {match}. | park pool',
+  'One goal [more], what a {score}! | game kick',
+];
+
 /*  Words that sound exactly like another word in these lists, the sight
  *  words included, said with an Australian accent. A game that says a word
  *  and asks him to find it written can never offer both halves of a pair:

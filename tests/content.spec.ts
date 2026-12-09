@@ -1456,3 +1456,120 @@ describe('match report', () => {
     for (const level of [2, 3, 5, 7, 8]) expect(REPORTS.filter((r) => r.level <= level).length, `level ${level}`).toBeGreaterThanOrEqual(4);
   });
 });
+
+/* ── Rhyme Time ─────────────────────────────────────────────────────────── */
+
+import { CHANTS, RHYME_WORDS, TWINS, rhymeWord } from '../src/content/rhyme';
+import { RHYMES_ALIKE, RHYME_LEFT_OUT } from '../src/content/words';
+
+/** the rhyme of a pronunciation: its last vowel and what follows */
+const rimeOfSaid = (said: string): string => {
+  const ph = said.split(' ');
+  let i = ph.length - 1;
+  while (i >= 0 && !ARPA_VOWEL.test(ph[i]) && ph[i] !== 'AR') i -= 1;
+  return ph.slice(i).join(' ');
+};
+/* the dictionary is American, and splits the vowel of dog and log, and of
+   saw and draw, that an Australian says alike; for "might rhyme" they are one */
+const loosely = (rime: string): string => rime.replace(/\bAO\b/g, 'AA');
+/** every way a word is said rhymes the same, loosely: not bow, row or wind */
+const oneRhyme = (w: string): string | null => {
+  const all = everyAustralian(w).map((s) => loosely(rimeOfSaid(s)));
+  return all.length && all.every((x) => x === all[0]) ? all[0] : null;
+};
+/** do they rhyme for sure: every way each is said ends the same */
+const surelyRhyme = (a: string, b: string): boolean => {
+  const A = everyAustralian(a).map(rimeOfSaid);
+  const B = everyAustralian(b).map(rimeOfSaid);
+  return A.length > 0 && B.length > 0 && A.every((x) => B.every((y) => x === y || loosely(x) === loosely(y)));
+};
+/** could they rhyme, said any way at all */
+const mightRhyme = (a: string, b: string): boolean =>
+  everyAustralian(a).some((x) => everyAustralian(b).some((y) => loosely(rimeOfSaid(x)) === loosely(rimeOfSaid(y))));
+
+describe('rhyme time', () => {
+  it('every word in a rhyming set is said one way, and rhymes with the rest of its group', () => {
+    const wrong: string[] = [];
+    const groups = new Map<string, Set<string>>();
+    for (const w of RHYME_WORDS) {
+      const r = oneRhyme(w.text);
+      if (!r) { wrong.push(`${w.text}: not in the dictionary, or said more than one way`); continue; }
+      groups.set(w.group, (groups.get(w.group) ?? new Set()).add(r));
+    }
+    for (const [g, rimes] of groups) if (rimes.size !== 1) wrong.push(`${g}: ${[...rimes].join(' / ')}`);
+    expect(wrong).toEqual([]);
+  });
+
+  it('lists in RHYMES_ALIKE every pair of families that rhyme with each other, and no others', () => {
+    const rimeOfGroup = new Map<string, string>();
+    for (const w of RHYME_WORDS) rimeOfGroup.set(w.group, oneRhyme(w.text)!);
+    const clashes: string[] = [];
+    const groups = [...rimeOfGroup];
+    for (let i = 0; i < groups.length; i += 1) {
+      for (let j = i + 1; j < groups.length; j += 1) {
+        if (groups[i][1] === groups[j][1]) clashes.push(`${groups[i][0]} and ${groups[j][0]} rhyme: list them in RHYMES_ALIKE`);
+      }
+    }
+    expect(clashes).toEqual([]);
+    /* and every listed pair does rhyme, as two families */
+    for (const line of RHYMES_ALIKE) {
+      const [f, g] = line.split(' ');
+      const words = RHYME_WORDS.filter((w) => w.group.split('+').includes(f) || w.group.split('+').includes(g));
+      expect(new Set(words.map((w) => w.rime)).size, line).toBe(2);
+    }
+  });
+
+  it('never offers a word that does not rhyme when it might, said some other way', () => {
+    const wrong: string[] = [];
+    for (let i = 0; i < RHYME_WORDS.length; i += 1) {
+      for (let j = i + 1; j < RHYME_WORDS.length; j += 1) {
+        const [a, b] = [RHYME_WORDS[i], RHYME_WORDS[j]];
+        if (a.group !== b.group && mightRhyme(a.text, b.text)) wrong.push(`${a.text} and ${b.text}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('finishes every chant with a word that rhymes with the one marked, and two that fit and don\'t', () => {
+    const wrong: string[] = [];
+    for (const c of CHANTS) {
+      if (!surelyRhyme(c.partner, c.answer)) wrong.push(`${c.answer} does not rhyme with ${c.partner}`);
+      if (c.before.split(' ')[c.partnerAt]?.toLowerCase().replace(/[^a-z]/g, '') !== c.partner) wrong.push(`[${c.partner}] is not marked in "${c.before}"`);
+      for (const o of c.others) if (mightRhyme(o, c.answer) || mightRhyme(o, c.partner)) wrong.push(`${o} rhymes in "${c.before}"`);
+      if (c.level > 10) wrong.push(`"${c.before}" has a word he can't read yet`);
+      for (const w of [c.answer, ...c.others]) if (!isRealWord(w) || blocked(w)) wrong.push(`${w}`);
+    }
+    expect(wrong).toEqual([]);
+    for (const level of [3, 5, 8]) expect(CHANTS.filter((c) => c.level <= level).length, `level ${level}`).toBeGreaterThanOrEqual(4);
+  });
+
+  it('pairs rhymes spelt differently, each with a look-alike that does not rhyme', () => {
+    const wrong: string[] = [];
+    const rimeLetters = (w: string): string => w.slice(/[aeiou]|(?<=.)y/.exec(w)?.index ?? 0);
+    for (const t of TWINS) {
+      if (!surelyRhyme(t.a, t.b)) wrong.push(`${t.a} and ${t.b} don't rhyme`);
+      if (rimeLetters(t.a) === rimeLetters(t.b)) wrong.push(`${t.a} and ${t.b} are spelt the same at the end`);
+      if (mightRhyme(t.decoy, t.a) || mightRhyme(t.decoy, t.b)) wrong.push(`${t.decoy} rhymes with ${t.a}`);
+      if (t.level > 10) wrong.push(`${t.a} ${t.b} ${t.decoy}: a word he can't read yet`);
+      for (const w of [t.a, t.b, t.decoy]) if (!isRealWord(w) || blocked(w)) wrong.push(w);
+    }
+    expect(wrong).toEqual([]);
+    expect(TWINS.filter((t) => t.level <= 7).length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('has rhyming sets to ask from at every level', () => {
+    for (const level of [2, 3, 5, 8]) {
+      const groups = new Set(RHYME_WORDS.filter((w) => w.level <= level).map((w) => w.group));
+      expect(groups.size, `level ${level}`).toBeGreaterThanOrEqual(3);
+    }
+    expect(rhymeWord('cat')?.group).toBe(rhymeWord('hat')?.group);
+  });
+
+  it('leaves out only family words he reads that are said another way too', () => {
+    const familyWords = new Set(ALL_FAMILIES.flatMap((f) => f.real.map((o) => buildWord(f, o))));
+    for (const w of RHYME_LEFT_OUT) {
+      expect(familyWords.has(w), w).toBe(true);
+      expect(everyAustralian(w).length, `${w} is said only one way: let it rhyme`).toBeGreaterThan(1);
+    }
+  });
+});
