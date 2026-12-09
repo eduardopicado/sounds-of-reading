@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**3667 clips, about 127571 characters.**
+**3862 clips, about 137828 characters.**
 
-## English (Stuart, Australian): 2834
+## English (Stuart, Australian): 3029
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -23,6 +23,11 @@ exactly these, with the voices in public/audio/README.md.
 - A box with a block of ice came before a fridge.
 - A box with a block of ice came before an ice chest.
 - A box with a block of ice, then an ice chest, then a fridge.
+- A broken mug
+- A broken mug. Where does it go?
+- A broken plastic toy
+- A broken plastic toy goes in the red bin. Only plastic bottles and containers go in the yellow bin.
+- A broken plastic toy. Where does it go?
 - A broom came before a robot vacuum.
 - A broom came before a vacuum cleaner.
 - A broom, then a vacuum cleaner, then a robot vacuum.
@@ -32,6 +37,12 @@ exactly these, with the voices in public/audio/README.md.
 - A candle came before a light bulb.
 - A capsicum is an everyday food: it helps you grow, run and play.
 - A capsicum is in the vegetable group. Vegetables keep you well and help you grow.
+- A cardboard box
+- A cardboard box goes in the yellow bin, to be made into something new.
+- A cardboard box is too big for the bin. What do you do?
+- A cardboard box. What can it be made into?
+- A cardboard box. Where does it go?
+- A cardboard box. Which bin does it go in?
 - A carrot is an everyday food: it helps you grow, run and play.
 - A carrot is in the vegetable group. Vegetables keep you well and help you grow.
 - A caterpillar grows into a butterfly.
@@ -62,11 +73,18 @@ exactly these, with the voices in public/audio/README.md.
 - A football boot is small: centimetres. A centimetre is about as wide as your finger.
 - A football pitch is about 100 metres long.
 - A football pitch is big: metres. A metre is 100 centimetres, about one big step.
+- A glass jar
+- A glass jar goes in the yellow bin, to be made into something new.
+- A glass jar. What can it be made into?
+- A glass jar. Where does it go?
+- A glass jar. Which bin does it go in?
 - A goal is about 7 metres wide.
 - A goal is big: metres. A metre is 100 centimetres, about one big step.
 - A horse and cart came before a plane.
 - A horse and cart came before a steam train.
 - A horse and cart, then a steam train, then a plane.
+- A jar can be used again. When you are done with it, it goes in the yellow bin.
+- A jar still has jam in it. What do you do?
 - A joey grows into a kangaroo.
 - A key is made of metal.
 - A kitten grows into a cat.
@@ -80,12 +98,25 @@ exactly these, with the voices in public/audio/README.md.
 - A little late. Clap right as the drum goes.
 - A lollipop is a sometimes food: a treat for a party, not for every day.
 - A lollipop is a sometimes food. Swap it for an everyday one.
+- A lunchbox can be washed and used every day. Plastic wrap is used once.
 - A mango is an everyday food: it helps you grow, run and play.
 - A mango is in the fruit group. Fruit is sweet and full of goodness.
+- A metal spoon can be washed and used again.
+- A mug is not like a glass jar: it cannot be made into a new one. A grown-up wraps it up and puts it in the red bin.
 - A nest is a bird's shelter: living things need somewhere safe.
+- A newspaper
+- A newspaper goes in the yellow bin, to be made into something new.
+- A newspaper. What can it be made into?
+- A newspaper. Where does it go?
+- A newspaper. Which bin does it go in?
 - A painting came before a camera with film.
 - A painting came before a phone camera.
 - A painting, then a camera with film, then a phone camera.
+- A paper envelope
+- A paper envelope goes in the yellow bin, to be made into something new.
+- A paper envelope. What can it be made into?
+- A paper envelope. Where does it go?
+- A paper envelope. Which bin does it go in?
 - A pen came before a computer.
 - A pencil is about 15 centimetres long.
 - A pencil is made of wood.
@@ -93,6 +124,10 @@ exactly these, with the voices in public/audio/README.md.
 - A phone with a cord came before a mobile phone.
 - A pineapple is an everyday food: it helps you grow, run and play.
 - A pineapple is in the fruit group. Fruit is sweet and full of goodness.
+- A popped balloon
+- A popped balloon goes in the red bin. It can't be made into something new.
+- A popped balloon. Where does it go?
+- A popped balloon. Which bin does it go in?
 - A potato is an everyday food: it helps you grow, run and play.
 - A potato is in the vegetable group. Vegetables keep you well and help you grow.
 - A puppy grows into a dog.
@@ -108,11 +143,17 @@ exactly these, with the voices in public/audio/README.md.
 - A seedling grows into a sunflower.
 - A sentence starts with a capital letter.
 - A shampoo bottle is made of plastic.
+- A sheet of paper
+- A sheet of paper goes in the yellow bin, to be made into something new.
+- A sheet of paper. What can it be made into?
+- A sheet of paper. Where does it go?
+- A sheet of paper. Which bin does it go in?
 - A shin pad is about 18 centimetres long.
 - A shin pad is small: centimetres. A centimetre is about as wide as your finger.
 - A small push only moves it a little way.
 - A snack an hour before kick-off. Which one?
 - A sock is made of fabric.
+- A sponge can be rinsed and used again. A paper towel is used once.
 - A spoon is made of metal.
 - A steam train came before a plane.
 - A stronger push goes further.
@@ -122,11 +163,18 @@ exactly these, with the voices in public/audio/README.md.
 - A T-shirt is made of fabric.
 - A tadpole grows into a frog.
 - A television came before a tablet or phone.
+- A tin of old paint
+- A tin of old paint. Where does it go?
 - A tyre is made of rubber.
 - A vacuum cleaner came before a robot vacuum.
 - A warm jacket keeps the cold wind out.
+- A wheel came off your toy car. What can you try first?
 - A window is made of glass.
 - A wooden chair is made of wood.
+- A worn-down crayon
+- A worn-down crayon goes in the red bin. It can't be made into something new.
+- A worn-down crayon. Where does it go?
+- A worn-down crayon. Which bin does it go in?
 - A wrap is an everyday food: it helps you grow, run and play.
 - A wrap is in the grain group. Grains give you energy to run.
 - About how long is a football boot?
@@ -139,13 +187,49 @@ exactly these, with the voices in public/audio/README.md.
 - About how wide is a goal?
 - After the match, which helps your muscles get strong again?
 - After training, which drink also helps your bones?
+- All sorted for bin night!
 - An accident is a free kick, with no card.
 - An apple is an everyday food: it helps you grow, run and play.
 - An apple is in the fruit group. Fruit is sweet and full of goodness.
 - An attacker fouled a defender. Free kick or penalty?
 - An egg is an everyday food: it helps you grow, run and play.
 - An egg is in the protein group. Protein helps your muscles grow strong.
+- An empty food tin
+- An empty food tin goes in the yellow bin, to be made into something new.
+- An empty food tin. What can it be made into?
+- An empty food tin. Where does it go?
+- An empty food tin. Which bin does it go in?
+- An empty honey jar
+- An empty honey jar goes in the yellow bin, to be made into something new.
+- An empty honey jar. What can it be made into?
+- An empty honey jar. Where does it go?
+- An empty honey jar. Which bin does it go in?
+- An empty pen
+- An empty pen goes in the red bin. It can't be made into something new.
+- An empty pen. Where does it go?
+- An empty pen. Which bin does it go in?
+- An empty shampoo bottle
+- An empty shampoo bottle goes in the yellow bin, to be made into something new.
+- An empty shampoo bottle. What can it be made into?
+- An empty shampoo bottle. Where does it go?
+- An empty shampoo bottle. Which bin does it go in?
 - An ice chest came before a fridge.
+- An old battery
+- An old battery. Where does it go?
+- An old laptop
+- An old laptop never goes in a bin. Take it to a drop-off, so what is inside can be used again.
+- An old laptop. Where does it go?
+- An old phone
+- An old phone never goes in a bin. Take it to a drop-off, so the metal inside can be used again.
+- An old phone. Where does it go?
+- An old sponge
+- An old sponge goes in the red bin. It can't be made into something new.
+- An old sponge. Where does it go?
+- An old sponge. Which bin does it go in?
+- An old toothbrush
+- An old toothbrush goes in the red bin. It can't be made into something new.
+- An old toothbrush. Where does it go?
+- An old toothbrush. Which bin does it go in?
 - An orange is an everyday food: it helps you grow, run and play.
 - An orange is in the fruit group. Fruit is sweet and full of goodness.
 - and the crab,
@@ -231,6 +315,8 @@ exactly these, with the voices in public/audio/README.md.
 - Backpack is back and pack.
 - bath, tub, bathtub
 - bathtub
+- Batteries can start a fire in the truck. Take them to a battery drop-off.
+- Batteries never go in a bin: they can start a fire in the truck. Take them to a battery drop-off.
 - Bed and room make bedroom.
 - Bed and time make bedtime.
 - Bedroom is bed and room.
@@ -239,6 +325,8 @@ exactly these, with the voices in public/audio/README.md.
 - Begin and start mean the same.
 - Ben and I play in the park.
 - Big and large mean the same.
+- Bin night! Put each thing in its bin.
+- Bins all sorted!
 - Biscuits are a sometimes food: a treat for a party, not for every day.
 - Biscuits are a sometimes food. Swap them for an everyday one.
 - Bison live in North America, and a smaller kind lives in the forests of Europe.
@@ -315,6 +403,11 @@ exactly these, with the voices in public/audio/README.md.
 - Dark and light are opposites.
 - Day and night are opposites.
 - Day! The house is on the side facing the Sun.
+- Dead flowers
+- Dead flowers go in the green bin, to be made into compost.
+- Dead flowers. What can they be made into?
+- Dead flowers. Where does it go?
+- Dead flowers. Which bin does it go in?
 - December comes after November.
 - December comes before January.
 - December has 31 days.
@@ -329,6 +422,7 @@ exactly these, with the voices in public/audio/README.md.
 - Do people live there? No.
 - Do people live there? Yes!
 - Do they rhyme?
+- Do you put recycling in the yellow bin in a plastic bag?
 - Do, did.
 - Does it follow the rule, or break it?
 - Does it have a moon? No.
@@ -342,6 +436,7 @@ exactly these, with the voices in public/audio/README.md.
 - Dolphins live in the ocean.
 - Down and up are opposites.
 - Drag a sled up a hill: It comes towards you: that is a pull.
+- Drag each thing to its bin, or tap it, then tap a bin.
 - drag, on, dragon
 - dragon
 - Draw is a rule-breaker: yesterday I drew.
@@ -383,6 +478,7 @@ exactly these, with the voices in public/audio/README.md.
 - Eat is a rule-breaker: yesterday I ate.
 - Eat, ate.
 - Elephants live in Africa and Asia, and African elephants have the bigger ears.
+- Empty it first: jam left in a jar can spoil the paper in the yellow bin.
 - End and start are opposites.
 - Every animal needs food, water and air.
 - Every bib in the bag is blue, so you will pick blue for sure: certain.
@@ -395,6 +491,11 @@ exactly these, with the voices in public/audio/README.md.
 - fall
 - Fall is a rule-breaker: yesterday I fell.
 - Fall, fell.
+- Fallen leaves
+- Fallen leaves go in the green bin, to be made into compost.
+- Fallen leaves. What can they be made into?
+- Fallen leaves. Where does it go?
+- Fallen leaves. Which bin does it go in?
 - Farm and yard make farmyard.
 - farm, er, farmer
 - farmer
@@ -413,6 +514,7 @@ exactly these, with the voices in public/audio/README.md.
 - Feel is a rule-breaker: yesterday I felt.
 - Feel, felt: the ee changes to e.
 - Feel, felt.
+- Fill your drink bottle at the tap, again and again.
 - Find is a rule-breaker: yesterday I found.
 - Find the pairs: a word, and what it is for yesterday.
 - Find, found.
@@ -422,6 +524,7 @@ exactly these, with the voices in public/audio/README.md.
 - Fish is in the protein group. Protein helps your muscles grow strong.
 - Five.
 - Fix follows the rule: yesterday I fixed.
+- Flatten it so it fits in the yellow bin, with the lid shut.
 - Float follows the rule: yesterday I floated.
 - Flour and water combine to make dough.
 - Fly is a rule-breaker: yesterday I flew.
@@ -445,6 +548,7 @@ exactly these, with the voices in public/audio/README.md.
 - Give is a rule-breaker: yesterday I gave.
 - Give, gave: the i changes to a.
 - Give, gave.
+- Glass is melted and made into new jars and bottles.
 - Glass is see-through, so the light comes in.
 - Glass is see-through.
 - Gloves keep your hands warm in the snow.
@@ -509,6 +613,11 @@ exactly these, with the voices in public/audio/README.md.
 - Got it! The program worked.
 - Grapes are an everyday food: it helps you grow, run and play.
 - Grapes are in the fruit group. Fruit is sweet and full of goodness.
+- Grass clippings
+- Grass clippings go in the green bin, to be made into compost.
+- Grass clippings. What can they be made into?
+- Grass clippings. Where does it go?
+- Grass clippings. Which bin does it go in?
 - Great listening!
 - Grin and smile mean the same.
 - Grip the gi in jiu-jitsu: It comes towards you: that is a pull.
@@ -642,6 +751,7 @@ exactly these, with the voices in public/audio/README.md.
 - I went to the…
 - Ice cream is a sometimes food: a treat for a party, not for every day.
 - Ice cream is a sometimes food. Swap it for an everyday one.
+- If you can fix it, you can play with it again.
 - In a storm, go inside: never under a tree.
 - In a tin.
 - In a tree.
@@ -922,6 +1032,7 @@ exactly these, with the voices in public/audio/README.md.
 - laptop
 - Large and big mean the same.
 - Last and first are opposites.
+- Leaves, grass and sticks rot down into compost, food for the soil.
 - Left and right are opposites.
 - lem, on, lemon
 - lemon
@@ -1051,6 +1162,7 @@ exactly these, with the voices in public/audio/README.md.
 - Moonlight is moon and light.
 - Mop follows the rule: yesterday I mopped.
 - Most lions live in Africa, and a few live in a forest in India, in Asia.
+- Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
 - Mother hugged me.
 - mush, room, mushroom
 - mushroom
@@ -1085,6 +1197,7 @@ exactly these, with the voices in public/audio/README.md.
 - Not enough claps. Listen again and count them. Listen again.
 - Not quite. Listen for the quick claps and the long ones. Listen again.
 - Not quite. Try again.
+- Not that bin. Try another one.
 - Not there. Try again.
 - November comes after October.
 - November comes before December.
@@ -1100,6 +1213,7 @@ exactly these, with the voices in public/audio/README.md.
 - Oh no, the ball is in the pond!
 - Old and new are opposites.
 - Old boots were heavy leather, up over the ankle, with hard toes.
+- Old paint never goes in a bin, or down the drain. Take it to a drop-off.
 - On a rock.
 - on the bed,
 - on the bed.
@@ -1113,6 +1227,7 @@ exactly these, with the voices in public/audio/README.md.
 - One goal more, what a score!
 - One goal more, what a…
 - One word in the match report is wrong. Tap it.
+- Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
 - Oops, off the pitch! Fix the program and try again.
 - Open a Christmas cracker with a friend: It comes towards you: that is a pull.
 - Open a drawer by its handle: It comes towards you: that is a pull.
@@ -1135,6 +1250,7 @@ exactly these, with the voices in public/audio/README.md.
 - Pancake is pan and cake.
 - Pandas live in the forest.
 - Pandas live in the mountain forests of China, in Asia, and eat bamboo nearly all day.
+- Paper and cardboard are made into new paper and boxes.
 - Paper is easy to tear.
 - Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
 - Pasta is an everyday food: it helps you grow, run and play.
@@ -1162,6 +1278,7 @@ exactly these, with the voices in public/audio/README.md.
 - picnic
 - Plants need light from the Sun to make their food.
 - Plants need water, light and air to grow.
+- Plastic bottles are made into new plastic things.
 - Plastic is waterproof: the rain runs off it.
 - Plastic is waterproof.
 - Play and ground make playground.
@@ -1194,6 +1311,7 @@ exactly these, with the voices in public/audio/README.md.
 - Put New South Wales on the map.
 - Put North America on the map.
 - Put Queensland on the map.
+- Put recycling in loose. The machines cannot open bags, so bagged recycling goes to the tip.
 - Put some arrow cards in the program first.
 - Put South America on the map.
 - Put South Australia on the map.
@@ -1371,6 +1489,11 @@ exactly these, with the voices in public/audio/README.md.
 - Sloths live in the rainforest.
 - Sloths live in the rainforests of South America and the south of North America, and move very slowly.
 - Slow and fast are opposites.
+- Small sticks
+- Small sticks go in the green bin, to be made into compost.
+- Small sticks. What can they be made into?
+- Small sticks. Where does it go?
+- Small sticks. Which bin does it go in?
 - Smile and grin mean the same.
 - Smile follows the rule: yesterday I smiled.
 - Snow and man make snowman.
@@ -1382,6 +1505,8 @@ exactly these, with the voices in public/audio/README.md.
 - Soft drink is a sometimes drink. Swap it for an everyday one.
 - Soft fabric is comfortable to sleep on.
 - Some and thing make something.
+- Someone else can use them again.
+- Someone smaller can wear it again.
 - Something is some and thing.
 - South America is south of Central America.
 - Spell it.
@@ -1875,6 +2000,7 @@ exactly these, with the voices in public/audio/README.md.
 - The frog.
 - The goat is in the boat.
 - The goat is in the…
+- The green bin is made into compost, food for the soil in gardens and on farms.
 - The hen is in the shed.
 - The hill is here.
 - The hut is here.
@@ -1933,6 +2059,7 @@ exactly these, with the voices in public/audio/README.md.
 - The whale has a big…
 - The wind took it up.
 - The wire inside bends and stays bent.
+- The yellow bin goes to the recycling centre, where its things are made into new things.
 - then 1 square east.
 - then 1 square north.
 - then 1 square south.
@@ -2049,6 +2176,7 @@ exactly these, with the voices in public/audio/README.md.
 - ticket
 - Tigers live in Asia, and they are the biggest cats in the world.
 - Tigers live in the forest.
+- Tins are melted and made into new tins and cans.
 - Today I blow. Yesterday I…
 - Today I come. Yesterday I…
 - Today I cut. Yesterday I…
@@ -2150,6 +2278,7 @@ exactly these, with the voices in public/audio/README.md.
 - Uranus is here.
 - Uranus is nearer to the Sun than Neptune.
 - Uranus spins on its side, like a ball rolling around the Sun.
+- Use both sides first. Then it can go in the yellow bin.
 - Use repeat to make one card go further. You can only use 2 cards!
 - Venus comes after Mercury.
 - Venus could still be it. Look at the answer again.
@@ -2188,6 +2317,11 @@ exactly these, with the voices in public/audio/README.md.
 - We won the match!
 - Wednesday comes after Tuesday.
 - Wednesday comes before Thursday.
+- Weeds from the garden
+- Weeds from the garden go in the green bin, to be made into compost.
+- Weeds from the garden. What can they be made into?
+- Weeds from the garden. Where does it go?
+- Weeds from the garden. Which bin does it go in?
 - Week and end make weekend.
 - week, end, weekend
 - weekend
@@ -2199,6 +2333,8 @@ exactly these, with the voices in public/audio/README.md.
 - What a good goal!
 - What a lot of rhymes!
 - What a match report!
+- What can it be made into?
+- What can they be made into?
 - What comes next?
 - What day comes after Friday?
 - What day comes after Monday?
@@ -2238,6 +2374,9 @@ exactly these, with the voices in public/audio/README.md.
 - What goes at the end?
 - What happens to chocolate in a hot car?
 - What happens to ice in the sun?
+- What happens to the things in the green bin?
+- What happens to the things in the red bin?
+- What happens to the things in the yellow bin?
 - What is a book made of?
 - What is a coin made of?
 - What is a key made of?
@@ -2454,6 +2593,7 @@ exactly these, with the voices in public/audio/README.md.
 - Where did we go for lunch?
 - Where did we sit?
 - Where does a bird keep its eggs safe?
+- Where does it go?
 - Where does the bison live?
 - Where does the camel live?
 - Where does the comma go? Tap the gap.
@@ -2498,6 +2638,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which animal lives in Europe?
 - Which animal lives in North America?
 - Which animal lives in South America?
+- Which bin does it go in?
 - Which colour are you least likely to pick?
 - Which colour are you most likely to pick?
 - Which continent is north of Central America?
@@ -2545,9 +2686,12 @@ exactly these, with the voices in public/audio/README.md.
 - Which kick sends the ball further?
 - Which of these goes round the Sun fastest?
 - Which of these goes round the Sun slowest?
+- Which one can you use again and again?
 - Which one changes the same way?
 - Which one does not rhyme?
+- Which one goes in the green bin?
 - Which one is in a different food group?
+- Which one never goes in any bin?
 - Which one rhymes with
 - Which planet comes after Earth?
 - Which planet comes after Jupiter?
@@ -2704,8 +2848,10 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A banana gives you quick energy, and it is easy on your tummy before you run.
 - Yes! A banana is an everyday food: it helps you grow, run and play.
 - Yes! A banana is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! A broken plastic toy goes in the red bin. Only plastic bottles and containers go in the yellow bin.
 - Yes! A capsicum is an everyday food: it helps you grow, run and play.
 - Yes! A capsicum is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! A cardboard box goes in the yellow bin, to be made into something new.
 - Yes! A carrot is an everyday food: it helps you grow, run and play.
 - Yes! A carrot is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! A chicken sandwich has protein for your muscles, and bread for energy.
@@ -2713,23 +2859,45 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A cucumber is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! A cupcake is a sometimes food: a treat for a party, not for every day.
 - Yes! A doughnut is a sometimes food: a treat for a party, not for every day.
+- Yes! A glass jar goes in the yellow bin, to be made into something new.
+- Yes! A jar can be used again. When you are done with it, it goes in the yellow bin.
 - Yes! A kiwi fruit is an everyday food: it helps you grow, run and play.
 - Yes! A kiwi fruit is in the fruit group. Fruit is sweet and full of goodness.
 - Yes! A lollipop is a sometimes food: a treat for a party, not for every day.
+- Yes! A lunchbox can be washed and used every day. Plastic wrap is used once.
 - Yes! A mango is an everyday food: it helps you grow, run and play.
 - Yes! A mango is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! A metal spoon can be washed and used again.
+- Yes! A mug is not like a glass jar: it cannot be made into a new one. A grown-up wraps it up and puts it in the red bin.
+- Yes! A newspaper goes in the yellow bin, to be made into something new.
+- Yes! A paper envelope goes in the yellow bin, to be made into something new.
 - Yes! A pineapple is an everyday food: it helps you grow, run and play.
 - Yes! A pineapple is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! A popped balloon goes in the red bin. It can't be made into something new.
 - Yes! A potato is an everyday food: it helps you grow, run and play.
 - Yes! A potato is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! A sheet of paper goes in the yellow bin, to be made into something new.
+- Yes! A sponge can be rinsed and used again. A paper towel is used once.
+- Yes! A worn-down crayon goes in the red bin. It can't be made into something new.
 - Yes! A wrap is an everyday food: it helps you grow, run and play.
 - Yes! A wrap is in the grain group. Grains give you energy to run.
+- Yes! All sorted for bin night!
 - Yes! An apple is an everyday food: it helps you grow, run and play.
 - Yes! An apple is in the fruit group. Fruit is sweet and full of goodness.
 - Yes! An egg is an everyday food: it helps you grow, run and play.
 - Yes! An egg is in the protein group. Protein helps your muscles grow strong.
+- Yes! An empty food tin goes in the yellow bin, to be made into something new.
+- Yes! An empty honey jar goes in the yellow bin, to be made into something new.
+- Yes! An empty pen goes in the red bin. It can't be made into something new.
+- Yes! An empty shampoo bottle goes in the yellow bin, to be made into something new.
+- Yes! An old laptop never goes in a bin. Take it to a drop-off, so what is inside can be used again.
+- Yes! An old phone never goes in a bin. Take it to a drop-off, so the metal inside can be used again.
+- Yes! An old sponge goes in the red bin. It can't be made into something new.
+- Yes! An old toothbrush goes in the red bin. It can't be made into something new.
 - Yes! An orange is an everyday food: it helps you grow, run and play.
 - Yes! An orange is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Batteries can start a fire in the truck. Take them to a battery drop-off.
+- Yes! Batteries never go in a bin: they can start a fire in the truck. Take them to a battery drop-off.
 - Yes! Biscuits are a sometimes food: a treat for a party, not for every day.
 - Yes! Blueberries are an everyday food: it helps you grow, run and play.
 - Yes! Blueberries are in the fruit group. Fruit is sweet and full of goodness.
@@ -2745,14 +2913,22 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Chocolate is a sometimes food: a treat for a party, not for every day.
 - Yes! Corn is an everyday food: it helps you grow, run and play.
 - Yes! Corn is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! Dead flowers go in the green bin, to be made into compost.
 - Yes! Drink water before, during and after the game: you lose water when you sweat.
+- Yes! Empty it first: jam left in a jar can spoil the paper in the yellow bin.
+- Yes! Fallen leaves go in the green bin, to be made into compost.
+- Yes! Fill your drink bottle at the tap, again and again.
 - Yes! Find another one.
 - Yes! Fish is an everyday food: it helps you grow, run and play.
 - Yes! Fish is in the protein group. Protein helps your muscles grow strong.
+- Yes! Flatten it so it fits in the yellow bin, with the lid shut.
+- Yes! Glass is melted and made into new jars and bottles.
 - Yes! Grapes are an everyday food: it helps you grow, run and play.
 - Yes! Grapes are in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Grass clippings go in the green bin, to be made into compost.
 - Yes! Hot chips are a sometimes food: a treat for a party, not for every day.
 - Yes! Ice cream is a sometimes food: a treat for a party, not for every day.
+- Yes! If you can fix it, you can play with it again.
 - Yes! It is Earth!
 - Yes! It is Jupiter!
 - Yes! It is Mars!
@@ -2765,6 +2941,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! It stayed the same: all three notes were the same.
 - Yes! It went down: each note was lower than the one before.
 - Yes! It went up: each note was higher than the one before.
+- Yes! Leaves, grass and sticks rot down into compost, food for the soil.
 - Yes! Lollies are a sometimes food: a treat for a party, not for every day.
 - Yes! Lovely slow claps.
 - Yes! Meat is an everyday food: it helps you grow, run and play.
@@ -2772,18 +2949,27 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Milk is a drink and a dairy food: it makes your bones strong.
 - Yes! Milk is an everyday drink: it helps you grow, run and play.
 - Yes! Milk is in the dairy group. Dairy makes your bones and teeth strong.
+- Yes! Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
+- Yes! Old paint never goes in a bin, or down the drain. Take it to a drop-off.
+- Yes! Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
 - Yes! Orange quarters at half time: sweet, juicy, and full of water.
+- Yes! Paper and cardboard are made into new paper and boxes.
 - Yes! Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
 - Yes! Pasta is an everyday food: it helps you grow, run and play.
 - Yes! Pasta is in the grain group. Grains give you energy to run.
 - Yes! Peas are an everyday food: it helps you grow, run and play.
 - Yes! Peas are in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! Plastic bottles are made into new plastic things.
 - Yes! Porridge is an everyday food: it helps you grow, run and play.
 - Yes! Porridge is in the grain group. Grains give you energy to run.
 - Yes! Porridge with fruit gives you energy that lasts all morning.
+- Yes! Put recycling in loose. The machines cannot open bags, so bagged recycling goes to the tip.
 - Yes! Rice is an everyday food: it helps you grow, run and play.
 - Yes! Rice is in the grain group. Grains give you energy to run.
+- Yes! Small sticks go in the green bin, to be made into compost.
 - Yes! Soft drink is a sometimes drink: a treat for a party, not for every day.
+- Yes! Someone else can use them again.
+- Yes! Someone smaller can wear it again.
 - Yes! Strawberries are an everyday food: it helps you grow, run and play.
 - Yes! Strawberries are in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Super fast claps!
@@ -2798,27 +2984,34 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! The first chant was softer: the crowd clapped gently.
 - Yes! The first whistle was higher, like a little bird.
 - Yes! The first whistle was lower, like a big drum.
+- Yes! The green bin is made into compost, food for the soil in gardens and on farms.
 - Yes! The second chant was faster: the claps came quickly.
 - Yes! The second chant was louder: the crowd clapped hard.
 - Yes! The second chant was slower: the claps took their time.
 - Yes! The second chant was softer: the crowd clapped gently.
 - Yes! The second whistle was higher, like a little bird.
 - Yes! The second whistle was lower, like a big drum.
+- Yes! The yellow bin goes to the recycling centre, where its things are made into new things.
 - Yes! There is no dairy food. Some cheese would fill the gap.
 - Yes! There is no fruit food. An apple would fill the gap.
 - Yes! There is no grain food. Some bread would fill the gap.
 - Yes! There is no protein food. An egg would fill the gap.
 - Yes! There is no vegetable food. Some carrot sticks would fill the gap.
+- Yes! Tins are melted and made into new tins and cans.
+- Yes! Use both sides first. Then it can go in the yellow bin.
 - Yes! Water is the best drink when you are thirsty from running.
 - Yes! Watermelon is an everyday food: it helps you grow, run and play.
 - Yes! Watermelon is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Weeds from the garden go in the green bin, to be made into compost.
 - Yes! You copied the chant!
 - Yes! You kept the beat!
 - Yes! Your lunchbox has a food from every group!
 - You beat your time!
 - You bend a wooden stick too far. What happens?
+- You drew on one side of the paper. What is best?
 - You fold a sheet of paper. What changed?
 - You found the treasure!
+- You have a big empty jar. What could you do with it?
 - You mix flour and water. What do you get?
 - You mix sand and water. What do you get?
 - You pick one bib without looking. Could it be blue?
@@ -2837,6 +3030,8 @@ exactly these, with the voices in public/audio/README.md.
 - You stretch a rubber band, then let go. What happens?
 - You twist a pipe cleaner. What happens when you let go?
 - Your fastest read ever!
+- Your football boots are too small, but still good. What is best?
+- Your T-shirt is too small now. What is best?
 - Your turn!
 - Yum!
 - Zebras live in Africa, and every zebra has its own pattern of stripes.

@@ -45,6 +45,7 @@ import { FORCE_STEPS, LIFE_STEPS, MATERIAL_STEPS, WEATHER_STEPS } from '../conte
 import { HISTORY_STEPS } from '../content/history';
 import { MUSIC_STEPS } from '../content/music';
 import { FOOD_STEPS } from '../content/food';
+import { BIN_STEPS } from '../content/bins';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'health' | 'bjj' | 'football' | 'chess';
 
@@ -215,6 +216,8 @@ export const GAMES: Game[] = [
     load: () => import('./made-for-the-job') },
   { path: 'dress-for-the-weather', name: 'Dress for the Weather', emoji: '🌦️', what: 'Weather, sun safety and seasons', tone: '#3E86B5', section: 'science', ladder: WEATHER_STEPS,
     load: () => import('./dress-for-the-weather') },
+  { path: 'bin-sort', name: 'Bin Sort', emoji: '♻️', what: 'Yellow, green or red: which bin?', tone: '#5E8C2F', section: 'science', ladder: BIN_STEPS,
+    load: () => import('./bin-sort') },
   { path: 'then-and-now', name: 'Then and Now', emoji: '🕰️', what: 'Long ago or today? How things changed', tone: '#8A6A3E', section: 'history', ladder: HISTORY_STEPS,
     load: () => import('./then-and-now') },
   { path: 'copy-the-chant', name: 'Copy the Chant', emoji: '👏', what: 'Keep the beat, clap it back, loud or soft', tone: '#9C3D6E', section: 'music', ladder: MUSIC_STEPS,
