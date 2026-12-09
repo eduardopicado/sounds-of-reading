@@ -3456,3 +3456,75 @@
   .bn-thing.nope, .bn-bin.nope, .bn-chip { animation: none; }
   .bn-bin { transition: none; }
 }
+
+/* ── Kit Patterns ─────────────────────────────────────────────────────── */
+
+.kp-stage { display: grid; gap: 10px; justify-items: center; width: 100%; }
+.kp-board { display: grid; gap: 14px; justify-items: center; width: 100%; }
+.kp-board:empty { display: none; }
+
+/* the washing line: shirts pegged out along a rope */
+.kp-line {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0; padding: 10px 8px 4px; list-style: none;
+  background: linear-gradient(#C9A46A, #C9A46A) top 12px left 0 / 100% 3px no-repeat;
+}
+.kp-peg { display: grid; place-items: center; position: relative; min-width: 48px; min-height: 64px; padding: 2px; border-radius: 12px; }
+.kp-peg.gap { width: 64px; border: 3px dashed rgba(255, 246, 231, .55); background: rgba(255, 246, 231, .06); }
+.kp-peg.gap.right { border-style: solid; border-color: var(--mint); background: rgba(121, 211, 176, .25); }
+.kp-peg.gap.shown { border-style: solid; border-color: var(--mustard); }
+.kp-q { font: 800 32px var(--display); color: var(--on-deep); }
+.kp-shirt { display: grid; place-items: center; }
+.kp-thing { font-size: 30px; line-height: 1.1; }
+
+/* tapping the wrong shirt on the line */
+.kp-line.tap .kp-peg { border: 0; background: rgba(255, 246, 231, .07); cursor: pointer; }
+.kp-line.tap .kp-peg:disabled { cursor: default; }
+.kp-line.tap .kp-peg.right { background: rgba(121, 211, 176, .3); box-shadow: 0 0 0 3px var(--mint); }
+.kp-line.tap .kp-peg.wrong { background: rgba(228, 87, 46, .28); box-shadow: 0 0 0 3px var(--tomato); }
+
+/* the choices: shirts, or rows of shirts, balls or claps */
+.kp-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.kp-choices.rows { display: grid; gap: 8px; width: min(100%, 620px); }
+.kp-choice {
+  display: grid; justify-items: center; gap: 2px; min-width: 92px; padding: 8px 10px; border: 0; border-radius: 14px;
+  background: var(--paper); color: var(--ink); cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, .2);
+}
+.kp-choice.row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; min-height: 64px; }
+.kp-choice:disabled { cursor: default; }
+.kp-choice.right { box-shadow: 0 0 0 4px var(--mint); }
+.kp-choice.wrong { opacity: .6; box-shadow: 0 0 0 4px var(--tomato); }
+.kp-name { font: 700 16px/1.1 var(--reading); }
+
+/* growing patterns: balls in groups */
+.kp-groups { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 12px; }
+.kp-group {
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: end; gap: 2px; width: 104px; min-height: 76px; padding: 6px;
+  border-radius: 14px; background: rgba(255, 246, 231, .08);
+}
+.kp-group.gap { place-items: center; border: 3px dashed rgba(255, 246, 231, .55); }
+.kp-ball { font-size: 24px; line-height: 1.1; }
+
+/* shirt numbers: his team's shirts, the number on a patch */
+.kp-line.numbers { gap: 8px; }
+.kp-line.numbers .kp-peg.gap { width: auto; border: 0; background: none; }
+.kp-number {
+  position: absolute; top: 46%; left: 50%; translate: -50% -50%; min-width: 34px; padding: 1px 4px; border-radius: 8px;
+  background: var(--paper); color: var(--ink); font: 800 20px/1.15 var(--display); text-align: center;
+}
+.kp-line.numbers .kp-peg.gap .kp-number { box-shadow: 0 0 0 3px var(--tomato); }
+
+@media (max-width: 560px) {
+  .kp-line { gap: 2px; padding-inline: 2px; }
+  .kp-peg { min-width: 0; min-height: 48px; padding: 1px; }
+  .kp-peg svg { width: min(38px, 9vw); height: auto; }
+  /* tapped, so never smaller than a finger: a long row wraps instead */
+  .kp-line.tap .kp-peg { min-width: 44px; }
+  .kp-line.tap .kp-peg svg { width: 40px; }
+  .kp-peg.gap { width: 48px; }
+  .kp-choice { min-width: 76px; padding: 6px; }
+  .kp-choice.row .kp-shirt svg { width: 30px; height: 30px; }
+  .kp-thing { font-size: 24px; }
+  .kp-group { width: 76px; }
+  .kp-ball { font-size: 18px; }
+  .kp-number { font-size: 16px; min-width: 28px; }
+}
