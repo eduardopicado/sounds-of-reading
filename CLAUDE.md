@@ -172,6 +172,9 @@ src/content/music.ts   Copy the Chant: the chants (ta, ti-ti, and a rest), loud 
                        the judging of his taps against the drum or a chant, which
                        forgives a little (a touch screen is late) but never
                        passes steady claps for a rhythm
+src/content/paint.ts   Mix the Kit: the paints (red, yellow, blue, white, black),
+                       what two or three make, lighter and darker, the primary
+                       colours no paints mix to make, and the kits to paint
 src/content/food.ts    Fuel for the Match: the foods, each in one of the five food
                        groups of the Australian Guide to Healthy Eating or a
                        sometimes food (only foods whose group is plain: no beans,
