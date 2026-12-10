@@ -33,8 +33,13 @@ test.describe('words for a trip', () => {
     await expect(said).toHaveText(`All ${total} words are saved. He can play anywhere, with or without internet.`);
     await expect(card.getByRole('button', { name: '✅ All saved' })).toBeDisabled();
     expect(await savedCount(page)).toBe(total);
-    /* opened again, it counts what is already there */
-    await page.reload();
+    /* opened again, it counts what is already there. Left and come back to
+       rather than reloaded: in CI's WebKit the words came back empty after a
+       reload (its test browser runs as a private session), which says
+       nothing of the iPad's home screen app */
+    await page.getByRole('button', { name: 'Back to the games' }).click();
+    await expect(page.locator('.tiles').first()).toBeVisible();
+    await openGame(page, 'grown-ups');
     await expect(page.locator('.gu-words-said')).toHaveText(`All ${total} words are on this iPad.`);
     noProblems(watch);
   });
