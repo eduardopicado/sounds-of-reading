@@ -3769,3 +3769,44 @@
 .mx-hear:disabled { opacity: .45; cursor: default; }
 .wrap[data-game="flash-phrases"] .mx-pick { display: flex; }
 .wrap[data-game="flash-phrases"] .mx-pick .mx-choice { flex: 1; }
+
+/* ── Mirror Kit ───────────────────────────────────────────────────────── */
+
+.mir-stage { display: grid; gap: 12px; justify-items: center; width: 100%; }
+.mir-board { display: grid; gap: 14px; justify-items: center; width: 100%; }
+.mir-grid {
+  position: relative; display: grid; grid-template-columns: repeat(var(--w), clamp(40px, 10vw, 56px)); gap: 6px;
+  padding: 10px; border-radius: 14px; background: rgba(255, 246, 231, .08);
+}
+/* the mirror line, down or across the middle */
+.mir-grid::after { content: ''; position: absolute; pointer-events: none; }
+.mir-grid.down::after { top: 0; bottom: 0; left: 50%; border-left: 4px dashed var(--mustard); transform: translateX(-2px); }
+.mir-grid.across::after { left: 0; right: 0; top: 50%; border-top: 4px dashed var(--mustard); transform: translateY(-2px); }
+.mir-cell {
+  display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 6px; background: #FFFFFF; cursor: pointer;
+  box-shadow: inset 0 0 0 2px rgba(20, 49, 47, .25);
+}
+.mir-cell.shown { cursor: default; }
+/* blue and yellow: apart for a child who cannot tell red from green */
+.mir-cell[data-paint="b"], .mir-dot[data-paint="b"] { background: #1F5FA8; }
+.mir-cell[data-paint="y"], .mir-dot[data-paint="y"] { background: #F2C230; }
+.mir-cell:disabled { cursor: default; }
+.mir-cell.off { outline: 4px solid var(--tomato); outline-offset: 1px; }
+.mir-cell.bug { outline: 4px solid var(--mint); outline-offset: 1px; }
+.mir-board.made .mir-cell { box-shadow: none; border-radius: 2px; }
+.mir-done { min-height: 52px; }
+.mir-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.mir-choice {
+  display: grid; place-items: center; min-width: 110px; min-height: 96px; padding: 12px; border: 0; border-radius: 14px;
+  background: var(--deep-2); cursor: pointer; box-shadow: 0 0 0 2px rgba(255, 246, 231, .35), 0 4px 0 rgba(0, 0, 0, .25);
+}
+.mir-choice:disabled { cursor: default; }
+.mir-choice.right { box-shadow: 0 0 0 4px var(--mint); }
+.mir-choice.wrong { opacity: .6; box-shadow: 0 0 0 4px var(--tomato); }
+/* big enough to see one square out of place: 20px squares where there is room */
+.mir-thumb { --dot: clamp(14px, 3.6vw, 20px); position: relative; display: grid; grid-template-columns: repeat(var(--w), var(--dot)); gap: 2px; }
+.mir-thumb::after { content: ''; position: absolute; top: -4px; bottom: -4px; left: 50%; border-left: 2px dashed var(--mustard); transform: translateX(-1px); }
+.mir-dot { width: var(--dot); height: var(--dot); border-radius: 2px; background: #FFFFFF; }
+@media (max-width: 560px) {
+  .mir-grid { grid-template-columns: repeat(var(--w), clamp(38px, 11vw, 46px)); gap: 5px; padding: 8px; }
+}

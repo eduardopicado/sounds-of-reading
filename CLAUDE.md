@@ -186,6 +186,10 @@ src/content/bells.ts   Echo Bells: a xylophone of do re mi so la (each bar its o
 src/content/paint.ts   Mix the Kit: the paints (red, yellow, blue, white, black),
                        what two or three make, lighter and darker, the primary
                        colours no paints mix to make, and the kits to paint
+src/content/mirror.ts  Mirror Kit: pictures on a grid that match themselves in a
+                       mirror line (blue and yellow only, never red against
+                       green), half given to paint, which one matches, the
+                       square that does not, and the mirror lying down
 src/content/food.ts    Fuel for the Match: the foods, each in one of the five food
                        groups of the Australian Guide to Healthy Eating or a
                        sometimes food (only foods whose group is plain: no beans,
