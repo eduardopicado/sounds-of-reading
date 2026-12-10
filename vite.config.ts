@@ -71,8 +71,13 @@ export default defineConfig({
       },
       injectManifest: {
         /* everything the app is, including the fonts — it has to work in the
-           car with no signal, and it never asks the network for anything else */
+           car with no signal, and it never asks the network for anything else.
+           The recorded words are not among it: there are thousands, so each
+           is saved the first time it plays (src/lib/word-cache.ts), and the
+           sound effects and the sounds on their own, in folders of their own,
+           are */
         globPatterns: ['**/*.{js,css,html,woff2,png,webp,svg,webmanifest,json,mp3}'],
+        globIgnores: ['audio/*.mp3'],
       },
       devOptions: { enabled: false },
     }),

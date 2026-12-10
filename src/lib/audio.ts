@@ -16,6 +16,7 @@
  * clips or fifteen hundred and the app works either way. */
 
 import { clipId, speakable } from './clip-id';
+import { WORD_CACHE, clipIdOf } from './word-cache';
 
 /** ids we have a file for; empty until the manifest loads, or if it never does */
 let have: Set<string> | null = null;
@@ -76,6 +77,27 @@ export async function loadSounds(url = './audio/sounds/sounds.json'): Promise<vo
   })();
   return soundsLoading;
 }
+
+/* The recorded words already on the iPad. The service worker saves each
+   word the first time it plays (src/lib/word-cache.ts); offline, a word
+   never heard has nothing to play, so it goes straight to the device voice
+   rather than to a fetch that can only fail. */
+let kept: Set<string> = new Set();
+
+/** reads which recorded words are saved on the iPad; none, where the
+    browser keeps no caches */
+export async function loadKept(): Promise<void> {
+  try {
+    if (typeof caches === 'undefined') return;
+    const saved = await (await caches.open(WORD_CACHE)).keys();
+    kept = new Set(saved.map((r) => clipIdOf(r.url)).filter((id): id is string => !!id));
+  } catch {
+    /* no caches here: every word is fetched, online, as before */
+  }
+}
+
+/** is the device offline, so only what is saved can play? */
+const offline = (): boolean => typeof navigator !== 'undefined' && navigator.onLine === false;
 
 /** is there a recording of this sound (a key of PHONEMES)? */
 export function hasSound(phoneme: string): boolean {
@@ -150,7 +172,11 @@ export async function playClip(
 ): Promise<boolean> {
   if (!hasClip(text)) return false;
   const id = clipId(speakable(text));
-  return playFile(id, `${base}/${id}.mp3`, options);
+  if (offline() && !kept.has(id)) return false;
+  const played = await playFile(id, `${base}/${id}.mp3`, options);
+  /* the worker has saved it now, for next time with no signal */
+  if (played) kept.add(id);
+  return played;
 }
 
 /** plays the recording of a sound, as playClip; false when there is none,
