@@ -2,7 +2,7 @@
 
 import { expect, test, type Page } from '@playwright/test';
 import { noProblems, openGame, recordSpeech, seed, watchPage } from './helpers';
-import { CONTINENT_PIECES, STATE_PIECES, SAYS } from '../../src/content/jigsaw';
+import { CONTINENT_PIECES, CONTINENT_PIECES_EIGHT, STATE_PIECES, SAYS } from '../../src/content/jigsaw';
 import { STATES } from '../../src/content/capitals';
 
 async function startAt(page: Page, step: number): Promise<void> {
@@ -134,15 +134,27 @@ test.describe('Map Jigsaw', () => {
     noProblems(watch);
   });
 
+  const questions = {
+    0: [...CONTINENT_PIECES, ...CONTINENT_PIECES_EIGHT].flatMap((p) => [p.ask.en, p.ask.pt]),
+    2: STATE_PIECES.flatMap((p) => [p.ask.en, p.ask.pt]),
+  };
   for (const [step, map] of [[0, 'the world'], [2, 'Australia']] as const) {
     test(`the map and the tray are both on the screen, ${map}: a piece never has to scroll to its place`, async ({ page }) => {
       await startAt(page, step);
       await waiting(page, 1);
       /* measured in the app's own fonts: in the fallback a line can wrap and push the tray down */
       await page.evaluate(() => document.fonts.ready);
-      const tray = (await page.locator('.jg-tray').boundingBox())!;
       const view = page.viewportSize()!;
-      expect(tray.y + tray.height).toBeLessThanOrEqual(view.height);
+      /* every piece's question, in both languages, not only the one that came
+         up: on a phone "Put the Northern Territory on the map." takes two lines */
+      const map0 = (await page.locator('.jg-board').boundingBox())!;
+      for (const text of questions[step]) {
+        await page.locator('.mx-ask').evaluate((p, t) => { p.textContent = t; }, text);
+        const tray = (await page.locator('.jg-tray').boundingBox())!;
+        expect(tray.y + tray.height, text).toBeLessThanOrEqual(view.height);
+        /* and the map stays where it was, whatever the question */
+        expect((await page.locator('.jg-board').boundingBox())!.y, text).toBeCloseTo(map0.y, 0);
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(view.width);
     });
   }

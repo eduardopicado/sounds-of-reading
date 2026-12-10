@@ -2584,6 +2584,13 @@
   touch-action: none; user-select: none; -webkit-user-select: none;
 }
 .jg-board[data-map="australia"] { width: min(100%, 620px); }
+/* on a phone a question can take two lines ("Put the Northern Territory on
+   the map."): room is kept for two whatever the piece, so the map does not
+   move between pieces and the tray never drops off the bottom */
+@media (max-width: 600px) {
+  .jg-stage .mx-ask { min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
+  .jg-board { max-height: calc(100svh - 280px); }
+}
 .jg-sea { fill: #A9D6F2; stroke: #2B5F7F; stroke-width: 1.2; }
 .jg-tray { fill: rgba(255, 246, 231, .14); stroke: rgba(255, 246, 231, .5); stroke-width: 2; stroke-dasharray: 10 8; }
 /* where each piece goes, a dashed line round it */
