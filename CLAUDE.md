@@ -92,6 +92,10 @@ src/content/flash-phrases.ts Flash Phrases: the steps, the phrases for his level
 src/content/punctuation.ts Punctuation Ref: the sentences (PUNCTUATION_SENTENCES
                        and the lists, short words and owners in words.ts, written
                        right) with one mistake taken out, and the rule for each
+src/content/sentences.ts Build a Sentence: PUNCTUATION_SENTENCES heard then built a
+                       word at a time, joining words (JOIN_SENTENCES in
+                       words.ts, never offering one that would also fit) and
+                       two sentences made one (TWO_SENTENCES)
 src/content/verbs.ts   Match Report: the doing words that break the -ed rule
                        (PAST_TENSES in words.ts, run ran @2, in families that
                        change the same way), the mistake a child makes (runned,

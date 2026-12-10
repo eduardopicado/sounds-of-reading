@@ -88,6 +88,7 @@ import { patternLines } from '../src/content/patterns';
 import { sportLines } from '../src/content/feelings';
 import { paintLines } from '../src/content/paint';
 import { formationLines } from '../src/content/formations';
+import { sentenceLines } from '../src/content/sentences';
 import { heardAnswers } from './answer-lines';
 import {
   EN_CLOSE, EN_OWN_GOALS, EN_POSTS, EN_SAVES, PT_CHAMPIONS, PT_CLOSE, PT_OWN_GOALS, PT_POSTS, PT_SAVES, enChampion, enGoal, ptGoals,
@@ -216,6 +217,7 @@ export function clips(): Clip[] {
   for (const line of sportLines()) add(line);
   for (const line of paintLines()) add(line);
   for (const line of formationLines()) add(line);
+  for (const line of sentenceLines()) add(line);
   /* the answers the 🔊 beside them says */
   for (const line of heardAnswers()) add(line);
   /* and the three in Portuguese, said by the teacher */
