@@ -10,6 +10,7 @@
  * A question is a promise: the game shows it, waits for his answer, explains
  * a wrong one, and resolves true if he got it right first time. */
 
+import { spokenLabel } from '../lib/clip-id';
 import { el } from '../lib/dom';
 import { lifetime, type Life } from '../lib/life';
 import { pro } from '../lib/settings';
@@ -88,6 +89,10 @@ export interface MathsGame<S extends Step> {
   /** a ladder of its own, for a game that climbs by what he knows rather
       than by three in a row (Times Table Sprint) */
   climb?: (c: Climb, ok: boolean, steps: number) => Climb;
+  /** a 🔊 beside each answer that is words, to hear it said: for the games
+      whose answers are sentences he may not read yet (the science and health
+      games), never a reading game, where reading it is the point */
+  hearAnswers?: boolean;
   build: (kit: Kit) => Question<S>;
 }
 
@@ -109,9 +114,10 @@ export interface ChoiceRow {
   clear: () => void;
 }
 
-export function choiceRow(): ChoiceRow {
+export function choiceRow(hear = false): ChoiceRow {
   const node = el('div', { class: 'mx-choices' });
-  /** buttons for these answers, resolving with the one he taps */
+  /** buttons for these answers, resolving with the one he taps; with `hear`,
+      each answer that is words has a 🔊 beside it that says it */
   const offer = <T>(options: T[], word: boolean, label: (x: T) => string = String): Promise<T> => new Promise((resolve) => {
     node.replaceChildren(...options.map((x) => {
       const b = el('button', { class: word ? 'mx-choice word' : 'mx-choice', type: 'button', text: label(x), dataset: { n: String(x) } });
@@ -120,11 +126,15 @@ export function choiceRow(): ChoiceRow {
         sfx.tap();
         resolve(x);
       });
-      return b;
+      if (!word || !hear) return b;
+      const words = spokenLabel(label(x));
+      const listen = el('button', { class: 'mx-hear', type: 'button', text: '🔊', 'aria-label': `Hear it: ${words}` });
+      listen.addEventListener('click', () => { say(spokenLabel(b.textContent ?? words)); });
+      return el('span', { class: 'mx-pick' }, b, listen);
     }));
   });
   const mark = (answer: string, picked: string): void => {
-    for (const b of node.querySelectorAll<HTMLButtonElement>('button')) {
+    for (const b of node.querySelectorAll<HTMLButtonElement>('.mx-choice')) {
       const n = b.dataset.n ?? '';
       b.classList.toggle('right', n === answer);
       b.classList.toggle('wrong', n === picked && n !== answer);
@@ -137,7 +147,7 @@ export function choiceRow(): ChoiceRow {
     reveal: (answer, picked) => mark(String(answer), String(picked)),
     askWords: (options, label) => offer(options, true, label),
     relabel: (label) => {
-      for (const b of node.querySelectorAll<HTMLButtonElement>('button')) b.textContent = label(b.dataset.n ?? '');
+      for (const b of node.querySelectorAll<HTMLButtonElement>('.mx-choice')) b.textContent = label(b.dataset.n ?? '');
     },
     revealWord: mark,
     clear: () => node.replaceChildren(),
@@ -170,7 +180,7 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
   const firsts = counter(counts);
   const stepEl = el('span', { class: 'mx-step' });
   const noteEl = el('p', { class: 'mx-note', 'aria-live': 'polite' });
-  const choices = choiceRow();
+  const choices = choiceRow(!!game.hearAnswers);
 
   let rivalTeam: Team = rivalFor(ourTeam());
 
