@@ -50,6 +50,7 @@ import { PATTERN_STEPS } from '../content/patterns';
 import { SPORT_STEPS } from '../content/feelings';
 import { PAINT_STEPS } from '../content/paint';
 import { DAY_STEPS } from '../content/celebrations';
+import { SENTENCE_STEPS } from '../content/sentences';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'art' | 'health' | 'bjj' | 'football' | 'chess';
 
@@ -151,6 +152,8 @@ export const GAMES: Game[] = [
     load: () => import('./trace-it') },
   { path: 'tall-small-tail', name: 'Tall, Small, Tail', emoji: '🦒', what: 'Where does it sit on the lines?', tone: '#B5895A', section: 'writing',
     load: () => import('./tall-small-tail') },
+  { path: 'build-a-sentence', name: 'Build a Sentence', emoji: '📝', what: 'Hear it, then put the words in order', tone: '#3E7CB1', section: 'writing', ladder: SENTENCE_STEPS,
+    load: () => import('./build-a-sentence') },
   { path: 'flash-count', name: 'Flash Count', emoji: '⚡', what: 'Look quickly: how many?', tone: '#F08A4B', section: 'maths', ladder: FLASH_STEPS,
     load: () => import('./flash-count') },
   { path: 'off-the-bench', name: 'Off the Bench', emoji: '🧤', what: 'How many more make 10?', tone: '#3FA07A', section: 'maths', ladder: BENCH_STEPS,
