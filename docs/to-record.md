@@ -5,12 +5,21 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4315 clips, about 159624 characters.**
+**4532 clips, about 162813 characters.**
 
-## English (Stuart, Australian): 3482
+## English (Stuart, Australian): 3699
 
+- "Good try! Next time."
+- "Ha ha, you missed!"
+- "Nice goal."
+- "That was lucky. You're rubbish."
+- "You played well. Let's play again!"
+- "You're useless!"
+- "Your team is bad."
 - A baby grows into a grown-up.
+- A bag
 - A ball that hits a hand by accident is not a foul: no card.
+- A banana
 - A banana gives you quick energy, and it is easy on your tummy before you run.
 - A banana is an everyday food: it helps you grow, run and play.
 - A banana is in the fruit group. Fruit is sweet and full of goodness.
@@ -18,10 +27,13 @@ exactly these, with the voices in public/audio/README.md.
 - A bee is in the…
 - A big barking dog can make you feel scared.
 - A big dog runs onto the pitch, barking at Noah. How might Noah feel?
+- A big push
 - A bigger push makes it go faster.
 - A bigger push makes the ball go further.
 - A bigger push makes the swing go higher.
+- A blanket
 - A book is made of paper.
+- A box
 - A box with a block of ice came before a fridge.
 - A box with a block of ice came before an ice chest.
 - A box with a block of ice, then an ice chest, then a fridge.
@@ -34,9 +46,11 @@ exactly these, with the voices in public/audio/README.md.
 - A broom came before a vacuum cleaner.
 - A broom, then a vacuum cleaner, then a robot vacuum.
 - A bucket and a washboard came before a washing machine.
+- A butterfly
 - A calf grows into a cow.
 - A camera with film came before a phone camera.
 - A candle came before a light bulb.
+- A capsicum
 - A capsicum is an everyday food: it helps you grow, run and play.
 - A capsicum is in the vegetable group. Vegetables keep you well and help you grow.
 - A cardboard box
@@ -45,13 +59,18 @@ exactly these, with the voices in public/audio/README.md.
 - A cardboard box. What can it be made into?
 - A cardboard box. Where does it go?
 - A cardboard box. Which bin does it go in?
+- A carrot
 - A carrot is an everyday food: it helps you grow, run and play.
 - A carrot is in the vegetable group. Vegetables keep you well and help you grow.
+- A cat
 - A caterpillar grows into a butterfly.
 - A chick grows into a hen.
+- A chicken sandwich
 - A chicken sandwich has protein for your muscles, and bread for energy.
 - A coin is made of metal.
 - A comma goes between the things in a list. Before the last one, "and" does the job.
+- A cow
+- A cucumber
 - A cucumber is an everyday food: it helps you grow, run and play.
 - A cucumber is in the vegetable group. Vegetables keep you well and help you grow.
 - A cupcake is a sometimes food: a treat for a party, not for every day.
@@ -59,11 +78,14 @@ exactly these, with the voices in public/audio/README.md.
 - A dangerous tackle is a red card: he has to leave the game.
 - A defender fouled an attacker. Free kick or penalty?
 - A defender fouled inside his own box: penalty!
+- A dog
 - A dog.
+- A doughnut
 - A doughnut is a sometimes food: a treat for a party, not for every day.
 - A doughnut is a sometimes food. Swap it for an everyday one.
 - A drink bottle is about 25 centimetres tall.
 - A drink bottle is small: centimetres. A centimetre is about as wide as your finger.
+- A drink bottle you fill up
 - A feather pen came before a computer.
 - A feather pen came before a pen.
 - A feather pen, then a pen, then a computer.
@@ -71,10 +93,13 @@ exactly these, with the voices in public/audio/README.md.
 - A fire came before a light bulb.
 - A fire, then a candle, then a light bulb.
 - A fish lives in water, and breathes there with its gills.
+- A football
 - A football boot is about 20 centimetres long.
 - A football boot is small: centimetres. A centimetre is about as wide as your finger.
 - A football pitch is about 100 metres long.
 - A football pitch is big: metres. A metre is 100 centimetres, about one big step.
+- A frog
+- A gentle throw
 - A glass jar
 - A glass jar goes in the yellow bin, to be made into something new.
 - A glass jar. What can it be made into?
@@ -86,6 +111,10 @@ exactly these, with the voices in public/audio/README.md.
 - A good sport can say well done, even to the other team.
 - A good teammate cheers you up when things go wrong.
 - A good winner is kind to the team that lost.
+- A grown-up
+- A hard kick
+- A hat
+- A hen
 - A high five from a teammate feels happy.
 - A horse and cart came before a plane.
 - A horse and cart came before a steam train.
@@ -93,8 +122,11 @@ exactly these, with the voices in public/audio/README.md.
 - A jar can be used again. When you are done with it, it goes in the yellow bin.
 - A jar still has jam in it. What do you do?
 - A joey grows into a kangaroo.
+- A juice box
+- A kangaroo
 - A key is made of metal.
 - A kitten grows into a cat.
+- A kiwi fruit
 - A kiwi fruit is an everyday food: it helps you grow, run and play.
 - A kiwi fruit is in the fruit group. Fruit is sweet and full of goodness.
 - A lamb grows into a sheep.
@@ -105,9 +137,12 @@ exactly these, with the voices in public/audio/README.md.
 - A little late. Clap right as the drum goes.
 - A lollipop is a sometimes food: a treat for a party, not for every day.
 - A lollipop is a sometimes food. Swap it for an everyday one.
+- A lunchbox
 - A lunchbox can be washed and used every day. Plastic wrap is used once.
+- A mango
 - A mango is an everyday food: it helps you grow, run and play.
 - A mango is in the fruit group. Fruit is sweet and full of goodness.
+- A metal spoon
 - A metal spoon can be washed and used again.
 - A mug is not like a glass jar: it cannot be made into a new one. A grown-up wraps it up and puts it in the red bin.
 - A nest is a bird's shelter: living things need somewhere safe.
@@ -125,29 +160,36 @@ exactly these, with the voices in public/audio/README.md.
 - A paper envelope. What can it be made into?
 - A paper envelope. Where does it go?
 - A paper envelope. Which bin does it go in?
+- A paper towel
 - A pen came before a computer.
 - A pencil is about 15 centimetres long.
 - A pencil is made of wood.
 - A pencil is small: centimetres. A centimetre is about as wide as your finger.
+- A phone
 - A phone with a cord came before a mobile phone.
+- A pineapple
 - A pineapple is an everyday food: it helps you grow, run and play.
 - A pineapple is in the fruit group. Fruit is sweet and full of goodness.
+- A plastic spoon you throw away
 - A player on your team misses a penalty. What would a good teammate say?
 - A player pushes Leo over on purpose. How might Leo feel?
 - A popped balloon
 - A popped balloon goes in the red bin. It can't be made into something new.
 - A popped balloon. Where does it go?
 - A popped balloon. Which bin does it go in?
+- A potato
 - A potato is an everyday food: it helps you grow, run and play.
 - A potato is in the vegetable group. Vegetables keep you well and help you grow.
 - A puppy grows into a dog.
 - A radio came before a tablet or phone.
 - A radio came before a television.
 - A radio, then a television, then a tablet or phone.
+- A raincoat
 - A raincoat keeps the rain off.
 - A river came before a bucket and a washboard.
 - A river came before a washing machine.
 - A river, then a bucket and a washboard, then a washing machine.
+- A scarf
 - A school bus is about 12 metres long.
 - A school bus is big: metres. A metre is 100 centimetres, about one big step.
 - A seedling grows into a sunflower.
@@ -160,24 +202,33 @@ exactly these, with the voices in public/audio/README.md.
 - A sheet of paper. Which bin does it go in?
 - A shin pad is about 18 centimetres long.
 - A shin pad is small: centimetres. A centimetre is about as wide as your finger.
+- A shirt
+- A small push
 - A small push only moves it a little way.
 - A snack an hour before kick-off. Which one?
 - A sock is made of fabric.
+- A soft kick
+- A sponge
 - A sponge can be rinsed and used again. A paper towel is used once.
 - A spoon is made of metal.
 - A steam train came before a plane.
+- A strong throw
 - A stronger push goes further.
+- A sun hat
 - A sun hat keeps the sun off your face and neck.
+- A sunflower
 - A swimming pool is about 25 metres long.
 - A swimming pool is big: metres. A metre is 100 centimetres, about one big step.
 - A T-shirt is made of fabric.
 - A tadpole grows into a frog.
 - A teammate scores a great goal. What do you do?
+- A television
 - A television came before a tablet or phone.
 - A tin of old paint
 - A tin of old paint. Where does it go?
 - A tyre is made of rubber.
 - A vacuum cleaner came before a robot vacuum.
+- A warm jacket
 - A warm jacket keeps the cold wind out.
 - A wheel came off your toy car. What can you try first?
 - A window is made of glass.
@@ -186,6 +237,7 @@ exactly these, with the voices in public/audio/README.md.
 - A worn-down crayon goes in the red bin. It can't be made into something new.
 - A worn-down crayon. Where does it go?
 - A worn-down crayon. Which bin does it go in?
+- A wrap
 - A wrap is an everyday food: it helps you grow, run and play.
 - A wrap is in the grain group. Grains give you energy to run.
 - About how long is a football boot?
@@ -200,9 +252,11 @@ exactly these, with the voices in public/audio/README.md.
 - After training, which drink also helps your bones?
 - All sorted for bin night!
 - An accident is a free kick, with no card.
+- An apple
 - An apple is an everyday food: it helps you grow, run and play.
 - An apple is in the fruit group. Fruit is sweet and full of goodness.
 - An attacker fouled a defender. Free kick or penalty?
+- An egg
 - An egg is an everyday food: it helps you grow, run and play.
 - An egg is in the protein group. Protein helps your muscles grow strong.
 - An empty food tin
@@ -241,6 +295,7 @@ exactly these, with the voices in public/audio/README.md.
 - An old toothbrush goes in the red bin. It can't be made into something new.
 - An old toothbrush. Where does it go?
 - An old toothbrush. Which bin does it go in?
+- An orange
 - An orange is an everyday food: it helps you grow, run and play.
 - An orange is in the fruit group. Fruit is sweet and full of goodness.
 - and the crab,
@@ -303,6 +358,7 @@ exactly these, with the voices in public/audio/README.md.
 - and the whale.
 - and the zebra,
 - and the zebra.
+- Angry
 - April comes after March.
 - April comes before May.
 - April has 30 days.
@@ -314,6 +370,7 @@ exactly these, with the voices in public/audio/README.md.
 - Are peas an everyday food or a sometimes food?
 - Are strawberries an everyday food or a sometimes food?
 - Arguing with the referee is a yellow card.
+- Ask them to play
 - Asking someone to join in helps them feel they belong.
 - At the farm.
 - At three I went home.
@@ -321,6 +378,7 @@ exactly these, with the voices in public/audio/README.md.
 - August comes after July.
 - August comes before September.
 - August has 31 days.
+- Autumn
 - Autumn is March, April and May.
 - Ava is picked to be captain. How might Ava feel?
 - Back and front are opposites.
@@ -335,11 +393,14 @@ exactly these, with the voices in public/audio/README.md.
 - Bedroom is bed and room.
 - Bedtime is bed and time.
 - Before television, people listened to the match on the radio.
+- Before, during and after
 - Begin and start mean the same.
 - Being left out can make you feel sad.
 - Being picked as captain can make you feel proud.
 - Being pushed on purpose can make you feel angry.
 - Ben and I play in the park.
+- bendy
+- bendy and stretchy
 - Big and large mean the same.
 - Bin night! Put each thing in its bin.
 - Bins all sorted!
@@ -355,6 +416,7 @@ exactly these, with the voices in public/audio/README.md.
 - Blue and black make dark blue. Let's mix it together.
 - Blue and white make light blue.
 - Blue and white make light blue. Let's mix it together.
+- Blueberries
 - Blueberries are an everyday food: it helps you grow, run and play.
 - Blueberries are in the fruit group. Fruit is sweet and full of goodness.
 - Both arms forward: play on. The team that was fouled keeps the ball.
@@ -367,11 +429,13 @@ exactly these, with the voices in public/audio/README.md.
 - Boy and girl are opposites.
 - Bread is an everyday food: it helps you grow, run and play.
 - Bread is in the grain group. Grains give you energy to run.
+- Broccoli
 - Broccoli is an everyday food: it helps you grow, run and play.
 - Broccoli is in the vegetable group. Vegetables keep you well and help you grow.
 - buck, et, bucket
 - bucket
 - Bump! The player hit a cone. Fix the program and try again.
+- Buried at the tip
 - but
 - By the window.
 - cac, tus, cactus
@@ -389,17 +453,19 @@ exactly these, with the voices in public/audio/README.md.
 - Central America is north of South America.
 - Central America is south of North America.
 - Central America joins North America to South America, and the Panama Canal goes across it.
+- Changes its shape
 - Changing the goal to suit you is cheating. It is not fair play.
 - Cheering for a teammate makes the whole team stronger.
 - Cheese is an everyday food: it helps you grow, run and play.
 - Cheese is in the dairy group. Dairy makes your bones and teeth strong.
 - chick, en, chicken
-- chicken
+- Chicken
 - Chicken is an everyday food: it helps you grow, run and play.
 - Chicken is in the protein group. Protein helps your muscles grow strong.
 - Child and kid mean the same.
 - chip, munk, chipmunk
 - chipmunk
+- Chocolate
 - Chocolate is a sometimes food: a treat for a party, not for every day.
 - Chocolate is a sometimes food. Swap it for an everyday one.
 - Chop follows the rule: yesterday I chopped.
@@ -408,12 +474,15 @@ exactly these, with the voices in public/audio/README.md.
 - Clap at least four times: slow at first, then quicker.
 - Clean follows the rule: yesterday I cleaned.
 - Close and shut mean the same.
+- Cloudy
 - cob, web, cobweb
 - cobweb
+- Coffee
 - Cold and hot are opposites.
 - Come and go are opposites.
 - Come is a rule-breaker: yesterday I came.
 - Come, came.
+- Compost for gardens
 - Cook follows the rule: yesterday I cooked.
 - Corn is an everyday food: it helps you grow, run and play.
 - Corn is in the vegetable group. Vegetables keep you well and help you grow.
@@ -425,6 +494,7 @@ exactly these, with the voices in public/audio/README.md.
 - Cry follows the rule: yesterday I cried.
 - Cup and cake make cupcake.
 - Cupcake is cup and cake.
+- Cupcakes
 - Cut is a rule-breaker: it does not change. Yesterday I cut.
 - Cut, cut: it does not change at all.
 - Cut, cut.
@@ -447,6 +517,7 @@ exactly these, with the voices in public/audio/README.md.
 - Dig is a rule-breaker: yesterday I dug.
 - Dig, dug: the i changes to u.
 - Dig, dug.
+- Disappointed
 - Do is a rule-breaker: yesterday I did.
 - Do people live there? No.
 - Do people live there? Yes!
@@ -463,12 +534,14 @@ exactly these, with the voices in public/audio/README.md.
 - Does the Moon make its own light?
 - Dolphins live in the ocean, and breathe air through a hole on top of their heads.
 - Dolphins live in the ocean.
+- Dough
 - Down and up are opposites.
 - Drag a sled up a hill: It comes towards you: that is a pull.
 - Drag each thing to its bin, or tap it, then tap a bin.
 - drag, on, dragon
 - dragon
 - Draw is a rule-breaker: yesterday I drew.
+- Draw on the other side too
 - Draw, drew: the end changes to ew.
 - Draw, drew.
 - Drink is a rule-breaker: yesterday I drank.
@@ -503,11 +576,13 @@ exactly these, with the voices in public/audio/README.md.
 - Earth is nearer to the Sun than Saturn.
 - Earth is nearer to the Sun than Uranus.
 - Earth is our home, the only planet we know with living things.
+- easy to tear
 - eat
 - Eat is a rule-breaker: yesterday I ate.
 - Eat, ate.
 - Elephants live in Africa and Asia, and African elephants have the bigger ears.
 - Empty it first: jam left in a jar can spoil the paper in the yellow bin.
+- Empty it, then the yellow bin
 - End and start are opposites.
 - Every animal needs food, water and air.
 - Every bib in the bag is blue, so you will pick blue for sure: certain.
@@ -516,9 +591,13 @@ exactly these, with the voices in public/audio/README.md.
 - Every bib in the bag is yellow, so you will pick yellow for sure: certain.
 - Every pair found!
 - Every pair found. Look again at the ones you missed.
+- Everyday
 - Everyone gets a turn in goal. Is it fair play?
 - Everyone getting a turn is fair play.
+- Excited
+- Fabric
 - Fabric is soft and bendy.
+- Fair play
 - fall
 - Fall is a rule-breaker: yesterday I fell.
 - Fall, fell.
@@ -555,12 +634,15 @@ exactly these, with the voices in public/audio/README.md.
 - Fish is in the protein group. Protein helps your muscles grow strong.
 - Five.
 - Fix follows the rule: yesterday I fixed.
+- Fix it
+- Flatten it so it fits
 - Flatten it so it fits in the yellow bin, with the lid shut.
 - Float follows the rule: yesterday I floated.
 - Flour and water combine to make dough.
 - Fly is a rule-breaker: yesterday I flew.
 - Fly, flew: the end changes to ew.
 - Fly, flew.
+- Foggy
 - Folding bends the paper into a new shape; it is still paper.
 - Foot and ball make football.
 - Football is foot and ball.
@@ -568,6 +650,7 @@ exactly these, with the voices in public/audio/README.md.
 - Friday comes before Saturday.
 - From the side, we see half of its lit half: a half moon.
 - Front and back are opposites.
+- Fruit
 - Get is a rule-breaker: yesterday I got.
 - Get the ball, then take it into the goal!
 - Get the player to the ball. You will need to turn a corner!
@@ -577,6 +660,8 @@ exactly these, with the voices in public/audio/README.md.
 - Giraffes live on the grassland.
 - Girl and boy are opposites.
 - Give is a rule-breaker: yesterday I gave.
+- Give it to someone smaller
+- Give them to a younger player
 - Give, gave: the i changes to a.
 - Give, gave.
 - Glass is melted and made into new jars and bottles.
@@ -642,6 +727,9 @@ exactly these, with the voices in public/audio/README.md.
 - Gorillas live in the rainforest.
 - Gorillas live in the rainforests of Africa, and they are the biggest apes.
 - Got it! The program worked.
+- Grab the gloves and run
+- Grains
+- Grapes
 - Grapes are an everyday food: it helps you grow, run and play.
 - Grapes are in the fruit group. Fruit is sweet and full of goodness.
 - Grass clippings
@@ -662,7 +750,9 @@ exactly these, with the voices in public/audio/README.md.
 - Hand and bag make handbag.
 - Handbag is hand and bag.
 - Happy and sad are opposites.
+- Hard plastic
 - Hard plastic is strong, and stops a kick from hurting.
+- Have a go, and ask the coach for help
 - Have is a rule-breaker: yesterday I had.
 - Have, had.
 - Having to own up can make you feel worried. Telling the truth is still the right thing.
@@ -691,12 +781,14 @@ exactly these, with the voices in public/audio/README.md.
 - Here is a lunch. Which food group is missing?
 - Here is a program that works. Watch!
 - High and low are opposites.
+- High five and say "Great goal!"
 - Hill and top make hilltop.
 - Hilltop is hill and top.
 - Hippos live in Africa, and spend their days in rivers and lakes.
 - Hippos live in rivers.
 - Hit a ball with a bat: It moves away from you: that is a push.
 - Hit is a rule-breaker: it does not change. Yesterday I hit.
+- Hit them
 - Hit, hit: it does not change at all.
 - Hit, hit.
 - Hold is a rule-breaker: yesterday I held.
@@ -705,6 +797,7 @@ exactly these, with the voices in public/audio/README.md.
 - Homework is home and work.
 - Hop follows the rule: yesterday I hopped.
 - Hot and cold are opposites.
+- Hot chips
 - Hot chips are a sometimes food: a treat for a party, not for every day.
 - Hot chips are a sometimes food. Swap them for an everyday one.
 - hot, dog, hotdog
@@ -725,6 +818,7 @@ exactly these, with the voices in public/audio/README.md.
 - How far is it to the swing?
 - How far is it to the tent?
 - How far is it to the tree?
+- How heavy it is
 - How long does the Earth take to go round the Sun?
 - How long does the Earth take to spin round once?
 - How long does the Moon take to go round the Earth?
@@ -793,9 +887,12 @@ exactly these, with the voices in public/audio/README.md.
 - I went to sleep.
 - I went to the tent.
 - I went to the…
+- Ice cream
 - Ice cream is a sometimes food: a treat for a party, not for every day.
 - Ice cream is a sometimes food. Swap it for an everyday one.
 - If you can fix it, you can play with it again.
+- In a nest
+- In a puddle
 - In a storm, go inside: never under a tree.
 - In a tin.
 - In a tree.
@@ -841,6 +938,7 @@ exactly these, with the voices in public/audio/README.md.
 - In which season do lots of flowers come out?
 - in, sect, insect
 - insect
+- Inside
 - Inside is in and side.
 - Is a banana an everyday food or a sometimes food?
 - Is a capsicum an everyday food or a sometimes food?
@@ -897,7 +995,13 @@ exactly these, with the voices in public/audio/README.md.
 - Is watermelon an everyday food or a sometimes food?
 - It asks something, so it ends with a question mark.
 - It fell in the net!
+- It freezes
+- It gets bigger
+- It gets harder
+- It goes back
+- It goes back straight
 - It goes here.
+- It goes soft
 - It got dark.
 - It grows and moves, but it does not eat, breathe or have young.
 - It hit the post.
@@ -958,6 +1062,8 @@ exactly these, with the voices in public/audio/README.md.
 - It is snowing. What do you need for your hands?
 - It is south.
 - It is west.
+- It melts
+- It melts into water
 - It moves and changes, but it is not alive.
 - It moves, but it does not grow, eat or have young.
 - It should be ate. I ate my lunch.
@@ -1005,8 +1111,14 @@ exactly these, with the voices in public/audio/README.md.
 - It should be went. We went up the hill.
 - It should be won. We won the game.
 - It should be wrote. She wrote it.
+- It snaps
 - It stayed the same: all three notes were the same.
+- It stays long
+- It stays twisted
+- It stretches
 - It tells you something, so it ends with a full stop.
+- It turns to stone
+- It turns to water
 - It was hot so we had a swim. "So" tells you what happened next.
 - It went down: each note was lower than the one before.
 - It went over the goal line, and a defender touched it last: corner.
@@ -1014,6 +1126,8 @@ exactly these, with the voices in public/audio/README.md.
 - It went over the side line: throw-in.
 - It went up and up.
 - It went up: each note was higher than the one before.
+- Its colour
+- Its shape
 - jack, et, jacket
 - jacket
 - January comes after December.
@@ -1054,7 +1168,10 @@ exactly these, with the voices in public/audio/README.md.
 - Kangaroos live only in Australia, and carry their babies, called joeys, in a pouch.
 - Keep clapping with every drum, all the way to the end.
 - Keep is a rule-breaker: yesterday I kept.
+- Keep it all inside
+- Keep playing and score
 - Keep the claps steady, all the same speed.
+- Keep your pencils in it
 - Keep, kept: the ee changes to e.
 - Keep, kept.
 - ketch, up, ketchup
@@ -1063,6 +1180,7 @@ exactly these, with the voices in public/audio/README.md.
 - Kick follows the rule: yesterday I kicked.
 - Kick it, kick it, quick!
 - Kick it, kick it,…
+- Kick the ball at someone
 - Kick the ball at the wall.
 - Kick the ball at the…
 - Kid and child mean the same.
@@ -1070,6 +1188,7 @@ exactly these, with the voices in public/audio/README.md.
 - King and queen are opposites.
 - kit, ten, kitten
 - kitten
+- Knock all the pieces over
 - Know is a rule-breaker: yesterday I knew.
 - Know, knew: the end changes to ew.
 - Know, knew.
@@ -1080,6 +1199,9 @@ exactly these, with the voices in public/audio/README.md.
 - laptop
 - Large and big mean the same.
 - Last and first are opposites.
+- Laugh at the slowest runner
+- Laugh at them
+- Leave it next to the bin
 - Leaves, grass and sticks rot down into compost, food for the soil.
 - Left and right are opposites.
 - lem, on, lemon
@@ -1181,12 +1303,15 @@ exactly these, with the voices in public/audio/README.md.
 - Listen, then build the sentence. Where is the bus?
 - Listen, then build the sentence. Will you come with me?
 - Listen, then build the sentence. Yum!
+- Living
 - Llamas come from the Andes mountains, in South America.
 - Llamas live in the mountains.
 - lob, ster, lobster
 - lobster
+- Lollies
 - Lollies are a sometimes food: a treat for a party, not for every day.
 - Lollies are a sometimes food. Swap them for an everyday one.
+- Lollipops
 - Long ago a football was leather, laced up. It got very heavy in the rain!
 - Long ago, before television, how did people far away follow a match?
 - Long ago, did players have numbers on their shirts?
@@ -1209,6 +1334,8 @@ exactly these, with the voices in public/audio/README.md.
 - Losing is part of playing. Good sports keep trying.
 - Loud and quiet are opposites.
 - Low and high are opposites.
+- Made into compost
+- Made into new things
 - mag, net, magnet
 - magnet
 - Make a chant that starts slow and gets faster.
@@ -1277,6 +1404,7 @@ exactly these, with the voices in public/audio/README.md.
 - Mercury is nearer to the Sun than Venus.
 - Mercury is nearest to the Sun.
 - Mercury is the smallest planet, and the nearest to the Sun.
+- Metal
 - Metal is strong and does not melt on the stove.
 - Metal is strong and hard.
 - Mexico play in green. Mix green paint for their kit.
@@ -1295,6 +1423,7 @@ exactly these, with the voices in public/audio/README.md.
 - Moon and light make moonlight.
 - Moonlight is moon and light.
 - Mop follows the rule: yesterday I mopped.
+- More sun
 - Most lions live in Africa, and a few live in a forest in India, in Asia.
 - Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
 - Mother hugged me.
@@ -1320,17 +1449,25 @@ exactly these, with the voices in public/audio/README.md.
 - Neptune is bigger than Venus.
 - Neptune is here.
 - Neptune is the farthest planet from the Sun, and the windiest.
+- Never play again
 - New and old are opposites.
+- New jars and bottles
+- New paper and boxes
+- New plastic things
+- New tins and cans
 - Night and day are opposites.
 - Night! The house is on the side away from the Sun. The Earth turns, so it will be day there soon.
 - No and yes are opposites.
 - No notes this time. Listen, then copy the chant.
+- No, put it in loose
 - No. Numbers on shirts came much later, so people could tell the players apart.
 - No. The Moon shines because the Sun lights it up.
 - Noah's grandma comes to watch the match. How might Noah feel?
 - North America is north of Central America.
 - Not being picked after trying hard feels disappointing.
 - Not enough claps. Listen again and count them. Listen again.
+- Not fair play
+- Not living
 - Not quite. Listen for the quick claps and the long ones. Listen again.
 - Not quite. Try again.
 - Not that bin. Try another one.
@@ -1350,6 +1487,7 @@ exactly these, with the voices in public/audio/README.md.
 - Old and new are opposites.
 - Old boots were heavy leather, up over the ankle, with hard toes.
 - Old paint never goes in a bin, or down the drain. Take it to a drop-off.
+- On a road
 - On a rock.
 - on the bed,
 - on the bed.
@@ -1364,11 +1502,15 @@ exactly these, with the voices in public/audio/README.md.
 - One goal more, what a…
 - One shirt is wrong. Tap it.
 - One word in the match report is wrong. Tap it.
+- Only after the game
 - Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
+- Only if you feel sick
+- Onto the pitch
 - Oops, off the pitch! Fix the program and try again.
 - Open a Christmas cracker with a friend: It comes towards you: that is a pull.
 - Open a drawer by its handle: It comes towards you: that is a pull.
 - Open and shut are opposites.
+- Orange quarters
 - Orange quarters at half time: sweet, juicy, and full of water.
 - Orangutans live in the rainforest.
 - Orangutans live in the rainforests of two islands in Asia, Borneo and Sumatra.
@@ -1390,6 +1532,8 @@ exactly these, with the voices in public/audio/README.md.
 - Pandas live in the mountain forests of China, in Asia, and eat bamboo nearly all day.
 - Paper and cardboard are made into new paper and boxes.
 - Paper is easy to tear.
+- Pasta
+- Pasta and vegetables
 - Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
 - Pasta is an everyday food: it helps you grow, run and play.
 - Pasta is in the grain group. Grains give you energy to run.
@@ -1417,9 +1561,11 @@ exactly these, with the voices in public/audio/README.md.
 - picnic
 - Plants need light from the Sun to make their food.
 - Plants need water, light and air to grow.
+- Plastic
 - Plastic bottles are made into new plastic things.
 - Plastic is waterproof: the rain runs off it.
 - Plastic is waterproof.
+- Plastic wrap
 - Play and ground make playground.
 - Play follows the rule: yesterday I played.
 - Play, play, play all day!
@@ -1429,11 +1575,15 @@ exactly these, with the voices in public/audio/README.md.
 - Polar bears live on the ice.
 - pop, corn, popcorn
 - popcorn
+- Porridge and fruit
 - Porridge is an everyday food: it helps you grow, run and play.
 - Porridge is in the grain group. Grains give you energy to run.
 - Porridge with fruit gives you energy that lasts all morning.
 - Press a button: It moves away from you: that is a push.
+- Pretend not to see them
 - Pretending to be hurt is cheating. It is not fair play.
+- Protein
+- Proud
 - pud, ding, pudding
 - pudding
 - Pull and push are opposites.
@@ -1448,6 +1598,9 @@ exactly these, with the voices in public/audio/README.md.
 - Put Central America on the map.
 - Put Europe on the map.
 - Put is a rule-breaker: it does not change. Yesterday I put.
+- Put it in the red bin
+- Put it in the yellow bin full
+- Put it in the yellow bin now
 - Put New South Wales on the map.
 - Put North America on the map.
 - Put Queensland on the map.
@@ -1502,6 +1655,7 @@ exactly these, with the voices in public/audio/README.md.
 - Put the tiger,
 - Put the whale,
 - Put the zebra,
+- Put them in the red bin
 - Put Victoria on the map.
 - Put Western Australia on the map.
 - Put, put: it does not change at all.
@@ -1519,6 +1673,7 @@ exactly these, with the voices in public/audio/README.md.
 - Rain follows the rule: yesterday I rained.
 - rain, bow, rainbow
 - Raincoat is rain and coat.
+- Rainy
 - Read the name. Where does this animal live?
 - Ready for the match!
 - Ready, set, go!
@@ -1547,7 +1702,9 @@ exactly these, with the voices in public/audio/README.md.
 - Ring, rang.
 - Rock and stone mean the same.
 - rock, et, rocket
+- Rocks
 - rub, bish, rubbish
+- Rubber
 - Rubber is bendy and grips the road.
 - Rubber is bendy and stretchy.
 - Rubber is stretchy: it goes back to its shape.
@@ -1569,6 +1726,7 @@ exactly these, with the voices in public/audio/README.md.
 - Sam has a hat. Sam has a bag. Which sentence makes them one?
 - Sam has a red hat.
 - Sam misses a penalty in the shoot-out. How might Sam feel?
+- Sand
 - Sand and water combine into wet sand that holds a shape.
 - sand, wich, sandwich
 - sandwich
@@ -1591,12 +1749,22 @@ exactly these, with the voices in public/audio/README.md.
 - Saturn is here.
 - Saturn is nearer to the Sun than Neptune.
 - Saturn is nearer to the Sun than Uranus.
+- Say "Good game! Can we play again?"
+- Say "I could have scored that."
+- Say "No, go away"
+- Say "Well done" to the others
+- Say "Well played" to the winners
+- Say "You are all bad"
 - Say is a rule-breaker: yesterday I said.
+- Say the referee cheated
 - Say, said.
+- Scared
 - Scoring a goal can make you feel proud.
 - sea, weed, seaweed
 - seaweed
 - See is a rule-breaker: yesterday I saw.
+- see-through
+- see-through always
 - see, saw, seesaw
 - See, saw.
 - Seek shade, out of the sun.
@@ -1604,17 +1772,22 @@ exactly these, with the voices in public/audio/README.md.
 - September comes after August.
 - September comes before October.
 - September has 30 days.
+- Shade
+- Shake hands and say "Good game"
 - Shaking hands after a game is fair play, win or lose.
 - Share follows the rule: yesterday I shared.
 - Sharing a sad feeling with someone helps.
 - Sharks live in every ocean, and there were sharks before there were dinosaurs.
 - Sharks live in the ocean.
+- Shoes
 - Shoot is a rule-breaker: yesterday I shot.
 - Shoot, shot.
 - Shop and store mean the same.
 - Shop follows the rule: yesterday I shopped.
 - Short and long are opposites.
+- Shorts only
 - Shout and yell mean the same.
+- Shout at the referee
 - Shout follows the rule: yesterday I shouted.
 - Shouting at the referee is not fair play. The referee is doing their best.
 - Shut and close mean the same.
@@ -1662,8 +1835,15 @@ exactly these, with the voices in public/audio/README.md.
 - snow, man, snowman
 - snowman
 - Snowman is snow and man.
+- Snowy
+- Socks
+- soft
+- soft and bendy
+- soft as wool
+- Soft drink
 - Soft drink is a sometimes drink: a treat for a party, not for every day.
 - Soft drink is a sometimes drink. Swap it for an everyday one.
+- Soft fabric
 - Soft fabric is comfortable to sleep on.
 - Some and thing make something.
 - Someone else can use them again.
@@ -1672,6 +1852,7 @@ exactly these, with the voices in public/audio/README.md.
 - Someone you love coming to watch feels happy.
 - Something big to look forward to feels exciting.
 - Something is some and thing.
+- Sometimes
 - South America is south of Central America.
 - Spell it.
 - Spin is a rule-breaker: yesterday I spun.
@@ -1727,6 +1908,7 @@ exactly these, with the voices in public/audio/README.md.
 - Start at the tent.
 - Start at the tree.
 - Start with slow claps, then make them quicker.
+- Starts it moving
 - Stick is a rule-breaker: yesterday I stuck.
 - Stick, stuck: the i changes to u.
 - Stick, stuck.
@@ -1734,14 +1916,20 @@ exactly these, with the voices in public/audio/README.md.
 - Sting, stung: the i changes to u.
 - Sting, stung.
 - Stone and rock mean the same.
+- Stop and help them up
 - Stop follows the rule: yesterday I stopped.
 - Stop!
 - Stopping a goal with your hand is a red card, and a penalty.
 - Stopping an attack on purpose is a yellow card: a warning.
+- Stops it
 - Store and shop mean the same.
+- Stormy
+- Strawberries
 - Strawberries are an everyday food: it helps you grow, run and play.
 - Strawberries are in the fruit group. Fruit is sweet and full of goodness.
+- stretchy
 - String is strong and bendy, and the net has holes so it is light.
+- strong and hard
 - sum, mer, summer
 - Summer is January, February and December.
 - Summer is the hottest season.
@@ -1750,15 +1938,20 @@ exactly these, with the voices in public/audio/README.md.
 - sun, set, sunset
 - Sunday comes after Saturday.
 - Sunday comes before Monday.
+- Sunglasses
+- Sunlight
 - Sunlight is sun and light.
+- Sunscreen
 - sunset
 - Sunshine is sun and shine.
+- Surprised
 - Sweep is a rule-breaker: yesterday I swept.
 - Sweep, swept: the ee changes to e.
 - Sweep, swept.
 - Swim is a rule-breaker: yesterday I swam.
 - Swim, swam: the i changes to a.
 - Swim, swam.
+- Swimmers
 - Swing is a rule-breaker: yesterday I swung.
 - Swing, swung: the i changes to u.
 - Swing, swung.
@@ -1766,9 +1959,12 @@ exactly these, with the voices in public/audio/README.md.
 - Take a carrot out of the ground: It comes towards you: that is a pull.
 - Take is a rule-breaker: yesterday I took.
 - Take off a sock: It comes towards you: that is a pull.
+- Take three slow, deep breaths
+- Take turns
 - Take, took.
 - Taking turns is fair, so everyone gets a go.
 - Taking your shirt off is a yellow card, even after a goal.
+- Talk to a friend or a grown-up
 - Talking about a worry can make it feel smaller.
 - Tap every continent where bison live.
 - Tap every continent where camels live.
@@ -1988,6 +2184,8 @@ exactly these, with the voices in public/audio/README.md.
 - Tap where the treasure is.
 - tea, pot, teapot
 - teapot
+- Tease the other team
+- Tell a grown-up how you feel
 - Tell is a rule-breaker: yesterday I told.
 - Tell, told.
 - Ten bibs were picked, each put back before the next. Which colour came up most?
@@ -2262,6 +2460,7 @@ exactly these, with the voices in public/audio/README.md.
 - The log is here.
 - The match is after lunch. Which lunch helps you run the whole game?
 - The match started.
+- The middle of the day
 - The Moon goes round the Earth about once a month.
 - The Moon goes round the Earth, and the Earth goes round the Sun.
 - The Moon is between the Earth and the Sun. Its lit half faces away from us, so we cannot see it: a new moon.
@@ -2404,6 +2603,7 @@ exactly these, with the voices in public/audio/README.md.
 - They used the family phone, with a cord, at home. Ask them if they remember the number!
 - They watched on TV, only when the show was on. Ask them which cartoons they liked!
 - Thick and thin are opposites.
+- Thick cotton
 - Thick cotton is strong for gripping, and soft on your skin.
 - Thin and thick are opposites.
 - Things people used to clean the floor. Put them in order, oldest first.
@@ -2423,10 +2623,13 @@ exactly these, with the voices in public/audio/README.md.
 - This face looks tired: a big yawn.
 - This is Central America.
 - This program has a bug. Fix it, then press Go!
+- Thongs
 - Three reads! Great reading.
 - Three reads! Look how much faster you got.
 - Throw a ball: It moves away from you: that is a push.
 - Throw is a rule-breaker: yesterday I threw.
+- Throw your boots in the bin
+- Throw your medal
 - Throw, threw: the end changes to ew.
 - Throw, threw.
 - thun, der, thunder
@@ -2438,6 +2641,7 @@ exactly these, with the voices in public/audio/README.md.
 - Tigers live in Asia, and they are the biggest cats in the world.
 - Tigers live in the forest.
 - Tins are melted and made into new tins and cans.
+- Tired
 - Today I blow. Yesterday I…
 - Today I come. Yesterday I…
 - Today I cut. Yesterday I…
@@ -2519,6 +2723,7 @@ exactly these, with the voices in public/audio/README.md.
 - Tuesday comes before Wednesday.
 - Tug of war: It comes towards you: that is a pull.
 - Turn over the planets it cannot be.
+- Turns it
 - Two teammates both want to be the goalie. What is fair?
 - Two teams measured the banner in boots. Which team did it the right way?
 - Two teams measured the bench in boots. Which team did it the right way?
@@ -2527,6 +2732,7 @@ exactly these, with the voices in public/audio/README.md.
 - Two teams measured the mat in boots. Which team did it the right way?
 - Two teams measured the skipping rope in boots. Which team did it the right way?
 - Two yellow cards make a red card.
+- Under a tree
 - Under and over are opposites.
 - Up and down are opposites.
 - Up and down, all over town.
@@ -2550,6 +2756,7 @@ exactly these, with the voices in public/audio/README.md.
 - Uruguay play in light blue. Mix light blue paint for their kit.
 - Use both sides first. Then it can go in the yellow bin.
 - Use repeat to make one card go further. You can only use 2 cards!
+- Vegetables
 - Venus comes after Mercury.
 - Venus could still be it. Look at the answer again.
 - Venus goes round fastest. The nearer the Sun, the faster a planet goes round.
@@ -2566,12 +2773,18 @@ exactly these, with the voices in public/audio/README.md.
 - Venus is nearer to the Sun than Saturn.
 - Venus is nearer to the Sun than Uranus.
 - Venus is the hottest planet, even hotter than Mercury.
+- Very early morning
 - Wag follows the rule: yesterday I wagged.
 - Wait follows the rule: yesterday I waited.
+- Walk away and count to ten
 - Walking away and counting gives a big feeling time to settle. Hitting hurts.
 - Water is the best drink when you are thirsty from running.
+- Water to drink
+- Watermelon
 - Watermelon is an everyday food: it helps you grow, run and play.
 - Watermelon is in the fruit group. Fruit is sweet and full of goodness.
+- waterproof
+- Waves
 - We got in the car.
 - We got jam, cake and milk.
 - We got some milk.
@@ -2603,6 +2816,7 @@ exactly these, with the voices in public/audio/README.md.
 - weekend
 - Weekend is week and end.
 - Wet and dry are opposites.
+- Wet sand for building
 - Whales live in every ocean, and the blue whale is the biggest animal there has ever been.
 - Whales live in the ocean.
 - What a big cake!
@@ -2817,6 +3031,7 @@ exactly these, with the voices in public/audio/README.md.
 - What is to the right of the tent?
 - What is to the right of the tree?
 - What is wood like?
+- What it is made of
 - What kind of place does the bison live in?
 - What kind of place does the camel live in?
 - What kind of place does the crocodile live in?
@@ -3142,6 +3357,7 @@ exactly these, with the voices in public/audio/README.md.
 - With the Moon here, what shape do we see from the Earth?
 - Wood is hard and not bendy: bent too far, it breaks.
 - Wood is hard.
+- Worried
 - Would you measure a drink bottle in metres or centimetres?
 - Would you measure a football boot in metres or centimetres?
 - Would you measure a football pitch in metres or centimetres?
@@ -3158,6 +3374,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yellow and blue make green.
 - Yellow and blue make green. Let's mix it together.
 - Yes and no are opposites.
+- Yes, tie it up in a bag
 - Yes! A banana gives you quick energy, and it is easy on your tummy before you run.
 - Yes! A banana is an everyday food: it helps you grow, run and play.
 - Yes! A banana is in the fruit group. Fruit is sweet and full of goodness.

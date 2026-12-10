@@ -3618,3 +3618,14 @@
   .bs-tile { min-width: 52px; min-height: 48px; padding: 4px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .bs-tile.nope { animation: none; } }
+
+/* ── Hear the answers: a 🔊 beside an answer that is words ────────────── */
+
+.mx-pick { display: inline-flex; align-items: stretch; gap: 4px; }
+.mx-hear {
+  min-width: 48px; min-height: 48px; padding: 0 8px; border: 2px solid rgba(255, 246, 231, .45); border-radius: 12px;
+  background: rgba(255, 246, 231, .2); color: var(--on-deep); font-size: 24px; cursor: pointer;
+}
+.mx-hear:disabled { opacity: .45; cursor: default; }
+.wrap[data-game="flash-phrases"] .mx-pick { display: flex; }
+.wrap[data-game="flash-phrases"] .mx-pick .mx-choice { flex: 1; }
