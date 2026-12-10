@@ -28,7 +28,7 @@ import { clipId } from '../src/lib/clip-id';
 import { toRecord, wanted } from '../tools/make-audio';
 import { SURVEY_STEPS, surveyAsk, surveyQuestion, surveySaid } from '../src/content/maths';
 import { flagCountries } from '../src/games/teams';
-import { ANIMAL_OWNERS, CONTRACTIONS, LIST_SENTENCES, POSSESSIONS, PUNCTUATION_NAMES, PUNCTUATION_SENTENCES, WORD_KIND_SENTENCES, OPPOSITES, SAME_MEANING, COMPOUND_WORDS, STORY_ORDERS, STORY_QUESTIONS } from '../src/content/words';
+import { JOIN_SENTENCES, TWO_SENTENCES, ANIMAL_OWNERS, CONTRACTIONS, LIST_SENTENCES, POSSESSIONS, PUNCTUATION_NAMES, PUNCTUATION_SENTENCES, WORD_KIND_SENTENCES, OPPOSITES, SAME_MEANING, COMPOUND_WORDS, STORY_ORDERS, STORY_QUESTIONS } from '../src/content/words';
 import { readableAt as readableWithEnding } from '../src/content/word-parts';
 import { contrast, INK, PAPER } from '../src/lib/colour';
 import { MAX_SIZE, MIN_LENGTH, SEARCH_STEPS, THEMES, pickWords } from '../src/content/word-search';
@@ -1307,6 +1307,50 @@ describe('punctuation sentences', () => {
     expect(LIST_SENTENCES.length).toBeGreaterThanOrEqual(8);
     expect(CONTRACTIONS.length).toBeGreaterThanOrEqual(8);
     for (const c of CONTRACTIONS) expect(c, c).toMatch(/^[A-Za-z]+ [a-z]+ = [A-Za-z]+'[a-z]+$/);
+  });
+});
+
+describe('build a sentence', () => {
+  const readable = new Set([...REAL_WORDS, ...ALL_SIGHT_WORDS].map((w) => w.text.toLowerCase()));
+  const names = new Set(PUNCTUATION_NAMES.map((n) => n.toLowerCase()));
+  /* a word he can read, or one with -s, -ing or -ed on one he can */
+  const canRead = (w: string): boolean => readable.has(w) || names.has(w) || readableWithEnding(w) !== undefined;
+  const joins = JOIN_SENTENCES.map((l) => l.split(' | '));
+  const twos = TWO_SENTENCES.map((l) => l.split(' | '));
+
+  it('uses only words he can read, and nothing blocked', () => {
+    const texts = [...joins.map(([t]) => t.replace(/[[\]]/g, '')), ...twos.flat()];
+    const unknown = texts.flatMap((t) => (t.toLowerCase().match(/[a-z]+/g) ?? []).filter((w) => !canRead(w)).map((w) => `${w} in "${t}"`));
+    expect(unknown).toEqual([]);
+    expect(texts.filter((t) => (t.toLowerCase().match(/[a-z]+/g) ?? []).some((w) => blocked(w)))).toEqual([]);
+  });
+
+  it('joins with and, but, so or because, never offering the right one as wrong, each one a few times', () => {
+    const joiners = ['and', 'but', 'so', 'because'];
+    for (const [text, wrong] of joins) {
+      const m = /^[A-Z][^[]* \[(\w+)\] [^\]]*\.$/.exec(text);
+      expect(m, text).toBeTruthy();
+      expect(joiners, text).toContain(m![1]);
+      const others = wrong.split(' ');
+      expect(others.length, text).toBeGreaterThanOrEqual(1);
+      for (const o of others) { expect(joiners, text).toContain(o); expect(o, text).not.toBe(m![1]); }
+    }
+    for (const j of joiners) expect(joins.filter(([t]) => t.includes(`[${j}]`)).length, j).toBeGreaterThanOrEqual(3);
+  });
+
+  it('two sentences that share their start, made one with and', () => {
+    for (const [first, second, joined] of twos) {
+      for (const t of [first, second, joined]) expect(t, t).toMatch(/^[A-Z][^.?!]*\.$/);
+      expect(joined, joined).toMatch(/ and /);
+      expect(first.split(' ')[0], first).toBe(second.split(' ')[0]);
+    }
+    expect(twos.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('has enough sentences to build, short and long', () => {
+    const count = (t: string) => t.replace(/[.?!]$/, '').split(/\s+/).length;
+    expect(PUNCTUATION_SENTENCES.filter((t) => count(t) >= 3 && count(t) <= 5).length).toBeGreaterThanOrEqual(12);
+    expect(PUNCTUATION_SENTENCES.filter((t) => count(t) >= 6).length).toBeGreaterThanOrEqual(8);
   });
 });
 
