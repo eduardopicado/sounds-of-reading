@@ -99,6 +99,41 @@ test.describe('progressive web app', () => {
     expect(sfx).toBe(206);
   });
 
+  test('downloads the recorded words only as they are first heard, and keeps them for offline', async ({ page, context }) => {
+    await page.goto('/');
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    await page.reload();
+    await page.waitForFunction(() => navigator.serviceWorker?.controller != null, null, { timeout: 20_000 });
+    /* the app, the sound effects and the sounds on their own are installed; not one word */
+    const installed = await page.evaluate(async () => {
+      const urls: string[] = [];
+      for (const name of await caches.keys()) {
+        if (!name.includes('precache')) continue;
+        for (const r of await (await caches.open(name)).keys()) urls.push(r.url);
+      }
+      return urls;
+    });
+    expect(installed.some((u) => /\/audio\/sfx\/[a-z]+\.mp3/.test(u))).toBe(true);
+    expect(installed.some((u) => /\/audio\/sounds\/[^/]+\.mp3/.test(u))).toBe(true);
+    expect(installed.filter((u) => /\/audio\/[0-9a-z]+\.mp3/.test(u))).toEqual([]);
+    /* a word heard is saved */
+    const [heard, never] = await page.evaluate(async () => {
+      const list: string[] = await (await fetch('./audio/clips.json')).json();
+      return [`./audio/${list[0]}.mp3`, `./audio/${list[1]}.mp3`];
+    });
+    expect(await page.evaluate(async (url) => (await fetch(url, { headers: { Range: 'bytes=0-1' } })).status, heard)).toBe(206);
+    expect(await page.evaluate(async (url) => !!(await (await caches.open('sor-words-v1')).match(new URL(url, location.href).href)), heard)).toBe(true);
+    /* with no signal, the word heard still comes, whole or in pieces; the other cannot */
+    await context.setOffline(true);
+    const offline = await page.evaluate(async ([a, b]) => ({
+      heard: (await fetch(a)).status,
+      piece: (await fetch(a, { headers: { Range: 'bytes=0-1' } })).status,
+      never: await fetch(b).then(() => 'came', () => 'not there'),
+    }), [heard, never]);
+    expect(offline).toEqual({ heard: 200, piece: 206, never: 'not there' });
+    await context.setOffline(false);
+  });
+
   test('tells the browser to refuse any other origin, whatever the code asks', async ({ page }) => {
     const errors: string[] = [];
     const external: string[] = [];

@@ -209,7 +209,10 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        effects, made from tones or recorded, and the music
                        game's claps, drum and whistle on the audio clock), audio.ts and
                        clip-id.ts (recorded words, and which voice says
-                       them: public/audio/README.md), storage.ts,
+                       them: public/audio/README.md), word-cache.ts (the
+                       words are not installed with the app but saved as each
+                       is first heard; offline, one never heard is said by
+                       the device voice), storage.ts,
                        settings.ts, coach.ts (the record of how each sound is
                        going), stickers.ts, crests.ts (team crests a grown-up adds,
                        kept on the device), colour.ts, highlight.ts (a word with
