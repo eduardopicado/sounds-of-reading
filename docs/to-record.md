@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4673 clips, about 168548 characters.**
+**4752 clips, about 171466 characters.**
 
-## English (Stuart, Australian): 3840
+## English (Stuart, Australian): 3919
 
 - "Good try! Next time."
 - "Ha ha, you missed!"
@@ -499,6 +499,7 @@ exactly these, with the voices in public/audio/README.md.
 - Cloudy
 - cob, web, cobweb
 - cobweb
+- Code cracked!
 - Coffee
 - Cold and hot are opposites.
 - Come and go are opposites.
@@ -620,6 +621,7 @@ exactly these, with the voices in public/audio/README.md.
 - Every bib in the bag is yellow, so you will pick yellow for sure: certain.
 - Every pair found!
 - Every pair found. Look again at the ones you missed.
+- Every square matches the code.
 - Everyday
 - Everyone gets a turn in goal. Is it fair play?
 - Everyone getting a turn is fair play.
@@ -1055,9 +1057,18 @@ exactly these, with the voices in public/audio/README.md.
 - It is 50 metres.
 - It is 6 metres.
 - It is 8 metres.
+- It is a ball!
+- It is a football shirt!
+- It is a goal!
+- It is a heart!
 - It is a hot day.
 - It is a hot day. When should you drink water?
+- It is a house!
+- It is a plus sign!
 - It is a shout or a surprise, so it ends with an exclamation mark.
+- It is a smiley face!
+- It is a tree!
+- It is a trophy!
 - It is cold and windy. What do you need?
 - It is east.
 - It is hot and sunny. What do you need?
@@ -1099,6 +1110,7 @@ exactly these, with the voices in public/audio/README.md.
 - It is raining so we play in the shed. "So" tells you what happened next.
 - It is snowing. What do you need for your hands?
 - It is south.
+- It is the letter T!
 - It is west.
 - It melts
 - It melts into water
@@ -1519,6 +1531,7 @@ exactly these, with the voices in public/audio/README.md.
 - Not fair play
 - Not living
 - Not quite. Listen for the quick claps and the long ones. Listen again.
+- Not quite. The squares that are wrong are marked: fix them, then tap Done.
 - Not quite. Try again.
 - Not that bin. Try another one.
 - Not there. Try again.
@@ -1575,6 +1588,7 @@ exactly these, with the voices in public/audio/README.md.
 - One goal more, what a score!
 - One goal more, what a…
 - One shirt is wrong. Tap it.
+- One square does not match its code. Tap it.
 - One word in the match report is wrong. Tap it.
 - Only after the game
 - Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
@@ -1599,7 +1613,9 @@ exactly these, with the voices in public/audio/README.md.
 - Pack follows the rule: yesterday I packed.
 - pad, lock, padlock
 - padlock
+- Paint each row from its code. What will it be?
 - Paint follows the rule: yesterday I painted.
+- Paint the row from its code, then tap Done.
 - Pan and cake make pancake.
 - Pancake is pan and cake.
 - Pandas live in the forest.
@@ -1783,6 +1799,31 @@ exactly these, with the voices in public/audio/README.md.
 - Rock and stone mean the same.
 - rock, et, rocket
 - Rocks
+- Row 1, square 1, did not match its code.
+- Row 1, square 2, did not match its code.
+- Row 1, square 3, did not match its code.
+- Row 1, square 4, did not match its code.
+- Row 1, square 5, did not match its code.
+- Row 2, square 1, did not match its code.
+- Row 2, square 2, did not match its code.
+- Row 2, square 3, did not match its code.
+- Row 2, square 4, did not match its code.
+- Row 2, square 5, did not match its code.
+- Row 3, square 1, did not match its code.
+- Row 3, square 2, did not match its code.
+- Row 3, square 3, did not match its code.
+- Row 3, square 4, did not match its code.
+- Row 3, square 5, did not match its code.
+- Row 4, square 1, did not match its code.
+- Row 4, square 2, did not match its code.
+- Row 4, square 3, did not match its code.
+- Row 4, square 4, did not match its code.
+- Row 4, square 5, did not match its code.
+- Row 5, square 1, did not match its code.
+- Row 5, square 2, did not match its code.
+- Row 5, square 3, did not match its code.
+- Row 5, square 4, did not match its code.
+- Row 5, square 5, did not match its code.
 - rub, bish, rubbish
 - Rubber
 - Rubber is bendy and grips the road.
@@ -3250,6 +3291,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which animal lives in North America?
 - Which animal lives in South America?
 - Which bin does it go in?
+- Which code is this row?
 - Which colour are you least likely to pick?
 - Which colour are you most likely to pick?
 - Which colour can't you make by mixing other paints?
@@ -3308,6 +3350,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which one never goes in any bin?
 - Which one rhymes with
 - Which part repeats?
+- Which picture does the code make?
 - Which planet comes after Earth?
 - Which planet comes after Jupiter?
 - Which planet comes after Mars?
@@ -3587,6 +3630,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Drink water before, during and after the game: you lose water when you sweat.
 - Yes! Eight nights, a candle more each night: Hanukkah.
 - Yes! Empty it first: jam left in a jar can spoil the paper in the yellow bin.
+- Yes! Every square matches the code.
 - Yes! Everyone getting a turn is fair play.
 - Yes! Fallen leaves go in the green bin, to be made into compost.
 - Yes! Father's Day is in September.
@@ -3620,7 +3664,16 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Is it hot?
 - Yes! Is Pat at school?
 - Yes! Is the cake for me?
+- Yes! It is a ball!
+- Yes! It is a football shirt!
+- Yes! It is a goal!
+- Yes! It is a heart!
 - Yes! It is a hot day.
+- Yes! It is a house!
+- Yes! It is a plus sign!
+- Yes! It is a smiley face!
+- Yes! It is a tree!
+- Yes! It is a trophy!
 - Yes! It is Earth!
 - Yes! It is Jupiter!
 - Yes! It is Mars!
@@ -3628,6 +3681,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! It is Neptune!
 - Yes! It is raining so we play in the shed. "So" tells you what happened next.
 - Yes! It is Saturn!
+- Yes! It is the letter T!
 - Yes! It is Uranus!
 - Yes! It is Venus!
 - Yes! It started slow and got faster!
@@ -3696,6 +3750,31 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Remembrance Day is in November.
 - Yes! Rice is an everyday food: it helps you grow, run and play.
 - Yes! Rice is in the grain group. Grains give you energy to run.
+- Yes! Row 1, square 1, did not match its code.
+- Yes! Row 1, square 2, did not match its code.
+- Yes! Row 1, square 3, did not match its code.
+- Yes! Row 1, square 4, did not match its code.
+- Yes! Row 1, square 5, did not match its code.
+- Yes! Row 2, square 1, did not match its code.
+- Yes! Row 2, square 2, did not match its code.
+- Yes! Row 2, square 3, did not match its code.
+- Yes! Row 2, square 4, did not match its code.
+- Yes! Row 2, square 5, did not match its code.
+- Yes! Row 3, square 1, did not match its code.
+- Yes! Row 3, square 2, did not match its code.
+- Yes! Row 3, square 3, did not match its code.
+- Yes! Row 3, square 4, did not match its code.
+- Yes! Row 3, square 5, did not match its code.
+- Yes! Row 4, square 1, did not match its code.
+- Yes! Row 4, square 2, did not match its code.
+- Yes! Row 4, square 3, did not match its code.
+- Yes! Row 4, square 4, did not match its code.
+- Yes! Row 4, square 5, did not match its code.
+- Yes! Row 5, square 1, did not match its code.
+- Yes! Row 5, square 2, did not match its code.
+- Yes! Row 5, square 3, did not match its code.
+- Yes! Row 5, square 4, did not match its code.
+- Yes! Row 5, square 5, did not match its code.
 - Yes! Sam has a hat and a bag. "And" joins them, and the words that are the same are said once.
 - Yes! Sam has a red hat.
 - Yes! Scoring a goal can make you feel proud.
