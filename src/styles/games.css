@@ -3091,7 +3091,7 @@
 .sc-name { font: 700 17px var(--reading); }
 .wrap[data-game="push-or-pull"] .mx-choice.word, .wrap[data-game="life-cycles"] .mx-choice.word,
 .wrap[data-game="made-for-the-job"] .mx-choice.word, .wrap[data-game="dress-for-the-weather"] .mx-choice.word,
-.wrap[data-game="good-sport"] .mx-choice.word { font-family: var(--reading); text-transform: none; }
+.wrap[data-game="good-sport"] .mx-choice.word, .wrap[data-game="special-days"] .mx-choice.word { font-family: var(--reading); text-transform: none; }
 
 @media (max-width: 560px) {
   .sc-slot, .sc-card { width: 78px; min-height: 84px; }
