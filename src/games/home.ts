@@ -15,6 +15,7 @@ import { PRACTICE_SOUNDS, sound, type Sound } from '../content/index';
 import { confetti } from '../ui/components';
 import { stickers } from '../lib/stickers';
 import { played } from '../lib/played';
+import { favourites, isFavourite, toggleFavourite } from '../lib/favourites';
 import { settings } from '../lib/settings';
 import { current as currentProfile, label as profileLabel, several } from '../lib/profiles';
 import { closeMove, maybeLevelUp, undoMove, unseenMove, weakSounds } from '../lib/coach';
@@ -110,22 +111,92 @@ export const tileArt = (tile: Game): HTMLElement => (tile.art
   ? el('img', { class: 'emoji art', src: tile.art, alt: '', 'aria-hidden': 'true' })
   : el('span', { class: 'emoji', text: tile.emoji, 'aria-hidden': 'true' }));
 
+/* ── hold a tile to star it ───────────────────────────────────────────── */
+
+const STAR_MS = 700;
+
 export function mount(root: HTMLElement): () => void {
-  const tileLink = (tile: Game): HTMLElement => el('a', {
-    class: 'tile-link', href: '#/' + tile.path, vars: { '--tone': tile.tone },
-    dataset: { game: tile.path },
-    on: { click: () => sfx.tap() },
-  },
-    tileArt(tile),
-    el('span', { class: 'name', text: tile.name }),
-    el('span', { class: 'what', text: tile.what }),
-  );
+  /* the timers of tiles being held, stopped if he leaves home mid-hold */
+  const holding = new Set<number>();
+
+  /** held for a moment, a tile is starred into My games, or out again; the
+      tap that ends the hold does not open the game. A finger that moves is
+      scrolling, not holding */
+  const holdToStar = (link: HTMLElement, tile: Game): void => {
+    let timer = 0;
+    let held = false;
+    let from = { x: 0, y: 0 };
+    const stop = (): void => {
+      window.clearTimeout(timer);
+      holding.delete(timer);
+      timer = 0;
+      link.classList.remove('starring');
+    };
+    link.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      stop();
+      held = false;
+      from = { x: e.clientX, y: e.clientY };
+      link.classList.add('starring');
+      timer = window.setTimeout(() => {
+        stop();
+        held = true;
+        starred(tile, toggleFavourite(tile.path));
+      }, STAR_MS);
+      holding.add(timer);
+    });
+    link.addEventListener('pointermove', (e) => { if (timer && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) stop(); });
+    for (const type of ['pointerup', 'pointerleave', 'pointercancel']) link.addEventListener(type, stop);
+    link.addEventListener('click', (e) => {
+      if (!held) return;
+      held = false;
+      e.preventDefault();
+    });
+    /* iOS opens a link's preview on a long press; this one is ours */
+    link.addEventListener('contextmenu', (e) => e.preventDefault());
+  };
+
+  const tileLink = (tile: Game, cls = 'tile-link'): HTMLElement => {
+    const link = el('a', {
+      class: isFavourite(tile.path) ? `${cls} fav` : cls, href: '#/' + tile.path, vars: { '--tone': tile.tone },
+      dataset: { game: tile.path },
+      on: { click: () => sfx.tap() },
+    },
+      tileArt(tile),
+      el('span', { class: 'name', text: tile.name }),
+      el('span', { class: 'what', text: tile.what }),
+    );
+    holdToStar(link, tile);
+    return link;
+  };
 
   const sections = SECTIONS.flatMap((section) => [
     el('h2', { class: 'tiles-head', text: section.title }),
     el('div', { class: 'tiles', dataset: { section: section.id } },
-      ...GAMES.filter((t) => t.section === section.id).map(tileLink)),
+      ...GAMES.filter((t) => t.section === section.id).map((t) => tileLink(t))),
   ]);
+
+  /* ── my games ───────────────────────────────────────────────────────── */
+
+  /* laid out like the tiles below, but not one of them: home's sections are .tiles */
+  const mineTiles = el('div', { class: 'mine-tiles', dataset: { section: 'mine' } });
+  const mineNote = el('p', { class: 'mine-note', role: 'status' });
+  /** his starred games, or how to star one */
+  const drawMine = (): void => {
+    const mine = favourites().map((p) => GAMES.find((g) => g.path === p)).filter((g): g is Game => !!g);
+    mineTiles.replaceChildren(...mine.map((t) => tileLink(t, 'mine-link')));
+    mineTiles.hidden = !mine.length;
+    if (!mine.length && !mineNote.dataset.said) mineNote.textContent = 'Hold a game for a moment to add it here.';
+  };
+  /** a tile held: the star on every copy of it, My games drawn again, and what happened */
+  function starred(tile: Game, result: 'added' | 'removed' | 'full'): void {
+    if (result === 'full') { sfx.wrong(); } else { sfx.tap(); }
+    for (const link of node.querySelectorAll<HTMLElement>(`.tile-link[data-game="${tile.path}"]`)) link.classList.toggle('fav', result === 'added');
+    mineNote.dataset.said = 'yes';
+    mineNote.textContent = result === 'added' ? `⭐ ${tile.name} is in My games.`
+      : result === 'removed' ? `${tile.name} is out of My games.` : 'My games is full. Hold one there to take it out.';
+    drawMine();
+  }
 
   /* ── today's picks ──────────────────────────────────────────────────── */
 
@@ -203,6 +274,9 @@ export function mount(root: HTMLElement): () => void {
     ),
     el('div', { style: { textAlign: 'center', marginBottom: '14px' } }, starBtn),
     moveNote,
+    el('h2', { class: 'tiles-head', text: '⭐ My games' }),
+    mineTiles,
+    mineNote,
     el('h2', { class: 'tiles-head', text: "Coach's picks for today" }),
     picks,
     ...sections,
@@ -210,6 +284,11 @@ export function mount(root: HTMLElement): () => void {
     el('div', { class: 'grown-ups-row' }, grownUps.node),
   );
 
+  drawMine();
   root.append(node);
-  return () => { grownUps.stop(); badge?.stop(); };
+  return () => {
+    grownUps.stop();
+    badge?.stop();
+    for (const timer of holding) window.clearTimeout(timer);
+  };
 }
