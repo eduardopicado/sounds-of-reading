@@ -180,6 +180,9 @@ src/content/music.ts   Copy the Chant: the chants (ta, ti-ti, and a rest), loud 
                        the judging of his taps against the drum or a chant, which
                        forgives a little (a touch screen is late) but never
                        passes steady claps for a rhythm
+src/content/bells.ts   Echo Bells: a xylophone of do re mi so la (each bar its own
+                       colour, length and name), tunes to play back, so and mi
+                       first, same or different, and tune shapes that differ
 src/content/paint.ts   Mix the Kit: the paints (red, yellow, blue, white, black),
                        what two or three make, lighter and darker, the primary
                        colours no paints mix to make, and the kits to paint
