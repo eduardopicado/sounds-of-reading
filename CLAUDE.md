@@ -228,7 +228,10 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        values and its name in its own settings; the first
                        keeps his under sor:, every other is under sor~<id>:,
                        chosen in storage.ts; switched only in Grown-ups, the
-                       home screen saying whose it is when there are several)
+                       home screen saying whose it is when there are several),
+                       favourites.ts (My games: a home tile held for a moment
+                       is starred into a row at the top, and held again comes
+                       out; per profile)
 src/ui/components.ts   header, setup panel, chips, win overlay
 src/ui/writing.ts      letters on writing lines, for the screen and the printed sheet
 src/games/catalog.ts   every game, once: its address, tile, section, ladder and
