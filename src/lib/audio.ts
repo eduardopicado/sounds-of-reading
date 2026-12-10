@@ -96,6 +96,13 @@ export async function loadKept(): Promise<void> {
   }
 }
 
+/** every recorded word's address, for saving them all at once (Grown-ups,
+    src/lib/save-words.ts); none when this build has no recordings */
+export async function recordedWords(): Promise<string[]> {
+  await loadClips();
+  return have ? [...have].map((id) => `${base}/${id}.mp3`) : [];
+}
+
 /** is the device offline, so only what is saved can play? */
 const offline = (): boolean => typeof navigator !== 'undefined' && navigator.onLine === false;
 
