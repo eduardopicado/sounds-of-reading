@@ -14,6 +14,10 @@
 /** what we speak, reduced to what we key on: case and edge whitespace go */
 export const speakable = (text: string): string => text.toLowerCase().trim();
 
+/** an answer as it is said aloud: its words, without the picture in front
+    ("😄 Happy" says "Happy") */
+export const spokenLabel = (label: string): string => label.replace(/^[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}\s]+/u, '').trim();
+
 export function clipId(text: string): string {
   const s = speakable(text);
   let h = 0x811c9dc5;
