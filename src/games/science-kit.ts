@@ -46,6 +46,8 @@ function forcePicture(f: NonNullable<SciQuestion['force']>): SVGSVGElement {
 export function mountScience(game: ScienceGame, root: HTMLElement): () => void {
   return mountMaths<SciStep>({
     id: game.id, title: game.title, swash: game.swash, tagline: game.tagline, steps: game.steps, face: game.face, cheer: game.cheer,
+    /* the answers are sentences ("Take three slow, deep breaths"): each has a 🔊 */
+    hearAnswers: true,
     build: (kit: Kit) => build(kit, game),
   }, root);
 }

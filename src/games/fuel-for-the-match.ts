@@ -21,6 +21,7 @@ export function mount(root: HTMLElement): () => void {
     steps: FOOD_STEPS,
     face: '🍎',
     cheer: 'Ready for the match!',
+    hearAnswers: true,
     build,
   }, root);
 }
