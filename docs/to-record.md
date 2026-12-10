@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4142 clips, about 151257 characters.**
+**4315 clips, about 159624 characters.**
 
-## English (Stuart, Australian): 3309
+## English (Stuart, Australian): 3482
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -372,6 +372,7 @@ exactly these, with the voices in public/audio/README.md.
 - buck, et, bucket
 - bucket
 - Bump! The player hit a cone. Fix the program and try again.
+- but
 - By the window.
 - cac, tus, cactus
 - cactus
@@ -764,17 +765,25 @@ exactly these, with the voices in public/audio/README.md.
 - I am thinking of a planet. Ask me questions to find it!
 - I can catch at the match.
 - I can catch at the…
+- I can run and jump. "And" joins them, and the words that are the same are said once.
+- I can run fast but I did not win. "But" tells you something different is coming.
+- I can run. I can jump. Which sentence makes them one?
 - I cut my leg.
 - I fell off my bike.
+- I fell over so Tom helped me up. "So" tells you what happened next.
 - I go to the park.
 - I got a cup of water.
 - I got in bed.
 - I got my bag.
 - I had a sip.
+- I have a bat and I have a ball. "And" adds one more thing.
 - I have a red, a blue and a green kite.
 - I is always a capital letter.
 - I kick the ball in the net.
 - I kick the ball to Jack.
+- I like fish but I do not like jam. "But" tells you something different is coming.
+- I like red and green. "And" joins them, and the words that are the same are said once.
+- I like red. I like green. Which sentence makes them one?
 - I put on my boots.
 - I sat at my desk all day.
 - I saw a cat with a big paw.
@@ -945,6 +954,7 @@ exactly these, with the voices in public/audio/README.md.
 - It is not Uranus.
 - It is not Venus.
 - It is raining at training. What do you need?
+- It is raining so we play in the shed. "So" tells you what happened next.
 - It is snowing. What do you need for your hands?
 - It is south.
 - It is west.
@@ -997,6 +1007,7 @@ exactly these, with the voices in public/audio/README.md.
 - It should be wrote. She wrote it.
 - It stayed the same: all three notes were the same.
 - It tells you something, so it ends with a full stop.
+- It was hot so we had a swim. "So" tells you what happened next.
 - It went down: each note was lower than the one before.
 - It went over the goal line, and a defender touched it last: corner.
 - It went over the goal line, and an attacker touched it last: goal kick.
@@ -1085,6 +1096,44 @@ exactly these, with the voices in public/audio/README.md.
 - Lions live on the grassland.
 - lip, stick, lipstick
 - lipstick
+- Listen again.
+- Listen again. Ben and I play in the park.
+- Listen again. Can I have a hot dog?
+- Listen again. Can Max play?
+- Listen again. Can you kick the ball?
+- Listen again. Dan has a bike.
+- Listen again. Did Ted get a goal?
+- Listen again. Did we win the match?
+- Listen again. Goal!
+- Listen again. Help!
+- Listen again. I have a big box.
+- Listen again. I kick the ball to Jack.
+- Listen again. Is it hot?
+- Listen again. Is Pat at school?
+- Listen again. Is the cake for me?
+- Listen again. It is a hot day.
+- Listen again. Look out!
+- Listen again. Max and Kim got the cake.
+- Listen again. Meg got a kite.
+- Listen again. Oh no, the ball is in the pond!
+- Listen again. Sam has a red hat.
+- Listen again. Stop!
+- Listen again. The bus is late.
+- Listen again. The dog is in the mud.
+- Listen again. The fish swim in the pond.
+- Listen again. The frog sat on a log.
+- Listen again. The hen is in the shed.
+- Listen again. The sun is hot.
+- Listen again. Tom can run fast.
+- Listen again. We play on Monday.
+- Listen again. What a big cake!
+- Listen again. What a good goal!
+- Listen again. What a shot!
+- Listen again. Where did the ball go?
+- Listen again. Where is my hat?
+- Listen again. Where is the bus?
+- Listen again. Will you come with me?
+- Listen again. Yum!
 - Listen to the chant. Which one did the crowd clap?
 - Listen to the crowd, then copy the chant.
 - Listen to the tune. Did it go up, go down, or stay the same?
@@ -1094,6 +1143,44 @@ exactly these, with the voices in public/audio/README.md.
 - Listen to the two chants. Which one was softer?
 - Listen to the two whistles. Which one was higher?
 - Listen to the two whistles. Which one was lower?
+- Listen, then build the sentence.
+- Listen, then build the sentence. Ben and I play in the park.
+- Listen, then build the sentence. Can I have a hot dog?
+- Listen, then build the sentence. Can Max play?
+- Listen, then build the sentence. Can you kick the ball?
+- Listen, then build the sentence. Dan has a bike.
+- Listen, then build the sentence. Did Ted get a goal?
+- Listen, then build the sentence. Did we win the match?
+- Listen, then build the sentence. Goal!
+- Listen, then build the sentence. Help!
+- Listen, then build the sentence. I have a big box.
+- Listen, then build the sentence. I kick the ball to Jack.
+- Listen, then build the sentence. Is it hot?
+- Listen, then build the sentence. Is Pat at school?
+- Listen, then build the sentence. Is the cake for me?
+- Listen, then build the sentence. It is a hot day.
+- Listen, then build the sentence. Look out!
+- Listen, then build the sentence. Max and Kim got the cake.
+- Listen, then build the sentence. Meg got a kite.
+- Listen, then build the sentence. Oh no, the ball is in the pond!
+- Listen, then build the sentence. Sam has a red hat.
+- Listen, then build the sentence. Stop!
+- Listen, then build the sentence. The bus is late.
+- Listen, then build the sentence. The dog is in the mud.
+- Listen, then build the sentence. The fish swim in the pond.
+- Listen, then build the sentence. The frog sat on a log.
+- Listen, then build the sentence. The hen is in the shed.
+- Listen, then build the sentence. The sun is hot.
+- Listen, then build the sentence. Tom can run fast.
+- Listen, then build the sentence. We play on Monday.
+- Listen, then build the sentence. What a big cake!
+- Listen, then build the sentence. What a good goal!
+- Listen, then build the sentence. What a shot!
+- Listen, then build the sentence. Where did the ball go?
+- Listen, then build the sentence. Where is my hat?
+- Listen, then build the sentence. Where is the bus?
+- Listen, then build the sentence. Will you come with me?
+- Listen, then build the sentence. Yum!
 - Llamas come from the Andes mountains, in South America.
 - Llamas live in the mountains.
 - lob, ster, lobster
@@ -1160,6 +1247,7 @@ exactly these, with the voices in public/audio/README.md.
 - match, box, matchbox
 - matchbox
 - Max and Kim got the cake.
+- Max kicked the ball but it hit the post. "But" tells you something different is coming.
 - May comes after April.
 - May comes before June.
 - May has 31 days.
@@ -1169,7 +1257,9 @@ exactly these, with the voices in public/audio/README.md.
 - Meet is a rule-breaker: yesterday I met.
 - Meet, met: the ee changes to e.
 - Meet, met.
+- Meg got a kite and a cake. "And" joins them, and the words that are the same are said once.
 - Meg got a kite.
+- Meg got a kite. Meg got a cake. Which sentence makes them one?
 - Meg, Ben and I play in the park.
 - mel, on, melon
 - melon
@@ -1475,6 +1565,8 @@ exactly these, with the voices in public/audio/README.md.
 - sail, boat, sailboat
 - sailboat
 - Sam has a dog, a cat and a pig.
+- Sam has a hat and a bag. "And" joins them, and the words that are the same are said once.
+- Sam has a hat. Sam has a bag. Which sentence makes them one?
 - Sam has a red hat.
 - Sam misses a penalty in the shoot-out. How might Sam feel?
 - Sand and water combine into wet sand that holds a shape.
@@ -2113,6 +2205,7 @@ exactly these, with the voices in public/audio/README.md.
 - The big pig can…
 - The boat is here.
 - The bus is late.
+- The bus was late so we had to run. "So" tells you what happened next.
 - The cat jumped at it.
 - The cat sat and was sad.
 - The cat sat on the mat.
@@ -2123,7 +2216,11 @@ exactly these, with the voices in public/audio/README.md.
 - The crowd clapped this one.
 - The days of the week start with a capital letter.
 - The dog got wet.
+- The dog is big and black. "And" joins them, and the words that are the same are said once.
+- The dog is big and the dog is black. "And" adds one more thing.
+- The dog is big. The dog is black. Which sentence makes them one?
 - The dog is in the mud.
+- The dog is wet because it is raining. "Because" tells you why.
 - The dog jumped in the pond.
 - The dog sat on a log.
 - The dog sat on a…
@@ -2147,6 +2244,8 @@ exactly these, with the voices in public/audio/README.md.
 - The flag is here.
 - The foul was outside the box: free kick.
 - The fox, the hen and the duck sat in the sun.
+- The frog can hop and swim. "And" joins them, and the words that are the same are said once.
+- The frog can hop. The frog can swim. Which sentence makes them one?
 - The frog sat on a log.
 - The frog.
 - The goalkeeper wants a pink shirt. Mix pink paint for it.
@@ -2205,6 +2304,7 @@ exactly these, with the voices in public/audio/README.md.
 - The spoon is on the…
 - The Sun is a star. It gives us light and keeps us warm.
 - The sun is hot.
+- The sun is out but it is cold. "But" tells you something different is coming.
 - The sun is strongest in the middle of the day.
 - The swing is here.
 - The tent is here.
@@ -2400,7 +2500,11 @@ exactly these, with the voices in public/audio/README.md.
 - Today we use a washing machine to wash their clothes.
 - Today, what helps the referee check a goal?
 - Tom can kick, run and jump.
+- Tom can run and Tom can jump. "And" adds one more thing.
 - Tom can run fast.
+- Tom helped me up because I fell over. "Because" tells you why.
+- Tom kicked the ball and got a goal. "And" joins them, and the words that are the same are said once.
+- Tom kicked the ball. Tom got a goal. Which sentence makes them one?
 - Tomorrow, Kai is going to a real World Cup match! How might Kai feel?
 - Too many cards! Use repeat to make them shorter.
 - Tooth and brush make toothbrush.
@@ -2472,9 +2576,14 @@ exactly these, with the voices in public/audio/README.md.
 - We got jam, cake and milk.
 - We got some milk.
 - We got to the match.
+- We had a swim because it was hot. "Because" tells you why.
 - We had a swim in the sea.
 - We had fun in the snow.
+- We had to run because the bus was late. "Because" tells you why.
 - We have a hat, a cup and a bag.
+- We kick the ball and we run fast. "And" adds one more thing.
+- We play in the park and at school. "And" joins them, and the words that are the same are said once.
+- We play in the park. We play at school. Which sentence makes them one?
 - We play on Monday.
 - We read a book.
 - We took the kite to the hill.
@@ -2502,6 +2611,7 @@ exactly these, with the voices in public/audio/README.md.
 - What a lot of rhymes!
 - What a match report!
 - What a painter!
+- What a writer!
 - What can it be made into?
 - What can they be made into?
 - What comes next?
@@ -2869,6 +2979,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which is best for shin pads?
 - Which is longer?
 - Which is shorter?
+- Which joining word fits?
 - Which kick makes the ball go just a little way?
 - Which kick sends the ball further?
 - Which number is missing?
@@ -2905,6 +3016,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which row has the same pattern?
 - Which season is the coldest?
 - Which season is the hottest?
+- Which sentence makes them one?
 - Which shirt is missing?
 - Which square is the bench in?
 - Which square is the boat in?
@@ -3109,6 +3221,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Being left out can make you feel sad.
 - Yes! Being picked as captain can make you feel proud.
 - Yes! Being pushed on purpose can make you feel angry.
+- Yes! Ben and I play in the park.
 - Yes! Biscuits are a sometimes food: a treat for a party, not for every day.
 - Yes! Black makes a colour darker.
 - Yes! Blue and black make dark blue.
@@ -3125,6 +3238,9 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Broccoli is an everyday food: it helps you grow, run and play.
 - Yes! Broccoli is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! Cake is a sometimes food: a treat for a party, not for every day.
+- Yes! Can I have a hot dog?
+- Yes! Can Max play?
+- Yes! Can you kick the ball?
 - Yes! Changing the goal to suit you is cheating. It is not fair play.
 - Yes! Cheering for a teammate makes the whole team stronger.
 - Yes! Cheese is an everyday food: it helps you grow, run and play.
@@ -3134,7 +3250,10 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Chocolate is a sometimes food: a treat for a party, not for every day.
 - Yes! Corn is an everyday food: it helps you grow, run and play.
 - Yes! Corn is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! Dan has a bike.
 - Yes! Dead flowers go in the green bin, to be made into compost.
+- Yes! Did Ted get a goal?
+- Yes! Did we win the match?
 - Yes! Drink water before, during and after the game: you lose water when you sweat.
 - Yes! Empty it first: jam left in a jar can spoil the paper in the yellow bin.
 - Yes! Everyone getting a turn is fair play.
@@ -3145,42 +3264,64 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Fish is in the protein group. Protein helps your muscles grow strong.
 - Yes! Flatten it so it fits in the yellow bin, with the lid shut.
 - Yes! Glass is melted and made into new jars and bottles.
+- Yes! Goal!
 - Yes! Grapes are an everyday food: it helps you grow, run and play.
 - Yes! Grapes are in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Grass clippings go in the green bin, to be made into compost.
 - Yes! Having to own up can make you feel worried. Telling the truth is still the right thing.
 - Yes! Hearing you played well can make you feel proud.
+- Yes! Help!
 - Yes! Helping someone who is hurt matters more than the game.
 - Yes! Hot chips are a sometimes food: a treat for a party, not for every day.
+- Yes! I can run and jump. "And" joins them, and the words that are the same are said once.
+- Yes! I can run fast but I did not win. "But" tells you something different is coming.
+- Yes! I fell over so Tom helped me up. "So" tells you what happened next.
+- Yes! I have a bat and I have a ball. "And" adds one more thing.
+- Yes! I have a big box.
+- Yes! I kick the ball to Jack.
+- Yes! I like fish but I do not like jam. "But" tells you something different is coming.
+- Yes! I like red and green. "And" joins them, and the words that are the same are said once.
 - Yes! Ice cream is a sometimes food: a treat for a party, not for every day.
 - Yes! If you can fix it, you can play with it again.
+- Yes! Is it hot?
+- Yes! Is Pat at school?
+- Yes! Is the cake for me?
+- Yes! It is a hot day.
 - Yes! It is Earth!
 - Yes! It is Jupiter!
 - Yes! It is Mars!
 - Yes! It is Mercury!
 - Yes! It is Neptune!
+- Yes! It is raining so we play in the shed. "So" tells you what happened next.
 - Yes! It is Saturn!
 - Yes! It is Uranus!
 - Yes! It is Venus!
 - Yes! It started slow and got faster!
 - Yes! It stayed the same: all three notes were the same.
+- Yes! It was hot so we had a swim. "So" tells you what happened next.
 - Yes! It went down: each note was lower than the one before.
 - Yes! It went up: each note was higher than the one before.
 - Yes! Kind words help a friend feel better.
 - Yes! Leaves, grass and sticks rot down into compost, food for the soil.
 - Yes! Letting everyone join in is fair play.
 - Yes! Lollies are a sometimes food: a treat for a party, not for every day.
+- Yes! Look out!
 - Yes! Losing a game can make you feel sad.
 - Yes! Losing is part of playing. Good sports keep trying.
 - Yes! Lovely slow claps.
+- Yes! Max and Kim got the cake.
+- Yes! Max kicked the ball but it hit the post. "But" tells you something different is coming.
 - Yes! Meat is an everyday food: it helps you grow, run and play.
 - Yes! Meat is in the protein group. Protein helps your muscles grow strong.
+- Yes! Meg got a kite and a cake. "And" joins them, and the words that are the same are said once.
+- Yes! Meg got a kite.
 - Yes! Milk is a drink and a dairy food: it makes your bones strong.
 - Yes! Milk is an everyday drink: it helps you grow, run and play.
 - Yes! Milk is in the dairy group. Dairy makes your bones and teeth strong.
 - Yes! Missing when you wanted to score feels disappointing.
 - Yes! Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
 - Yes! Not being picked after trying hard feels disappointing.
+- Yes! Oh no, the ball is in the pond!
 - Yes! Old paint never goes in a bin, or down the drain. Take it to a drop-off.
 - Yes! Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
 - Yes! Orange quarters at half time: sweet, juicy, and full of water.
@@ -3205,6 +3346,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Red, yellow and blue make brown.
 - Yes! Rice is an everyday food: it helps you grow, run and play.
 - Yes! Rice is in the grain group. Grains give you energy to run.
+- Yes! Sam has a hat and a bag. "And" joins them, and the words that are the same are said once.
+- Yes! Sam has a red hat.
 - Yes! Scoring a goal can make you feel proud.
 - Yes! Shaking hands after a game is fair play, win or lose.
 - Yes! Sharing a sad feeling with someone helps.
@@ -3216,6 +3359,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Someone smaller can wear it again.
 - Yes! Someone you love coming to watch feels happy.
 - Yes! Something big to look forward to feels exciting.
+- Yes! Stop!
 - Yes! Strawberries are an everyday food: it helps you grow, run and play.
 - Yes! Strawberries are in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Super fast claps!
@@ -3225,20 +3369,32 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! That was 4 claps.
 - Yes! That was 5 claps.
 - Yes! That was 6 claps.
+- Yes! The bus is late.
+- Yes! The bus was late so we had to run. "So" tells you what happened next.
 - Yes! The crowd clapped this one.
+- Yes! The dog is big and black. "And" joins them, and the words that are the same are said once.
+- Yes! The dog is big and the dog is black. "And" adds one more thing.
+- Yes! The dog is in the mud.
+- Yes! The dog is wet because it is raining. "Because" tells you why.
 - Yes! The first chant was faster: the claps came quickly.
 - Yes! The first chant was louder: the crowd clapped hard.
 - Yes! The first chant was slower: the claps took their time.
 - Yes! The first chant was softer: the crowd clapped gently.
 - Yes! The first whistle was higher, like a little bird.
 - Yes! The first whistle was lower, like a big drum.
+- Yes! The fish swim in the pond.
+- Yes! The frog can hop and swim. "And" joins them, and the words that are the same are said once.
+- Yes! The frog sat on a log.
 - Yes! The green bin is made into compost, food for the soil in gardens and on farms.
+- Yes! The hen is in the shed.
 - Yes! The second chant was faster: the claps came quickly.
 - Yes! The second chant was louder: the crowd clapped hard.
 - Yes! The second chant was slower: the claps took their time.
 - Yes! The second chant was softer: the crowd clapped gently.
 - Yes! The second whistle was higher, like a little bird.
 - Yes! The second whistle was lower, like a big drum.
+- Yes! The sun is hot.
+- Yes! The sun is out but it is cold. "But" tells you something different is coming.
 - Yes! The yellow bin goes to the recycling centre, where its things are made into new things.
 - Yes! There is no dairy food. Some cheese would fill the gap.
 - Yes! There is no fruit food. An apple would fill the gap.
@@ -3252,6 +3408,10 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! This face looks surprised: eyes wide open and a mouth like an O.
 - Yes! This face looks tired: a big yawn.
 - Yes! Tins are melted and made into new tins and cans.
+- Yes! Tom can run and Tom can jump. "And" adds one more thing.
+- Yes! Tom can run fast.
+- Yes! Tom helped me up because I fell over. "Because" tells you why.
+- Yes! Tom kicked the ball and got a goal. "And" joins them, and the words that are the same are said once.
 - Yes! Tripping someone on purpose is not fair play: it can hurt them.
 - Yes! Trying, with help, is brave.
 - Yes! Use both sides first. Then it can go in the yellow bin.
@@ -3259,15 +3419,28 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Water is the best drink when you are thirsty from running.
 - Yes! Watermelon is an everyday food: it helps you grow, run and play.
 - Yes! Watermelon is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! We had a swim because it was hot. "Because" tells you why.
+- Yes! We had to run because the bus was late. "Because" tells you why.
+- Yes! We kick the ball and we run fast. "And" adds one more thing.
+- Yes! We play in the park and at school. "And" joins them, and the words that are the same are said once.
+- Yes! We play on Monday.
 - Yes! Weeds from the garden go in the green bin, to be made into compost.
+- Yes! What a big cake!
+- Yes! What a good goal!
+- Yes! What a shot!
+- Yes! Where did the ball go?
+- Yes! Where is my hat?
+- Yes! Where is the bus?
 - Yes! White and black make grey.
 - Yes! White makes a colour lighter.
+- Yes! Will you come with me?
 - Yes! Winning feels good, and being kind feels good too.
 - Yes! Winning the cup with your team feels happy.
 - Yes! Yellow and blue make green.
 - Yes! You copied the chant!
 - Yes! You kept the beat!
 - Yes! Your lunchbox has a food from every group!
+- Yes! Yum!
 - You are angry because the referee says it is not a goal. What can you do?
 - You are sad because your team lost. What can you do?
 - You are scared to be the goalie. What can you do?

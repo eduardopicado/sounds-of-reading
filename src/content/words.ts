@@ -143,7 +143,7 @@ export const SOUNDS: SoundSpec[] = [
 
   /* ── Level 3 ───────────────────────────────────────────────────────────── */
   { id: 'b', label: 'b', asIn: 'bat', spellings: ['b'], level: 3, practice: true, phoneme: 'b', hue: 3,
-    words: 'bat 🦇 | bed 🛏 | bus 🚌 | big | bag 🎒 | bin 🗑 | box 📦 | bell 🔔 | black | brick 🧱 | crab 🦀 | web 🕸 | back | best',
+    words: 'bat 🦇 | bed 🛏 | bus 🚌 | big | bag 🎒 | bin 🗑 | box 📦 | bell 🔔 | black | brick 🧱 | crab 🦀 | web 🕸 | back | best | but',
     silly: 'bann | balt | bamp | bazz | bult | buft | benk | besk | benn | beft' },
   { id: 'h', label: 'h', asIn: 'hat', spellings: ['h'], level: 3, practice: true, phoneme: 'h', hue: 140,
     words: 'hat 🎩 | hen 🐔 | hop | hug 🤗 | hill ⛰ | hand ✋ | help | hot 🔥 | ham 🍖 | hid | hut 🛖 | hiss 🐍 | hit | him',
@@ -1199,6 +1199,31 @@ export const ANIMAL_OWNERS: string[] = ['dog:bone', 'cat:bed', 'pig:mud', 'hen:e
  *  ran": dog names, ran does). The words left untagged (the, a, to) are none
  *  of the three. Every word is one he can read, or one with an ending he has
  *  learnt (jumps, kicked): the content test checks.  */
+/*  Build a Sentence — joining two ideas with and, but, so or because. The
+ *  joining word in brackets, then after a bar the joining words that are
+ *  plainly wrong there: never one that would also make sense ("We had a swim
+ *  [because] it was hot" never offers "and"). Every word one he can read, or
+ *  one with -s, -ing or -ed on a word he can.  */
+export const JOIN_SENTENCES: string[] = [
+  'I have a bat [and] I have a ball. | because so', 'Tom can run [and] Tom can jump. | because so',
+  'The dog is big [and] the dog is black. | because', 'We kick the ball [and] we run fast. | because',
+  'I can run fast [but] I did not win. | because so', 'The sun is out [but] it is cold. | because so',
+  'I like fish [but] I do not like jam. | because so', 'Max kicked the ball [but] it hit the post. | because',
+  'It was hot [so] we had a swim. | because', 'The bus was late [so] we had to run. | because',
+  'It is raining [so] we play in the shed. | because', 'I fell over [so] Tom helped me up. | because',
+  'We had a swim [because] it was hot. | so', 'We had to run [because] the bus was late. | so',
+  'The dog is wet [because] it is raining. | so', 'Tom helped me up [because] I fell over. | so',
+];
+
+/*  Build a Sentence — two sentences made one with "and": the two, then the
+ *  one they make.  */
+export const TWO_SENTENCES: string[] = [
+  'Sam has a hat. | Sam has a bag. | Sam has a hat and a bag.', 'I can run. | I can jump. | I can run and jump.',
+  'The dog is big. | The dog is black. | The dog is big and black.', 'We play in the park. | We play at school. | We play in the park and at school.',
+  'Meg got a kite. | Meg got a cake. | Meg got a kite and a cake.', 'The frog can hop. | The frog can swim. | The frog can hop and swim.',
+  'Tom kicked the ball. | Tom got a goal. | Tom kicked the ball and got a goal.', 'I like red. | I like green. | I like red and green.',
+];
+
 export const WORD_KIND_SENTENCES: string[] = [
   'The big:d dog:n sat:v.', 'A red:d bus:n stops:v.', 'The fast:d fox:n jumps:v.', 'My old:d hat:n fell:v.',
   'The wet:d duck:n swims:v.', 'The hot:d sun:n shines:v.', 'The sad:d cat:n sat:v on the mat:n.',
