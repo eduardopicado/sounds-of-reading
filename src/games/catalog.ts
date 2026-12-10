@@ -49,6 +49,7 @@ import { BIN_STEPS } from '../content/bins';
 import { PATTERN_STEPS } from '../content/patterns';
 import { SPORT_STEPS } from '../content/feelings';
 import { PAINT_STEPS } from '../content/paint';
+import { DAY_STEPS } from '../content/celebrations';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'art' | 'health' | 'bjj' | 'football' | 'chess';
 
@@ -226,6 +227,8 @@ export const GAMES: Game[] = [
     load: () => import('./bin-sort') },
   { path: 'then-and-now', name: 'Then and Now', emoji: '🕰️', what: 'Long ago or today? How things changed', tone: '#8A6A3E', section: 'history', ladder: HISTORY_STEPS,
     load: () => import('./then-and-now') },
+  { path: 'special-days', name: 'Special Days', emoji: '🎉', what: 'Celebrations and days we remember', tone: '#B5563E', section: 'history', ladder: DAY_STEPS,
+    load: () => import('./special-days') },
   { path: 'copy-the-chant', name: 'Copy the Chant', emoji: '👏', what: 'Keep the beat, clap it back, loud or soft', tone: '#9C3D6E', section: 'music', ladder: MUSIC_STEPS,
     load: () => import('./copy-the-chant') },
   { path: 'mix-the-kit', name: 'Mix the Kit', emoji: '🎨', what: 'Red and yellow make… mix paint for a kit', tone: '#B5486B', section: 'art', ladder: PAINT_STEPS,

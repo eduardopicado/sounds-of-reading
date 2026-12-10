@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4142 clips, about 151257 characters.**
+**4240 clips, about 155945 characters.**
 
-## English (Stuart, Australian): 3309
+## English (Stuart, Australian): 3407
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -39,6 +39,8 @@ exactly these, with the voices in public/audio/README.md.
 - A candle came before a light bulb.
 - A capsicum is an everyday food: it helps you grow, run and play.
 - A capsicum is in the vegetable group. Vegetables keep you well and help you grow.
+- A card and a hug for Dad: Father's Day.
+- A card and a hug for Dad. Which special day is it?
 - A cardboard box
 - A cardboard box goes in the yellow bin, to be made into something new.
 - A cardboard box is too big for the bin. What do you do?
@@ -57,6 +59,8 @@ exactly these, with the voices in public/audio/README.md.
 - A cupcake is a sometimes food: a treat for a party, not for every day.
 - A cupcake is a sometimes food. Swap it for an everyday one.
 - A dangerous tackle is a red card: he has to leave the game.
+- A dawn service, and a sprig of rosemary: Anzac Day.
+- A dawn service, and a sprig of rosemary. Which special day is it?
 - A defender fouled an attacker. Free kick or penalty?
 - A defender fouled inside his own box: penalty!
 - A dog.
@@ -67,6 +71,8 @@ exactly these, with the voices in public/audio/README.md.
 - A feather pen came before a computer.
 - A feather pen came before a pen.
 - A feather pen, then a pen, then a computer.
+- A festival of lights, with little oil lamps: Diwali.
+- A festival of lights, with little oil lamps. Which special day is it?
 - A fire came before a candle.
 - A fire came before a light bulb.
 - A fire, then a candle, then a light bulb.
@@ -109,6 +115,8 @@ exactly these, with the voices in public/audio/README.md.
 - A mango is an everyday food: it helps you grow, run and play.
 - A mango is in the fruit group. Fruit is sweet and full of goodness.
 - A metal spoon can be washed and used again.
+- A minute's silence at eleven o'clock, and red poppies: Remembrance Day.
+- A minute's silence at eleven o'clock, and red poppies. Which special day is it?
 - A mug is not like a glass jar: it cannot be made into a new one. A grown-up wraps it up and puts it in the red bin.
 - A nest is a bird's shelter: living things need somewhere safe.
 - A new kid wants to join the game at lunch. What do you do?
@@ -176,9 +184,13 @@ exactly these, with the voices in public/audio/README.md.
 - A television came before a tablet or phone.
 - A tin of old paint
 - A tin of old paint. Where does it go?
+- A tree, presents, and in Australia, summer: Christmas.
+- A tree, presents, and in Australia, summer. Which special day is it?
 - A tyre is made of rubber.
 - A vacuum cleaner came before a robot vacuum.
 - A warm jacket keeps the cold wind out.
+- A week of Aboriginal and Torres Strait Islander culture: NAIDOC Week.
+- A week of Aboriginal and Torres Strait Islander culture. Which special day is it?
 - A wheel came off your toy car. What can you try first?
 - A window is made of glass.
 - A wooden chair is made of wood.
@@ -303,6 +315,7 @@ exactly these, with the voices in public/audio/README.md.
 - and the whale.
 - and the zebra,
 - and the zebra.
+- Anzac Day is in April.
 - April comes after March.
 - April comes before May.
 - April has 30 days.
@@ -357,6 +370,8 @@ exactly these, with the voices in public/audio/README.md.
 - Blue and white make light blue. Let's mix it together.
 - Blueberries are an everyday food: it helps you grow, run and play.
 - Blueberries are in the fruit group. Fruit is sweet and full of goodness.
+- Bonfires, corn and dancing, in Brazil: Festa Junina.
+- Bonfires, corn and dancing, in Brazil. Which special day is it?
 - Both arms forward: play on. The team that was fouled keeps the ball.
 - Both go one, then another, over and over.
 - Both go one, then two the same.
@@ -367,6 +382,8 @@ exactly these, with the voices in public/audio/README.md.
 - Boy and girl are opposites.
 - Bread is an everyday food: it helps you grow, run and play.
 - Bread is in the grain group. Grains give you energy to run.
+- Breakfast in bed and flowers for Mum: Mother's Day.
+- Breakfast in bed and flowers for Mum. Which special day is it?
 - Broccoli is an everyday food: it helps you grow, run and play.
 - Broccoli is in the vegetable group. Vegetables keep you well and help you grow.
 - buck, et, bucket
@@ -403,6 +420,7 @@ exactly these, with the voices in public/audio/README.md.
 - Chocolate is a sometimes food. Swap it for an everyday one.
 - Chop follows the rule: yesterday I chopped.
 - Chopsticks is made of wood.
+- Christmas is in December.
 - Clap along with the drum, on every beat.
 - Clap at least four times: slow at first, then quicker.
 - Clean follows the rule: yesterday I cleaned.
@@ -446,6 +464,7 @@ exactly these, with the voices in public/audio/README.md.
 - Dig is a rule-breaker: yesterday I dug.
 - Dig, dug: the i changes to u.
 - Dig, dug.
+- Diwali is in October or November.
 - Do is a rule-breaker: yesterday I did.
 - Do people live there? No.
 - Do people live there? Yes!
@@ -505,6 +524,8 @@ exactly these, with the voices in public/audio/README.md.
 - eat
 - Eat is a rule-breaker: yesterday I ate.
 - Eat, ate.
+- Eight nights, a candle more each night: Hanukkah.
+- Eight nights, a candle more each night. Which special day is it?
 - Elephants live in Africa and Asia, and African elephants have the bigger ears.
 - Empty it first: jam left in a jar can spoil the paper in the yellow bin.
 - End and start are opposites.
@@ -533,6 +554,7 @@ exactly these, with the voices in public/audio/README.md.
 - Fast and quick mean the same.
 - Fast and slow are opposites.
 - Faster! Fast claps come quickly, one after another.
+- Father's Day is in September.
 - February comes after January.
 - February comes before March.
 - February has 28 days, or 29 in a leap year. This year it has 28.
@@ -544,6 +566,7 @@ exactly these, with the voices in public/audio/README.md.
 - Feel is a rule-breaker: yesterday I felt.
 - Feel, felt: the ee changes to e.
 - Feel, felt.
+- Festa Junina is in June.
 - Fill your drink bottle at the tap, again and again.
 - Find is a rule-breaker: yesterday I found.
 - Find the pairs: a word, and what it is for yesterday.
@@ -661,6 +684,7 @@ exactly these, with the voices in public/audio/README.md.
 - Hand and bag make handbag.
 - Handbag is hand and bag.
 - Happy and sad are opposites.
+- Happy special days!
 - Hard plastic is strong, and stops a kick from hurting.
 - Have is a rule-breaker: yesterday I had.
 - Have, had.
@@ -1122,6 +1146,7 @@ exactly these, with the voices in public/audio/README.md.
 - Losing is part of playing. Good sports keep trying.
 - Loud and quiet are opposites.
 - Low and high are opposites.
+- Lunar New Year is in January or February.
 - mag, net, magnet
 - magnet
 - Make a chant that starts slow and gets faster.
@@ -1208,8 +1233,10 @@ exactly these, with the voices in public/audio/README.md.
 - Most lions live in Africa, and a few live in a forest in India, in Asia.
 - Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
 - Mother hugged me.
+- Mother's Day is in May.
 - mush, room, mushroom
 - mushroom
+- NAIDOC Week is in July.
 - Name follows the rule: yesterday I named.
 - Names start with a capital letter.
 - Nap and sleep mean the same.
@@ -1261,6 +1288,28 @@ exactly these, with the voices in public/audio/README.md.
 - Old boots were heavy leather, up over the ankle, with hard toes.
 - Old paint never goes in a bin, or down the drain. Take it to a drop-off.
 - On a rock.
+- On Anzac Day, people remember the people who served in wars.
+- On Anzac Day, what do people do?
+- On Christmas, people give presents and eat a big lunch.
+- On Christmas, what do people do?
+- On Diwali, people light little oil lamps.
+- On Diwali, what do people do?
+- On Eid al-Fitr, people share a feast after a month of fasting.
+- On Eid al-Fitr, what do people do?
+- On Father's Day, people thank their dads.
+- On Father's Day, what do people do?
+- On Festa Junina, people dance round a bonfire and eat corn.
+- On Festa Junina, what do people do?
+- On Hanukkah, people light a candle more each night for eight nights.
+- On Hanukkah, what do people do?
+- On Lunar New Year, people give red envelopes and watch lion dances.
+- On Lunar New Year, what do people do?
+- On Mother's Day, people thank their mums.
+- On Mother's Day, what do people do?
+- On NAIDOC Week, people celebrate Aboriginal and Torres Strait Islander culture.
+- On NAIDOC Week, what do people do?
+- On Remembrance Day, people keep a minute's silence at eleven o'clock.
+- On Remembrance Day, what do people do?
 - on the bed,
 - on the bed.
 - on the bench,
@@ -1412,6 +1461,7 @@ exactly these, with the voices in public/audio/README.md.
 - Put the tiger,
 - Put the whale,
 - Put the zebra,
+- Put them in order through the year, from January.
 - Put Victoria on the map.
 - Put Western Australia on the map.
 - Put, put: it does not change at all.
@@ -1440,10 +1490,13 @@ exactly these, with the voices in public/audio/README.md.
 - Red and white make pink. Let's mix it together.
 - Red and yellow make orange.
 - Red and yellow make orange. Let's mix it together.
+- Red envelopes, lion dances and fireworks: Lunar New Year.
+- Red envelopes, lion dances and fireworks. Which special day is it?
 - Red, yellow and blue are the primary colours: no other paints mix to make them.
 - Red, yellow and blue make brown.
 - Red, yellow and blue make brown. Let's mix it together.
 - Reel in a fish: It comes towards you: that is a pull.
+- Remembrance Day is in November.
 - Rest follows the rule: yesterday I rested.
 - Rice is an everyday food: it helps you grow, run and play.
 - Rice is in the grain group. Grains give you energy to run.
@@ -1961,6 +2014,7 @@ exactly these, with the voices in public/audio/README.md.
 - That is the swing.
 - That is the tent.
 - That is the tree.
+- That is their order through the year.
 - That is Uranus.
 - That is Venus.
 - That makes a muddy colour. We need brown. Try again.
@@ -2137,6 +2191,8 @@ exactly these, with the voices in public/audio/README.md.
 - The Earth is 1 step from the Sun. About how many steps away is Saturn?
 - The Earth is 1 step from the Sun. About how many steps away is Uranus?
 - The Earth spins round once a day. That makes day and night.
+- The end of Ramadan, a month of fasting: Eid al-Fitr.
+- The end of Ramadan, a month of fasting. Which special day is it?
 - The first chant was faster: the claps came quickly.
 - The first chant was louder: the crowd clapped hard.
 - The first chant was slower: the claps took their time.
@@ -2766,6 +2822,15 @@ exactly these, with the voices in public/audio/README.md.
 - What season is October in?
 - What season is September in?
 - When do we play?
+- When is Anzac Day?
+- When is Christmas?
+- When is Diwali?
+- When is Father's Day?
+- When is Festa Junina?
+- When is Lunar New Year?
+- When is Mother's Day?
+- When is NAIDOC Week?
+- When is Remembrance Day?
 - When is the sun strongest?
 - When your grandparents were six, how did they call a friend?
 - When your grandparents were six, how did they find out about something?
@@ -2906,6 +2971,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which season is the coldest?
 - Which season is the hottest?
 - Which shirt is missing?
+- Which special day is it?
 - Which square is the bench in?
 - Which square is the boat in?
 - Which square is the crab in?
@@ -3053,6 +3119,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A broken plastic toy goes in the red bin. Only plastic bottles and containers go in the yellow bin.
 - Yes! A capsicum is an everyday food: it helps you grow, run and play.
 - Yes! A capsicum is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! A card and a hug for Dad: Father's Day.
 - Yes! A cardboard box goes in the yellow bin, to be made into something new.
 - Yes! A carrot is an everyday food: it helps you grow, run and play.
 - Yes! A carrot is in the vegetable group. Vegetables keep you well and help you grow.
@@ -3060,7 +3127,9 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A cucumber is an everyday food: it helps you grow, run and play.
 - Yes! A cucumber is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! A cupcake is a sometimes food: a treat for a party, not for every day.
+- Yes! A dawn service, and a sprig of rosemary: Anzac Day.
 - Yes! A doughnut is a sometimes food: a treat for a party, not for every day.
+- Yes! A festival of lights, with little oil lamps: Diwali.
 - Yes! A glass jar goes in the yellow bin, to be made into something new.
 - Yes! A good loser says "well played", and tries again next time.
 - Yes! A good sport can say well done, even to the other team.
@@ -3075,6 +3144,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A mango is an everyday food: it helps you grow, run and play.
 - Yes! A mango is in the fruit group. Fruit is sweet and full of goodness.
 - Yes! A metal spoon can be washed and used again.
+- Yes! A minute's silence at eleven o'clock, and red poppies: Remembrance Day.
 - Yes! A mug is not like a glass jar: it cannot be made into a new one. A grown-up wraps it up and puts it in the red bin.
 - Yes! A newspaper goes in the yellow bin, to be made into something new.
 - Yes! A paper envelope goes in the yellow bin, to be made into something new.
@@ -3085,6 +3155,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A potato is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! A sheet of paper goes in the yellow bin, to be made into something new.
 - Yes! A sponge can be rinsed and used again. A paper towel is used once.
+- Yes! A tree, presents, and in Australia, summer: Christmas.
+- Yes! A week of Aboriginal and Torres Strait Islander culture: NAIDOC Week.
 - Yes! A worn-down crayon goes in the red bin. It can't be made into something new.
 - Yes! A wrap is an everyday food: it helps you grow, run and play.
 - Yes! A wrap is in the grain group. Grains give you energy to run.
@@ -3103,6 +3175,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! An old toothbrush goes in the red bin. It can't be made into something new.
 - Yes! An orange is an everyday food: it helps you grow, run and play.
 - Yes! An orange is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Anzac Day is in April.
 - Yes! Asking someone to join in helps them feel they belong.
 - Yes! Batteries can start a fire in the truck. Take them to a battery drop-off.
 - Yes! Batteries never go in a bin: they can start a fire in the truck. Take them to a battery drop-off.
@@ -3115,6 +3188,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Blue and white make light blue.
 - Yes! Blueberries are an everyday food: it helps you grow, run and play.
 - Yes! Blueberries are in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Bonfires, corn and dancing, in Brazil: Festa Junina.
 - Yes! Both go one, then another, over and over.
 - Yes! Both go one, then two the same.
 - Yes! Both go three different ones, over and over.
@@ -3122,6 +3196,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Both go two the same, then a different one.
 - Yes! Bread is an everyday food: it helps you grow, run and play.
 - Yes! Bread is in the grain group. Grains give you energy to run.
+- Yes! Breakfast in bed and flowers for Mum: Mother's Day.
 - Yes! Broccoli is an everyday food: it helps you grow, run and play.
 - Yes! Broccoli is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! Cake is a sometimes food: a treat for a party, not for every day.
@@ -3132,13 +3207,18 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Chicken is an everyday food: it helps you grow, run and play.
 - Yes! Chicken is in the protein group. Protein helps your muscles grow strong.
 - Yes! Chocolate is a sometimes food: a treat for a party, not for every day.
+- Yes! Christmas is in December.
 - Yes! Corn is an everyday food: it helps you grow, run and play.
 - Yes! Corn is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! Dead flowers go in the green bin, to be made into compost.
+- Yes! Diwali is in October or November.
 - Yes! Drink water before, during and after the game: you lose water when you sweat.
+- Yes! Eight nights, a candle more each night: Hanukkah.
 - Yes! Empty it first: jam left in a jar can spoil the paper in the yellow bin.
 - Yes! Everyone getting a turn is fair play.
 - Yes! Fallen leaves go in the green bin, to be made into compost.
+- Yes! Father's Day is in September.
+- Yes! Festa Junina is in June.
 - Yes! Fill your drink bottle at the tap, again and again.
 - Yes! Find another one.
 - Yes! Fish is an everyday food: it helps you grow, run and play.
@@ -3173,6 +3253,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Losing a game can make you feel sad.
 - Yes! Losing is part of playing. Good sports keep trying.
 - Yes! Lovely slow claps.
+- Yes! Lunar New Year is in January or February.
 - Yes! Meat is an everyday food: it helps you grow, run and play.
 - Yes! Meat is in the protein group. Protein helps your muscles grow strong.
 - Yes! Milk is a drink and a dairy food: it makes your bones strong.
@@ -3180,8 +3261,21 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Milk is in the dairy group. Dairy makes your bones and teeth strong.
 - Yes! Missing when you wanted to score feels disappointing.
 - Yes! Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
+- Yes! Mother's Day is in May.
+- Yes! NAIDOC Week is in July.
 - Yes! Not being picked after trying hard feels disappointing.
 - Yes! Old paint never goes in a bin, or down the drain. Take it to a drop-off.
+- Yes! On Anzac Day, people remember the people who served in wars.
+- Yes! On Christmas, people give presents and eat a big lunch.
+- Yes! On Diwali, people light little oil lamps.
+- Yes! On Eid al-Fitr, people share a feast after a month of fasting.
+- Yes! On Father's Day, people thank their dads.
+- Yes! On Festa Junina, people dance round a bonfire and eat corn.
+- Yes! On Hanukkah, people light a candle more each night for eight nights.
+- Yes! On Lunar New Year, people give red envelopes and watch lion dances.
+- Yes! On Mother's Day, people thank their mums.
+- Yes! On NAIDOC Week, people celebrate Aboriginal and Torres Strait Islander culture.
+- Yes! On Remembrance Day, people keep a minute's silence at eleven o'clock.
 - Yes! Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
 - Yes! Orange quarters at half time: sweet, juicy, and full of water.
 - Yes! Owning up is fair play, even when nobody saw.
@@ -3201,8 +3295,10 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Red and blue make purple.
 - Yes! Red and white make pink.
 - Yes! Red and yellow make orange.
+- Yes! Red envelopes, lion dances and fireworks: Lunar New Year.
 - Yes! Red, yellow and blue are the primary colours: no other paints mix to make them.
 - Yes! Red, yellow and blue make brown.
+- Yes! Remembrance Day is in November.
 - Yes! Rice is an everyday food: it helps you grow, run and play.
 - Yes! Rice is in the grain group. Grains give you energy to run.
 - Yes! Scoring a goal can make you feel proud.
@@ -3221,11 +3317,13 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Super fast claps!
 - Yes! Taking turns is fair, so everyone gets a go.
 - Yes! Talking about a worry can make it feel smaller.
+- Yes! That is their order through the year.
 - Yes! That was 3 claps.
 - Yes! That was 4 claps.
 - Yes! That was 5 claps.
 - Yes! That was 6 claps.
 - Yes! The crowd clapped this one.
+- Yes! The end of Ramadan, a month of fasting: Eid al-Fitr.
 - Yes! The first chant was faster: the claps came quickly.
 - Yes! The first chant was louder: the crowd clapped hard.
 - Yes! The first chant was slower: the claps took their time.
