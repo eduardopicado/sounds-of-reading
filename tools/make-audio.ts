@@ -87,6 +87,7 @@ import { binLines } from '../src/content/bins';
 import { patternLines } from '../src/content/patterns';
 import { sportLines } from '../src/content/feelings';
 import { paintLines } from '../src/content/paint';
+import { formationLines } from '../src/content/formations';
 import { pixelLines } from '../src/content/pixels';
 import { dayLines } from '../src/content/celebrations';
 import { bellLines } from '../src/content/bells';
@@ -218,6 +219,7 @@ export function clips(): Clip[] {
   for (const line of patternLines()) add(line);
   for (const line of sportLines()) add(line);
   for (const line of paintLines()) add(line);
+  for (const line of formationLines()) add(line);
   for (const line of pixelLines()) add(line);
   for (const line of dayLines()) add(line);
   for (const line of bellLines()) add(line);
