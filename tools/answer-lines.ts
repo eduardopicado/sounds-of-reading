@@ -12,6 +12,7 @@ import { FORCE_STEPS, LIFE_STEPS, MATERIAL_STEPS, WEATHER_STEPS, forceQuestion, 
 import { SPORT_STEPS, sportQuestion } from '../src/content/feelings';
 import { BIN_STEPS, binQuestion, type Task as BinTask } from '../src/content/bins';
 import { FOOD_STEPS, foodQuestion, type Task as FoodTask } from '../src/content/food';
+import { DAY_STEPS, dayQuestion } from '../src/content/celebrations';
 
 type Rand = () => number;
 /** what a question needs to show its answers as words */
@@ -27,6 +28,7 @@ export const HEARD: { game: string; tasks: string[]; ask: (task: string, r: Rand
   { game: 'good-sport', tasks: SPORT_STEPS.map((s) => s.task), ask: (t, r) => sportQuestion(t, r) },
   { game: 'bin-sort', tasks: BIN_STEPS.map((s) => s.task), ask: (t, r) => { const q = binQuestion(t as BinTask, r); return q.thing || q.pile ? null : q; } },
   { game: 'fuel-for-the-match', tasks: FOOD_STEPS.map((s) => s.task), ask: (t, r) => (t === 'lunchbox' ? null : foodQuestion(t as FoodTask, r)) },
+  { game: 'special-days', tasks: DAY_STEPS.map((s) => s.task), ask: (t, r) => { const q = dayQuestion(t, r); return q.order ? null : q; } },
 ];
 
 /** a repeatable random */

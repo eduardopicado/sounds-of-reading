@@ -171,6 +171,10 @@ src/content/science.ts the science games (Push or Pull, Life Cycles, Made for th
 src/content/history.ts Then and Now: everyday jobs (lighting the house, talking to
                        someone far away) and their things oldest first, life when
                        his grandparents were six, football long ago, both languages
+src/content/celebrations.ts Special Days: celebrations and days of remembering here and
+                       around the world (Festa Junina too), what people do, the
+                       month, and their order through the year (never a day
+                       whose date moves, nor two that share a month)
 src/content/music.ts   Copy the Chant: the chants (ta, ti-ti, and a rest), loud and
                        soft, fast and slow, high and low, a tune up or down, and
                        the judging of his taps against the drum or a chant, which
