@@ -49,6 +49,7 @@ import { BIN_STEPS } from '../content/bins';
 import { PATTERN_STEPS } from '../content/patterns';
 import { SPORT_STEPS } from '../content/feelings';
 import { PAINT_STEPS } from '../content/paint';
+import { FORMATION_STEPS } from '../content/formations';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'art' | 'health' | 'bjj' | 'football' | 'chess';
 
@@ -244,6 +245,8 @@ export const GAMES: Game[] = [
     load: () => import('./refs-signals') },
   { path: 'football-ref', name: 'Football Ref', emoji: '🟨', what: 'Throw-in, penalty or offside?', tone: '#2E8F52', section: 'football', ladder: FOOTBALL_STEPS,
     load: () => import('./football-ref') },
+  { path: 'formation-coach', name: 'Formation Coach', emoji: '🏃', what: 'Who plays where, and the sums in 4-4-2', tone: '#2E7D4F', section: 'football', ladder: FORMATION_STEPS,
+    load: () => import('./formation-coach') },
   { path: 'chess-pieces', name: 'Meet the Pieces', emoji: '♟️', what: 'How each chess piece moves', tone: '#769656', section: 'chess', ladder: PIECE_STEPS,
     load: () => import('./chess-pieces') },
   { path: 'chess-balls', name: 'Collect the Balls', emoji: '🐴', what: 'One piece, every ball, fewest moves', tone: '#5E7F45', section: 'chess', ladder: BALL_STEPS,

@@ -198,6 +198,9 @@ src/content/football-rules.ts Football Ref: the Laws of the Game cut down to wha
                        penalty, cards, the referee's signals, offside and the
                        cases that look like it), each picture's players
                        placed so the Laws give one answer
+src/content/formations.ts Formation Coach: the four positions, their jobs and where
+                       they play, and formations (always 10 outfield players,
+                       the goalkeeper making 11) to sum and to set up
 src/content/commentary.ts what the football commentator shouts, both languages
 src/content/pt.ts      Portuguese names in sentences: each name's article, joined
                        to "de" ("da Austrália", "de Portugal", "dos Estados

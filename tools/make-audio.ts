@@ -87,6 +87,7 @@ import { binLines } from '../src/content/bins';
 import { patternLines } from '../src/content/patterns';
 import { sportLines } from '../src/content/feelings';
 import { paintLines } from '../src/content/paint';
+import { formationLines } from '../src/content/formations';
 import {
   EN_CLOSE, EN_OWN_GOALS, EN_POSTS, EN_SAVES, PT_CHAMPIONS, PT_CLOSE, PT_OWN_GOALS, PT_POSTS, PT_SAVES, enChampion, enGoal, ptGoals,
 } from '../src/content/commentary';
@@ -213,6 +214,7 @@ export function clips(): Clip[] {
   for (const line of patternLines()) add(line);
   for (const line of sportLines()) add(line);
   for (const line of paintLines()) add(line);
+  for (const line of formationLines()) add(line);
   /* and the three in Portuguese, said by the teacher */
   for (const line of [...mapLines('pt'), ...flagLines('pt'), ...capitalLines((code) => country(code).name, (code) => country(code).pt)]) add(line, 'pt');
   for (const line of [...Object.values(HOW), ...watchLines()]) add(line);

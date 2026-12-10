@@ -3587,3 +3587,46 @@
   .mk-shirt svg { width: 96px; height: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { .mk-bowl { transition: none; } }
+
+/* ── Formation Coach ──────────────────────────────────────────────────── */
+
+.fc-stage { display: grid; gap: 12px; justify-items: center; width: 100%; }
+.fc-board { display: grid; gap: 14px; justify-items: center; width: 100%; }
+.fc-job { margin: 0; max-width: 620px; text-align: center; font: 700 clamp(22px, 5vw, 30px)/1.3 var(--reading); color: var(--on-deep); }
+.wrap[data-game="formation-coach"] .mx-choice.word { font-family: var(--reading); text-transform: none; font-size: clamp(18px, 4.6vw, 24px); }
+/* the pitch, our goal at the bottom: four bands to tap */
+.fc-pitch {
+  display: grid; grid-template-rows: auto 1.4fr 1.4fr 1.4fr 0.8fr auto; width: min(100%, 360px); height: min(64vh, 470px);
+  padding: 6px; border-radius: 16px; background: repeating-linear-gradient(#2E8B4A 0 40px, #33964F 40px 80px); box-shadow: inset 0 0 0 3px #FFF6E7;
+}
+.fc-end { text-align: center; font: 700 15px var(--reading); color: #FFF6E7; }
+.fc-zone {
+  display: grid; place-items: center; margin: 2px 0; border: 0; border-top: 2px dashed rgba(255, 246, 231, .6);
+  background: transparent; cursor: pointer; font: 800 20px var(--display); color: #FFF6E7;
+}
+.fc-zone.goal { margin: 2px 30%; border: 3px solid #FFF6E7; border-radius: 6px; }
+.fc-zone:disabled { cursor: default; }
+.fc-zone.right { background: rgba(121, 211, 176, .45); }
+.fc-zone.wrong { background: rgba(228, 87, 46, .45); }
+/* a formation as lines of players */
+.fc-lines { display: grid; gap: 14px; padding: 16px 20px; border-radius: 16px; background: #2E8B4A; box-shadow: inset 0 0 0 3px #FFF6E7; }
+.fc-line { display: flex; justify-content: center; gap: 12px; min-height: 30px; }
+.fc-dot { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: var(--kit); box-shadow: 0 0 0 3px var(--trim), 0 2px 0 3px rgba(0, 0, 0, .25); }
+.fc-q { font: 800 26px var(--display); color: var(--mustard); }
+/* setting one up */
+.fc-target { margin: 0; font: 800 clamp(34px, 8vw, 48px) var(--display); color: var(--mustard); letter-spacing: .06em; }
+.fc-make { display: grid; gap: 10px; width: min(100%, 560px); }
+.fc-make-row { display: grid; grid-template-columns: 110px 48px 32px 48px 1fr; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 14px; background: rgba(255, 246, 231, .08); }
+.fc-make-row.keeper { grid-template-columns: 110px 1fr; }
+.fc-make-name { font: 700 16px var(--reading); color: var(--on-deep); }
+.fc-step { min-width: 48px; min-height: 48px; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); font: 800 26px var(--display); cursor: pointer; }
+.fc-step:disabled { opacity: .5; cursor: default; }
+.fc-count { text-align: center; font: 800 24px var(--display); color: var(--on-deep); }
+.fc-line-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.fc-done { min-height: 52px; }
+@media (max-width: 560px) {
+  .fc-make-row { grid-template-columns: 82px 44px 26px 44px 1fr; gap: 5px; padding: 6px; }
+  .fc-make-name { font-size: 13px; }
+  .fc-step { min-width: 44px; min-height: 44px; }
+  .fc-dot { width: 20px; height: 20px; }
+}

@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4142 clips, about 151257 characters.**
+**4202 clips, about 154901 characters.**
 
-## English (Stuart, Australian): 3309
+## English (Stuart, Australian): 3369
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -59,6 +59,7 @@ exactly these, with the voices in public/audio/README.md.
 - A dangerous tackle is a red card: he has to leave the game.
 - A defender fouled an attacker. Free kick or penalty?
 - A defender fouled inside his own box: penalty!
+- A defender plays near their own goal.
 - A dog.
 - A doughnut is a sometimes food: a treat for a party, not for every day.
 - A doughnut is a sometimes food. Swap it for an everyday one.
@@ -75,6 +76,7 @@ exactly these, with the voices in public/audio/README.md.
 - A football boot is small: centimetres. A centimetre is about as wide as your finger.
 - A football pitch is about 100 metres long.
 - A football pitch is big: metres. A metre is 100 centimetres, about one big step.
+- A forward plays near the other team's goal.
 - A glass jar
 - A glass jar goes in the yellow bin, to be made into something new.
 - A glass jar. What can it be made into?
@@ -82,6 +84,7 @@ exactly these, with the voices in public/audio/README.md.
 - A glass jar. Which bin does it go in?
 - A goal is about 7 metres wide.
 - A goal is big: metres. A metre is 100 centimetres, about one big step.
+- A goalkeeper plays in goal.
 - A good loser says "well played", and tries again next time.
 - A good sport can say well done, even to the other team.
 - A good teammate cheers you up when things go wrong.
@@ -109,6 +112,7 @@ exactly these, with the voices in public/audio/README.md.
 - A mango is an everyday food: it helps you grow, run and play.
 - A mango is in the fruit group. Fruit is sweet and full of goodness.
 - A metal spoon can be washed and used again.
+- A midfielder plays in the middle.
 - A mug is not like a glass jar: it cannot be made into a new one. A grown-up wraps it up and puts it in the red bin.
 - A nest is a bird's shelter: living things need somewhere safe.
 - A new kid wants to join the game at lunch. What do you do?
@@ -648,6 +652,7 @@ exactly these, with the voices in public/audio/README.md.
 - Grass clippings. What can they be made into?
 - Grass clippings. Where does it go?
 - Grass clippings. Which bin does it go in?
+- Great coaching!
 - Great listening!
 - Grin and smile mean the same.
 - Grip the gi in jiu-jitsu: It comes towards you: that is a pull.
@@ -1241,6 +1246,7 @@ exactly these, with the voices in public/audio/README.md.
 - North America is north of Central America.
 - Not being picked after trying hard feels disappointing.
 - Not enough claps. Listen again and count them. Listen again.
+- Not quite: count each line again.
 - Not quite. Listen for the quick claps and the long ones. Listen again.
 - Not quite. Try again.
 - Not that bin. Try another one.
@@ -1300,6 +1306,8 @@ exactly these, with the voices in public/audio/README.md.
 - Pandas live in the mountain forests of China, in Asia, and eat bamboo nearly all day.
 - Paper and cardboard are made into new paper and boxes.
 - Paper is easy to tear.
+- Passes the ball from the defenders to the forwards: that is the midfielder.
+- Passes the ball from the defenders to the forwards. Whose job is it?
 - Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
 - Pasta is an everyday food: it helps you grow, run and play.
 - Pasta is in the grain group. Grains give you energy to run.
@@ -1471,6 +1479,8 @@ exactly these, with the voices in public/audio/README.md.
 - Run, ran.
 - Run, run, in the sun!
 - Run, run, in the…
+- Runs up and down the middle of the pitch, helping everyone: that is the midfielder.
+- Runs up and down the middle of the pitch, helping everyone. Whose job is it?
 - Sad and happy are opposites.
 - sail, boat, sailboat
 - sailboat
@@ -1501,6 +1511,8 @@ exactly these, with the voices in public/audio/README.md.
 - Saturn is nearer to the Sun than Uranus.
 - Say is a rule-breaker: yesterday I said.
 - Say, said.
+- Scores goals: that is the forward.
+- Scores goals. Whose job is it?
 - Scoring a goal can make you feel proud.
 - sea, weed, seaweed
 - seaweed
@@ -1512,6 +1524,13 @@ exactly these, with the voices in public/audio/README.md.
 - September comes after August.
 - September comes before October.
 - September has 30 days.
+- Set up 3-4-3: defenders, then midfielders, then forwards.
+- Set up 3-5-2: defenders, then midfielders, then forwards.
+- Set up 4-2-4: defenders, then midfielders, then forwards.
+- Set up 4-3-3: defenders, then midfielders, then forwards.
+- Set up 4-4-2: defenders, then midfielders, then forwards.
+- Set up 4-5-1: defenders, then midfielders, then forwards.
+- Set up 5-3-2: defenders, then midfielders, then forwards.
 - Shaking hands after a game is fair play, win or lose.
 - Share follows the rule: yesterday I shared.
 - Sharing a sad feeling with someone helps.
@@ -1646,6 +1665,10 @@ exactly these, with the voices in public/audio/README.md.
 - Stop!
 - Stopping a goal with your hand is a red card, and a penalty.
 - Stopping an attack on purpose is a yellow card: a warning.
+- Stops the ball going in the net, and may use their hands: that is the goalkeeper.
+- Stops the ball going in the net, and may use their hands. Whose job is it?
+- Stops the other team's attackers getting near the goal: that is the defender.
+- Stops the other team's attackers getting near the goal. Whose job is it?
 - Store and shop mean the same.
 - Strawberries are an everyday food: it helps you grow, run and play.
 - Strawberries are in the fruit group. Fruit is sweet and full of goodness.
@@ -1670,6 +1693,8 @@ exactly these, with the voices in public/audio/README.md.
 - Swing is a rule-breaker: yesterday I swung.
 - Swing, swung: the i changes to u.
 - Swing, swung.
+- Tackles a forward, then clears the ball away from their own goal: that is the defender.
+- Tackles a forward, then clears the ball away from their own goal. Whose job is it?
 - take
 - Take a carrot out of the ground: It comes towards you: that is a pull.
 - Take is a rule-breaker: yesterday I took.
@@ -1901,6 +1926,13 @@ exactly these, with the voices in public/audio/README.md.
 - Ten bibs were picked, each put back before the next. Which colour came up most?
 - ten, nis, tennis
 - tennis
+- That is 3-4-3, with the goalkeeper in goal: 11 players.
+- That is 3-5-2, with the goalkeeper in goal: 11 players.
+- That is 4-2-4, with the goalkeeper in goal: 11 players.
+- That is 4-3-3, with the goalkeeper in goal: 11 players.
+- That is 4-4-2, with the goalkeeper in goal: 11 players.
+- That is 4-5-1, with the goalkeeper in goal: 11 players.
+- That is 5-3-2, with the goalkeeper in goal: 11 players.
 - That is a made-up word. A real one is
 - That is Central America.
 - That is Earth.
@@ -2464,6 +2496,8 @@ exactly these, with the voices in public/audio/README.md.
 - Venus is the hottest planet, even hotter than Mercury.
 - Wag follows the rule: yesterday I wagged.
 - Wait follows the rule: yesterday I waited.
+- Waits near the other team's goal for a pass to shoot: that is the forward.
+- Waits near the other team's goal for a pass to shoot. Whose job is it?
 - Walking away and counting gives a big feeling time to settle. Hitting hurts.
 - Water is the best drink when you are thirsty from running.
 - Watermelon is an everyday food: it helps you grow, run and play.
@@ -2482,6 +2516,8 @@ exactly these, with the voices in public/audio/README.md.
 - We went to the beach.
 - We went to the shop.
 - We won the match!
+- Wears different colours from the rest of the team, and dives for the ball: that is the goalkeeper.
+- Wears different colours from the rest of the team, and dives for the ball. Whose job is it?
 - Wednesday comes after Tuesday.
 - Wednesday comes before Thursday.
 - Weeds from the garden
@@ -2779,6 +2815,10 @@ exactly these, with the voices in public/audio/README.md.
 - Where did we go for lunch?
 - Where did we sit?
 - Where does a bird keep its eggs safe?
+- Where does a defender play? Tap it on the pitch.
+- Where does a forward play? Tap it on the pitch.
+- Where does a goalkeeper play? Tap it on the pitch.
+- Where does a midfielder play? Tap it on the pitch.
 - Where does it go?
 - Where does the bison live?
 - Where does the camel live?
@@ -3018,6 +3058,7 @@ exactly these, with the voices in public/audio/README.md.
 - White makes a colour lighter.
 - Who fell in the pond?
 - Who took the football?
+- Whose job is it?
 - Will you come with me?
 - Win is a rule-breaker: yesterday I won.
 - win, ter, winter
@@ -3060,8 +3101,11 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A cucumber is an everyday food: it helps you grow, run and play.
 - Yes! A cucumber is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! A cupcake is a sometimes food: a treat for a party, not for every day.
+- Yes! A defender plays near their own goal.
 - Yes! A doughnut is a sometimes food: a treat for a party, not for every day.
+- Yes! A forward plays near the other team's goal.
 - Yes! A glass jar goes in the yellow bin, to be made into something new.
+- Yes! A goalkeeper plays in goal.
 - Yes! A good loser says "well played", and tries again next time.
 - Yes! A good sport can say well done, even to the other team.
 - Yes! A good teammate cheers you up when things go wrong.
@@ -3075,6 +3119,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A mango is an everyday food: it helps you grow, run and play.
 - Yes! A mango is in the fruit group. Fruit is sweet and full of goodness.
 - Yes! A metal spoon can be washed and used again.
+- Yes! A midfielder plays in the middle.
 - Yes! A mug is not like a glass jar: it cannot be made into a new one. A grown-up wraps it up and puts it in the red bin.
 - Yes! A newspaper goes in the yellow bin, to be made into something new.
 - Yes! A paper envelope goes in the yellow bin, to be made into something new.
@@ -3186,6 +3231,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Orange quarters at half time: sweet, juicy, and full of water.
 - Yes! Owning up is fair play, even when nobody saw.
 - Yes! Paper and cardboard are made into new paper and boxes.
+- Yes! Passes the ball from the defenders to the forwards: that is the midfielder.
 - Yes! Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
 - Yes! Pasta is an everyday food: it helps you grow, run and play.
 - Yes! Pasta is in the grain group. Grains give you energy to run.
@@ -3205,6 +3251,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Red, yellow and blue make brown.
 - Yes! Rice is an everyday food: it helps you grow, run and play.
 - Yes! Rice is in the grain group. Grains give you energy to run.
+- Yes! Runs up and down the middle of the pitch, helping everyone: that is the midfielder.
+- Yes! Scores goals: that is the forward.
 - Yes! Scoring a goal can make you feel proud.
 - Yes! Shaking hands after a game is fair play, win or lose.
 - Yes! Sharing a sad feeling with someone helps.
@@ -3216,11 +3264,21 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Someone smaller can wear it again.
 - Yes! Someone you love coming to watch feels happy.
 - Yes! Something big to look forward to feels exciting.
+- Yes! Stops the ball going in the net, and may use their hands: that is the goalkeeper.
+- Yes! Stops the other team's attackers getting near the goal: that is the defender.
 - Yes! Strawberries are an everyday food: it helps you grow, run and play.
 - Yes! Strawberries are in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Super fast claps!
+- Yes! Tackles a forward, then clears the ball away from their own goal: that is the defender.
 - Yes! Taking turns is fair, so everyone gets a go.
 - Yes! Talking about a worry can make it feel smaller.
+- Yes! That is 3-4-3, with the goalkeeper in goal: 11 players.
+- Yes! That is 3-5-2, with the goalkeeper in goal: 11 players.
+- Yes! That is 4-2-4, with the goalkeeper in goal: 11 players.
+- Yes! That is 4-3-3, with the goalkeeper in goal: 11 players.
+- Yes! That is 4-4-2, with the goalkeeper in goal: 11 players.
+- Yes! That is 4-5-1, with the goalkeeper in goal: 11 players.
+- Yes! That is 5-3-2, with the goalkeeper in goal: 11 players.
 - Yes! That was 3 claps.
 - Yes! That was 4 claps.
 - Yes! That was 5 claps.
@@ -3255,10 +3313,12 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Tripping someone on purpose is not fair play: it can hurt them.
 - Yes! Trying, with help, is brave.
 - Yes! Use both sides first. Then it can go in the yellow bin.
+- Yes! Waits near the other team's goal for a pass to shoot: that is the forward.
 - Yes! Walking away and counting gives a big feeling time to settle. Hitting hurts.
 - Yes! Water is the best drink when you are thirsty from running.
 - Yes! Watermelon is an everyday food: it helps you grow, run and play.
 - Yes! Watermelon is in the fruit group. Fruit is sweet and full of goodness.
+- Yes! Wears different colours from the rest of the team, and dives for the ball: that is the goalkeeper.
 - Yes! Weeds from the garden go in the green bin, to be made into compost.
 - Yes! White and black make grey.
 - Yes! White makes a colour lighter.
