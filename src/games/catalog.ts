@@ -49,6 +49,7 @@ import { BIN_STEPS } from '../content/bins';
 import { PATTERN_STEPS } from '../content/patterns';
 import { SPORT_STEPS } from '../content/feelings';
 import { PAINT_STEPS } from '../content/paint';
+import { BELL_STEPS } from '../content/bells';
 import { SENTENCE_STEPS } from '../content/sentences';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'art' | 'health' | 'bjj' | 'football' | 'chess';
@@ -231,6 +232,8 @@ export const GAMES: Game[] = [
     load: () => import('./then-and-now') },
   { path: 'copy-the-chant', name: 'Copy the Chant', emoji: '👏', what: 'Keep the beat, clap it back, loud or soft', tone: '#9C3D6E', section: 'music', ladder: MUSIC_STEPS,
     load: () => import('./copy-the-chant') },
+  { path: 'echo-bells', name: 'Echo Bells', emoji: '🔔', what: 'Listen to the tune, then play it back', tone: '#7A4FB5', section: 'music', ladder: BELL_STEPS,
+    load: () => import('./echo-bells') },
   { path: 'mix-the-kit', name: 'Mix the Kit', emoji: '🎨', what: 'Red and yellow make… mix paint for a kit', tone: '#B5486B', section: 'art', ladder: PAINT_STEPS,
     load: () => import('./mix-the-kit') },
   { path: 'fuel-for-the-match', name: 'Fuel for the Match', emoji: '🍎', what: 'Food groups, everyday and sometimes foods', tone: '#3F8A3A', section: 'health', ladder: FOOD_STEPS,

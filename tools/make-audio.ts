@@ -87,6 +87,7 @@ import { binLines } from '../src/content/bins';
 import { patternLines } from '../src/content/patterns';
 import { sportLines } from '../src/content/feelings';
 import { paintLines } from '../src/content/paint';
+import { bellLines } from '../src/content/bells';
 import { sentenceLines } from '../src/content/sentences';
 import { heardAnswers } from './answer-lines';
 import {
@@ -215,6 +216,7 @@ export function clips(): Clip[] {
   for (const line of patternLines()) add(line);
   for (const line of sportLines()) add(line);
   for (const line of paintLines()) add(line);
+  for (const line of bellLines()) add(line);
   for (const line of sentenceLines()) add(line);
   /* the answers the 🔊 beside them says */
   for (const line of heardAnswers()) add(line);
