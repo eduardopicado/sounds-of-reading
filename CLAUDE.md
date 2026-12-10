@@ -190,6 +190,9 @@ src/content/bins.ts    Bin Sort: the yellow, green and red bins and a drop-off,
 src/content/coding.ts  Code the Striker: the pitch, the arrow cards, running a
                        program square by square and saying what went wrong, and
                        puzzles made at random and checked to be solvable
+src/content/pixels.ts  Pixel Code: 5 × 5 pictures (a heart, a trophy, a goal) whose
+                       rows are codes ("1 white, 3 green, 1 white"), codes near
+                       a row's own that make another row, and the bug to find
 src/content/orbits.ts  Planet Orbits: how far out each planet is and how long its
                        year, the Earth's day and year, the Moon's month and where
                        it is for each shape, both languages

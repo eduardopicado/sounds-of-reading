@@ -49,6 +49,7 @@ import { BIN_STEPS } from '../content/bins';
 import { PATTERN_STEPS } from '../content/patterns';
 import { SPORT_STEPS } from '../content/feelings';
 import { PAINT_STEPS } from '../content/paint';
+import { PIXEL_STEPS } from '../content/pixels';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'art' | 'health' | 'bjj' | 'football' | 'chess';
 
@@ -212,6 +213,8 @@ export const GAMES: Game[] = [
     load: () => import('./solar-system') },
   { path: 'code-the-striker', name: 'Code the Striker', emoji: '🤖', what: 'Line up the arrows, then press Go', tone: '#2F7D5B', section: 'coding', ladder: CODE_STEPS,
     load: () => import('./code-the-striker') },
+  { path: 'pixel-code', name: 'Pixel Code', emoji: '🟩', what: 'A picture written as numbers', tone: '#2F8F5B', section: 'coding', ladder: PIXEL_STEPS,
+    load: () => import('./pixel-code') },
   { path: 'orbits', name: 'Orbits', emoji: '🌙', what: 'Round the Sun, and the Moon round the Earth', tone: '#2E3F7F', section: 'space', ladder: ORBIT_STEPS,
     load: () => import('./orbits') },
   { path: 'push-or-pull', name: 'Push or Pull', emoji: '🫸', what: 'Forces: push, pull, and what they do', tone: '#C2603A', section: 'science', ladder: FORCE_STEPS,
