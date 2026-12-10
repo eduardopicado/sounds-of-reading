@@ -336,10 +336,11 @@
 
 /* ── Home ─────────────────────────────────────────────────────────────── */
 
-.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
-@media (min-width: 620px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
-@media (orientation: landscape) and (min-width: 900px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
-.tile-link {
+.tiles, .mine-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+@media (min-width: 620px) { .tiles, .mine-tiles { grid-template-columns: repeat(3, 1fr); } }
+@media (orientation: landscape) and (min-width: 900px) { .tiles, .mine-tiles { grid-template-columns: repeat(4, 1fr); } }
+.tile-link, .mine-link {
+  position: relative; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 8px; text-align: center; text-decoration: none;
   min-height: 132px; padding: 16px 10px; border-radius: 20px;
@@ -348,12 +349,19 @@
   box-shadow: 0 5px 0 rgba(0, 0, 0, .3);
   transition: transform .09s, box-shadow .09s;
 }
-.tile-link:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
-.tile-link .emoji { font-size: 40px; line-height: 1; }
+.tile-link:active, .mine-link:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
+.tile-link .emoji, .mine-link .emoji { font-size: 40px; line-height: 1; }
 /* a drawn picture the size of an emoji beside it */
-.tile-link .emoji.art { width: 40px; height: 40px; }
-.tile-link .name { font-family: var(--display); font-weight: 800; font-size: 18px; }
-.tile-link .what { font-size: 13px; color: rgba(20, 49, 47, .78); line-height: 1.25; }
+.tile-link .emoji.art, .mine-link .emoji.art { width: 40px; height: 40px; }
+.tile-link .name, .mine-link .name { font-family: var(--display); font-weight: 800; font-size: 18px; }
+.tile-link .what, .mine-link .what { font-size: 13px; color: rgba(20, 49, 47, .78); line-height: 1.25; }
+
+/* My games: a star on a starred game, and a tile filling as it is held */
+.tile-link.fav::after, .mine-link::after { content: '⭐'; position: absolute; top: 6px; right: 8px; font-size: 20px; }
+.tile-link.starring, .mine-link.starring { transform: scale(.95); transition: transform .7s ease-out; }
+.mine-tiles[hidden] { display: none; }
+.mine-note { margin: 6px 0 0; min-height: 1.3em; text-align: center; font: 600 15px var(--reading); color: var(--on-deep-soft); }
+@media (prefers-reduced-motion: reduce) { .tile-link.starring, .mine-link.starring { transition: none; } }
 
 .week {
   margin-top: 18px; padding: 14px;
