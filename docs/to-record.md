@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4457 clips, about 159134 characters.**
+**4485 clips, about 159724 characters.**
 
-## English (Stuart, Australian): 3624
+## English (Stuart, Australian): 3652
 
 - "Good try! Next time."
 - "Ha ha, you missed!"
@@ -371,7 +371,9 @@ exactly these, with the voices in public/audio/README.md.
 - and the zebra,
 - and the zebra.
 - Angry
+- Anzac Day
 - Anzac Day is in April.
+- April
 - April comes after March.
 - April comes before May.
 - April has 30 days.
@@ -465,6 +467,7 @@ exactly these, with the voices in public/audio/README.md.
 - Can Max play?
 - Can you kick the ball?
 - Care follows the rule: yesterday I cared.
+- Celebrate Aboriginal and Torres Strait Islander culture
 - Central America is here.
 - Central America is north of South America.
 - Central America is south of North America.
@@ -516,6 +519,7 @@ exactly these, with the voices in public/audio/README.md.
 - Cut, cut: it does not change at all.
 - Cut, cut.
 - Dan has a bike.
+- Dance round a bonfire and eat corn
 - Dark and light are opposites.
 - Day and night are opposites.
 - Day! The house is on the side facing the Sun.
@@ -524,6 +528,7 @@ exactly these, with the voices in public/audio/README.md.
 - Dead flowers. What can they be made into?
 - Dead flowers. Where does it go?
 - Dead flowers. Which bin does it go in?
+- December
 - December comes after November.
 - December comes before January.
 - December has 31 days.
@@ -535,6 +540,7 @@ exactly these, with the voices in public/audio/README.md.
 - Dig, dug: the i changes to u.
 - Dig, dug.
 - Disappointed
+- Diwali
 - Diwali is in October or November.
 - Do is a rule-breaker: yesterday I did.
 - Do people live there? No.
@@ -598,6 +604,7 @@ exactly these, with the voices in public/audio/README.md.
 - eat
 - Eat is a rule-breaker: yesterday I ate.
 - Eat, ate.
+- Eid al-Fitr
 - Eight nights, a candle more each night: Hanukkah.
 - Eight nights, a candle more each night. Which special day is it?
 - Elephants live in Africa and Asia, and African elephants have the bigger ears.
@@ -633,6 +640,7 @@ exactly these, with the voices in public/audio/README.md.
 - Fast and quick mean the same.
 - Fast and slow are opposites.
 - Faster! Fast claps come quickly, one after another.
+- Father's Day
 - Father's Day is in September.
 - February comes after January.
 - February comes before March.
@@ -645,6 +653,7 @@ exactly these, with the voices in public/audio/README.md.
 - Feel is a rule-breaker: yesterday I felt.
 - Feel, felt: the ee changes to e.
 - Feel, felt.
+- Festa Junina
 - Festa Junina is in June.
 - Fill your drink bottle at the tap, again and again.
 - Find is a rule-breaker: yesterday I found.
@@ -683,6 +692,8 @@ exactly these, with the voices in public/audio/README.md.
 - Girl and boy are opposites.
 - Give is a rule-breaker: yesterday I gave.
 - Give it to someone smaller
+- Give presents and eat a big lunch
+- Give red envelopes and watch lion dances
 - Give them to a younger player
 - Give, gave: the i changes to a.
 - Give, gave.
@@ -771,6 +782,7 @@ exactly these, with the voices in public/audio/README.md.
 - hamster
 - Hand and bag make handbag.
 - Handbag is hand and bag.
+- Hanukkah
 - Happy and sad are opposites.
 - Happy special days!
 - Hard plastic
@@ -1146,8 +1158,10 @@ exactly these, with the voices in public/audio/README.md.
 - January comes after December.
 - January comes before February.
 - January has 31 days.
+- January or February
 - Jog follows the rule: yesterday I jogged.
 - Joke follows the rule: yesterday I joked.
+- July
 - July comes after June.
 - July comes before August.
 - July has 31 days.
@@ -1179,6 +1193,7 @@ exactly these, with the voices in public/audio/README.md.
 - Kai is left out of the game at lunch. How might Kai feel?
 - Kangaroos live on the grassland.
 - Kangaroos live only in Australia, and carry their babies, called joeys, in a pouch.
+- Keep a minute's silence at eleven o'clock
 - Keep clapping with every drum, all the way to the end.
 - Keep is a rule-breaker: yesterday I kept.
 - Keep it all inside
@@ -1225,8 +1240,10 @@ exactly these, with the voices in public/audio/README.md.
 - Let, let: it does not change at all.
 - Let, let.
 - Letting everyone join in is fair play.
+- Light a candle more each night for eight nights
 - Light and dark are opposites.
 - Light and house make lighthouse.
+- Light little oil lamps
 - Lighthouse is light and house.
 - Lions live on the grassland.
 - lip, stick, lipstick
@@ -1271,6 +1288,7 @@ exactly these, with the voices in public/audio/README.md.
 - Losing is part of playing. Good sports keep trying.
 - Loud and quiet are opposites.
 - Low and high are opposites.
+- Lunar New Year
 - Lunar New Year is in January or February.
 - Made into compost
 - Made into new things
@@ -1362,9 +1380,11 @@ exactly these, with the voices in public/audio/README.md.
 - Most lions live in Africa, and a few live in a forest in India, in Asia.
 - Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
 - Mother hugged me.
+- Mother's Day
 - Mother's Day is in May.
 - mush, room, mushroom
 - mushroom
+- NAIDOC Week
 - NAIDOC Week is in July.
 - Name follows the rule: yesterday I named.
 - Names start with a capital letter.
@@ -1409,6 +1429,7 @@ exactly these, with the voices in public/audio/README.md.
 - Not quite. Try again.
 - Not that bin. Try another one.
 - Not there. Try again.
+- November
 - November comes after October.
 - November comes before December.
 - November has 30 days.
@@ -1418,6 +1439,7 @@ exactly these, with the voices in public/audio/README.md.
 - October comes after September.
 - October comes before November.
 - October has 31 days.
+- October or November
 - Octopuses live in the ocean, and have eight arms.
 - Octopuses live in the ocean.
 - Oh no, the ball is in the pond!
@@ -1651,6 +1673,8 @@ exactly these, with the voices in public/audio/README.md.
 - Red, yellow and blue make brown.
 - Red, yellow and blue make brown. Let's mix it together.
 - Reel in a fish: It comes towards you: that is a pull.
+- Remember the people who served in wars
+- Remembrance Day
 - Remembrance Day is in November.
 - Rest follows the rule: yesterday I rested.
 - Rice is an everyday food: it helps you grow, run and play.
@@ -1730,12 +1754,14 @@ exactly these, with the voices in public/audio/README.md.
 - See, saw.
 - Seek shade, out of the sun.
 - Seek some what?
+- September
 - September comes after August.
 - September comes before October.
 - September has 30 days.
 - Shade
 - Shake hands and say "Good game"
 - Shaking hands after a game is fair play, win or lose.
+- Share a feast after a month of fasting
 - Share follows the rule: yesterday I shared.
 - Sharing a sad feeling with someone helps.
 - Sharks live in every ocean, and there were sharks before there were dinosaurs.
@@ -2152,6 +2178,8 @@ exactly these, with the voices in public/audio/README.md.
 - Ten bibs were picked, each put back before the next. Which colour came up most?
 - ten, nis, tennis
 - tennis
+- Thank their dads
+- Thank their mums
 - That is a made-up word. A real one is
 - That is Central America.
 - That is Earth.
