@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4142 clips, about 151257 characters.**
+**4158 clips, about 151728 characters.**
 
-## English (Stuart, Australian): 3309
+## English (Stuart, Australian): 3325
 
 - A baby grows into a grown-up.
 - A ball that hits a hand by accident is not a foul: no card.
@@ -313,6 +313,7 @@ exactly these, with the voices in public/audio/README.md.
 - Are lollies an everyday food or a sometimes food?
 - Are peas an everyday food or a sometimes food?
 - Are strawberries an everyday food or a sometimes food?
+- Are the two tunes the same or different?
 - Arguing with the referee is a yellow card.
 - Asking someone to join in helps them feel they belong.
 - At the farm.
@@ -689,6 +690,7 @@ exactly these, with the voices in public/audio/README.md.
 - Helping someone who is hurt matters more than the game.
 - Here is a lunch. Which food group is missing?
 - Here is a program that works. Watch!
+- Here it is. Listen, and watch the bars.
 - High and low are opposites.
 - Hill and top make hilltop.
 - Hilltop is hill and top.
@@ -1085,6 +1087,7 @@ exactly these, with the voices in public/audio/README.md.
 - Lions live on the grassland.
 - lip, stick, lipstick
 - lipstick
+- Listen again.
 - Listen to the chant. Which one did the crowd clap?
 - Listen to the crowd, then copy the chant.
 - Listen to the tune. Did it go up, go down, or stay the same?
@@ -1094,6 +1097,7 @@ exactly these, with the voices in public/audio/README.md.
 - Listen to the two chants. Which one was softer?
 - Listen to the two whistles. Which one was higher?
 - Listen to the two whistles. Which one was lower?
+- Listen, then play it back.
 - Llamas come from the Andes mountains, in South America.
 - Llamas live in the mountains.
 - lob, ster, lobster
@@ -2037,6 +2041,7 @@ exactly these, with the voices in public/audio/README.md.
 - That makes yellow. We need orange. Try again.
 - That makes yellow. We need pink. Try again.
 - That makes yellow. We need purple. Try again.
+- That tune went up and down like this.
 - That was 1 clap. The chant needed 3.
 - That was 1 clap. The chant needed 4.
 - That was 1 clap. The chant needed 5.
@@ -2303,6 +2308,8 @@ exactly these, with the voices in public/audio/README.md.
 - They used a camera with film, and waited days to see the photos. Ask to see some!
 - They used the family phone, with a cord, at home. Ask them if they remember the number!
 - They watched on TV, only when the show was on. Ask them which cartoons they liked!
+- They were different: one note changed.
+- They were the same.
 - Thick and thin are opposites.
 - Thick cotton is strong for gripping, and soft on your skin.
 - Thin and thick are opposites.
@@ -2502,6 +2509,7 @@ exactly these, with the voices in public/audio/README.md.
 - What a lot of rhymes!
 - What a match report!
 - What a painter!
+- What an echo!
 - What can it be made into?
 - What can they be made into?
 - What comes next?
@@ -2922,6 +2930,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which square is the tent in?
 - Which square is the tree in?
 - Which throw goes further?
+- Which tune did you hear?
 - Which two make green?
 - Which two make orange?
 - Which two make purple?
@@ -3151,6 +3160,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Having to own up can make you feel worried. Telling the truth is still the right thing.
 - Yes! Hearing you played well can make you feel proud.
 - Yes! Helping someone who is hurt matters more than the game.
+- Yes! Here it is. Listen, and watch the bars.
 - Yes! Hot chips are a sometimes food: a treat for a party, not for every day.
 - Yes! Ice cream is a sometimes food: a treat for a party, not for every day.
 - Yes! If you can fix it, you can play with it again.
@@ -3221,6 +3231,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Super fast claps!
 - Yes! Taking turns is fair, so everyone gets a go.
 - Yes! Talking about a worry can make it feel smaller.
+- Yes! That tune went up and down like this.
 - Yes! That was 3 claps.
 - Yes! That was 4 claps.
 - Yes! That was 5 claps.
@@ -3245,6 +3256,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! There is no grain food. Some bread would fill the gap.
 - Yes! There is no protein food. An egg would fill the gap.
 - Yes! There is no vegetable food. Some carrot sticks would fill the gap.
+- Yes! They were different: one note changed.
+- Yes! They were the same.
 - Yes! This face looks angry: a frown, with eyebrows pulled down.
 - Yes! This face looks happy: a big smile.
 - Yes! This face looks sad: a tear and a frown.
@@ -3267,6 +3280,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Yellow and blue make green.
 - Yes! You copied the chant!
 - Yes! You kept the beat!
+- Yes! You played it back!
 - Yes! Your lunchbox has a food from every group!
 - You are angry because the referee says it is not a goal. What can you do?
 - You are sad because your team lost. What can you do?
@@ -3296,6 +3310,7 @@ exactly these, with the voices in public/audio/README.md.
 - You pick one bib without looking. Will it be green?
 - You pick one bib without looking. Will it be red?
 - You pick one bib without looking. Will it be yellow?
+- You played it back!
 - You pretend to be hurt, so the referee gives you a free kick. Is it fair play?
 - You shake hands with the other team after the game. Is it fair play?
 - You shout at the referee when you do not like a call. Is it fair play?
@@ -3312,6 +3327,7 @@ exactly these, with the voices in public/audio/README.md.
 - Your team lost. What does a good sport do?
 - Your team won! What does a good sport do?
 - Your turn!
+- Your turn.
 - Yum!
 - Zara's team loses 5 to 0. How might Zara feel?
 - Zebras live in Africa, and every zebra has its own pattern of stripes.
