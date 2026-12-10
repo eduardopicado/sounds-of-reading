@@ -63,6 +63,31 @@ describe('recorded clips', () => {
     expect(waiting).not.toHaveBeenCalled();
   });
 
+  it('offline, plays only words already saved on the iPad; the rest go to the device voice', async () => {
+    vi.stubGlobal('caches', { open: async () => ({ keys: async () => [{ url: `http://x/audio/${clipId('cat')}.mp3` }] }) });
+    vi.stubGlobal('navigator', { onLine: false });
+    const audio = await import('../../src/lib/audio');
+    await audio.loadClips('./audio/clips.json');
+    await audio.loadKept();
+    expect(await audio.playClip('cat')).toBe(true);
+    /* recorded, but never heard here: nothing to play with no signal */
+    expect(await audio.playClip('dog')).toBe(false);
+    expect(FakeAudio.made[0].src).toContain(clipId('cat'));
+  });
+
+  it('online, plays any word recorded, and remembers it as saved for offline', async () => {
+    vi.stubGlobal('caches', { open: async () => ({ keys: async () => [] }) });
+    const online = { onLine: true };
+    vi.stubGlobal('navigator', online);
+    const audio = await import('../../src/lib/audio');
+    await audio.loadClips('./audio/clips.json');
+    await audio.loadKept();
+    expect(await audio.playClip('dog')).toBe(true);
+    online.onLine = false;
+    expect(await audio.playClip('dog')).toBe(true);
+    expect(await audio.playClip('cat')).toBe(false);
+  });
+
   it('says it did not play when the browser refuses, so speech can take over', async () => {
     const audio = await import('../../src/lib/audio');
     await audio.loadClips('./audio/clips.json');
