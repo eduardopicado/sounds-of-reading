@@ -19,6 +19,12 @@ device voice, so an empty list simply means the iPad says every word itself.
 the device voice: made-up words, the names of the sounds on their own, and
 sentences with a number or a name filled in.
 
+The words are not installed with the app: there are thousands, so the
+offline worker (`src/sw.ts`) saves each one the first time it plays, and a
+file never changes, being named after its words. Offline, a word never heard
+yet is said by the device voice. The sound effects and the sounds on their
+own, in their folders below, are installed with the app.
+
 ## Sound effects: `sfx/*.mp3` and `sfx/sfx.json`
 
 `sfx.json` lists the sounds that have a recording, with how loud each one
