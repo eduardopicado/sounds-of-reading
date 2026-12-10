@@ -241,7 +241,10 @@ src/games/             one file per game, plus home.ts (tiles by section, the
                        by holding a button on home for three seconds)
                        maths-kit.ts: the frame every maths game sits in (round,
                        levels, results, the Start screen); a maths game only
-                       asks one question. A new maths game that needs a team
+                       asks one question. hearAnswers puts a 🔊 beside each
+                       answer that is words (the science and health games;
+                       never a reading game), and tools/answer-lines.ts lists
+                       what it says for the recordings. A new maths game that needs a team
                        picture uses a country with its flag; club kits are
                        fine where it is a shirt
                        chess-kit.ts draws the board and the pieces the chess
