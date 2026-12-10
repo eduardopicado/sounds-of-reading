@@ -6,13 +6,16 @@
  * seconds (src/games/home.ts) — not a lock, just enough that a six-year-old
  * tapping about does not change his week. Grouped into cards, one question
  * each: who is playing (src/lib/profiles.ts), which sounds this week, how
- * it is going, how hard, how it sounds, and his progress saved to a file and
- * back (src/lib/backup.ts). */
+ * it is going, how hard, how it sounds, every recorded word saved for a trip
+ * (src/lib/save-words.ts), and his progress saved to a file and back
+ * (src/lib/backup.ts). */
 
 import { el } from '../lib/dom';
 import { read } from '../lib/storage';
 import { describeVoice, englishVoices, onVoicesChanged, onlyCompactVoices, say } from '../lib/speech';
-import { hasClip } from '../lib/audio';
+import { hasClip, loadKept, recordedWords } from '../lib/audio';
+import { WORD_CACHE } from '../lib/word-cache';
+import { countLine, countSaved, endLine, saveWords, savingLine, sizeOf, type SaveCount } from '../lib/save-words';
 import { LEVELS, PRACTICE_SOUNDS, sound, type Level, type Sound } from '../content/index';
 import { chip, confirmButton, topbar } from '../ui/components';
 import { clearStickers } from '../lib/stickers';
@@ -567,6 +570,71 @@ export function mount(root: HTMLElement): () => void {
     el('div', { class: 'row' }, saveButton, restorePick),
     confirmRow, backupSaid);
 
+  /* ── words for a trip ─────────────────────────────────────────────── */
+
+  const wordsSaid = el('p', { class: 'gu-words-said', 'aria-live': 'polite' });
+  const wordsBar = el('progress', { class: 'gu-words-bar', max: '1', value: '0', 'aria-label': 'Words saved' }) as HTMLProgressElement;
+  wordsBar.hidden = true;
+  const wordsButton = el('button', { class: 'btn small gu-words-go', type: 'button' }) as HTMLButtonElement;
+  const wordsCard = card('Words for a trip', 'words',
+    el('p', { class: 'tag', text: 'Each recorded word is saved on this iPad the first time he hears it. With no internet, a word he hasn’t heard yet is said by the iPad’s own voice instead. Before a trip, save them all here, and keep this page open until it finishes.' }),
+    el('div', { class: 'row' }, wordsButton), wordsBar, wordsSaid);
+  /* shown once it knows there are recordings and somewhere to keep them */
+  wordsCard.hidden = true;
+  /** the saving under way, stopped by the button or by leaving the page */
+  let saving: AbortController | null = null;
+  let wordsLeft = 0;
+
+  const showWords = (count: SaveCount): void => {
+    wordsLeft = count.total - count.saved;
+    wordsBar.max = Math.max(1, count.total);
+    wordsBar.value = count.saved;
+    wordsSaid.textContent = saving ? savingLine(count) : countLine(count);
+  };
+  const showWordsButton = (): void => {
+    wordsButton.textContent = saving ? '■ Stop' : wordsLeft ? `⬇️ Save all words (${sizeOf(wordsLeft)})` : '✅ All saved';
+    wordsButton.disabled = !saving && !wordsLeft;
+  };
+
+  async function wordStore(): Promise<Cache | null> {
+    try {
+      return typeof caches === 'undefined' ? null : await caches.open(WORD_CACHE);
+    } catch {
+      return null;
+    }
+  }
+
+  async function drawWords(): Promise<void> {
+    const [store, urls] = await Promise.all([wordStore(), recordedWords()]);
+    if (!store || !urls.length || saving) return;
+    showWords(await countSaved(urls, store));
+    showWordsButton();
+    wordsCard.hidden = false;
+  }
+
+  wordsButton.addEventListener('click', () => {
+    if (saving) { saving.abort(); return; }
+    const mine = new AbortController();
+    saving = mine;
+    showWordsButton();
+    wordsBar.hidden = false;
+    /* asks the iPad to keep them when it is short of space */
+    try { void navigator.storage?.persist?.().catch(() => undefined); } catch { /* not offered here */ }
+    void (async () => {
+      const [store, urls] = await Promise.all([wordStore(), recordedWords()]);
+      const result = store
+        ? await saveWords(urls, { store, signal: mine.signal, onProgress: showWords })
+        : { saved: 0, total: urls.length, failed: 0, outcome: 'full' as const };
+      saving = null;
+      wordsBar.hidden = true;
+      showWords(result);
+      showWordsButton();
+      wordsSaid.textContent = endLine(result);
+      /* the games now know these words are here, with no signal */
+      void loadKept();
+    })();
+  });
+
   function draw(): void {
     drawWeek();
     drawReport();
@@ -593,6 +661,7 @@ export function mount(root: HTMLElement): () => void {
     card('Challenge', 'challenge', challengeRow,
       el('p', { class: 'tag', text: 'Pro mode makes every game a notch harder. The coach gives more practice to the sounds that need it, and moves the week up a level when one is mastered.' })),
     card('Sound', 'sound', soundRow, voiceRow),
+    wordsCard,
     card('Team crests', 'crests',
       el('p', { class: 'tag', text: 'A crest from this iPad’s pictures goes on that team’s shirts in the football games, and on its buttons in Futebol de Botão, cut to a circle: a square picture works best. It stays on this iPad. The app itself never comes with club crests, which belong to the clubs.' }),
       ownSlot.node, rivalSlot.node, el('div', { class: 'gu-crest-real' }, otherSlot.node, otherList)),
@@ -603,6 +672,11 @@ export function mount(root: HTMLElement): () => void {
   );
 
   draw();
+  void drawWords();
   root.append(node);
-  return stopWatchingVoices;
+  return () => {
+    stopWatchingVoices();
+    /* leaving stops the saving; what is saved stays saved */
+    saving?.abort();
+  };
 }

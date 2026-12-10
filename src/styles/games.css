@@ -1725,6 +1725,11 @@
 .grown-ups .gu-backup-summary { margin: 0 0 8px; }
 .grown-ups .gu-backup-said { margin: 10px 0 0; }
 .grown-ups .gu-backup-said:empty { display: none; }
+.grown-ups .gu-card.words .tag { margin-bottom: 12px; }
+.grown-ups .gu-words-bar { display: block; width: 100%; height: 14px; margin-top: 12px; accent-color: var(--mustard); }
+.grown-ups .gu-words-bar[hidden] { display: none; }
+.grown-ups .gu-words-said { margin: 10px 0 0; }
+.grown-ups .gu-words-said:empty { display: none; }
 .grown-ups .gu-crest-said { margin: 0; }
 /* one slot per side: the crest on the left, who it is for beside it, then its buttons */
 .grown-ups .gu-crest-slot {
