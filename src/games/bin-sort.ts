@@ -23,6 +23,7 @@ export function mount(root: HTMLElement): () => void {
     steps: BIN_STEPS,
     face: '♻️',
     cheer: 'Bins all sorted!',
+    hearAnswers: true,
     build,
   }, root);
 }

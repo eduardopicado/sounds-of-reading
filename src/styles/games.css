@@ -3630,3 +3630,14 @@
   .fc-step { min-width: 44px; min-height: 44px; }
   .fc-dot { width: 20px; height: 20px; }
 }
+
+/* ── Hear the answers: a 🔊 beside an answer that is words ────────────── */
+
+.mx-pick { display: inline-flex; align-items: stretch; gap: 4px; }
+.mx-hear {
+  min-width: 48px; min-height: 48px; padding: 0 8px; border: 2px solid rgba(255, 246, 231, .45); border-radius: 12px;
+  background: rgba(255, 246, 231, .2); color: var(--on-deep); font-size: 24px; cursor: pointer;
+}
+.mx-hear:disabled { opacity: .45; cursor: default; }
+.wrap[data-game="flash-phrases"] .mx-pick { display: flex; }
+.wrap[data-game="flash-phrases"] .mx-pick .mx-choice { flex: 1; }
