@@ -20,6 +20,7 @@ import { celebrate, counter, createSetup, resultsTray, scoreLine, topbar } from 
 import { award } from '../lib/stickers';
 import { pro } from '../lib/settings';
 import { coachPick, mark } from '../lib/coach';
+import { here as warmUpHere } from '../lib/warm-up';
 
 export function mount(root: HTMLElement): () => void {
   const life = lifetime();
@@ -28,6 +29,9 @@ export function mount(root: HTMLElement): () => void {
     el('option', { value: '12', text: '12 words', selected: 'selected' }),
     el('option', { value: '16', text: '16 words' }),
   );
+  /* a stop in the warm-up (src/lib/warm-up.ts): the shortest round */
+  const warm = warmUpHere('real-or-silly');
+  if (warm) lenSel.value = String(warm.stop.questions);
   const extra = el('div', { class: 'row' }, el('span', { class: 'lbl', text: 'This game' }), lenSel);
   lenSel.addEventListener('change', () => start());
 
