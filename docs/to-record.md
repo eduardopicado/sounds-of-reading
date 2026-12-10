@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4532 clips, about 162813 characters.**
+**4547 clips, about 163270 characters.**
 
-## English (Stuart, Australian): 3699
+## English (Stuart, Australian): 3714
 
 - "Good try! Next time."
 - "Ha ha, you missed!"
@@ -369,6 +369,7 @@ exactly these, with the voices in public/audio/README.md.
 - Are lollies an everyday food or a sometimes food?
 - Are peas an everyday food or a sometimes food?
 - Are strawberries an everyday food or a sometimes food?
+- Are the two tunes the same or different?
 - Arguing with the referee is a yellow card.
 - Ask them to play
 - Asking someone to join in helps them feel they belong.
@@ -780,6 +781,7 @@ exactly these, with the voices in public/audio/README.md.
 - Helping someone who is hurt matters more than the game.
 - Here is a lunch. Which food group is missing?
 - Here is a program that works. Watch!
+- Here it is. Listen, and watch the bars.
 - High and low are opposites.
 - High five and say "Great goal!"
 - Hill and top make hilltop.
@@ -1303,6 +1305,7 @@ exactly these, with the voices in public/audio/README.md.
 - Listen, then build the sentence. Where is the bus?
 - Listen, then build the sentence. Will you come with me?
 - Listen, then build the sentence. Yum!
+- Listen, then play it back.
 - Living
 - Llamas come from the Andes mountains, in South America.
 - Llamas live in the mountains.
@@ -2327,6 +2330,7 @@ exactly these, with the voices in public/audio/README.md.
 - That makes yellow. We need orange. Try again.
 - That makes yellow. We need pink. Try again.
 - That makes yellow. We need purple. Try again.
+- That tune went up and down like this.
 - That was 1 clap. The chant needed 3.
 - That was 1 clap. The chant needed 4.
 - That was 1 clap. The chant needed 5.
@@ -2602,6 +2606,8 @@ exactly these, with the voices in public/audio/README.md.
 - They used a camera with film, and waited days to see the photos. Ask to see some!
 - They used the family phone, with a cord, at home. Ask them if they remember the number!
 - They watched on TV, only when the show was on. Ask them which cartoons they liked!
+- They were different: one note changed.
+- They were the same.
 - Thick and thin are opposites.
 - Thick cotton
 - Thick cotton is strong for gripping, and soft on your skin.
@@ -2826,6 +2832,7 @@ exactly these, with the voices in public/audio/README.md.
 - What a match report!
 - What a painter!
 - What a writer!
+- What an echo!
 - What can it be made into?
 - What can they be made into?
 - What comes next?
@@ -3249,6 +3256,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which square is the tent in?
 - Which square is the tree in?
 - Which throw goes further?
+- Which tune did you hear?
 - Which two make green?
 - Which two make orange?
 - Which two make purple?
@@ -3489,6 +3497,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Hearing you played well can make you feel proud.
 - Yes! Help!
 - Yes! Helping someone who is hurt matters more than the game.
+- Yes! Here it is. Listen, and watch the bars.
 - Yes! Hot chips are a sometimes food: a treat for a party, not for every day.
 - Yes! I can run and jump. "And" joins them, and the words that are the same are said once.
 - Yes! I can run fast but I did not win. "But" tells you something different is coming.
@@ -3582,6 +3591,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Super fast claps!
 - Yes! Taking turns is fair, so everyone gets a go.
 - Yes! Talking about a worry can make it feel smaller.
+- Yes! That tune went up and down like this.
 - Yes! That was 3 claps.
 - Yes! That was 4 claps.
 - Yes! That was 5 claps.
@@ -3618,6 +3628,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! There is no grain food. Some bread would fill the gap.
 - Yes! There is no protein food. An egg would fill the gap.
 - Yes! There is no vegetable food. Some carrot sticks would fill the gap.
+- Yes! They were different: one note changed.
+- Yes! They were the same.
 - Yes! This face looks angry: a frown, with eyebrows pulled down.
 - Yes! This face looks happy: a big smile.
 - Yes! This face looks sad: a tear and a frown.
@@ -3656,6 +3668,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Yellow and blue make green.
 - Yes! You copied the chant!
 - Yes! You kept the beat!
+- Yes! You played it back!
 - Yes! Your lunchbox has a food from every group!
 - Yes! Yum!
 - You are angry because the referee says it is not a goal. What can you do?
@@ -3686,6 +3699,7 @@ exactly these, with the voices in public/audio/README.md.
 - You pick one bib without looking. Will it be green?
 - You pick one bib without looking. Will it be red?
 - You pick one bib without looking. Will it be yellow?
+- You played it back!
 - You pretend to be hurt, so the referee gives you a free kick. Is it fair play?
 - You shake hands with the other team after the game. Is it fair play?
 - You shout at the referee when you do not like a call. Is it fair play?
@@ -3702,6 +3716,7 @@ exactly these, with the voices in public/audio/README.md.
 - Your team lost. What does a good sport do?
 - Your team won! What does a good sport do?
 - Your turn!
+- Your turn.
 - Yum!
 - Zara's team loses 5 to 0. How might Zara feel?
 - Zebras live in Africa, and every zebra has its own pattern of stripes.

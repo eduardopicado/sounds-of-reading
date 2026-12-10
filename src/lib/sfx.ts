@@ -485,6 +485,32 @@ export const music = {
     if (!w) return;
     try { thump(w.ac, w.start, 1250, 1100, 0.05, 0.16, 'triangle'); } catch { /* a tick missed */ }
   },
+  /** a bar of a xylophone: a struck tone that rings and dies away, with the
+      bright, slightly out-of-tune overtone a wooden bar has */
+  bell: (hz: number, at = 0, loud = 1): void => {
+    const w = when(at);
+    if (!w) return;
+    try {
+      const { ac, start } = w;
+      const ring = 0.9;
+      for (const [mult, level] of [[1, 0.28], [3.93, 0.06]] as const) {
+        const osc = ac.createOscillator();
+        const vol = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = hz * mult;
+        const peak = level * loud;
+        vol.gain.setValueAtTime(0.0001, start);
+        vol.gain.exponentialRampToValueAtTime(peak, start + 0.005);
+        vol.gain.exponentialRampToValueAtTime(0.0001, start + (mult === 1 ? ring : ring / 3));
+        osc.connect(vol).connect(ac.destination);
+        osc.start(start);
+        osc.stop(start + ring + 0.02);
+        track(osc, start + ring + 0.02);
+      }
+    } catch {
+      /* a bar missed */
+    }
+  },
   /** a note on the whistle, a soft flute-like tone with a little wobble */
   note: (hz: number, at = 0, seconds = 0.5, loud = 1): void => {
     const w = when(at);
