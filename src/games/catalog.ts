@@ -50,6 +50,7 @@ import { PATTERN_STEPS } from '../content/patterns';
 import { SPORT_STEPS } from '../content/feelings';
 import { PAINT_STEPS } from '../content/paint';
 import { PIXEL_STEPS } from '../content/pixels';
+import { DAY_STEPS } from '../content/celebrations';
 import { BELL_STEPS } from '../content/bells';
 import { SENTENCE_STEPS } from '../content/sentences';
 
@@ -233,6 +234,8 @@ export const GAMES: Game[] = [
     load: () => import('./bin-sort') },
   { path: 'then-and-now', name: 'Then and Now', emoji: '🕰️', what: 'Long ago or today? How things changed', tone: '#8A6A3E', section: 'history', ladder: HISTORY_STEPS,
     load: () => import('./then-and-now') },
+  { path: 'special-days', name: 'Special Days', emoji: '🎉', what: 'Celebrations and days we remember', tone: '#B5563E', section: 'history', ladder: DAY_STEPS,
+    load: () => import('./special-days') },
   { path: 'copy-the-chant', name: 'Copy the Chant', emoji: '👏', what: 'Keep the beat, clap it back, loud or soft', tone: '#9C3D6E', section: 'music', ladder: MUSIC_STEPS,
     load: () => import('./copy-the-chant') },
   { path: 'echo-bells', name: 'Echo Bells', emoji: '🔔', what: 'Listen to the tune, then play it back', tone: '#7A4FB5', section: 'music', ladder: BELL_STEPS,
