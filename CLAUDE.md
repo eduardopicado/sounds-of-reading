@@ -229,7 +229,9 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        them: public/audio/README.md), word-cache.ts (the
                        words are not installed with the app but saved as each
                        is first heard; offline, one never heard is said by
-                       the device voice), storage.ts,
+                       the device voice), save-words.ts (Grown-ups' Words for
+                       a trip: every one saved at once before going offline),
+                       storage.ts,
                        settings.ts, coach.ts (the record of how each sound is
                        going), practice.ts (the same for each step of the
                        maths frame's games: the last answers, right first

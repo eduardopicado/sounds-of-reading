@@ -22,8 +22,9 @@ sentences with a number or a name filled in.
 The words are not installed with the app: there are thousands, so the
 offline worker (`src/sw.ts`) saves each one the first time it plays, and a
 file never changes, being named after its words. Offline, a word never heard
-yet is said by the device voice. The sound effects and the sounds on their
-own, in their folders below, are installed with the app.
+yet is said by the device voice; before a trip, Grown-ups' Words for a trip
+saves them all at once (`src/lib/save-words.ts`). The sound effects and the
+sounds on their own, in their folders below, are installed with the app.
 
 ## Sound effects: `sfx/*.mp3` and `sfx/sfx.json`
 
