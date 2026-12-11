@@ -20,8 +20,10 @@ import { praise } from '../lib/name';
 import { cancelSpeech, say, type SayOptions, type Utterance } from '../lib/speech';
 import { awardFace } from '../lib/stickers';
 import { markPlayed } from '../lib/played';
+import { markAnswer } from '../lib/practice';
+import { here as warmUpHere } from '../lib/warm-up';
 import { climb, signed, type Climb, type Step } from '../content/maths';
-import { confetti, counter, scoreLine, topbar } from '../ui/components';
+import { confetti, counter, offerWarmNext, scoreLine, topbar } from '../ui/components';
 import { narrationSelect } from './narration';
 import { ourTeam, rivalFor, type Team } from './teams';
 
@@ -168,6 +170,10 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
     ...game.steps.map((s, i) => el('option', { value: String(i), text: `Start at: ${s.name}` })));
   /* Pro starts a step above where he got to */
   stepSel.value = String(Math.min(game.steps.length - 1, saved() + (pro() ? 1 : 0)));
+  /* a stop in the warm-up (src/lib/warm-up.ts): the step he has been
+     missing, and a short round */
+  const warm = warmUpHere(game.id);
+  if (warm?.stop.step !== undefined) stepSel.value = String(Math.min(game.steps.length - 1, Math.max(0, warm.stop.step)));
   lenSel.addEventListener('change', () => ready());
   stepSel.addEventListener('change', () => { write(key, Number(stepSel.value)); ready(); });
   const panelRow = el('div', { class: 'row' }, el('span', { class: 'lbl', text: 'This game' }), stepSel, lenSel,
@@ -211,11 +217,10 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
 
   const summary = el('p', {});
   const prize = el('span', { class: 'sticker fresh', hidden: 'hidden' });
+  const resultsRow = el('div', { class: 'row', style: { marginTop: '14px' } },
+    el('button', { class: warm ? 'btn ghost' : 'btn', type: 'button', text: 'Play again', on: { click: () => start() } }));
   const results = el('div', { class: 'tray results', hidden: 'hidden' },
-    el('h2', {}, 'Full time! ', prize), summary,
-    el('div', { class: 'row', style: { marginTop: '14px' } },
-      el('button', { class: 'btn', type: 'button', text: 'Play again', on: { click: () => start() } })),
-  );
+    el('h2', {}, 'Full time! ', prize), summary, resultsRow);
 
   /* nothing is asked until he taps Start: a question that flashes up while
      the page is still settling, or before he has sat down, is not a fair one */
@@ -261,7 +266,8 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
 
   async function play(me: number): Promise<void> {
     let c: Climb = { step: Number(stepSel.value), right: 0, wrong: 0 };
-    const n = question.size?.(game.steps[c.step]) ?? Number(lenSel.value);
+    const asked = question.size?.(game.steps[c.step]) ?? Number(lenSel.value);
+    const n = warm ? Math.min(asked, warm.stop.questions) : asked;
     totalEl.textContent = String(n);
     let right = 0;
     const startStep = c.step;
@@ -273,6 +279,8 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
       choices.clear();
       const ok = await question.ask(game.steps[c.step]);
       if (me !== round || !life.alive()) return;
+      /* for the warm-up: how this step is going lately */
+      markAnswer(game.id, c.step, ok);
       if (ok) { right += 1; firsts.set(right); }
       c = (game.climb ?? climb)(c, ok, game.steps.length);
       write(key, c.step);
@@ -307,6 +315,7 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
     prize.textContent = sticker?.face ?? '';
     stepSel.value = String(to);
     stepEl.textContent = '';
+    offerWarmNext(resultsRow);
     show('results');
     sfx.whistle();
     life.later(() => { sfx.win(); confetti(); }, 350);

@@ -237,7 +237,12 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        a trip: every one saved at once before going offline),
                        storage.ts,
                        settings.ts, coach.ts (the record of how each sound is
-                       going), stickers.ts, crests.ts (team crests a grown-up adds,
+                       going), practice.ts (the same for each step of the
+                       maths frame's games: the last answers, right first
+                       time or not), warm-up.ts (the warm-up on home: the
+                       steps he has missed lately and Real or Silly?, short
+                       rounds in the games themselves, Next from one to the
+                       next, planned once a day), stickers.ts, crests.ts (team crests a grown-up adds,
                        kept on the device), colour.ts, highlight.ts (a word with
                        its sound marked), router.ts, life.ts (a game's timers),
                        strokes.ts (judging a traced stroke), drag.ts (one finger
@@ -266,7 +271,7 @@ src/games/catalog.ts   every game, once: its address, tile, section, ladder and
                        tests are made from it. Each game's code is fetched
                        when it is first opened
 src/games/             one file per game, plus home.ts (tiles by section, the
-                       coach's picks) and grown-ups.ts (the settings, opened
+                       warm-up and the coach's picks) and grown-ups.ts (the settings, opened
                        by holding a button on home for three seconds)
                        maths-kit.ts: the frame every maths game sits in (round,
                        levels, results, the Start screen); a maths game only
