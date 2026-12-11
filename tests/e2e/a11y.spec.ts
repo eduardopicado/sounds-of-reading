@@ -1,15 +1,29 @@
 /* Accessibility, checked rather than assumed. The definition of done asks for
- * a Lighthouse accessibility score of 95+, and axe covers the same rules. */
+ * a Lighthouse accessibility score of 95+, and axe covers the same rules.
+ *
+ * Run at the phone's size and the iPad's upright (playwright.config.ts): what
+ * axe checks, names, roles and colour contrast, comes out the same with the
+ * iPad on its side and in WebKit, so those two would only repeat it. */
 
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { openGame, seed } from './helpers';
 import { GAMES } from '../../src/games/catalog';
 
+/* The games in the maths frame all open on the same Start screen: the
+   topbar, the step, the line under it and ▶ Start. It is checked once, with
+   the first of them, and the test after the loop makes sure they still all
+   open on it; each game's own screen is checked below with a question up,
+   topbar and all. Short Hand, Long Hand and Word Search open straight onto
+   their question, so the check here is the one that sees it. */
+const OPEN_ON_QUESTION = ['clock-trainer', 'word-search'];
+const ON_START = GAMES.filter((g) => g.ladder && !OPEN_ON_QUESTION.includes(g.path));
+
 const PAGES: [string, string][] = [
   ['home', '/'],
   ['Grown-ups corner', '/#/grown-ups'],
-  ...GAMES.map((g): [string, string] => [g.name, `/#/${g.path}`]),
+  ...GAMES.filter((g) => !ON_START.includes(g) || g === ON_START[0])
+    .map((g): [string, string] => [g.name, `/#/${g.path}`]),
 ];
 
 for (const [name, path] of PAGES) {
@@ -28,6 +42,23 @@ for (const [name, path] of PAGES) {
   });
 }
 
+test('every game in the maths frame opens on the same Start screen, so one check covers them all', async ({ page }) => {
+  /* what shows outside the topbar, element by element */
+  const shape = () => page.evaluate(() => [...document.querySelectorAll('#app *')]
+    .filter((n) => (n as HTMLElement).checkVisibility() && !n.closest('.topbar'))
+    .map((n) => `${n.tagName.toLowerCase()}.${[...n.classList].sort().join('.')}`)
+    .join(' '));
+  await page.goto(`/#/${ON_START[0].path}`);
+  await expect(page.locator('.mx-ready')).toBeVisible();
+  const first = await shape();
+  expect(first).toBe('div.wrap div.mx-ready.tray p.mx-ready-step p.mx-ready-how button.btn.mx-go');
+  for (const g of ON_START.slice(1)) {
+    await page.goto(`/#/${g.path}`);
+    await expect(page.locator('.mx-ready'), g.path).toBeVisible();
+    expect(await shape(), g.path).toBe(first);
+  }
+});
+
 /* the shootout's first screen is the kick-off; the pitch it covers is only
    checked once the match is under way */
 test('Penalty Shootout mid-match has no accessibility violations', async ({ page }) => {
@@ -45,7 +76,7 @@ test('Penalty Shootout mid-match has no accessibility violations', async ({ page
    first question up: the choices, the picture, the feedback line. Short
    Hand, Long Hand and Word Search open straight onto their question, which
    the check above already sees. */
-for (const game of GAMES.filter((g) => g.ladder && !['clock-trainer', 'word-search'].includes(g.path))) {
+for (const game of ON_START) {
   test(`${game.name}, with a question up, has no accessibility violations`, async ({ page }) => {
     await openGame(page, game.path);
     await page.getByRole('button', { name: '▶ Start' }).click();
