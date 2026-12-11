@@ -54,6 +54,7 @@ import { PIXEL_STEPS } from '../content/pixels';
 import { DAY_STEPS } from '../content/celebrations';
 import { BELL_STEPS } from '../content/bells';
 import { SENTENCE_STEPS } from '../content/sentences';
+import { MIRROR_STEPS } from '../content/mirror';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'art' | 'health' | 'bjj' | 'football' | 'chess';
 
@@ -243,6 +244,8 @@ export const GAMES: Game[] = [
     load: () => import('./echo-bells') },
   { path: 'mix-the-kit', name: 'Mix the Kit', emoji: '🎨', what: 'Red and yellow make… mix paint for a kit', tone: '#B5486B', section: 'art', ladder: PAINT_STEPS,
     load: () => import('./mix-the-kit') },
+  { path: 'mirror-kit', name: 'Mirror Kit', emoji: '🪞', what: 'Paint the other half, like a mirror', tone: '#3D8FCB', section: 'art', ladder: MIRROR_STEPS,
+    load: () => import('./mirror-kit') },
   { path: 'fuel-for-the-match', name: 'Fuel for the Match', emoji: '🍎', what: 'Food groups, everyday and sometimes foods', tone: '#3F8A3A', section: 'health', ladder: FOOD_STEPS,
     load: () => import('./fuel-for-the-match') },
   { path: 'good-sport', name: 'Good Sport', emoji: '🤝', what: 'Feelings, teammates and fair play', tone: '#3A7CA5', section: 'health', ladder: SPORT_STEPS,

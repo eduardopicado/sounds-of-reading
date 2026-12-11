@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4812 clips, about 175110 characters.**
+**4863 clips, about 177532 characters.**
 
-## English (Stuart, Australian): 3979
+## English (Stuart, Australian): 4030
 
 - "Good try! Next time."
 - "Ha ha, you missed!"
@@ -1063,17 +1063,35 @@ exactly these, with the voices in public/audio/README.md.
 - It is 6 metres.
 - It is 8 metres.
 - It is a ball!
+- It is a box, the same on both sides.
+- It is a bridge, the same on both sides.
+- It is a butterfly, the same on both sides.
+- It is a crest, the same on both sides.
+- It is a cup, the same on both sides.
+- It is a flower, the same on both sides.
+- It is a football shirt, the same on both sides.
 - It is a football shirt!
+- It is a goal, the same on both sides.
 - It is a goal!
+- It is a heart, the same on both sides.
 - It is a heart!
 - It is a hot day.
 - It is a hot day. When should you drink water?
+- It is a house, the same on both sides.
 - It is a house!
 - It is a plus sign!
+- It is a rocket, the same on both sides.
+- It is a shirt with a yellow band, the same on both sides.
+- It is a shirt with a yellow collar, the same on both sides.
+- It is a shirt with yellow stripes, the same on both sides.
 - It is a shout or a surprise, so it ends with an exclamation mark.
+- It is a smiley face, the same on both sides.
 - It is a smiley face!
+- It is a tree, the same on both sides.
 - It is a tree!
+- It is a trophy, the same on both sides.
 - It is a trophy!
+- It is an arrow, the same on both sides.
 - It is cold and windy. What do you need?
 - It is east.
 - It is hot and sunny. What do you need?
@@ -1115,6 +1133,7 @@ exactly these, with the voices in public/audio/README.md.
 - It is raining so we play in the shed. "So" tells you what happened next.
 - It is snowing. What do you need for your hands?
 - It is south.
+- It is the letter T, the same on both sides.
 - It is the letter T!
 - It is west.
 - It melts
@@ -1475,6 +1494,7 @@ exactly these, with the voices in public/audio/README.md.
 - Milk is a drink and a dairy food: it makes your bones strong.
 - Milk is an everyday drink: it helps you grow, run and play.
 - Milk is in the dairy group. Dairy makes your bones and teeth strong.
+- Mirror magic!
 - Missing when you wanted to score feels disappointing.
 - mit, ten, mitten
 - mitten
@@ -1541,6 +1561,7 @@ exactly these, with the voices in public/audio/README.md.
 - Not quite. Try again.
 - Not that bin. Try another one.
 - Not there. Try again.
+- Not yet: a square that does not match is marked. Fix it, then tap Done.
 - November
 - November comes after October.
 - November comes before December.
@@ -1595,6 +1616,7 @@ exactly these, with the voices in public/audio/README.md.
 - One goal more, what a…
 - One shirt is wrong. Tap it.
 - One square does not match its code. Tap it.
+- One square on the right does not match. Tap it.
 - One word in the match report is wrong. Tap it.
 - Only after the game
 - Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
@@ -1621,6 +1643,8 @@ exactly these, with the voices in public/audio/README.md.
 - padlock
 - Paint each row from its code. What will it be?
 - Paint follows the rule: yesterday I painted.
+- Paint the other half, like a mirror.
+- Paint the other half, like a mirror. Tap a square again to change its colour.
 - Paint the row from its code, then tap Done.
 - Pan and cake make pancake.
 - Pancake is pan and cake.
@@ -2485,6 +2509,8 @@ exactly these, with the voices in public/audio/README.md.
 - That makes yellow. We need orange. Try again.
 - That makes yellow. We need pink. Try again.
 - That makes yellow. We need purple. Try again.
+- That one is the same on both sides of the mirror.
+- That square does not match the one across the mirror.
 - That tune went up and down like this.
 - That was 1 clap. The chant needed 3.
 - That was 1 clap. The chant needed 4.
@@ -2622,6 +2648,7 @@ exactly these, with the voices in public/audio/README.md.
 - The match is after lunch. Which lunch helps you run the whole game?
 - The match started.
 - The middle of the day
+- The mirror is lying down. Paint the bottom half to match the top.
 - The Moon goes round the Earth about once a month.
 - The Moon goes round the Earth, and the Earth goes round the Sun.
 - The Moon is between the Earth and the Sun. Its lit half faces away from us, so we cannot see it: a new moon.
@@ -2668,6 +2695,7 @@ exactly these, with the voices in public/audio/README.md.
 - The sun is strongest in the middle of the day.
 - The swing is here.
 - The tent is here.
+- The top and the bottom match, like a mirror.
 - The treasure is here.
 - The tree is here.
 - The whale has a big tail.
@@ -3387,6 +3415,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which one does not rhyme?
 - Which one goes in the green bin?
 - Which one is in a different food group?
+- Which one is the same on both sides of the mirror?
 - Which one never goes in any bin?
 - Which one rhymes with
 - Which part repeats?
@@ -3710,15 +3739,33 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Is Pat at school?
 - Yes! Is the cake for me?
 - Yes! It is a ball!
+- Yes! It is a box, the same on both sides.
+- Yes! It is a bridge, the same on both sides.
+- Yes! It is a butterfly, the same on both sides.
+- Yes! It is a crest, the same on both sides.
+- Yes! It is a cup, the same on both sides.
+- Yes! It is a flower, the same on both sides.
+- Yes! It is a football shirt, the same on both sides.
 - Yes! It is a football shirt!
+- Yes! It is a goal, the same on both sides.
 - Yes! It is a goal!
+- Yes! It is a heart, the same on both sides.
 - Yes! It is a heart!
 - Yes! It is a hot day.
+- Yes! It is a house, the same on both sides.
 - Yes! It is a house!
 - Yes! It is a plus sign!
+- Yes! It is a rocket, the same on both sides.
+- Yes! It is a shirt with a yellow band, the same on both sides.
+- Yes! It is a shirt with a yellow collar, the same on both sides.
+- Yes! It is a shirt with yellow stripes, the same on both sides.
+- Yes! It is a smiley face, the same on both sides.
 - Yes! It is a smiley face!
+- Yes! It is a tree, the same on both sides.
 - Yes! It is a tree!
+- Yes! It is a trophy, the same on both sides.
 - Yes! It is a trophy!
+- Yes! It is an arrow, the same on both sides.
 - Yes! It is Earth!
 - Yes! It is Jupiter!
 - Yes! It is Mars!
@@ -3726,6 +3773,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! It is Neptune!
 - Yes! It is raining so we play in the shed. "So" tells you what happened next.
 - Yes! It is Saturn!
+- Yes! It is the letter T, the same on both sides.
 - Yes! It is the letter T!
 - Yes! It is Uranus!
 - Yes! It is Venus!
@@ -3853,6 +3901,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! That is 4-5-1, with the goalkeeper in goal: 11 players.
 - Yes! That is 5-3-2, with the goalkeeper in goal: 11 players.
 - Yes! That is their order through the year.
+- Yes! That one is the same on both sides of the mirror.
+- Yes! That square does not match the one across the mirror.
 - Yes! That tune went up and down like this.
 - Yes! That was 3 claps.
 - Yes! That was 4 claps.
@@ -3885,6 +3935,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! The second whistle was lower, like a big drum.
 - Yes! The sun is hot.
 - Yes! The sun is out but it is cold. "But" tells you something different is coming.
+- Yes! The top and the bottom match, like a mirror.
 - Yes! The yellow bin goes to the recycling centre, where its things are made into new things.
 - Yes! There is no dairy food. Some cheese would fill the gap.
 - Yes! There is no fruit food. An apple would fill the gap.
