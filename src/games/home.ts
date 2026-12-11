@@ -19,6 +19,7 @@ import { favourites, isFavourite, toggleFavourite } from '../lib/favourites';
 import { settings } from '../lib/settings';
 import { current as currentProfile, label as profileLabel, several } from '../lib/profiles';
 import { closeMove, maybeLevelUp, undoMove, unseenMove, weakSounds } from '../lib/coach';
+import { begin as beginWarmUp, nameOf as warmUpName, state as warmUpState } from '../lib/warm-up';
 import { GAMES, SECTIONS, type Game, type Section } from './catalog';
 
 export type { Section } from './catalog';
@@ -198,6 +199,25 @@ export function mount(root: HTMLElement): () => void {
     drawMine();
   }
 
+  /* ── the warm-up ────────────────────────────────────────────────────── */
+
+  /* about three minutes of what he has found hardest lately, in the games
+     themselves (src/lib/warm-up.ts) */
+  const warm = warmUpState();
+  const warmWhy = warm.kind === 'going'
+    ? `${warm.at + 1} of ${warm.stops.length}: ${warmUpName(warm.stops[warm.at].path)}`
+    : warm.kind === 'done'
+      ? 'Done today! Tap to go again.'
+      : `About 3 minutes: ${warm.stops.map((s) => warmUpName(s.path)).join(', ')}`;
+  const warmUp = el('button', {
+    class: 'warm-up', type: 'button', dataset: { state: warm.kind },
+    on: { click: () => { sfx.tap(); beginWarmUp(); } },
+  },
+  el('span', { class: 'emoji', text: warm.kind === 'done' ? '✅' : '🔥', 'aria-hidden': 'true' }),
+  el('span', { class: 'warm-text' },
+    el('span', { class: 'name', text: warm.kind === 'going' ? 'Carry on the warm-up' : 'Warm-up' }),
+    el('span', { class: 'why', text: warmWhy })));
+
   /* ── today's picks ──────────────────────────────────────────────────── */
 
   const picks = el('div', { class: 'picks' },
@@ -278,6 +298,7 @@ export function mount(root: HTMLElement): () => void {
     mineTiles,
     mineNote,
     el('h2', { class: 'tiles-head', text: "Coach's picks for today" }),
+    warmUp,
     picks,
     ...sections,
     bookTray,

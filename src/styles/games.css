@@ -1609,6 +1609,23 @@
 .pick-link .emoji.art { width: 34px; height: 34px; }
 .pick-link .name { font-family: var(--display); font-weight: 700; font-size: 15px; }
 .pick-link .why { font-size: 12px; color: var(--ink-soft, #45605D); }
+/* the warm-up: a wide button over the picks */
+.warm-up {
+  display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 8px; padding: 12px 16px;
+  min-height: 72px; border-radius: 20px; border: 4px solid #E4572E; text-align: left; cursor: pointer;
+  background: var(--paper); color: var(--ink); font: inherit;
+}
+.warm-up:active { transform: scale(.98); }
+.warm-up .emoji { font-size: 36px; line-height: 1; }
+.warm-up .warm-text { display: grid; gap: 2px; }
+.warm-up .name { font-family: var(--display); font-weight: 700; font-size: 18px; }
+.warm-up .why { font-size: 14px; color: var(--ink-soft, #45605D); }
+.warm-up[data-state="done"] { border-color: var(--mint, #79D3B0); }
+/* on a game that is a warm-up stop */
+.warm-chip {
+  display: inline-block; margin: 6px 0 0; padding: 2px 12px; border-radius: 999px;
+  background: #B83A20; color: #FFFFFF; font-weight: 700; font-size: 14px;
+}
 
 .grown-ups-row { display: flex; justify-content: center; margin: 22px 0 8px; }
 /* on the home screen while there are several profiles: whose it is, and

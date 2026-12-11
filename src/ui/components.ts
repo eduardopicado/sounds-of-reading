@@ -10,6 +10,37 @@ import { TRICKY, sightSetsUpTo, sightWordsIn } from '../content/sight';
 import { settings, updateSettings } from '../lib/settings';
 import { read, write } from '../lib/storage';
 import { praise } from '../lib/name';
+import { here as warmUpHere, moveOn } from '../lib/warm-up';
+
+/* ── the warm-up ──────────────────────────────────────────────────────── */
+
+/** the game on screen: the router notes it before the game is put up */
+const route = (): string => (typeof document === 'undefined' ? '' : document.body.dataset.route ?? '');
+
+/** "🔥 Warm-up 1 of 3", on a game that is a stop in the warm-up under way
+    (src/lib/warm-up.ts) */
+function warmChip(): HTMLElement | null {
+  const h = warmUpHere(route());
+  return h ? el('p', { class: 'warm-chip', text: `🔥 Warm-up ${h.index + 1} of ${h.total}` }) : null;
+}
+
+/** for a warm-up stop's results: on to the next game, or done; none when
+    this game is not a stop in a warm-up under way */
+export function warmNext(): HTMLButtonElement | null {
+  const h = warmUpHere(route());
+  if (!h) return null;
+  return el('button', {
+    class: 'btn warm-next', type: 'button', text: h.next ? `Next: ${h.next} ▶` : 'Warm-up done! ✅',
+    on: { click: () => moveOn() },
+  });
+}
+
+/** puts the warm-up's button first in a results row, in place of an old one */
+export function offerWarmNext(row: HTMLElement): void {
+  row.querySelector('.warm-next')?.remove();
+  const next = warmNext();
+  if (next) row.prepend(next);
+}
 
 /* ── header ───────────────────────────────────────────────────────────── */
 
@@ -31,6 +62,7 @@ export function topbar(o: TopbarOptions): HTMLElement {
       /* so he knows why it is harder today, and can be proud of it */
       settings().pro ? el('span', { class: 'pro-badge', text: 'PRO' }) : null),
     el('p', { class: 'tag', text: o.tagline }),
+    warmChip(),
   );
   const bar = el('div', { class: 'topbar' }, back, titles);
   if (o.onSetup) {
@@ -426,14 +458,15 @@ export interface ResultsTray {
  */
 export function resultsTray(title: string | Node, body: Node, ...actions: HTMLElement[]): ResultsTray {
   const prize = el('span', { class: 'sticker fresh', hidden: 'hidden' });
+  const row = el('div', { class: 'row', style: { marginTop: '14px' } }, ...actions);
   const node = el('div', { class: 'tray results', hidden: 'hidden' },
-    el('h2', {}, title, ' ', prize), body,
-    el('div', { class: 'row', style: { marginTop: '14px' } }, ...actions));
+    el('h2', {}, title, ' ', prize), body, row);
   return {
     node,
     show: (sticker) => {
       prize.hidden = !sticker;
       prize.textContent = sticker?.face ?? '';
+      offerWarmNext(row);
       node.hidden = false;
     },
     hide: () => { node.hidden = true; },
