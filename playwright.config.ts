@@ -28,11 +28,14 @@ export default defineConfig({
     baseURL: 'http://localhost:4173',
     trace: 'retain-on-failure',
   },
+  /* The accessibility checks run upright and on the phone only: names, roles
+     and colour contrast come out the same on the iPad's side and in WebKit,
+     so there they would repeat themselves (tests/e2e/a11y.spec.ts). */
   projects: [
     { name: 'ipad-portrait', use: { ...chrome, viewport: { width: 820, height: 1180 }, hasTouch: true } },
-    { name: 'ipad-landscape', use: { ...chrome, viewport: { width: 1180, height: 820 }, hasTouch: true } },
+    { name: 'ipad-landscape', testIgnore: /a11y\.spec\.ts$/, use: { ...chrome, viewport: { width: 1180, height: 820 }, hasTouch: true } },
     { name: 'phone', use: { ...chrome, viewport: { width: 375, height: 667 }, hasTouch: true } },
-    ...(WEBKIT ? [{ name: 'ipad-webkit', use: { ...devices['Desktop Safari'], viewport: { width: 820, height: 1180 }, hasTouch: true } }] : []),
+    ...(WEBKIT ? [{ name: 'ipad-webkit', testIgnore: /a11y\.spec\.ts$/, use: { ...devices['Desktop Safari'], viewport: { width: 820, height: 1180 }, hasTouch: true } }] : []),
   ],
   webServer: {
     /* CI has just built it in its own step, and building twice only costs time */
