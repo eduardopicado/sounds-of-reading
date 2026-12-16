@@ -3,7 +3,7 @@
  * "old and new"; sequencing objects from the past; daily life compared
  * with parents' and grandparents' childhoods (leisure, communications),
  * with questions to ask them; and the impact of changing technology,
- * sequenced over time. HSIE K–6 (2024) keeps how communication has
+ * sequenced over time, and what difference each new thing made. HSIE K–6 (2024) keeps how communication has
  * changed. In English and Portuguese, with the geography games' flags.
  *
  * Each "job" (lighting the house, talking to someone far away, getting
@@ -62,7 +62,7 @@ export const JOBS: Job[] = [
   },
 ];
 
-export type Task = 'older' | 'today' | 'timeline' | 'grandparents' | 'football';
+export type Task = 'older' | 'today' | 'timeline' | 'grandparents' | 'football' | 'difference';
 export interface HistoryStep extends Step { task: Task }
 export const HISTORY_STEPS: HistoryStep[] = [
   { name: 'Which is from long ago?', task: 'older' },
@@ -70,6 +70,8 @@ export const HISTORY_STEPS: HistoryStep[] = [
   { name: 'Oldest to newest', task: 'timeline' },
   { name: 'When Grandma and Grandpa were six', task: 'grandparents' },
   { name: 'Football long ago', task: 'football' },
+  /* after the others, so a saved step keeps its place */
+  { name: 'What difference did it make?', task: 'difference' },
 ];
 
 /** when his grandparents were his age, about fifty years ago: the answer
@@ -128,6 +130,46 @@ export const FOOTBALL_THEN: { ask: Both; picture: string; options: Both[]; why: 
     ask: { en: 'Today, what helps the referee check a goal?', pt: 'Hoje, o que ajuda o árbitro a conferir um gol?' }, picture: '📹',
     options: [{ en: 'Video', pt: 'O vídeo' }, { en: 'A pigeon', pt: 'Um pombo' }, { en: 'A candle', pt: 'Uma vela' }],
     why: { en: 'Today the referee can watch a video of the goal. Long ago, there was no video.', pt: 'Hoje o árbitro pode ver o vídeo do gol. Antigamente, não tinha vídeo.' },
+  },
+];
+
+/** what a new thing changed in people's lives (the impact of changing
+    technology): the answer first, the others plainly not what it did */
+export const DIFFERENCE: { ask: Both; picture: string; options: Both[]; why: Both }[] = [
+  {
+    ask: { en: 'Long ago there were no fridges. What difference did the fridge make?', pt: 'Antigamente não existia geladeira. Que diferença a geladeira fez?' }, picture: '❄️',
+    options: [{ en: 'Food stays fresh for longer', pt: 'A comida fica fresca por mais tempo' }, { en: 'Food got hotter', pt: 'A comida ficou mais quente' }, { en: 'People stopped eating vegetables', pt: 'As pessoas pararam de comer verduras' }],
+    why: { en: 'A fridge keeps food cold, so it stays fresh for days, and people do not have to shop every day.', pt: 'A geladeira mantém a comida fria: ela fica fresca por dias, e as pessoas não precisam ir ao mercado todo dia.' },
+  },
+  {
+    ask: { en: 'Long ago, clothes were washed by hand. What difference did the washing machine make?', pt: 'Antigamente, a roupa era lavada à mão. Que diferença a máquina de lavar fez?' }, picture: '🫧',
+    options: [{ en: 'Washing takes less time and hard work', pt: 'Lavar roupa leva menos tempo e menos esforço' }, { en: 'Clothes got dirtier', pt: 'A roupa ficou mais suja' }, { en: 'People wore no clothes', pt: 'As pessoas ficaram sem roupa' }],
+    why: { en: 'Washing by hand took a whole day of hard work. A machine does it while people do other things.', pt: 'Lavar à mão levava um dia inteiro de trabalho pesado. A máquina lava enquanto as pessoas fazem outras coisas.' },
+  },
+  {
+    ask: { en: 'Long ago, homes were lit by fires and candles. What difference did the light bulb make?', pt: 'Antigamente, as casas eram iluminadas com fogo e velas. Que diferença a lâmpada fez?' }, picture: '💡',
+    options: [{ en: 'People can see at night, safely', pt: 'As pessoas enxergam à noite, com segurança' }, { en: 'The nights got shorter', pt: 'As noites ficaram mais curtas' }, { en: 'People went to bed earlier', pt: 'As pessoas passaram a dormir mais cedo' }],
+    why: { en: 'A light bulb gives bright light at the flick of a switch, with no flame to start a fire.', pt: 'A lâmpada dá uma luz forte com um clique no interruptor, sem chama para começar um incêndio.' },
+  },
+  {
+    ask: { en: 'Long ago, people far away sent letters. What difference did the phone make?', pt: 'Antigamente, quem estava longe mandava cartas. Que diferença o telefone fez?' }, picture: '☎️',
+    options: [{ en: 'We can talk straight away', pt: 'Podemos conversar na mesma hora' }, { en: 'Letters got longer', pt: 'As cartas ficaram mais compridas' }, { en: 'People talked less', pt: 'As pessoas conversaram menos' }],
+    why: { en: 'A letter took days or weeks to arrive. On the phone, we hear each other straight away.', pt: 'Uma carta levava dias ou semanas para chegar. Pelo telefone, a gente se ouve na mesma hora.' },
+  },
+  {
+    ask: { en: 'Long ago, a trip across the world was by ship. What difference did the plane make?', pt: 'Antigamente, uma viagem para o outro lado do mundo era de navio. Que diferença o avião fez?' }, picture: '✈️',
+    options: [{ en: 'A long trip takes hours, not weeks', pt: 'Uma viagem longa leva horas, não semanas' }, { en: 'People walked further', pt: 'As pessoas andaram mais a pé' }, { en: 'The world got bigger', pt: 'O mundo ficou maior' }],
+    why: { en: 'A ship took weeks to cross the world. A plane does it in a day.', pt: 'Um navio levava semanas para atravessar o mundo. Um avião faz isso em um dia.' },
+  },
+  {
+    ask: { en: 'Long ago, you had to be at the ground to see a match. What difference did television make?', pt: 'Antigamente, para ver um jogo era preciso estar no estádio. Que diferença a televisão fez?' }, picture: '📺',
+    options: [{ en: 'People far away can watch the match', pt: 'Quem está longe pode assistir ao jogo' }, { en: 'Matches got longer', pt: 'Os jogos ficaram mais longos' }, { en: 'Footballs got bigger', pt: 'As bolas ficaram maiores' }],
+    why: { en: 'Before television, people went to the ground or listened on the radio. Now people far away watch the match.', pt: 'Antes da televisão, as pessoas iam ao estádio ou ouviam pelo rádio. Hoje quem está longe assiste ao jogo.' },
+  },
+  {
+    ask: { en: 'Long ago, a picture of someone had to be painted. What difference did the camera make?', pt: 'Antigamente, o retrato de alguém tinha que ser pintado. Que diferença a câmera fez?' }, picture: '📷',
+    options: [{ en: 'Anyone can keep pictures of people and places', pt: 'Qualquer um pode guardar fotos de pessoas e lugares' }, { en: 'Paintings got bigger', pt: 'As pinturas ficaram maiores' }, { en: 'People stopped smiling', pt: 'As pessoas pararam de sorrir' }],
+    why: { en: 'A painting took a long time, and cost a lot. A camera takes a picture in a moment.', pt: 'Uma pintura levava muito tempo e custava caro. A câmera tira uma foto num instante.' },
   },
 ];
 
@@ -196,7 +238,7 @@ export function historyQuestion(task: Task, r: Rand = Math.random): HistoryQuest
       why: both((l) => `${job.things.map((t) => t.name[l]).join(l === 'en' ? ', then ' : ', depois ')}.`.replace(/^./, (c) => c.toUpperCase())),
     };
   }
-  const f = pickOf(task === 'grandparents' ? GRANDPARENTS : FOOTBALL_THEN, r);
+  const f = pickOf(task === 'grandparents' ? GRANDPARENTS : task === 'difference' ? DIFFERENCE : FOOTBALL_THEN, r);
   const keys = f.options.map((_, i) => String(i));
   return {
     task, ask: f.ask, picture: f.picture, options: shuffle(keys, r), labels: Object.fromEntries(f.options.map((o, i) => [String(i), o])), answer: '0', why: f.why,
@@ -222,6 +264,6 @@ export function historyLines(lang: Lang = 'en'): string[] {
       }
     }
   }
-  for (const f of [...GRANDPARENTS, ...FOOTBALL_THEN]) out.push(f.ask[lang], f.why[lang]);
+  for (const f of [...GRANDPARENTS, ...FOOTBALL_THEN, ...DIFFERENCE]) out.push(f.ask[lang], f.why[lang]);
   return [...new Set(out)];
 }

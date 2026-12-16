@@ -170,7 +170,13 @@ src/content/science.ts the science games (Push or Pull, Life Cycles, Made for th
                        frame they share
 src/content/history.ts Then and Now: everyday jobs (lighting the house, talking to
                        someone far away) and their things oldest first, life when
-                       his grandparents were six, football long ago, both languages
+                       his grandparents were six, football long ago, and what
+                       difference a new thing made (the fridge, the plane), both
+                       languages
+src/content/safety.ts  Who Can Help?: who to ask, is it an emergency, calling 000
+                       (police, fire or ambulance), and staying safe (smoke, roads,
+                       the beach), each answer what Australian services teach
+                       children, written down at the top of the file
 src/content/celebrations.ts Special Days: celebrations and days of remembering here and
                        around the world (Festa Junina too), what people do, the
                        month, and their order through the year (never a day
