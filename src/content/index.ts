@@ -259,17 +259,26 @@ export interface Story {
   text: string;
   /** its sentences, for reading it aloud one at a time */
   sentences: string[];
+  /** each sentence's phrases, split where the content file puts a /: the
+      scoops, each read in one go */
+  scoops: string[][];
   /** the highest level of any word in it */
   level: Level;
 }
 
+/* a sentence ends at . ! or ?, with any closing quote that goes with it */
+const sentencesOf = (text: string): string[] => text.split(/(?<=[.!?]["”]?)\s+/).filter(Boolean);
+
 export const ALL_STORIES: Story[] = STORIES.map((raw) => {
   const m = /^(.*?)\s*\|\s*(.*\S)\s+@(10|[1-9])$/.exec(raw.trim());
   if (!m) throw new ContentError(`story: "${raw}" needs a title, a | and a level at the end, like @3`);
-  const text = m[2];
-  /* a sentence ends at . ! or ?, with any closing quote that goes with it */
-  const sentences = text.split(/(?<=[.!?]["”]?)\s+/).filter(Boolean);
-  return { title: m[1], text, sentences, level: Number(m[3]) as Level };
+  const text = m[2].replace(/\s*\/\s*/g, ' ');
+  const sentences = sentencesOf(text);
+  const scoops = sentencesOf(m[2]).map((s) => s.split('/').map((c) => c.trim()).filter(Boolean));
+  if (scoops.length !== sentences.length || scoops.some((c, i) => c.join(' ') !== sentences[i])) {
+    throw new ContentError(`story: "${m[1]}" has a / at the end of a sentence; a sentence's end is a breath already`);
+  }
+  return { title: m[1], text, sentences, scoops, level: Number(m[3]) as Level };
 });
 
 /** a phrase for Flash Phrases: its words, and the highest level of any of them */

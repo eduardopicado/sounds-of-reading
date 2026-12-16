@@ -1,10 +1,11 @@
 /* Read and Point: a little story read together, and the sight words in it
- * found with a tap. */
+ * found with a tap; or read in scoops, a phrase at a time. */
 
 import { expect, test, type Page } from '@playwright/test';
-import { noProblems, openGame, openSetup, recordSpeech, said, watchPage } from './helpers';
+import { expectTapTargets, noProblems, openGame, openSetup, recordSpeech, said, watchPage } from './helpers';
 import { ALL_STORIES } from '../../src/content/index';
 import { sightSetsUpTo, sightWordsIn } from '../../src/content/sight';
+import { askable, scoopsOf } from '../../src/content/stories';
 
 /** every copy of a word in the story, tapped */
 async function tapEvery(page: Page, word: string): Promise<void> {
@@ -81,5 +82,62 @@ test.describe('Read and Point', () => {
     /* a tap on a word stops the reading, and no sentence stays lit */
     await page.locator('.rp-word').first().click();
     await expect(page.locator('.rp-word.reading')).toHaveCount(0);
+  });
+
+  test('read in scoops: each scoop in turn, said as it is tapped, then which reads like talking', async ({ page }) => {
+    const watch = watchPage(page);
+    await recordSpeech(page);
+    await openGame(page, 'read-and-point');
+    await openSetup(page);
+    await page.getByLabel('What to find').selectOption('scoops');
+    await expect(page.locator('.rp-ask')).toContainText('Read it in scoops');
+    const title = (await page.locator('.rp-title').textContent())!;
+    const story = ALL_STORIES.find((s) => s.title === title)!;
+    const scoops = scoopsOf(story);
+    await expect(page.locator('.rp-scoop')).toHaveText(scoops);
+    await expect(page.locator('.rp-tally')).toHaveText(`0 of ${scoops.length} scoops`);
+    await expectTapTargets(page, '.rp-scoop');
+    /* out of turn: the next one shows itself, and nothing is counted */
+    await page.locator('.rp-scoop').nth(1).click();
+    await expect(page.locator('.rp-scoop').first()).toHaveClass(/next/);
+    await expect(page.locator('.rp-tally')).toHaveText(`0 of ${scoops.length} scoops`);
+    for (let k = 0; k < scoops.length; k += 1) {
+      await page.locator('.rp-scoop').nth(k).click();
+      await expect.poll(async () => (await said(page)).at(-1)).toBe(scoops[k]);
+    }
+    await expect(page.locator('.rp-scoop.read')).toHaveCount(scoops.length);
+    await expect(page.locator('.rp-which')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('.rp-way')).toHaveCount(2);
+    const right = (await page.locator('.rp-way[data-way="right"] .rp-way-scoop').allTextContents());
+    const q = askable(story).find((x) => x.right.join(' / ') === right.join(' / '))!;
+    expect(q, right.join(' / ')).toBeTruthy();
+    await expect(page.locator('.rp-way[data-way="bad"] .rp-way-scoop')).toHaveText(q.bad.scoops);
+    await page.locator('.rp-way[data-way="right"]').click();
+    await expect(page.locator('.rp-note')).toHaveText(`Yes! ${q.why}`);
+    await expect(page.locator('.rp-way:disabled')).toHaveCount(2);
+    await page.getByRole('button', { name: 'Next story ▶' }).click();
+    await expect(page.locator('.score')).toContainText('Story 2');
+    await expect(page.locator('.rp-which')).toBeHidden();
+    noProblems(watch);
+  });
+
+  test('read in scoops: the wrong way is shown and counted, and Read it to me goes a scoop at a time', async ({ page }) => {
+    await recordSpeech(page);
+    await openGame(page, 'read-and-point');
+    await openSetup(page);
+    await page.getByLabel('What to find').selectOption('scoops');
+    const title = (await page.locator('.rp-title').textContent())!;
+    const scoops = scoopsOf(ALL_STORIES.find((s) => s.title === title)!);
+    await page.getByRole('button', { name: '🔊 Read it to me' }).click();
+    await expect.poll(async () => (await said(page)).filter((t) => scoops.includes(t)).length, { timeout: 15000 })
+      .toBeGreaterThanOrEqual(2);
+    expect((await said(page)).filter((t) => scoops.includes(t)).slice(0, 2)).toEqual(scoops.slice(0, 2));
+    for (let k = 0; k < scoops.length; k += 1) await page.locator('.rp-scoop').nth(k).click();
+    await expect(page.locator('.rp-which')).toBeVisible({ timeout: 10_000 });
+    await page.locator('.rp-way[data-way="bad"]').click();
+    await expect(page.locator('.rp-way[data-way="bad"]')).toHaveClass(/wrong/);
+    await expect(page.locator('.rp-way[data-way="right"]')).toHaveClass(/right/);
+    await expect(page.locator('.rp-note')).toContainText('We never stop after');
+    await expect(page.locator('.rp-note')).not.toContainText('Yes!');
   });
 });

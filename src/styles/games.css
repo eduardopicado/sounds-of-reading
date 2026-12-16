@@ -2545,8 +2545,30 @@
 .rp-word.nope { animation: shake .35s; }
 .rp-note { margin: 10px 0 0; min-height: 1.4em; text-align: center; color: var(--on-deep); font-size: 18px; }
 .rp-actions { justify-content: center; margin-top: 10px; }
-.rp-ask[hidden], .rp-book[hidden], .rp-note[hidden], .rp-actions[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) { .rp-word.nope { animation: none; } }
+.rp-ask[hidden], .rp-book[hidden], .rp-note[hidden], .rp-actions[hidden], .rp-which[hidden] { display: none; }
+/* Read in scoops: a curve under each phrase, as .cm-chunk; the one to read
+   next marked, the ones read drawn in */
+.rp-scoop {
+  display: inline-block; max-width: 100%; min-height: 44px; margin: 0 .05em .3em; padding: 0 .22em .12em;
+  border: 0; border-bottom: 4px dashed rgba(31, 42, 38, .3); border-radius: 0 0 50% 50% / 0 0 .6em .6em;
+  background: none; font: inherit; color: inherit; text-align: center; cursor: pointer;
+}
+.rp-scoop.next { border-bottom: 4px solid var(--mustard); background: rgba(243, 178, 41, .16); }
+.rp-scoop.read { border-bottom: 4px solid var(--mint-dark); }
+.rp-scoop.reading { background: rgba(243, 178, 41, .38); }
+.rp-scoop.nope { animation: shake .35s; }
+.rp-which { display: grid; gap: 10px; justify-items: center; margin-top: 14px; }
+.rp-which-ask { margin: 0; font: 700 clamp(20px, 4.4vw, 26px) var(--reading); color: var(--on-deep); text-align: center; }
+.rp-ways { display: grid; gap: 12px; width: min(100%, 760px); }
+.rp-way {
+  min-height: 56px; padding: 10px 14px 14px; border: 3px solid transparent; border-radius: 14px; background: var(--paper);
+  color: var(--ink); font: 700 clamp(20px, 4.6vw, 28px)/1.7 var(--reading); cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, .2);
+}
+.rp-way:disabled { cursor: default; }
+.rp-way.right { border-color: var(--mint-dark); }
+.rp-way.wrong { border-color: var(--tomato); opacity: .8; }
+.rp-way-scoop { display: inline-block; padding: 0 .15em .08em; border-bottom: 4px solid var(--mint-dark); border-radius: 0 0 50% 50% / 0 0 .6em .6em; }
+@media (prefers-reduced-motion: reduce) { .rp-word.nope, .rp-scoop.nope { animation: none; } }
 
 /* his name: a field wide enough for a name, never past the card */
 .grown-ups .gu-name { flex: 1 1 12em; min-width: 0; max-width: 20em; }
