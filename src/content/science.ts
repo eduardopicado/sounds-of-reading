@@ -51,6 +51,8 @@ export const FORCE_STEPS: SciStep[] = [
   { name: 'Which way will it go?', task: 'which-way' },
   { name: 'A bigger push', task: 'harder' },
   { name: 'Start, stop, turn or squash', task: 'what-it-does' },
+  /* after the others, so a saved step keeps its place */
+  { name: 'Smooth or rough?', task: 'surface' },
 ];
 
 /** things done, and whether each is a push or a pull; none says "push" or "pull" */
@@ -72,6 +74,27 @@ export const HARDER: Fixed[] = [
   { ask: 'Which throw goes further?', picture: '🤾', options: ['A strong throw', 'A gentle throw'], why: 'A stronger push goes further.' },
   { ask: 'Which kick makes the ball go just a little way?', picture: '🦶⚽', options: ['A soft kick', 'A hard kick'], why: 'A small push only moves it a little way.' },
   { ask: 'Which push makes the trolley go faster?', picture: '🛒', options: ['A big push', 'A small push'], why: 'A bigger push makes it go faster.' },
+];
+
+/** the same push on different ground: a smooth one lets a thing go further,
+    a rough or soft one rubs on it and slows it down (friction, in his words) */
+export const SURFACE: Fixed[] = [
+  { ask: 'The same push on ice and on carpet. Where does the ball go further?', picture: '🧊⚽', options: ['On ice', 'On carpet'],
+    why: 'Ice is smooth, so the ball slides further. Carpet is rough: it rubs on the ball and slows it down.' },
+  { ask: 'The same kick on short grass and on long grass. Where does the ball roll further?', picture: '⚽🌱', options: ['On short grass', 'On long grass'],
+    why: 'Long grass rubs on the ball and slows it down, so it rolls further on short grass.' },
+  { ask: 'The same push on sand and on a smooth floor. Where does the ball stop sooner?', picture: '🏖️⚽', options: ['On sand', 'On a smooth floor'],
+    why: 'Sand is soft and rough, so it slows the ball down and stops it sooner.' },
+  { ask: 'Where does a ball roll furthest with the same push?', picture: '⚽', options: ['On a smooth floor', 'On carpet', 'On sand'],
+    why: 'The smoother the ground, the further the ball rolls.' },
+  { ask: 'Where is a trolley hardest to push?', picture: '🛒', options: ['On sand', 'On a smooth floor'],
+    why: 'The wheels sink into the sand, and it rubs on them, so it is hard to push.' },
+  { ask: 'Why do football boots have studs?', picture: '👟', options: ['To grip the grass', 'To slide on the grass'],
+    why: 'Studs grip the ground, so you do not slip over.' },
+  { ask: 'Which slide is faster?', picture: '🛝', options: ['A smooth, shiny slide', 'A slide covered in sand'],
+    why: 'Sand rubs on you and slows you down. A smooth slide lets you go fast.' },
+  { ask: 'You slide in your socks. Where do you slide further?', picture: '🧦', options: ['On a shiny wooden floor', 'On a rug'],
+    why: 'A shiny floor is smooth, so you slide further. A rug is rough and stops you.' },
 ];
 
 export const DOES = { start: 'Starts it moving', stop: 'Stops it', turn: 'Turns it', shape: 'Changes its shape' };
@@ -101,6 +124,7 @@ export function forceQuestion(task: string, r: Rand = Math.random): SciQuestion 
     };
   }
   if (task === 'harder') return fixed(task, pickOf(HARDER, r), r);
+  if (task === 'surface') return fixed(task, pickOf(SURFACE, r), r);
   const [pic, words, does] = pickOf(WHAT_IT_DOES, r);
   const keys = Object.keys(DOES) as (keyof typeof DOES)[];
   return {
@@ -295,7 +319,7 @@ export const CHEERS = { force: 'Good pushing and pulling!', life: 'Good science!
 export function scienceLines(): string[] {
   const out: string[] = [...Object.values(CHEERS), 'Is it a push or a pull?', 'What does the push or pull do?', 'What is the weather?'];
   for (const [, w, k] of ACTIONS) out.push(`${w}: ${PUSH_WHY[k]}`);
-  for (const f of [...HARDER, ...NEEDS, ...BEST, ...CHANGE, ...WEAR, ...SUN, ...SEASONS]) out.push(f.ask, f.why);
+  for (const f of [...HARDER, ...SURFACE, ...NEEDS, ...BEST, ...CHANGE, ...WEAR, ...SUN, ...SEASONS]) out.push(f.ask, f.why);
   for (const [, , , tricky] of THINGS) if (tricky) out.push(tricky);
   for (const [, young, , adult] of GROWS) out.push(`What does ${young} grow into?`, `${young[0].toUpperCase()}${young.slice(1)} grows into ${adult}.`);
   for (const c of CYCLES) out.push(`Put the life cycle of ${c.name} in order.`);

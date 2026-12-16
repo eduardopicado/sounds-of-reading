@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**5101 clips, about 183555 characters.**
+**5268 clips, about 193142 characters.**
 
-## English (Stuart, Australian): 4268
+## English (Stuart, Australian): 4421
 
 - "Come and sit by me."
 - "Good try! Next time."
@@ -19,6 +19,9 @@ exactly these, with the voices in public/audio/README.md.
 - "You start."
 - "You're useless!"
 - "Your team is bad."
+- 000
+- 123
+- 911
 - A baby grows into a grown-up.
 - A bag
 - A ball that hits a hand by accident is not a foul: no card.
@@ -124,6 +127,7 @@ exactly these, with the voices in public/audio/README.md.
 - A football pitch is big: metres. A metre is 100 centimetres, about one big step.
 - A forward plays near the other team's goal.
 - A fox and a frog
+- A fridge keeps food cold, so it stays fresh for days, and people do not have to shop every day.
 - A frog
 - A gentle throw
 - A glass jar
@@ -139,9 +143,11 @@ exactly these, with the voices in public/audio/README.md.
 - A good teammate cheers you up when things go wrong.
 - A good winner is kind to the team that lost.
 - A grown-up
+- A grown-up you trust
 - A hard kick
 - A hat
 - A hat,
+- A helmet, done up
 - A hen
 - A high five from a teammate feels happy.
 - A horse and cart came before a plane.
@@ -160,7 +166,10 @@ exactly these, with the voices in public/audio/README.md.
 - A lamb grows into a sheep.
 - A letter came before a mobile phone.
 - A letter came before a phone with a cord.
+- A letter took days or weeks to arrive. On the phone, we hear each other straight away.
 - A letter, then a phone with a cord, then a mobile phone.
+- A lifesaver in red and yellow
+- A light bulb gives bright light at the flick of a switch, with no flame to start a fire.
 - A little early. Wait for each drum, then clap.
 - A little late. Clap right as the drum goes.
 - A lollipop is a sometimes food: a treat for a party, not for every day.
@@ -186,6 +195,7 @@ exactly these, with the voices in public/audio/README.md.
 - A newspaper. Which bin does it go in?
 - A painting came before a camera with film.
 - A painting came before a phone camera.
+- A painting took a long time, and cost a lot. A camera takes a picture in a moment.
 - A painting, then a camera with film, then a phone camera.
 - A paper envelope
 - A paper envelope goes in the yellow bin, to be made into something new.
@@ -238,9 +248,14 @@ exactly these, with the voices in public/audio/README.md.
 - A sheet of paper. Which bin does it go in?
 - A shin pad is about 18 centimetres long.
 - A shin pad is small: centimetres. A centimetre is about as wide as your finger.
+- A shiny floor is smooth, so you slide further. A rug is rough and stops you.
+- A ship took weeks to cross the world. A plane does it in a day.
 - A shirt
+- A shop worker at the counter
+- A slide covered in sand
 - A small push
 - A small push only moves it a little way.
+- A smooth, shiny slide
 - A snack an hour before kick-off. Which one?
 - A sock is made of fabric.
 - A soft kick
@@ -298,6 +313,7 @@ exactly these, with the voices in public/audio/README.md.
 - all day.
 - all round the park
 - All sorted for bin night!
+- Ambulance
 - An accident is a free kick, with no card.
 - An apple
 - An apple is an everyday food: it helps you grow, run and play.
@@ -417,6 +433,7 @@ exactly these, with the voices in public/audio/README.md.
 - and the zebra,
 - and the zebra.
 - Angry
+- Any time, on your own
 - Anzac Day
 - Anzac Day is in April.
 - April
@@ -435,6 +452,9 @@ exactly these, with the voices in public/audio/README.md.
 - Arguing with the referee is a yellow card.
 - as fast as I can.
 - as the ants spin.
+- Ask for an ambulance: paramedics look after people who are badly hurt or very sick.
+- Ask for fire: firefighters put out fires.
+- Ask for the police: they stop people who are breaking the law.
 - Ask them to play
 - Asking someone to join in helps them feel they belong.
 - At the farm.
@@ -461,6 +481,7 @@ exactly these, with the voices in public/audio/README.md.
 - Bedroom is bed and room.
 - Bedtime is bed and time.
 - Before television, people listened to the match on the radio.
+- Before television, people went to the ground or listened on the radio. Now people far away watch the match.
 - Before the match,
 - Before, during and after
 - Begin and start mean the same.
@@ -470,6 +491,7 @@ exactly these, with the voices in public/audio/README.md.
 - Ben and I play in the park.
 - bendy
 - bendy and stretchy
+- Between the red and yellow flags
 - Big and large mean the same.
 - Bin night! Put each thing in its bin.
 - Bins all sorted!
@@ -570,6 +592,7 @@ exactly these, with the voices in public/audio/README.md.
 - Crash follows the rule: yesterday I crashed.
 - Crocodiles live in rivers and swamps in Africa, Asia, Australia and the Americas.
 - Crocodiles live in rivers.
+- Cross between the parked cars
 - Cry follows the rule: yesterday I cried.
 - Cup and cake make cupcake.
 - Cupcake is cup and cake.
@@ -663,11 +686,13 @@ exactly these, with the voices in public/audio/README.md.
 - easy to tear
 - eat
 - Eat is a rule-breaker: yesterday I ate.
+- Eat one to see what it tastes like
 - Eat, ate.
 - Eid al-Fitr
 - Eight nights, a candle more each night: Hanukkah.
 - Eight nights, a candle more each night. Which special day is it?
 - Elephants live in Africa and Asia, and African elephants have the bigger ears.
+- Emergency
 - Empty it first: jam left in a jar can spoil the paper in the yellow bin.
 - Empty it, then the yellow bin
 - End and start are opposites.
@@ -724,6 +749,7 @@ exactly these, with the voices in public/audio/README.md.
 - Find is a rule-breaker: yesterday I found.
 - Find the pairs: a word, and what it is for yesterday.
 - Find, found.
+- Fire
 - First and last are opposites.
 - Fish follows the rule: yesterday I fished.
 - Fish is an everyday food: it helps you grow, run and play.
@@ -752,6 +778,7 @@ exactly these, with the voices in public/audio/README.md.
 - Front and back are opposites.
 - Fruit
 - Germany.
+- Get down low and go, go, go
 - Get is a rule-breaker: yesterday I got.
 - Get the ball, then take it into the goal!
 - Get the player to the ball. You will need to turn a corner!
@@ -805,6 +832,8 @@ exactly these, with the voices in public/audio/README.md.
 - Go 3 squares west.
 - Go and come are opposites.
 - Go is a rule-breaker: yesterday I went.
+- Go to the lifesavers in red and yellow, by the flags. They help lost children find their families.
+- Go with them to see the puppy
 - Go, went.
 - Goal and post make goalpost.
 - Goal!
@@ -821,6 +850,7 @@ exactly these, with the voices in public/audio/README.md.
 - Good pushing and pulling!
 - Good reading! Try again.
 - Good refereeing!
+- Good safe thinking!
 - Good science!
 - Good space exploring!
 - Good story reading!
@@ -850,6 +880,8 @@ exactly these, with the voices in public/audio/README.md.
 - got twice as many votes as
 - Grab the gloves and run
 - Grains
+- Grandma has fallen, and she is badly hurt. 000 asks: police, fire or ambulance?
+- Grandpa falls over and will not wake up. Is it an emergency?
 - Grapes
 - Grapes are an everyday food: it helps you grow, run and play.
 - Grapes are in the fruit group. Fruit is sweet and full of goodness.
@@ -908,6 +940,7 @@ exactly these, with the voices in public/audio/README.md.
 - Here is a lunch. Which food group is missing?
 - Here is a program that works. Watch!
 - Here it is. Listen, and watch the bars.
+- Hide under the bed
 - High and low are opposites.
 - High five and say "Great goal!"
 - Hill and top make hilltop.
@@ -919,6 +952,8 @@ exactly these, with the voices in public/audio/README.md.
 - Hit them
 - Hit, hit: it does not change at all.
 - Hit, hit.
+- Hold a grown-up's hand every time you cross. Stop, look, listen and think before you step out.
+- Hold a grown-up's hand, then stop, look, listen and think
 - Hold is a rule-breaker: yesterday I held.
 - Hold, held.
 - Home and work make homework.
@@ -1045,6 +1080,7 @@ exactly these, with the voices in public/audio/README.md.
 - Ice cream
 - Ice cream is a sometimes food: a treat for a party, not for every day.
 - Ice cream is a sometimes food. Swap it for an everyday one.
+- Ice is smooth, so the ball slides further. Carpet is rough: it rubs on the ball and slows it down.
 - If you can fix it, you can play with it again.
 - In a nest
 - In a puddle
@@ -1054,7 +1090,9 @@ exactly these, with the voices in public/audio/README.md.
 - In and out are opposites.
 - In and side make inside.
 - In Australia, and in Brazil, Christmas is in summer.
+- In Australia, everyone on a bike wears a helmet, done up under the chin.
 - In Australia, July is in winter.
+- In Australia, the emergency number is Triple Zero: 000.
 - In Australia, which season is Christmas in?
 - In Australia, which season is July in?
 - In autumn many trees drop their leaves.
@@ -1340,6 +1378,7 @@ exactly these, with the voices in public/audio/README.md.
 - July comes before August.
 - July has 31 days.
 - Jump follows the rule: yesterday I jumped.
+- Jump up and down
 - June comes after May.
 - June comes before July.
 - June has 30 days.
@@ -1361,6 +1400,7 @@ exactly these, with the voices in public/audio/README.md.
 - Jupiter is nearer to the Sun than Saturn.
 - Jupiter is nearer to the Sun than Uranus.
 - Jupiter is the biggest planet. All the others could fit inside it.
+- Just a cap
 - Just a little past the last defender is still offside.
 - Just one clap for each drum.
 - Just the same! Try again.
@@ -1404,6 +1444,7 @@ exactly these, with the voices in public/audio/README.md.
 - Laugh at the slowest runner
 - Laugh at them
 - Leave it next to the bin
+- Leave them, and tell a grown-up
 - Leaves, grass and sticks rot down into compost, food for the soil.
 - Left and right are opposites.
 - lem, on, lemon
@@ -1414,6 +1455,7 @@ exactly these, with the voices in public/audio/README.md.
 - Let, let: it does not change at all.
 - Let, let.
 - Letting everyone join in is fair play.
+- Lifesavers watch the water between the red and yellow flags.
 - Light a candle more each night for eight nights
 - Light and dark are opposites.
 - Light and house make lighthouse.
@@ -1519,8 +1561,14 @@ exactly these, with the voices in public/audio/README.md.
 - Lollies are a sometimes food. Swap them for an everyday one.
 - Lollipops
 - Long ago a football was leather, laced up. It got very heavy in the rain!
+- Long ago there were no fridges. What difference did the fridge make?
+- Long ago, a picture of someone had to be painted. What difference did the camera make?
+- Long ago, a trip across the world was by ship. What difference did the plane make?
 - Long ago, before television, how did people far away follow a match?
+- Long ago, clothes were washed by hand. What difference did the washing machine make?
 - Long ago, did players have numbers on their shirts?
+- Long ago, homes were lit by fires and candles. What difference did the light bulb make?
+- Long ago, people far away sent letters. What difference did the phone make?
 - Long ago, people used a box with a block of ice to keep food cold. What do we use today?
 - Long ago, people used a broom to clean the floor. What do we use today?
 - Long ago, people used a feather pen to write. What do we use today?
@@ -1532,7 +1580,9 @@ exactly these, with the voices in public/audio/README.md.
 - Long ago, people used a river to wash their clothes. What do we use today?
 - Long ago, what were football boots like?
 - Long ago, what were footballs made of?
+- Long ago, you had to be at the ground to see a match. What difference did television make?
 - Long and short are opposites.
+- Long grass rubs on the ball and slows it down, so it rolls further on short grass.
 - Look out!
 - Look, look, a book!
 - Look, look, a…
@@ -1589,6 +1639,7 @@ exactly these, with the voices in public/audio/README.md.
 - May has 31 days.
 - Meat is an everyday food: it helps you grow, run and play.
 - Meat is in the protein group. Protein helps your muscles grow strong.
+- Medicine can make you very sick. Only take it when a grown-up you trust gives it to you.
 - meet
 - Meet is a rule-breaker: yesterday I met.
 - Meet, met: the ee changes to e.
@@ -1684,7 +1735,13 @@ exactly these, with the voices in public/audio/README.md.
 - No. Numbers on shirts came much later, so people could tell the players apart.
 - No. The Moon shines because the Sun lights it up.
 - Noah's grandma comes to watch the match. How might Noah feel?
+- Nobody: go out to the car park to look
+- Nobody: hide it and keep playing
+- Nobody: keep it a secret
+- Nobody: walk home by yourself
+- Nobody: walk home on your own
 - North America is north of Central America.
+- Not an emergency
 - Not being picked after trying hard feels disappointing.
 - Not enough claps. Listen again and count them. Listen again.
 - Not fair play
@@ -1717,9 +1774,13 @@ exactly these, with the voices in public/audio/README.md.
 - On a road
 - on a rock
 - On a rock.
+- On a rug
+- On a shiny wooden floor
+- On a smooth floor
 - on a windy day.
 - On Anzac Day, people remember the people who served in wars.
 - On Anzac Day, what do people do?
+- On carpet
 - On Christmas, people give presents and eat a big lunch.
 - On Christmas, what do people do?
 - On Diwali, people light little oil lamps.
@@ -1732,6 +1793,8 @@ exactly these, with the voices in public/audio/README.md.
 - On Festa Junina, what do people do?
 - On Hanukkah, people light a candle more each night for eight nights.
 - On Hanukkah, what do people do?
+- On ice
+- On long grass
 - On Lunar New Year, people give red envelopes and watch lion dances.
 - On Lunar New Year, what do people do?
 - On Mother's Day, people thank their mums.
@@ -1740,6 +1803,8 @@ exactly these, with the voices in public/audio/README.md.
 - On NAIDOC Week, what do people do?
 - On Remembrance Day, people keep a minute's silence at eleven o'clock.
 - On Remembrance Day, what do people do?
+- On sand
+- On short grass
 - on the ants!
 - on the bed,
 - on the bed.
@@ -1761,6 +1826,7 @@ exactly these, with the voices in public/audio/README.md.
 - Only after the game
 - Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
 - Only if you feel sick
+- Only swim when a grown-up is watching you.
 - Onto the pitch
 - Oops, off the pitch! Fix the program and try again.
 - Open a Christmas cracker with a friend: It comes towards you: that is a pull.
@@ -1773,6 +1839,7 @@ exactly these, with the voices in public/audio/README.md.
 - Our team got a goal.
 - Out and in are opposites.
 - Out and side make outside.
+- Out past the waves
 - Outside is out and side.
 - Over and under are opposites.
 - Owning up is fair play, even when nobody saw.
@@ -1836,6 +1903,7 @@ exactly these, with the voices in public/audio/README.md.
 - Playground is play and ground.
 - Polar bears live on the Arctic ice, in the far north of North America, Europe and Asia.
 - Polar bears live on the ice.
+- Police
 - pop, corn, popcorn
 - popcorn
 - Porridge and fruit
@@ -2007,12 +2075,15 @@ exactly these, with the voices in public/audio/README.md.
 - rubbish
 - Ruby gets a high five after a great pass. How might Ruby feel?
 - Ruby tries really hard, but is not picked for the team. How might Ruby feel?
+- Run across fast
 - Run is a rule-breaker: yesterday I ran.
+- Run outside
 - Run the race, look at my face.
 - Run the race, look at my…
 - Run, ran.
 - Run, run, in the sun!
 - Run, run, in the…
+- Running makes the fire bigger. Stop, drop to the ground, cover your face and roll.
 - Runs up and down the middle of the pitch, helping everyone: that is the midfielder.
 - Runs up and down the middle of the pitch, helping everyone. Whose job is it?
 - Sad and happy are opposites.
@@ -2025,6 +2096,8 @@ exactly these, with the voices in public/audio/README.md.
 - Sam misses a penalty in the shoot-out. How might Sam feel?
 - Sand
 - Sand and water combine into wet sand that holds a shape.
+- Sand is soft and rough, so it slows the ball down and stops it sooner.
+- Sand rubs on you and slows you down. A smooth slide lets you go fast.
 - sand, wich, sandwich
 - sandwich
 - sat on a log.
@@ -2054,6 +2127,8 @@ exactly these, with the voices in public/audio/README.md.
 - Say "Well played" to the winners
 - Say "You are all bad"
 - Say is a rule-breaker: yesterday I said.
+- Say no, go away, and tell a grown-up you trust
+- Say no, go away, and tell a grown-up you trust. Never go anywhere with someone you do not know.
 - Say the referee cheated
 - Say, said.
 - Scared
@@ -2139,6 +2214,7 @@ exactly these, with the voices in public/audio/README.md.
 - Small sticks. Which bin does it go in?
 - Smile and grin mean the same.
 - Smile follows the rule: yesterday I smiled.
+- Smoke rises, so the air down low is cleaner. Get down low and go, go, go: out of the house.
 - Snow and man make snowman.
 - Snow follows the rule: yesterday I snowed.
 - snow, man, snowman
@@ -2156,12 +2232,19 @@ exactly these, with the voices in public/audio/README.md.
 - Soft fabric
 - Soft fabric is comfortable to sleep on.
 - Some and thing make something.
+- Someone can not breathe properly. Is it an emergency?
 - Someone else can use them again.
+- Someone is badly hurt, and there is no grown-up with you. What number do you call?
+- Someone is breaking into the house next door. 000 asks: police, fire or ambulance?
+- Someone is hurt in a car crash. Is it an emergency?
 - Someone on the other team falls over and is hurt. What do you do?
 - Someone smaller can wear it again.
+- Someone who says to come to their car
+- Someone you do not know, at the park, asks you to come and see their puppy. What do you do?
 - Someone you love coming to watch feels happy.
 - Something big to look forward to feels exciting.
 - Something is some and thing.
+- Something someone did makes you feel worried or unsafe. Who can you tell?
 - Sometimes
 - South America is south of Central America.
 - Spain.
@@ -2220,6 +2303,7 @@ exactly these, with the voices in public/audio/README.md.
 - Start at the tree.
 - Start with slow claps, then make them quicker.
 - Starts it moving
+- Stay in the shop, and tell a shop worker at the counter. They will help find your grown-up.
 - Stick is a rule-breaker: yesterday I stuck.
 - Stick, stuck: the i changes to u.
 - Stick, stuck.
@@ -2229,6 +2313,8 @@ exactly these, with the voices in public/audio/README.md.
 - Stone and rock mean the same.
 - Stop and help them up
 - Stop follows the rule: yesterday I stopped.
+- Stop to get your toys
+- Stop, drop, cover your face and roll
 - Stop!
 - Stopping a goal with your hand is a red card, and a penalty.
 - Stopping an attack on purpose is a yellow card: a warning.
@@ -2245,6 +2331,7 @@ exactly these, with the voices in public/audio/README.md.
 - stretchy
 - String is strong and bendy, and the net has holes so it is light.
 - strong and hard
+- Studs grip the ground, so you do not slip over.
 - sum, mer, summer
 - Summer is January, February and December.
 - Summer is the hottest season.
@@ -2504,7 +2591,11 @@ exactly these, with the voices in public/audio/README.md.
 - teapot
 - Tease the other team
 - Tell a grown-up how you feel
+- Tell a grown-up you trust, like Mum, Dad or your teacher. If they do not help, keep telling until someone does.
 - Tell is a rule-breaker: yesterday I told.
+- Tell the teacher on duty. They can clean it and look after you.
+- Tell them where you are, so help can find you. Learn your address!
+- Tell your teacher. They can take you to the office to call your grown-up.
 - Tell, told.
 - Ten bibs were picked, each put back before the next. Which colour came up most?
 - ten, nis, tennis
@@ -2519,6 +2610,7 @@ exactly these, with the voices in public/audio/README.md.
 - That is 4-5-1, with the goalkeeper in goal: 11 players.
 - That is 5-3-2, with the goalkeeper in goal: 11 players.
 - That is a made-up word. A real one is
+- That is an emergency. Tell a grown-up, who calls Triple Zero, 000. If there is no grown-up, you can call 000 yourself.
 - That is Central America.
 - That is Earth.
 - That is false.
@@ -2527,6 +2619,7 @@ exactly these, with the voices in public/audio/README.md.
 - That is Mars.
 - That is Mercury.
 - That is Neptune.
+- That is not an emergency. 000 is for when someone is badly hurt, in danger, or there is a fire.
 - That is Saturn.
 - That is square A1.
 - That is square A2.
@@ -2795,10 +2888,12 @@ exactly these, with the voices in public/audio/README.md.
 - The green bin is made into compost, food for the soil in gardens and on farms.
 - The hen is in the shed.
 - The hill is here.
+- The house next door is on fire. Is it an emergency?
 - The hut is here.
 - The kid
 - The king can sing.
 - The king can…
+- The kitchen is full of smoke. Is it an emergency?
 - The kite flies
 - The light is so bright.
 - The light is so…
@@ -2832,6 +2927,10 @@ exactly these, with the voices in public/audio/README.md.
 - The referee points at the penalty spot: penalty.
 - The Rivals play in purple. Mix purple paint for their kit.
 - The rock is here.
+- The room is filling with smoke. What do you do?
+- The same kick on short grass and on long grass. Where does the ball roll further?
+- The same push on ice and on carpet. Where does the ball go further?
+- The same push on sand and on a smooth floor. Where does the ball stop sooner?
 - The second chant was faster: the claps came quickly.
 - The second chant was louder: the crowd clapped hard.
 - The second chant was slower: the claps took their time.
@@ -2840,11 +2939,13 @@ exactly these, with the voices in public/audio/README.md.
 - The second whistle was lower, like a big drum.
 - The shark is in the dark.
 - The shark is in the…
+- The shed is on fire, and nobody is in it. 000 asks: police, fire or ambulance?
 - The shell is here.
 - The ship can tip.
 - The ship can…
 - The ship is here.
 - The shop.
+- The smoother the ground, the further the ball rolls.
 - The snow fell all night.
 - The spoon is on the moon.
 - The spoon is on the…
@@ -2854,14 +2955,17 @@ exactly these, with the voices in public/audio/README.md.
 - The sun is strongest in the middle of the day.
 - the sun was out.
 - The swing is here.
+- The teacher on duty
 - The team play
 - The tent is here.
 - the thick one.
 - The top and the bottom match, like a mirror.
 - The treasure is here.
 - The tree is here.
+- The TV will not turn on. Is it an emergency?
 - The whale has a big tail.
 - The whale has a big…
+- The wheels sink into the sand, and it rubs on them, so it is hard to push.
 - The wind took it up.
 - The wire inside bends and stays bent.
 - The yellow bin goes to the recycling centre, where its things are made into new things.
@@ -3002,6 +3106,8 @@ exactly these, with the voices in public/audio/README.md.
 - Tigers live in the forest.
 - Tins are melted and made into new tins and cans.
 - Tired
+- To grip the grass
+- To slide on the grass
 - to the pond.
 - to win.
 - Today I blow. Yesterday I…
@@ -3162,6 +3268,7 @@ exactly these, with the voices in public/audio/README.md.
 - Walk away and count to ten
 - Walking away and counting gives a big feeling time to settle. Hitting hurts.
 - was on the roof.
+- Washing by hand took a whole day of hard work. A machine does it while people do other things.
 - Water is the best drink when you are thirsty from running.
 - Water to drink
 - Watermelon
@@ -3491,6 +3598,8 @@ exactly these, with the voices in public/audio/README.md.
 - What season is November in?
 - What season is October in?
 - What season is September in?
+- What your pet is called
+- When a grown-up is watching
 - When do we play?
 - When is Anzac Day?
 - When is Christmas?
@@ -3513,6 +3622,7 @@ exactly these, with the voices in public/audio/README.md.
 - Where did the kite end up?
 - Where did we go for lunch?
 - Where did we sit?
+- Where does a ball roll furthest with the same push?
 - Where does a bird keep its eggs safe?
 - Where does a defender play? Tap it on the pitch.
 - Where does a forward play? Tap it on the pitch.
@@ -3541,6 +3651,7 @@ exactly these, with the voices in public/audio/README.md.
 - Where does the tiger live?
 - Where does the zebra live?
 - Where does this piece go?
+- Where is a trolley hardest to push?
 - Where is Central America?
 - Where is Earth?
 - Where is Jupiter?
@@ -3554,7 +3665,9 @@ exactly these, with the voices in public/audio/README.md.
 - Where is the spinner most likely to stop?
 - Where is Uranus?
 - Where is Venus?
+- Where nobody else is swimming
 - Where was the hare?
+- Where you are
 - Which animal lives in Africa?
 - Which animal lives in Antarctica?
 - Which animal lives in Asia?
@@ -3656,6 +3769,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which season is the hottest?
 - Which sentence makes them one?
 - Which shirt is missing?
+- Which slide is faster?
 - Which special day is it?
 - Which square is the bench in?
 - Which square is the boat in?
@@ -3771,6 +3885,7 @@ exactly these, with the voices in public/audio/README.md.
 - Who fell in the pond?
 - Who took the football?
 - Whose job is it?
+- Why do football boots have studs?
 - will help him.
 - Will you come with me?
 - Win is a rule-breaker: yesterday I won.
@@ -3891,6 +4006,9 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! An orange is an everyday food: it helps you grow, run and play.
 - Yes! An orange is in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Anzac Day is in April.
+- Yes! Ask for an ambulance: paramedics look after people who are badly hurt or very sick.
+- Yes! Ask for fire: firefighters put out fires.
+- Yes! Ask for the police: they stop people who are breaking the law.
 - Yes! Asking someone to join in helps them feel they belong.
 - Yes! Batteries can start a fire in the truck. Take them to a battery drop-off.
 - Yes! Batteries never go in a bin: they can start a fire in the truck. Take them to a battery drop-off.
@@ -3948,6 +4066,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Fish is in the protein group. Protein helps your muscles grow strong.
 - Yes! Flatten it so it fits in the yellow bin, with the lid shut.
 - Yes! Glass is melted and made into new jars and bottles.
+- Yes! Go to the lifesavers in red and yellow, by the flags. They help lost children find their families.
 - Yes! Goal!
 - Yes! Grapes are an everyday food: it helps you grow, run and play.
 - Yes! Grapes are in the fruit group. Fruit is sweet and full of goodness.
@@ -3957,6 +4076,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Help!
 - Yes! Helping someone who is hurt matters more than the game.
 - Yes! Here it is. Listen, and watch the bars.
+- Yes! Hold a grown-up's hand every time you cross. Stop, look, listen and think before you step out.
 - Yes! Hot chips are a sometimes food: a treat for a party, not for every day.
 - Yes! I can run and jump. "And" joins them, and the words that are the same are said once.
 - Yes! I can run fast but I did not win. "But" tells you something different is coming.
@@ -3968,6 +4088,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! I like red and green. "And" joins them, and the words that are the same are said once.
 - Yes! Ice cream is a sometimes food: a treat for a party, not for every day.
 - Yes! If you can fix it, you can play with it again.
+- Yes! In Australia, everyone on a bike wears a helmet, done up under the chin.
+- Yes! In Australia, the emergency number is Triple Zero: 000.
 - Yes! Is it hot?
 - Yes! Is Pat at school?
 - Yes! Is the cake for me?
@@ -4018,6 +4140,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Kind words help a friend feel better.
 - Yes! Leaves, grass and sticks rot down into compost, food for the soil.
 - Yes! Letting everyone join in is fair play.
+- Yes! Lifesavers watch the water between the red and yellow flags.
 - Yes! Lollies are a sometimes food: a treat for a party, not for every day.
 - Yes! Look out!
 - Yes! Losing a game can make you feel sad.
@@ -4028,6 +4151,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Max kicked the ball but it hit the post. "But" tells you something different is coming.
 - Yes! Meat is an everyday food: it helps you grow, run and play.
 - Yes! Meat is in the protein group. Protein helps your muscles grow strong.
+- Yes! Medicine can make you very sick. Only take it when a grown-up you trust gives it to you.
 - Yes! Meg got a kite and a cake. "And" joins them, and the words that are the same are said once.
 - Yes! Meg got a kite.
 - Yes! Milk is a drink and a dairy food: it makes your bones strong.
@@ -4052,6 +4176,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! On NAIDOC Week, people celebrate Aboriginal and Torres Strait Islander culture.
 - Yes! On Remembrance Day, people keep a minute's silence at eleven o'clock.
 - Yes! Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
+- Yes! Only swim when a grown-up is watching you.
 - Yes! Orange quarters at half time: sweet, juicy, and full of water.
 - Yes! Owning up is fair play, even when nobody saw.
 - Yes! Paper and cardboard are made into new paper and boxes.
@@ -4102,9 +4227,11 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Row 5, square 3, did not match its code.
 - Yes! Row 5, square 4, did not match its code.
 - Yes! Row 5, square 5, did not match its code.
+- Yes! Running makes the fire bigger. Stop, drop to the ground, cover your face and roll.
 - Yes! Runs up and down the middle of the pitch, helping everyone: that is the midfielder.
 - Yes! Sam has a hat and a bag. "And" joins them, and the words that are the same are said once.
 - Yes! Sam has a red hat.
+- Yes! Say no, go away, and tell a grown-up you trust. Never go anywhere with someone you do not know.
 - Yes! Scores goals: that is the forward.
 - Yes! Scoring a goal can make you feel proud.
 - Yes! Shaking hands after a game is fair play, win or lose.
@@ -4112,11 +4239,13 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Shouting at the referee is not fair play. The referee is doing their best.
 - Yes! Slow, deep breaths help an angry body calm down.
 - Yes! Small sticks go in the green bin, to be made into compost.
+- Yes! Smoke rises, so the air down low is cleaner. Get down low and go, go, go: out of the house.
 - Yes! Soft drink is a sometimes drink: a treat for a party, not for every day.
 - Yes! Someone else can use them again.
 - Yes! Someone smaller can wear it again.
 - Yes! Someone you love coming to watch feels happy.
 - Yes! Something big to look forward to feels exciting.
+- Yes! Stay in the shop, and tell a shop worker at the counter. They will help find your grown-up.
 - Yes! Stop!
 - Yes! Stops the ball going in the net, and may use their hands: that is the goalkeeper.
 - Yes! Stops the other team's attackers getting near the goal: that is the defender.
@@ -4126,6 +4255,10 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Tackles a forward, then clears the ball away from their own goal: that is the defender.
 - Yes! Taking turns is fair, so everyone gets a go.
 - Yes! Talking about a worry can make it feel smaller.
+- Yes! Tell a grown-up you trust, like Mum, Dad or your teacher. If they do not help, keep telling until someone does.
+- Yes! Tell the teacher on duty. They can clean it and look after you.
+- Yes! Tell them where you are, so help can find you. Learn your address!
+- Yes! Tell your teacher. They can take you to the office to call your grown-up.
 - Yes! That is 3-4-3, with the goalkeeper in goal: 11 players.
 - Yes! That is 3-5-2, with the goalkeeper in goal: 11 players.
 - Yes! That is 4-2-4, with the goalkeeper in goal: 11 players.
@@ -4133,6 +4266,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! That is 4-4-2, with the goalkeeper in goal: 11 players.
 - Yes! That is 4-5-1, with the goalkeeper in goal: 11 players.
 - Yes! That is 5-3-2, with the goalkeeper in goal: 11 players.
+- Yes! That is an emergency. Tell a grown-up, who calls Triple Zero, 000. If there is no grown-up, you can call 000 yourself.
+- Yes! That is not an emergency. 000 is for when someone is badly hurt, in danger, or there is a fire.
 - Yes! That is their order through the year.
 - Yes! That one is the same on both sides of the mirror.
 - Yes! That square does not match the one across the mirror.
@@ -4224,21 +4359,30 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Your lunchbox has a food from every group!
 - Yes! Yum!
 - You are angry because the referee says it is not a goal. What can you do?
+- You are going for a bike ride. What do you wear on your head?
 - You are sad because your team lost. What can you do?
 - You are scared to be the goalie. What can you do?
 - You are so cross you want to hit someone. What can you do?
+- You are talking to 000. What do they need to know?
 - You beat your time!
 - You bend a wooden stick too far. What happens?
+- You can not find your favourite toy. Is it an emergency?
+- You can not find your grown-up at the shops. Who can help?
 - You drew on one side of the paper. What is best?
+- You fall over at school and hurt your knee. Who can help?
+- You feel sick at school. Who can help?
 - You feel worried before the big game. What can you do?
+- You find some tablets that look like lollies. What do you do?
 - You fold a sheet of paper. What changed?
 - You found the treasure!
+- You get lost at the beach. Who can help?
 - You have a big empty jar. What could you do with it?
 - You let the younger kids have a kick too. Is it fair play?
 - You lose a game of chess to a friend. What does a good sport do?
 - You mix flour and water. What do you get?
 - You mix sand and water. What do you get?
 - You move the cones to make your goal smaller. Is it fair play?
+- You need to cross a busy road. What do you do?
 - You pick one bib without looking. Could it be blue?
 - You pick one bib without looking. Could it be green?
 - You pick one bib without looking. Could it be red?
@@ -4255,18 +4399,27 @@ exactly these, with the voices in public/audio/README.md.
 - You pretend to be hurt, so the referee gives you a free kick. Is it fair play?
 - You read it in scoops!
 - You read it in scoops! Which one reads like talking?
+- You scraped your knee, and it has a little blood on it. Is it an emergency?
 - You shake hands with the other team after the game. Is it fair play?
 - You shout at the referee when you do not like a call. Is it fair play?
+- You slide in your socks. Where do you slide further?
 - You squash play-dough flat. What changed?
 - You stretch a rubber band, then let go. What happens?
 - You touch the ball with your hand, and you tell the referee. Is it fair play?
 - You trip someone on purpose to get the ball. Is it fair play?
 - You twist a pipe cleaner. What happens when you let go?
+- You want a swim at the beach. Where do you swim?
 - You win a race at the school carnival. What does a good sport do?
+- Your clothes catch fire. What do you do?
 - Your fastest read ever!
+- Your favourite food
 - Your football boots are too small, but still good. What is best?
 - Your friend is sad after losing. What could you say?
+- Your friend will not share the ball. Is it an emergency?
+- Your friends are in the pool. When can you go in?
+- Your ice cream fell on the ground. Is it an emergency?
 - Your T-shirt is too small now. What is best?
+- Your teacher
 - Your team lost. What does a good sport do?
 - Your team won! What does a good sport do?
 - Your turn!
@@ -4278,7 +4431,7 @@ exactly these, with the voices in public/audio/README.md.
 - zig, zag, zigzag
 - Zip follows the rule: yesterday I zipped.
 
-## Portuguese (Roberto Valença, Brazilian): 833
+## Portuguese (Roberto Valença, Brazilian): 847
 
 - A América Central fica ao norte da América do Sul.
 - A América Central fica ao sul da América do Norte.
@@ -4296,6 +4449,8 @@ exactly these, with the voices in public/audio/README.md.
 - A cabana está aqui.
 - A concha está aqui.
 - A falta foi fora da área: é falta.
+- A geladeira mantém a comida fria: ela fica fresca por dias, e as pessoas não precisam ir ao mercado todo dia.
+- A lâmpada dá uma luz forte com um clique no interruptor, sem chama para começar um incêndio.
 - A Lua dá a volta na Terra mais ou menos uma vez por mês.
 - A Lua está do outro lado da Terra, longe do Sol, então vemos toda a metade iluminada: lua cheia.
 - A Lua está entre a Terra e o Sol. A metade iluminada está virada para longe de nós, então não a vemos: lua nova.
@@ -4365,9 +4520,13 @@ exactly these, with the voices in public/audio/README.md.
 - Ande 3 quadrados para o oeste.
 - Ande 3 quadrados para o sul,
 - Ande 3 quadrados para o sul.
+- Antes da televisão, as pessoas iam ao estádio ou ouviam pelo rádio. Hoje quem está longe assiste ao jogo.
 - Antes da televisão, as pessoas ouviam o jogo pelo rádio.
 - Antigamente a bola era de couro, com cadarço. Ficava pesadíssima na chuva!
+- Antigamente não existia geladeira. Que diferença a geladeira fez?
+- Antigamente, a roupa era lavada à mão. Que diferença a máquina de lavar fez?
 - Antigamente, antes da televisão, como as pessoas longe acompanhavam um jogo?
+- Antigamente, as casas eram iluminadas com fogo e velas. Que diferença a lâmpada fez?
 - Antigamente, as pessoas usavam o rio para lavar a roupa. O que usamos hoje?
 - Antigamente, as pessoas usavam um rádio para acompanhar um jogo de futebol longe. O que usamos hoje?
 - Antigamente, as pessoas usavam uma caixa com uma barra de gelo para manter a comida fria. O que usamos hoje?
@@ -4379,7 +4538,11 @@ exactly these, with the voices in public/audio/README.md.
 - Antigamente, as pessoas usavam uma vassoura para limpar o chão. O que usamos hoje?
 - Antigamente, como eram as chuteiras?
 - Antigamente, do que eram feitas as bolas de futebol?
+- Antigamente, o retrato de alguém tinha que ser pintado. Que diferença a câmera fez?
 - Antigamente, os jogadores tinham números na camisa?
+- Antigamente, para ver um jogo era preciso estar no estádio. Que diferença a televisão fez?
+- Antigamente, quem estava longe mandava cartas. Que diferença o telefone fez?
+- Antigamente, uma viagem para o outro lado do mundo era de navio. Que diferença o avião fez?
 - As baleias vivem em todos os oceanos, e a baleia-azul é o maior animal que já existiu.
 - As baleias vivem no oceano.
 - As chuteiras antigas eram de couro pesado, acima do tornozelo, com a ponta dura.
@@ -4662,6 +4825,7 @@ exactly these, with the voices in public/audio/README.md.
 - Júpiter fica mais perto do Sol que Saturno.
 - Júpiter fica mais perto do Sol que Urano.
 - Júpiter vem depois de Marte.
+- Lavar à mão levava um dia inteiro de trabalho pesado. A máquina lava enquanto as pessoas fazem outras coisas.
 - Leia o nome. Onde vive esse animal?
 - Lucas
 - Luquinhas
@@ -5052,6 +5216,7 @@ exactly these, with the voices in public/audio/README.md.
 - Um balde e uma tábua de lavar veio antes de uma máquina de lavar.
 - Um braço esticado, para o lado de quem vai cobrar: falta.
 - Um defensor fez falta num atacante. É falta ou pênalti?
+- Um navio levava semanas para atravessar o mundo. Um avião faz isso em um dia.
 - Um rádio veio antes de um tablet ou celular.
 - Um rádio veio antes de uma televisão.
 - Um rádio, depois uma televisão, depois um tablet ou celular.
@@ -5065,6 +5230,7 @@ exactly these, with the voices in public/audio/README.md.
 - Uma carroça veio antes de um avião.
 - Uma carroça veio antes de um trem a vapor.
 - Uma carroça, depois um trem a vapor, depois um avião.
+- Uma carta levava dias ou semanas para chegar. Pelo telefone, a gente se ouve na mesma hora.
 - Uma carta veio antes de um celular.
 - Uma carta veio antes de um telefone com fio.
 - Uma carta, depois um telefone com fio, depois um celular.
@@ -5075,6 +5241,7 @@ exactly these, with the voices in public/audio/README.md.
 - Uma pena com tinta veio antes de um computador.
 - Uma pena com tinta veio antes de uma caneta.
 - Uma pena com tinta, depois uma caneta, depois um computador.
+- Uma pintura levava muito tempo e custava caro. A câmera tira uma foto num instante.
 - Uma pintura veio antes de a câmera do celular.
 - Uma pintura veio antes de uma câmera com filme.
 - Uma pintura, depois uma câmera com filme, depois a câmera do celular.
