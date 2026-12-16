@@ -55,6 +55,7 @@ import { PIXEL_STEPS } from '../content/pixels';
 import { DAY_STEPS } from '../content/celebrations';
 import { BELL_STEPS } from '../content/bells';
 import { SENTENCE_STEPS } from '../content/sentences';
+import { WOW_STEPS } from '../content/wow-words';
 import { MIRROR_STEPS } from '../content/mirror';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'art' | 'health' | 'bjj' | 'football' | 'chess';
@@ -159,6 +160,8 @@ export const GAMES: Game[] = [
     load: () => import('./tall-small-tail') },
   { path: 'build-a-sentence', name: 'Build a Sentence', emoji: '📝', what: 'Hear it, then put the words in order', tone: '#3E7CB1', section: 'writing', ladder: SENTENCE_STEPS,
     load: () => import('./build-a-sentence') },
+  { path: 'wow-words', name: 'Wow Words', emoji: '🤩', what: 'Whispered, raced, huge: better than said, went, big', tone: '#C0577A', section: 'writing', ladder: WOW_STEPS,
+    load: () => import('./wow-words') },
   { path: 'flash-count', name: 'Flash Count', emoji: '⚡', what: 'Look quickly: how many?', tone: '#F08A4B', section: 'maths', ladder: FLASH_STEPS,
     load: () => import('./flash-count') },
   { path: 'off-the-bench', name: 'Off the Bench', emoji: '🧤', what: 'How many more make 10?', tone: '#3FA07A', section: 'maths', ladder: BENCH_STEPS,

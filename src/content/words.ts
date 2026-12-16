@@ -1254,6 +1254,55 @@ export const COMPOUND_WORDS: string[] = [
   'bed time', 'gold fish', 'home work', 'week end', 'rain coat', 'moon light', 'sun light', 'light house',
 ];
 
+/*  Build a Sentence — does it make sense? Reading his own writing back.
+ *
+ *  A word missing: the word in brackets is taken out, and after the bar
+ *  come words that cannot put it right wherever they go (never one of the
+ *  same kind: a missing "to" is never offered "at"). Two words swapped: the
+ *  two in braces are shown the wrong way round. Every word one he can read. */
+export const SENSE_MISSING: string[] = [
+  'We play [in] the park. | red cat', 'The dog is [in] the mud. | run big', 'Sam has [a] red hat. | is to',
+  'I kick the ball [to] Jack. | cat big', 'The frog sat [on] a log. | hot pig', 'Tom can [run] fast. | the a',
+  'The bus [is] late. | and on', 'Meg [got] a kite. | the in', 'The sun [is] hot. | at red',
+  'The hen is in [the] shed. | run sat', 'Max and Kim [got] the cake. | in big', 'Can you [kick] the ball? | dog red',
+  'Where [is] my hat? | the run', 'The fish swim [in] the pond. | cat red', 'Did we [win] the match? | the red',
+];
+export const SENSE_SWAPS: string[] = [
+  'The dog {is in} the mud.', 'I have a {big box}.', 'Sam {has a} red hat.', 'We play {on Monday}.',
+  'Tom {can run} fast.', 'The frog sat {on a} log.', 'Can you {kick the} ball?', 'Where {is my} hat?',
+  'The {red hen} is in the shed.', 'I kick the ball {to Jack}.',
+];
+
+/*  Wow Words — a plain word swapped for one that says more. The picture,
+ *  the sentence with its plain word in brackets, the better word, then the
+ *  words that do not fit what is happening (the sentence always says enough
+ *  to rule them out), and what the better word means, said after. Every word
+ *  in a sentence and every choice is one he can read.  */
+export const WOW_SAID: string[] = [
+  '🤫 | "The baby is asleep," [said] Meg. | whispered | shouted yelled | said very softly',
+  '⚽ | "Goal!" [said] Tom, as loud as he could. | shouted | whispered asked | said very loudly',
+  '😭 | "My leg hurts!" [said] Ben, with tears on his face. | cried | asked whispered | said with tears',
+  '📣 | "Come in for lunch!" [said] the teacher from the end of the field. | called | whispered asked | said loudly to someone far away',
+  '😠 | "Get off my grass!" [said] the man, cross with us. | yelled | whispered asked | said loudly and crossly',
+];
+export const WOW_WENT: string[] = [
+  '🏃 | Tom [went] to the goal as fast as he could. | raced | tripped splashed | went very fast',
+  '🐸 | The frog [went] from rock to rock. | hopped | splashed crashed | went with little jumps',
+  '🦆 | The ducks [went] in the pond. | splashed | crashed tripped | went in the water with a splash',
+  '🚗 | The car [went] into the wall with a bang. | crashed | skipped hopped | hit something hard',
+  '🐶 | The dog [went] up to catch the ball. | jumped | tripped splashed | went up into the air',
+  '⏰ | We were late, so we [went] to the bus. | rushed | tripped crashed | went in a hurry',
+];
+export const WOW_DESCRIBE: string[] = [
+  '🥵 | It was a [hot] day, so we had a swim. | boiling | silent afraid | very, very hot',
+  '🌧️ | The dog was [wet] from the rain. | soaking | boiling bright | wet all over',
+  '🐳 | The whale was so [big] it was as long as a bus. | huge | sweet silent | very, very big',
+  '🌙 | At night the house was [quiet], with no sound at all. | silent | cheerful soaking | making no sound at all',
+  '😄 | Sam was [happy] at his party, with a smile on his face. | cheerful | afraid sad | happy and smiling',
+  '🤝 | Sam was [good] to the new boy. | kind | boiling soaking | good to others, and caring',
+  '🍰 | The cake was [good], with lots of jam and cream. | sweet | silent afraid | tasting of sugar',
+];
+
 /*  Story Order — what happened first, next and last.
  *
  *  Pictures that come in one order (an egg, a chick, a hen), each named for

@@ -28,8 +28,10 @@ import { clipId } from '../src/lib/clip-id';
 import { toRecord, wanted } from '../tools/make-audio';
 import { SURVEY_STEPS, surveyAsk, surveyQuestion, surveySaid } from '../src/content/maths';
 import { flagCountries } from '../src/games/teams';
-import { JOIN_SENTENCES, TWO_SENTENCES, ANIMAL_OWNERS, CONTRACTIONS, LIST_SENTENCES, POSSESSIONS, PUNCTUATION_NAMES, PUNCTUATION_SENTENCES, WORD_KIND_SENTENCES, OPPOSITES, SAME_MEANING, COMPOUND_WORDS, STORY_ORDERS, STORY_QUESTIONS } from '../src/content/words';
+import { JOIN_SENTENCES, TWO_SENTENCES, SENSE_MISSING, SENSE_SWAPS, WOW_SAID, WOW_WENT, WOW_DESCRIBE, ANIMAL_OWNERS, CONTRACTIONS, LIST_SENTENCES, POSSESSIONS, PUNCTUATION_NAMES, PUNCTUATION_SENTENCES, WORD_KIND_SENTENCES, OPPOSITES, SAME_MEANING, COMPOUND_WORDS, STORY_ORDERS, STORY_QUESTIONS } from '../src/content/words';
 import { readableAt as readableWithEnding } from '../src/content/word-parts';
+import { MISSINGS, SWAPS } from '../src/content/sentences';
+import { ALL_WOWS, PLAIN, WOWS, WOW_STEPS, tokensOf, wowQuestion } from '../src/content/wow-words';
 import { contrast, INK, PAPER } from '../src/lib/colour';
 import { MAX_SIZE, MIN_LENGTH, SEARCH_STEPS, THEMES, pickWords } from '../src/content/word-search';
 import { NOT_BY_CHANCE, NOT_SOUNDED_OUT, PHONEMES } from '../src/content/words';
@@ -1345,7 +1347,7 @@ describe('build a sentence', () => {
   const twos = TWO_SENTENCES.map((l) => l.split(' | '));
 
   it('uses only words he can read, and nothing blocked', () => {
-    const texts = [...joins.map(([t]) => t.replace(/[[\]]/g, '')), ...twos.flat()];
+    const texts = [...joins.map(([t]) => t.replace(/[[\]]/g, '')), ...twos.flat(), ...SENSE_MISSING.map((t) => t.replace(/[[\]|]/g, '')), ...SENSE_SWAPS];
     const unknown = texts.flatMap((t) => (t.toLowerCase().match(/[a-z]+/g) ?? []).filter((w) => !canRead(w)).map((w) => `${w} in "${t}"`));
     expect(unknown).toEqual([]);
     expect(texts.filter((t) => (t.toLowerCase().match(/[a-z]+/g) ?? []).some((w) => blocked(w)))).toEqual([]);
@@ -1373,10 +1375,96 @@ describe('build a sentence', () => {
     expect(twos.length).toBeGreaterThanOrEqual(6);
   });
 
+  it('leaves out a word that is never the first or the last, and offers words that cannot put it right', () => {
+    for (const line of SENSE_MISSING) {
+      const [text, wrong] = line.split(' | ');
+      const m = /^[A-Z][^[]* \[(\w+)\] [^\]]*\w[.?!]$/.exec(text);
+      expect(m, text).toBeTruthy();
+      const others = wrong.split(' ');
+      expect(others.length, text).toBe(2);
+      expect(others, text).not.toContain(m![1]);
+      expect(new Set(others).size, text).toBe(2);
+    }
+    expect(MISSINGS.map((m) => m.shown)).toEqual([...new Set(MISSINGS.map((m) => m.shown))]);
+    expect(MISSINGS.length).toBeGreaterThanOrEqual(10);
+  });
+
+  it('swaps two different words that are never the first', () => {
+    for (const line of SENSE_SWAPS) {
+      expect(line, line).toMatch(/^[A-Z][^{]* \{\w+ \w+\}[^{}]*[.?!]$/);
+    }
+    for (const s of SWAPS) {
+      expect(s.at, s.full).toBeGreaterThan(0);
+      expect(s.shown, s.full).not.toBe(s.full);
+      expect(s.words[s.at], s.full).not.toBe(s.words[s.at + 1]);
+    }
+    expect(SWAPS.length).toBeGreaterThanOrEqual(8);
+  });
+
   it('has enough sentences to build, short and long', () => {
     const count = (t: string) => t.replace(/[.?!]$/, '').split(/\s+/).length;
     expect(PUNCTUATION_SENTENCES.filter((t) => count(t) >= 3 && count(t) <= 5).length).toBeGreaterThanOrEqual(12);
     expect(PUNCTUATION_SENTENCES.filter((t) => count(t) >= 6).length).toBeGreaterThanOrEqual(8);
+  });
+});
+
+/* ── Wow Words ─────────────────────────────────────────────────────────── */
+
+describe('wow words', () => {
+  const readable = new Set([...REAL_WORDS, ...ALL_SIGHT_WORDS].map((w) => w.text.toLowerCase()));
+  const names = new Set(PUNCTUATION_NAMES.map((n) => n.toLowerCase()));
+  const canRead = (w: string): boolean => readable.has(w) || names.has(w) || readableWithEnding(w) !== undefined;
+  const wordsIn = (t: string): string[] => t.toLowerCase().match(/[a-z]+/g) ?? [];
+
+  it('uses only words he can read, in every sentence and every choice, and nothing blocked', () => {
+    const texts = ALL_WOWS.flatMap((w) => [w.sentence, w.better, ...w.wrong]);
+    expect(texts.flatMap((t) => wordsIn(t).filter((w) => !canRead(w)).map((w) => `${w} in "${t}"`))).toEqual([]);
+    expect(texts.filter((t) => wordsIn(t).some((w) => blocked(w)))).toEqual([]);
+  });
+
+  it('has a picture, one plain word, a better one, two that do not fit, and what it means', () => {
+    for (const line of [...WOW_SAID, ...WOW_WENT, ...WOW_DESCRIBE]) {
+      const parts = line.split(' | ');
+      expect(parts.length, line).toBe(5);
+      expect((parts[1].match(/\[/g) ?? []).length, line).toBe(1);
+      expect(parts[2], line).toMatch(/^[a-z]+$/);
+      expect(parts[4].length, line).toBeGreaterThan(3);
+    }
+    for (const w of ALL_WOWS) {
+      expect(w.picture.trim(), w.sentence).not.toBe('');
+      expect(w.sentence, w.sentence).toMatch(/^["A-Z].*[.?!"]$/);
+      expect(w.wrong.length, w.sentence).toBe(2);
+      expect(new Set([w.plain, w.word, ...w.wrong]).size, w.sentence).toBe(4);
+      for (const c of [w.word, ...w.wrong]) expect(CMU[c], c).toBeTruthy();
+    }
+    for (const list of Object.values(WOWS)) expect(list.length).toBeGreaterThanOrEqual(5);
+    expect(ALL_WOWS.map((w) => w.sentence)).toEqual([...new Set(ALL_WOWS.map((w) => w.sentence))]);
+  });
+
+  it('a said or went sentence has said or went in it, and a better word that is one too', () => {
+    for (const w of WOWS.said) expect(w.plain, w.sentence).toBe('said');
+    for (const w of WOWS.went) expect(w.plain, w.sentence).toBe('went');
+    for (const w of WOWS.describe) expect(['said', 'went'], w.sentence).not.toContain(w.plain);
+  });
+
+  it('has exactly one plain word in each sentence to spot, and every word can be tapped', () => {
+    for (const w of ALL_WOWS) {
+      const plain = tokensOf(w.sentence).filter((t) => PLAIN.includes(t.word));
+      expect(plain.map((t) => t.word), w.sentence).toEqual([w.plain]);
+      for (const t of tokensOf(w.sentence)) expect(t.text, w.sentence).toMatch(/^[^A-Za-z']*[A-Za-z']+[^A-Za-z']*$/);
+      /* the plain word is where the brackets were */
+      expect(tokensOf(w.sentence)[w.before.split(' ').length - 1].word, w.sentence).toBe(w.plain);
+    }
+  });
+
+  it('asks each step', () => {
+    for (const step of WOW_STEPS) {
+      for (let i = 0; i < 30; i += 1) {
+        const q = wowQuestion(step.task);
+        if (q.options.length) expect(q.options, q.ask).toContain(q.answer);
+        expect(q.why, q.ask).toContain(q.wow.better);
+      }
+    }
   });
 });
 

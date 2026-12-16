@@ -3801,12 +3801,46 @@
 .bs-blank.filled { color: var(--mint); border-bottom-color: var(--mint); }
 .bs-twos { display: grid; gap: 4px; justify-items: center; }
 .bs-plus { font: 800 26px var(--display); color: var(--mustard); }
+/* does it make sense? the muddled sentence's words to tap, and the two put right */
+.bs-muddle { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px; margin: 0; max-width: 760px; }
+.bs-tile.picked { background: var(--mustard); }
+.bs-mark { font: 700 clamp(24px, 5.6vw, 34px) var(--reading); color: var(--on-deep); }
+.bs-fixed { color: var(--mint); text-decoration: underline 3px; text-underline-offset: 6px; }
 .wrap[data-game="build-a-sentence"] .mx-choice.word { font-family: var(--reading); text-transform: none; font-size: clamp(18px, 4.6vw, 26px); }
 @media (max-width: 560px) {
   .bs-slot { min-width: 48px; min-height: 46px; padding: 2px 8px; }
   .bs-tile { min-width: 52px; min-height: 48px; padding: 4px 10px; }
+  .bs-muddle { gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .bs-tile.nope { animation: none; } }
+
+/* ── Wow Words ────────────────────────────────────────────────────────── */
+
+.ww-stage { display: grid; gap: 12px; justify-items: center; width: 100%; }
+.ww-card {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; width: min(100%, 760px);
+  padding: 14px 16px; border-radius: 18px; background: rgba(255, 246, 231, .1);
+}
+.ww-pic { font-size: clamp(44px, 10vw, 64px); line-height: 1; }
+.ww-sentence { margin: 0; font: 700 clamp(22px, 5.2vw, 32px)/1.6 var(--reading); color: var(--on-deep); }
+/* the plain word, underlined; crossed out once a better one is found */
+.ww-plain { text-decoration: underline 3px var(--mustard); text-underline-offset: 6px; }
+.ww-plain.struck, .ww-word.struck { text-decoration: line-through 3px; opacity: .6; }
+.ww-wow { margin-left: .3em; padding: 0 .2em; border-radius: 6px; color: var(--mint); text-decoration: underline 3px; text-underline-offset: 6px; }
+/* Spot the plain word: every word a button */
+.ww-word {
+  min-width: 44px; min-height: 44px; margin: 2px 0; padding: 0 6px; border: 0; border-radius: 10px; background: rgba(255, 246, 231, .14);
+  font: inherit; color: inherit; cursor: pointer;
+}
+.ww-word:disabled { cursor: default; }
+.ww-word.nope { animation: shake .4s; background: rgba(255, 246, 231, .06); }
+.ww-again { min-width: 48px; min-height: 48px; padding: 0; font-size: 24px; }
+.wrap[data-game="wow-words"] .mx-choice.word { font-family: var(--reading); text-transform: none; font-size: clamp(18px, 4.6vw, 26px); }
+@media (max-width: 560px) {
+  .ww-card { grid-template-columns: 1fr auto; padding: 12px; }
+  .ww-pic { grid-column: 1 / -1; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .ww-word.nope { animation: none; } }
 
 /* ── Hear the answers: a 🔊 beside an answer that is words ────────────── */
 

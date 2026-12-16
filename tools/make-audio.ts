@@ -94,6 +94,7 @@ import { pixelLines } from '../src/content/pixels';
 import { dayLines } from '../src/content/celebrations';
 import { bellLines } from '../src/content/bells';
 import { sentenceLines } from '../src/content/sentences';
+import { wowLines } from '../src/content/wow-words';
 import { heardAnswers } from './answer-lines';
 import {
   EN_CLOSE, EN_OWN_GOALS, EN_POSTS, EN_SAVES, PT_CHAMPIONS, PT_CLOSE, PT_OWN_GOALS, PT_POSTS, PT_SAVES, enChampion, enGoal, ptGoals,
@@ -228,6 +229,7 @@ export function clips(): Clip[] {
   for (const line of dayLines()) add(line);
   for (const line of bellLines()) add(line);
   for (const line of sentenceLines()) add(line);
+  for (const line of wowLines()) add(line);
   /* the answers the 🔊 beside them says */
   for (const line of heardAnswers()) add(line);
   /* and the three in Portuguese, said by the teacher */
