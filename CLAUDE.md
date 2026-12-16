@@ -81,7 +81,9 @@ src/content/sight.ts   sight words for the games with the Phonics / Sight words
                        no sound-alike twins, letter tiles that cannot spell one
 src/content/stories.ts Read and Point: the stories (STORIES in words.ts, every
                        word readable at the story's level) cut into words to
-                       tap, and the sight word to hunt for in each
+                       tap, and the sight word to hunt for in each; and in
+                       scoops, the phrases a / marks in STORIES, never ending
+                       on "a" or "the", and a sentence scooped wrong beside it
 src/content/beat-time.ts Beat Your Time: the same stories read three times, each
                        read's time against the last, and the race of the three
 src/content/coach-says.ts Coach Says: the things, places and instructions from

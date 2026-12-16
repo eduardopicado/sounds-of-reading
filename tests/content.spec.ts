@@ -35,7 +35,7 @@ import { ALL_WOWS, PLAIN, WOWS, WOW_STEPS, tokensOf, wowQuestion } from '../src/
 import { contrast, INK, PAPER } from '../src/lib/colour';
 import { MAX_SIZE, MIN_LENGTH, SEARCH_STEPS, THEMES, pickWords } from '../src/content/word-search';
 import { NOT_BY_CHANCE, NOT_SOUNDED_OUT, PHONEMES } from '../src/content/words';
-import { huntFor, pieces as storyPieces, sightCounts } from '../src/content/stories';
+import { NEVER_END, askable, huntFor, pieces as storyPieces, scoopsOf, sightCounts } from '../src/content/stories';
 import { sightSetsUpTo, sightWordsIn } from '../src/content/sight';
 import { allLookalikes, difference, lookalikePhrases } from '../src/content/flash-phrases';
 
@@ -756,6 +756,32 @@ describe('read and point stories', () => {
 
   it('show no blocked word', () => {
     expect(ALL_STORIES.filter((s) => wordsOf(s).some((w) => blocked(w))).map((s) => s.title)).toEqual([]);
+  });
+
+  /* a scoop is read in one go; one that ends on "the" stops before its word */
+  it('are scooped in phrases of one to six words, never ending on a word that goes with the next', () => {
+    const last = (scoop: string): string => scoop.split(' ').at(-1)!.replace(/[^A-Za-z']/g, '').toLowerCase();
+    for (const s of ALL_STORIES) {
+      for (const scoop of scoopsOf(s)) {
+        expect(scoop.split(' ').length, `${scoop} in ${s.title}`).toBeLessThanOrEqual(6);
+        /* at a sentence's end it is a word on its own: "I put the hat on." */
+        if (!/[.?!]["”]?$/.test(scoop)) expect(NEVER_END.has(last(scoop)), `${scoop} in ${s.title}`).toBe(false);
+      }
+      expect(scoopsOf(s).length, s.title).toBeGreaterThan(s.sentences.length);
+      expect(storyPieces(s).at(-1)!.scoop, s.title).toBe(scoopsOf(s).length - 1);
+    }
+  });
+
+  it('each have sentences to scoop wrong, the same words with a scoop that stops after a or the', () => {
+    for (const s of ALL_STORIES) {
+      const qs = askable(s);
+      expect(qs.length, s.title).toBeGreaterThanOrEqual(3);
+      for (const q of qs) {
+        expect(q.bad.scoops.join(' '), q.right.join(' / ')).toBe(q.right.join(' '));
+        expect(q.bad.scoops, q.right.join(' / ')).not.toEqual(q.right);
+        expect(q.bad.scoops.some((c) => ['a', 'an', 'the', 'my', 'his', 'her'].includes(c.split(' ').at(-1)!.toLowerCase())), q.bad.scoops.join(' / ')).toBe(true);
+      }
+    }
   });
 });
 
