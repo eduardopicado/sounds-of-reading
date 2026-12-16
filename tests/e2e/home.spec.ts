@@ -59,6 +59,25 @@ test.describe('home screen', () => {
     await expectTapTargets(page, '.week .chip');
   });
 
+  /* an iPad lifts a link held for a moment into a dark square to drag into
+     another app, and long-pressed it shows a menu; a game tile is tapped,
+     or held to star it, so neither ever happens */
+  test('a game held is never lifted out to drag, and shows no menu', async ({ page }) => {
+    await page.goto('/');
+    const links = page.locator('.tile-link, .pick-link');
+    expect(await links.count()).toBeGreaterThan(10);
+    const loose = await links.evaluateAll((els) => els.filter((a) => {
+      const css = getComputedStyle(a);
+      return a.getAttribute('draggable') !== 'false' || css.getPropertyValue('-webkit-user-drag') !== 'none'
+        || (css.getPropertyValue('-webkit-touch-callout') || 'none') !== 'none';
+    }).map((a) => (a as HTMLElement).dataset.game));
+    expect(loose).toEqual([]);
+    /* and its picture is not lifted on its own */
+    const pictures = await page.locator('.tile-link img, .pick-link img').evaluateAll((els) =>
+      els.filter((i) => getComputedStyle(i).getPropertyValue('-webkit-user-drag') !== 'none').length);
+    expect(pictures).toBe(0);
+  });
+
   test('nothing leaves the device and nothing is fetched from elsewhere', async ({ page }) => {
     const watch = watchPage(page);
     await page.goto('/');

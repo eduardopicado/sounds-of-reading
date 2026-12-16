@@ -66,6 +66,12 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Every game is a link. An iPad lifts a link or a picture held for a moment
+   into a dark square, ready to drag into another app, and shows a menu for
+   it on a long press. Here a press is a tap, or the hold that stars a game,
+   so nothing is ever dragged out and there is no menu. */
+a, img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+
 /* launched from the home screen there is no browser chrome, so respect the
    notch and home indicator ourselves */
 .app {

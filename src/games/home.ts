@@ -160,6 +160,8 @@ export function mount(root: HTMLElement): () => void {
   const tileLink = (tile: Game, cls = 'tile-link'): HTMLElement => {
     const link = el('a', {
       class: isFavourite(tile.path) ? `${cls} fav` : cls, href: '#/' + tile.path, vars: { '--tone': tile.tone },
+      /* never lifted out to drag on an iPad (app.css) */
+      draggable: 'false',
       dataset: { game: tile.path },
       on: { click: () => sfx.tap() },
     },
@@ -223,6 +225,7 @@ export function mount(root: HTMLElement): () => void {
   const picks = el('div', { class: 'picks' },
     ...coachPicks().map(({ tile, why }) => el('a', {
       class: 'pick-link', href: '#/' + tile.path, vars: { '--tone': tile.tone },
+      draggable: 'false',
       dataset: { game: tile.path },
       on: { click: () => sfx.tap() },
     },
