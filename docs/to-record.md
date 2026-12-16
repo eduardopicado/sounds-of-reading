@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**5176 clips, about 189477 characters.**
+**5268 clips, about 193142 characters.**
 
-## English (Stuart, Australian): 4329
+## English (Stuart, Australian): 4421
 
 - "Come and sit by me."
 - "Good try! Next time."
@@ -80,12 +80,21 @@ exactly these, with the voices in public/audio/README.md.
 - A chicken sandwich has protein for your muscles, and bread for energy.
 - A coin is made of metal.
 - A comma goes between the things in a list. Before the last one, "and" does the job.
+- A cone has 1 flat face, the circle at the bottom, and a curved side that comes to a point.
 - A cow
+- A cube has 12 edges: 4 round the top, 4 round the bottom, and 4 going up.
+- A cube has 6 flat faces: 3 we can see, and 3 hidden at the back and underneath.
+- A cube has 8 corners: 4 on top and 4 underneath.
+- A cube has only flat faces, so it slides, and has no curved side to roll on.
 - A cucumber
 - A cucumber is an everyday food: it helps you grow, run and play.
 - A cucumber is in the vegetable group. Vegetables keep you well and help you grow.
 - A cupcake is a sometimes food: a treat for a party, not for every day.
 - A cupcake is a sometimes food. Swap it for an everyday one.
+- A cylinder has 2 flat faces, one at each end, and a curved side.
+- A cylinder has no corners: its edges are curved.
+- A cylinder rolls on its curved side, and stacks on its flat faces.
+- A cylinder rolls on its curved side.
 - A dangerous tackle is a red card: he has to leave the game.
 - A dawn service, and a sprig of rosemary: Anzac Day.
 - A dawn service, and a sprig of rosemary. Which special day is it?
@@ -219,6 +228,10 @@ exactly these, with the voices in public/audio/README.md.
 - A radio, then a television, then a tablet or phone.
 - A raincoat
 - A raincoat keeps the rain off.
+- A rectangular prism has 12 edges: 4 round the top, 4 round the bottom, and 4 going up.
+- A rectangular prism has 6 flat faces: 3 we can see, and 3 hidden at the back and underneath.
+- A rectangular prism has 8 corners: 4 on top and 4 underneath.
+- A rectangular prism has only flat faces, so it slides, and has no curved side to roll on.
 - A river came before a bucket and a washboard.
 - A river came before a washing machine.
 - A river, then a bucket and a washboard, then a washing machine.
@@ -246,6 +259,10 @@ exactly these, with the voices in public/audio/README.md.
 - A snack an hour before kick-off. Which one?
 - A sock is made of fabric.
 - A soft kick
+- A sphere has no corners: it is curved all over.
+- A sphere has no flat faces: it is curved all over.
+- A sphere is curved all over, so another one rolls off the top.
+- A sphere is curved all over, so it rolls any way.
 - A sponge
 - A sponge can be rinsed and used again. A paper towel is used once.
 - A spoon is made of metal.
@@ -431,6 +448,7 @@ exactly these, with the voices in public/audio/README.md.
 - Are peas an everyday food or a sometimes food?
 - Are strawberries an everyday food or a sometimes food?
 - Are the two tunes the same or different?
+- Argentina.
 - Arguing with the referee is a yellow card.
 - as fast as I can.
 - as the ants spin.
@@ -446,6 +464,7 @@ exactly these, with the voices in public/audio/README.md.
 - August comes after July.
 - August comes before September.
 - August has 31 days.
+- Australia.
 - Autumn
 - Autumn is March, April and May.
 - Ava is picked to be captain. How might Ava feel?
@@ -501,6 +520,7 @@ exactly these, with the voices in public/audio/README.md.
 - Both go two the same, then a different one.
 - Bounce a basketball: It moves away from you: that is a push.
 - Boy and girl are opposites.
+- Brazil.
 - Bread is an everyday food: it helps you grow, run and play.
 - Bread is in the grain group. Grains give you energy to run.
 - Breakfast in bed and flowers for Mum: Mother's Day.
@@ -676,6 +696,7 @@ exactly these, with the voices in public/audio/README.md.
 - Empty it first: jam left in a jar can spoil the paper in the yellow bin.
 - Empty it, then the yellow bin
 - End and start are opposites.
+- England.
 - Every animal needs food, water and air.
 - Every bib in the bag is blue, so you will pick blue for sure: certain.
 - Every bib in the bag is green, so you will pick green for sure: certain.
@@ -750,11 +771,13 @@ exactly these, with the voices in public/audio/README.md.
 - Football is foot and ball.
 - for it.
 - for lunch.
+- France.
 - Friday comes after Thursday.
 - Friday comes before Saturday.
 - From the side, we see half of its lit half: a half moon.
 - Front and back are opposites.
 - Fruit
+- Germany.
 - Get down low and go, go, go
 - Get is a rule-breaker: yesterday I got.
 - Get the ball, then take it into the goal!
@@ -836,8 +859,25 @@ exactly these, with the voices in public/audio/README.md.
 - Good word work!
 - Gorillas live in the rainforest.
 - Gorillas live in the rainforests of Africa, and they are the biggest apes.
+- got 1 more vote than
+- got 10 more votes than
+- got 11 more votes than
+- got 12 more votes than
+- got 2 more votes than
+- got 3 more votes than
+- got 4 more votes than
+- got 5 more votes than
+- got 6 more votes than
+- got 7 more votes than
+- got 8 more votes than
+- got 9 more votes than
+- got fewer votes than
 - Got it! The program worked.
+- got more votes than
 - got one too.
+- got the fewest votes.
+- got the most votes.
+- got twice as many votes as
 - Grab the gloves and run
 - Grains
 - Grandma has fallen, and she is badly hurt. 000 asks: police, fire or ambulance?
@@ -957,6 +997,10 @@ exactly these, with the voices in public/audio/README.md.
 - How many centimetres long is the hurdle?
 - How many centimetres long is the mat?
 - How many centimetres long is the skipping rope?
+- How many corners has this cube?
+- How many corners has this cylinder?
+- How many corners has this rectangular prism?
+- How many corners has this sphere?
 - How many cups of water fill the bottle?
 - How many days are in April?
 - How many days are in August?
@@ -971,6 +1015,13 @@ exactly these, with the voices in public/audio/README.md.
 - How many days are in October?
 - How many days are in September?
 - How many days does the Earth take to go round the Sun?
+- How many edges has this cube?
+- How many edges has this rectangular prism?
+- How many flat faces has this cone?
+- How many flat faces has this cube?
+- How many flat faces has this cylinder?
+- How many flat faces has this rectangular prism?
+- How many flat faces has this sphere?
 - How many in the next one?
 - How many moons does the Earth have?
 - How many of us were in the race?
@@ -1311,6 +1362,7 @@ exactly these, with the voices in public/audio/README.md.
 - It went over the side line: throw-in.
 - It went up and up.
 - It went up: each note was higher than the one before.
+- Italy.
 - Its colour
 - Its shape
 - jack, et, jacket
@@ -1858,6 +1910,7 @@ exactly these, with the voices in public/audio/README.md.
 - Porridge is an everyday food: it helps you grow, run and play.
 - Porridge is in the grain group. Grains give you energy to run.
 - Porridge with fruit gives you energy that lasts all morning.
+- Portugal.
 - Press a button: It moves away from you: that is a push.
 - Pretend not to see them
 - Pretending to be hurt is cheating. It is not fair play.
@@ -2194,6 +2247,7 @@ exactly these, with the voices in public/audio/README.md.
 - Something someone did makes you feel worried or unsafe. Who can you tell?
 - Sometimes
 - South America is south of Central America.
+- Spain.
 - Spell it.
 - Spin is a rule-breaker: yesterday I spun.
 - Spin, spun: the i changes to u.
@@ -2559,6 +2613,7 @@ exactly these, with the voices in public/audio/README.md.
 - That is an emergency. Tell a grown-up, who calls Triple Zero, 000. If there is no grown-up, you can call 000 yourself.
 - That is Central America.
 - That is Earth.
+- That is false.
 - That is it!
 - That is Jupiter.
 - That is Mars.
@@ -2618,6 +2673,7 @@ exactly these, with the voices in public/audio/README.md.
 - That is the tent.
 - That is the tree.
 - That is their order through the year.
+- That is true.
 - That is Uranus.
 - That is Venus.
 - That makes a muddy colour. We need brown. Try again.
@@ -3115,6 +3171,18 @@ exactly these, with the voices in public/audio/README.md.
 - Today we use a tablet or phone to follow a football match far away.
 - Today we use a washing machine to wash their clothes.
 - Today, what helps the referee check a goal?
+- together got 1 votes.
+- together got 10 votes.
+- together got 11 votes.
+- together got 12 votes.
+- together got 2 votes.
+- together got 3 votes.
+- together got 4 votes.
+- together got 5 votes.
+- together got 6 votes.
+- together got 7 votes.
+- together got 8 votes.
+- together got 9 votes.
 - Tom can kick, run and jump.
 - Tom can run and Tom can jump. "And" adds one more thing.
 - Tom can run fast.
@@ -3130,6 +3198,7 @@ exactly these, with the voices in public/audio/README.md.
 - Toothbrush is tooth and brush.
 - Trip follows the rule: yesterday I tripped.
 - Tripping someone on purpose is not fair play: it can hurt them.
+- True or false?
 - Try follows the rule: yesterday I tried.
 - Trying, with help, is brave.
 - Tuesday comes after Monday.
@@ -3169,7 +3238,9 @@ exactly these, with the voices in public/audio/README.md.
 - Uranus is here.
 - Uranus is nearer to the Sun than Neptune.
 - Uranus spins on its side, like a ball rolling around the Sun.
+- Uruguay
 - Uruguay play in light blue. Mix light blue paint for their kit.
+- Uruguay.
 - Use both sides first. Then it can go in the yellow bin.
 - Use repeat to make one card go further. You can only use 2 cards!
 - Vegetables
@@ -3658,6 +3729,9 @@ exactly these, with the voices in public/audio/README.md.
 - Which number is missing?
 - Which of these goes round the Sun fastest?
 - Which of these goes round the Sun slowest?
+- Which one can not be stacked?
+- Which one can roll and stack?
+- Which one can roll?
 - Which one can you use again and again?
 - Which one changes the same way?
 - Which one does not rhyme?
@@ -3667,6 +3741,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which one never goes in any bin?
 - Which one reads like talking?
 - Which one rhymes with
+- Which one slides, but can not roll?
 - Which part repeats?
 - Which picture does the code make?
 - Which planet comes after Earth?
@@ -3858,9 +3933,18 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A carrot is an everyday food: it helps you grow, run and play.
 - Yes! A carrot is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! A chicken sandwich has protein for your muscles, and bread for energy.
+- Yes! A cone has 1 flat face, the circle at the bottom, and a curved side that comes to a point.
+- Yes! A cube has 12 edges: 4 round the top, 4 round the bottom, and 4 going up.
+- Yes! A cube has 6 flat faces: 3 we can see, and 3 hidden at the back and underneath.
+- Yes! A cube has 8 corners: 4 on top and 4 underneath.
+- Yes! A cube has only flat faces, so it slides, and has no curved side to roll on.
 - Yes! A cucumber is an everyday food: it helps you grow, run and play.
 - Yes! A cucumber is in the vegetable group. Vegetables keep you well and help you grow.
 - Yes! A cupcake is a sometimes food: a treat for a party, not for every day.
+- Yes! A cylinder has 2 flat faces, one at each end, and a curved side.
+- Yes! A cylinder has no corners: its edges are curved.
+- Yes! A cylinder rolls on its curved side, and stacks on its flat faces.
+- Yes! A cylinder rolls on its curved side.
 - Yes! A dawn service, and a sprig of rosemary: Anzac Day.
 - Yes! A defender plays near their own goal.
 - Yes! A doughnut is a sometimes food: a treat for a party, not for every day.
@@ -3891,7 +3975,15 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! A popped balloon goes in the red bin. It can't be made into something new.
 - Yes! A potato is an everyday food: it helps you grow, run and play.
 - Yes! A potato is in the vegetable group. Vegetables keep you well and help you grow.
+- Yes! A rectangular prism has 12 edges: 4 round the top, 4 round the bottom, and 4 going up.
+- Yes! A rectangular prism has 6 flat faces: 3 we can see, and 3 hidden at the back and underneath.
+- Yes! A rectangular prism has 8 corners: 4 on top and 4 underneath.
+- Yes! A rectangular prism has only flat faces, so it slides, and has no curved side to roll on.
 - Yes! A sheet of paper goes in the yellow bin, to be made into something new.
+- Yes! A sphere has no corners: it is curved all over.
+- Yes! A sphere has no flat faces: it is curved all over.
+- Yes! A sphere is curved all over, so another one rolls off the top.
+- Yes! A sphere is curved all over, so it rolls any way.
 - Yes! A sponge can be rinsed and used again. A paper towel is used once.
 - Yes! A tree, presents, and in Australia, summer: Christmas.
 - Yes! A week of Aboriginal and Torres Strait Islander culture: NAIDOC Week.

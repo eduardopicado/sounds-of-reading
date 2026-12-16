@@ -8,13 +8,16 @@
  * Year 2 adds the pentagon and hexagon (the patches on a ball), and symmetry
  * with a kit: is this shirt the same on both sides of the line? Real kits
  * often are not — the badge sits on one side — which makes it a good
- * question rather than a trick. */
+ * question rather than a trick.
+ *
+ * Then the solids again: how many flat faces, edges and corners (the ones
+ * at the back count too), and which can roll, stack or slide. */
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import { pick } from '../lib/random';
-import { SHAPE_STEPS, shapeQuestion, sidesOf, type ShapeQuestion, type ShapeStep } from '../content/maths';
+import { SHAPE_STEPS, partsWhy, shapeQuestion, sidesOf, type Shape3D, type ShapeQuestion, type ShapeStep } from '../content/maths';
 import { mountMaths, type Kit } from './maths-kit';
 import { strong } from './teams';
 import { svg } from '../ui/writing';
@@ -173,6 +176,18 @@ function build(kit: Kit) {
         board.replaceChildren(solid(q.shape));
         ask.textContent = 'What is this solid shape called?';
         how = `It's ${article(q.shape)}, ${LIKE[q.shape]}.`;
+      } else if (step.task === 'parts') {
+        board.replaceChildren(solid(q.shape));
+        ask.textContent = `How many ${q.part === 'faces' ? 'flat faces' : q.part} has this ${q.shape}?`;
+        how = partsWhy(q.shape as Shape3D, q.part!);
+      } else if (step.task === 'move') {
+        board.replaceChildren(el('div', { class: 'ks-row' }, ...q.options.map((s) => {
+          const f = solid(s);
+          f.classList.add('small');
+          return el('div', { class: 'ks-pick' }, f, el('span', { text: s }));
+        })));
+        ask.textContent = q.move!.ask;
+        how = q.move!.why;
       } else {
         const us = kit.us();
         /* his team's kit: the colour that shows on cream, the other for the design */

@@ -1450,6 +1450,11 @@
 .fs-sheet th, .fs-sheet td { padding-inline: clamp(3px, 1.2vw, 8px); }
 .fs-sheet .fs-total td { border-top: 3px solid var(--ink); border-bottom: 0; font-weight: 800; }
 .fs-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font: 700 15px var(--display); }
+/* true or false: what is said about the graph, like a commentator's line */
+.fs-claim {
+  margin: 0 0 4px; padding: 10px 16px; border-radius: 14px; background: var(--paper); color: var(--ink);
+  font: 700 clamp(19px, 4.4vw, 26px)/1.35 var(--reading); text-align: center; box-shadow: 0 4px 0 rgba(0, 0, 0, .2);
+}
 .mx-choice.word { font-size: clamp(20px, 5vw, 28px); }
 
 /* ── Fact Family Formation ─────────────────────────────────────────────── */

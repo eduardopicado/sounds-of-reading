@@ -14,13 +14,20 @@
  * hundred) first: 38 + 25 is 38 → 40, then 23 more. He says how far the
  * first jump is, it is drawn, and he jumps the rest.
  *
+ * Then checking a take-away: a count back with one count wrong to find (a
+ * number skipped, or the start counted as the first jump), and an answer
+ * added back to see whether it gets home: 18 − 5 = 13, and 13 + 5 = 18.
+ *
  * The line and the arcs are drawn in one svg, the way Number Line Penalty
  * draws its line, so a phone and an iPad see the same thing at their size. */
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
-import { JUMP_STEPS, bridgeOf, jumpQuestion, jumpWord, jumpsFor, lineText, sizesOf, type JumpQuestion, type JumpStep } from '../content/maths';
+import {
+  JUMP_STEPS, addBack, addBackChoices, bridgeOf, jumpQuestion, jumpWord, jumpsFor, lineText, sizesOf, wrongCount,
+  type AddBack, type JumpQuestion, type JumpStep, type WrongCount,
+} from '../content/maths';
 import { shuffle } from '../lib/random';
 import { mountMaths, type Kit } from './maths-kit';
 import { svg } from '../ui/writing';
@@ -93,9 +100,70 @@ function build(kit: Kit) {
     }
   }
 
+  let lastCount: WrongCount | undefined;
+  let lastBack: AddBack | undefined;
+
+  /** the right way back, drawn: a jump of one at a time from a */
+  function countBack(x: (v: number) => number, a: number, b: number, cls: string): void {
+    for (let i = 0; i < b; i += 1) arc(x, a - i, a - i - 1, cls, false);
+  }
+
+  async function said(ok: boolean, how: string): Promise<boolean> {
+    if (ok) sfx.cheer(); else sfx.wrong();
+    kit.note(ok ? `Yes! ${how}` : how, ok);
+    await kit.say(ok ? `Yes! ${how}` : how, ok ? 2600 : 4200);
+    return ok;
+  }
+
+  /** a count back with one count wrong: tap it */
+  async function findWrong(step: JumpStep): Promise<boolean> {
+    const q = wrongCount(lastCount);
+    lastCount = q;
+    const x = draw(step);
+    pad.replaceChildren();
+    line.dataset.answer = String(q.wrong);
+    line.setAttribute('aria-label', `A number line from 0 to ${step.top}`);
+    sum.textContent = `${q.a} − ${q.b}`;
+    ask.textContent = `The coach counted back ${q.b} from ${q.a}. One count is wrong. Tap it.`;
+    say(`${q.a} take away ${q.b}. ${ask.textContent}`);
+    /* the counts in the order they were said, never sorted */
+    const picked = await kit.choices.ask(q.counts);
+    kit.choices.reveal(q.wrong, picked);
+    sum.textContent = `${q.a} − ${q.b} = ${q.a - q.b}`;
+    countBack(x, q.a, q.b, 'way');
+    const ball = svg('text', { x: x(q.a - q.b), y: Y - 14, class: 'jl-ball' });
+    ball.textContent = '⚽';
+    line.append(ball);
+    return said(picked === q.wrong, q.why);
+  }
+
+  /** a take-away checked by adding back: does it get home? */
+  async function addItBack(step: JumpStep): Promise<boolean> {
+    const q = addBack(lastBack);
+    lastBack = q;
+    const x = draw(step);
+    pad.replaceChildren();
+    line.dataset.answer = String(q.answer);
+    line.setAttribute('aria-label', `A number line from 0 to ${step.top}, the ball on ${q.claim}`);
+    sum.textContent = `${q.a} − ${q.b} = ${q.claim}?`;
+    ask.textContent = `Check it: add back. ${q.claim} + ${q.b} = ?`;
+    say(`${q.a} take away ${q.b} is ${q.claim}. Is that right? Check it: add back. ${q.claim} plus ${q.b}.`);
+    const ball = svg('text', { x: x(q.claim), y: Y - 14, class: 'jl-ball' });
+    ball.textContent = '⚽';
+    line.append(ball);
+    const picked = await kit.choices.ask(addBackChoices(q));
+    kit.choices.reveal(q.answer, picked);
+    for (let i = 0; i < q.b; i += 1) arc(x, q.claim + i, q.claim + i + 1, 'way', false);
+    ball.setAttribute('x', String(x(q.answer)));
+    line.append(ball);
+    sum.textContent = `${q.a} − ${q.b} = ${q.claim} ${q.right ? '✓' : '✗'}`;
+    return said(picked === q.answer, q.why);
+  }
+
   return {
     node,
-    ask: (step: JumpStep): Promise<boolean> => new Promise((resolve) => {
+    ask: (step: JumpStep): Promise<boolean> => (step.check === 'wrong-count' ? findWrong(step)
+      : step.check === 'add-back' ? addItBack(step) : new Promise((resolve) => {
       const q = jumpQuestion(step, last);
       last = q;
       const x = draw(step);
@@ -241,6 +309,6 @@ function build(kit: Kit) {
         say(ask.textContent);
         showPad();
       });
-    }),
+    })),
   };
 }
