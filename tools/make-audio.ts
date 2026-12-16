@@ -78,6 +78,7 @@ import { orbitLines } from '../src/content/orbits';
 import { punctuationLines } from '../src/content/punctuation';
 import { englishLines } from '../src/content/english';
 import { scienceLines } from '../src/content/science';
+import { safetyLines } from '../src/content/safety';
 import { historyLines } from '../src/content/history';
 import { musicLines } from '../src/content/music';
 import { foodLines } from '../src/content/food';
@@ -211,6 +212,7 @@ export function clips(): Clip[] {
   for (const line of punctuationLines()) add(line);
   for (const line of englishLines()) add(line);
   for (const line of scienceLines()) add(line);
+  for (const line of safetyLines()) add(line);
   for (const line of historyLines()) add(line);
   for (const line of historyLines('pt')) add(line, 'pt');
   for (const line of musicLines()) add(line);
