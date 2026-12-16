@@ -4,8 +4,9 @@
  * The sentence is said; its words lie in a muddle, small letters and no
  * mark; he taps them in the order he heard. A word out of turn shakes and
  * the sentence is said again. Built, it is written properly, with its
- * capital and its mark. Then joining words (and, but, so, because), and two
- * sentences made one. */
+ * capital and its mark. Then joining words (and, but, so, because), two
+ * sentences made one, and reading a sentence back to see it makes sense: a
+ * word left out, or two the wrong way round to tap. */
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
@@ -84,7 +85,44 @@ function build(kit: Kit) {
     });
   }
 
-  /** a joining word to choose, or the one sentence two make */
+  /** two words the wrong way round, to tap; true if no other word was
+      tapped first */
+  function unswap(q: SentenceQuestion): Promise<boolean> {
+    const swap = q.swap!;
+    return new Promise((resolve) => {
+      let clean = true;
+      const found = new Set<number>();
+      const words = swap.words.map((word, i) => {
+        const b = el('button', { class: 'bs-tile bs-word', type: 'button', text: word, dataset: { at: String(i) } }) as HTMLButtonElement;
+        b.addEventListener('click', () => {
+          if (found.size === 2 || found.has(i)) return;
+          if (i !== swap.at && i !== swap.at + 1) {
+            clean = false;
+            sfx.wrong();
+            b.classList.remove('nope');
+            void b.offsetWidth;
+            b.classList.add('nope');
+            kit.note(ASK.swapAgain, false);
+            say(ASK.swapAgain);
+            return;
+          }
+          sfx.tap();
+          found.add(i);
+          b.classList.add('picked');
+          if (found.size < 2) return;
+          /* put right: the two change places */
+          const fixed = wordsOf(swap.full).map((w, j) => (j === swap.at || j === swap.at + 1 ? el('span', { class: 'bs-fixed', text: w }) : w));
+          board.replaceChildren(el('p', { class: 'bs-done' }, ...fixed.flatMap((w, j) => (j ? [' ', w] : [w])), swap.full.slice(-1)));
+          kit.note('', true);
+          void finish(clean, q.why).then(resolve);
+        });
+        return b;
+      });
+      board.replaceChildren(el('p', { class: 'bs-muddle' }, ...words, el('span', { class: 'bs-mark', text: swap.shown.slice(-1) })));
+    });
+  }
+
+  /** a joining word to choose, a missing word, or the one sentence two make */
   async function choose(q: SentenceQuestion): Promise<boolean> {
     if (q.join) {
       const blank = el('span', { class: 'bs-blank', text: '?' });
@@ -93,6 +131,16 @@ function build(kit: Kit) {
       kit.choices.revealWord(q.answer, picked);
       blank.textContent = q.join.word;
       blank.classList.add('filled');
+      return finish(picked === q.answer, q.why);
+    }
+    if (q.missing) {
+      const m = q.missing;
+      board.replaceChildren(el('p', { class: 'bs-sentence', text: m.shown }));
+      const picked = await kit.choices.askWords(q.options);
+      kit.choices.revealWord(q.answer, picked);
+      /* the word put in its place */
+      const tail = /^[.?!]$/.test(m.after) ? m.after : ` ${m.after}`;
+      board.replaceChildren(el('p', { class: 'bs-sentence' }, `${m.before} `, el('span', { class: 'bs-blank filled', text: m.word }), tail));
       return finish(picked === q.answer, q.why);
     }
     board.replaceChildren(el('div', { class: 'bs-twos' },
@@ -117,7 +165,12 @@ function build(kit: Kit) {
         say(`${q.ask} ${q.sentence}`);
         return buildIt(q);
       }
-      say(q.two ? `${q.two.first} ${q.two.second} ${q.ask}` : q.ask);
+      if (q.swap) {
+        say(`${q.swap.shown} ${q.ask}`);
+        return unswap(q);
+      }
+      if (q.missing) say(`${q.missing.shown} ${q.ask}`);
+      else say(q.two ? `${q.two.first} ${q.two.second} ${q.ask}` : q.ask);
       return choose(q);
     },
   };

@@ -5,14 +5,52 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4863 clips, about 177532 characters.**
+**5077 clips, about 190672 characters.**
 
-## English (Stuart, Australian): 4030
+## English (Stuart, Australian): 4244
 
+- "Big" is the plain word. The whale was so huge it was as long as a bus.
+- "Come in for lunch!" called the teacher from the end of the field. "Called" means said loudly to someone far away.
+- "Come in for lunch!" said the teacher from the end of the field.
+- "Come in for lunch!" said the teacher from the end of the field. Which word is better than "said"?
+- "Come in for lunch!" said the teacher from the end of the field. Which word is plain? Tap it.
+- "Get off my grass!" said the man, cross with us.
+- "Get off my grass!" said the man, cross with us. Which word is better than "said"?
+- "Get off my grass!" said the man, cross with us. Which word is plain? Tap it.
+- "Get off my grass!" yelled the man, cross with us. "Yelled" means said loudly and crossly.
+- "Goal!" said Tom, as loud as he could.
+- "Goal!" said Tom, as loud as he could. Which word is better than "said"?
+- "Goal!" said Tom, as loud as he could. Which word is plain? Tap it.
+- "Goal!" shouted Tom, as loud as he could. "Shouted" means said very loudly.
 - "Good try! Next time."
+- "Good" is the plain word. Sam was kind to the new boy.
+- "Good" is the plain word. The cake was sweet, with lots of jam and cream.
 - "Ha ha, you missed!"
+- "Happy" is the plain word. Sam was cheerful at his party, with a smile on his face.
+- "Hot" is the plain word. It was a boiling day, so we had a swim.
+- "My leg hurts!" cried Ben, with tears on his face. "Cried" means said with tears.
+- "My leg hurts!" said Ben, with tears on his face.
+- "My leg hurts!" said Ben, with tears on his face. Which word is better than "said"?
+- "My leg hurts!" said Ben, with tears on his face. Which word is plain? Tap it.
 - "Nice goal."
+- "Quiet" is the plain word. At night the house was silent, with no sound at all.
+- "Said" is the plain word. "Come in for lunch!" called the teacher from the end of the field.
+- "Said" is the plain word. "Get off my grass!" yelled the man, cross with us.
+- "Said" is the plain word. "Goal!" shouted Tom, as loud as he could.
+- "Said" is the plain word. "My leg hurts!" cried Ben, with tears on his face.
+- "Said" is the plain word. "The baby is asleep," whispered Meg.
 - "That was lucky. You're rubbish."
+- "The baby is asleep," said Meg.
+- "The baby is asleep," said Meg. Which word is better than "said"?
+- "The baby is asleep," said Meg. Which word is plain? Tap it.
+- "The baby is asleep," whispered Meg. "Whispered" means said very softly.
+- "Went" is the plain word. The car crashed into the wall with a bang.
+- "Went" is the plain word. The dog jumped up to catch the ball.
+- "Went" is the plain word. The ducks splashed in the pond.
+- "Went" is the plain word. The frog hopped from rock to rock.
+- "Went" is the plain word. Tom raced to the goal as fast as he could.
+- "Went" is the plain word. We were late, so we rushed to the bus.
+- "Wet" is the plain word. The dog was soaking from the rain.
 - "You played well. Let's play again!"
 - "You're useless!"
 - "Your team is bad."
@@ -249,6 +287,7 @@ exactly these, with the voices in public/audio/README.md.
 - A wheel came off your toy car. What can you try first?
 - A window is made of glass.
 - A wooden chair is made of wood.
+- A word is missing. Which one?
 - A worn-down crayon
 - A worn-down crayon goes in the red bin. It can't be made into something new.
 - A worn-down crayon. Where does it go?
@@ -392,6 +431,10 @@ exactly these, with the voices in public/audio/README.md.
 - Arguing with the referee is a yellow card.
 - Ask them to play
 - Asking someone to join in helps them feel they belong.
+- At night the house was quiet, with no sound at all.
+- At night the house was quiet, with no sound at all. Which word is better than "quiet"?
+- At night the house was quiet, with no sound at all. Which word is plain? Tap it.
+- At night the house was silent, with no sound at all. "Silent" means making no sound at all.
 - At the farm.
 - At three I went home.
 - At three.
@@ -472,6 +515,10 @@ exactly these, with the voices in public/audio/README.md.
 - Can I have a hot dog?
 - Can Max play?
 - Can you kick the ball?
+- Can you kick the ball? Now it makes sense.
+- Can you kick the ball? The missing word was "kick".
+- Can you the ball? A word is missing. Which one?
+- Can you the kick ball? Two words are the wrong way round. Tap them.
 - Care follows the rule: yesterday I cared.
 - Celebrate Aboriginal and Torres Strait Islander culture
 - Central America is here.
@@ -542,7 +589,9 @@ exactly these, with the voices in public/audio/README.md.
 - den, tist, dentist
 - dentist
 - Did Ted get a goal?
+- Did we the match? A word is missing. Which one?
 - Did we win the match?
+- Did we win the match? The missing word was "win".
 - Dig is a rule-breaker: yesterday I dug.
 - Dig, dug: the i changes to u.
 - Dig, dug.
@@ -916,10 +965,16 @@ exactly these, with the voices in public/audio/README.md.
 - I got my bag.
 - I had a sip.
 - I have a bat and I have a ball. "And" adds one more thing.
+- I have a big box. Now it makes sense.
+- I have a box big. Two words are the wrong way round. Tap them.
 - I have a red, a blue and a green kite.
 - I is always a capital letter.
 - I kick the ball in the net.
+- I kick the ball Jack to. Two words are the wrong way round. Tap them.
+- I kick the ball Jack. A word is missing. Which one?
 - I kick the ball to Jack.
+- I kick the ball to Jack. Now it makes sense.
+- I kick the ball to Jack. The missing word was "to".
 - I like fish but I do not like jam. "But" tells you something different is coming.
 - I like red and green. "And" joins them, and the words that are the same are said once.
 - I like red. I like green. Which sentence makes them one?
@@ -1193,6 +1248,10 @@ exactly these, with the voices in public/audio/README.md.
 - It tells you something, so it ends with a full stop.
 - It turns to stone
 - It turns to water
+- It was a boiling day, so we had a swim. "Boiling" means very, very hot.
+- It was a hot day, so we had a swim.
+- It was a hot day, so we had a swim. Which word is better than "hot"?
+- It was a hot day, so we had a swim. Which word is plain? Tap it.
 - It was hot so we had a swim. "So" tells you what happened next.
 - It went down: each note was lower than the one before.
 - It went over the goal line, and a defender touched it last: corner.
@@ -1456,6 +1515,8 @@ exactly these, with the voices in public/audio/README.md.
 - match, box, matchbox
 - matchbox
 - Max and Kim got the cake.
+- Max and Kim got the cake. The missing word was "got".
+- Max and Kim the cake. A word is missing. Which one?
 - Max kicked the ball but it hit the post. "But" tells you something different is coming.
 - May comes after April.
 - May comes before June.
@@ -1466,9 +1527,11 @@ exactly these, with the voices in public/audio/README.md.
 - Meet is a rule-breaker: yesterday I met.
 - Meet, met: the ee changes to e.
 - Meet, met.
+- Meg a kite. A word is missing. Which one?
 - Meg got a kite and a cake. "And" joins them, and the words that are the same are said once.
 - Meg got a kite.
 - Meg got a kite. Meg got a cake. Which sentence makes them one?
+- Meg got a kite. The missing word was "got".
 - Meg, Ben and I play in the park.
 - mel, on, melon
 - melon
@@ -1797,6 +1860,7 @@ exactly these, with the voices in public/audio/README.md.
 - rain, bow, rainbow
 - Raincoat is rain and coat.
 - Rainy
+- Read it again. Which two are muddled?
 - Read the name. Where does this animal live?
 - Ready for the match!
 - Ready, set, go!
@@ -1876,11 +1940,23 @@ exactly these, with the voices in public/audio/README.md.
 - Sad and happy are opposites.
 - sail, boat, sailboat
 - sailboat
+- Sam a has red hat. Two words are the wrong way round. Tap them.
 - Sam has a dog, a cat and a pig.
 - Sam has a hat and a bag. "And" joins them, and the words that are the same are said once.
 - Sam has a hat. Sam has a bag. Which sentence makes them one?
 - Sam has a red hat.
+- Sam has a red hat. Now it makes sense.
+- Sam has a red hat. The missing word was "a".
+- Sam has red hat. A word is missing. Which one?
 - Sam misses a penalty in the shoot-out. How might Sam feel?
+- Sam was cheerful at his party, with a smile on his face. "Cheerful" means happy and smiling.
+- Sam was good to the new boy.
+- Sam was good to the new boy. Which word is better than "good"?
+- Sam was good to the new boy. Which word is plain? Tap it.
+- Sam was happy at his party, with a smile on his face.
+- Sam was happy at his party, with a smile on his face. Which word is better than "happy"?
+- Sam was happy at his party, with a smile on his face. Which word is plain? Tap it.
+- Sam was kind to the new boy. "Kind" means good to others, and caring.
 - Sand
 - Sand and water combine into wet sand that holds a shape.
 - sand, wich, sandwich
@@ -2588,7 +2664,17 @@ exactly these, with the voices in public/audio/README.md.
 - The big pig can…
 - The boat is here.
 - The bus is late.
+- The bus is late. The missing word was "is".
+- The bus late. A word is missing. Which one?
 - The bus was late so we had to run. "So" tells you what happened next.
+- The cake was good, with lots of jam and cream.
+- The cake was good, with lots of jam and cream. Which word is better than "good"?
+- The cake was good, with lots of jam and cream. Which word is plain? Tap it.
+- The cake was sweet, with lots of jam and cream. "Sweet" means tasting of sugar.
+- The car crashed into the wall with a bang. "Crashed" means hit something hard.
+- The car went into the wall with a bang.
+- The car went into the wall with a bang. Which word is better than "went"?
+- The car went into the wall with a bang. Which word is plain? Tap it.
 - The cat jumped at it.
 - The cat sat and was sad.
 - The cat sat on the mat.
@@ -2599,17 +2685,33 @@ exactly these, with the voices in public/audio/README.md.
 - The crowd clapped this one.
 - The days of the week start with a capital letter.
 - The dog got wet.
+- The dog in is the mud. Two words are the wrong way round. Tap them.
 - The dog is big and black. "And" joins them, and the words that are the same are said once.
 - The dog is big and the dog is black. "And" adds one more thing.
 - The dog is big. The dog is black. Which sentence makes them one?
 - The dog is in the mud.
+- The dog is in the mud. Now it makes sense.
+- The dog is in the mud. The missing word was "in".
+- The dog is the mud. A word is missing. Which one?
 - The dog is wet because it is raining. "Because" tells you why.
 - The dog jumped in the pond.
+- The dog jumped up to catch the ball. "Jumped" means went up into the air.
 - The dog sat on a log.
 - The dog sat on a…
 - The dog shook, and we got wet too!
+- The dog was soaking from the rain. "Soaking" means wet all over.
+- The dog was wet from the rain.
+- The dog was wet from the rain. Which word is better than "wet"?
+- The dog was wet from the rain. Which word is plain? Tap it.
+- The dog went up to catch the ball.
+- The dog went up to catch the ball. Which word is better than "went"?
+- The dog went up to catch the ball. Which word is plain? Tap it.
 - The duck is here.
 - The ducks had a swim in it.
+- The ducks splashed in the pond. "Splashed" means went in the water with a splash.
+- The ducks went in the pond.
+- The ducks went in the pond. Which word is better than "went"?
+- The ducks went in the pond. Which word is plain? Tap it.
 - The Earth goes round the Sun once a year: 365 days.
 - The Earth has one moon: the Moon.
 - The Earth is 1 step from the Sun. About how many steps away is Jupiter?
@@ -2626,18 +2728,31 @@ exactly these, with the voices in public/audio/README.md.
 - The first whistle was higher, like a little bird.
 - The first whistle was lower, like a big drum.
 - The fish swim in the pond.
+- The fish swim in the pond. The missing word was "in".
+- The fish swim the pond. A word is missing. Which one?
 - The flag is here.
 - The foul was outside the box: free kick.
 - The fox, the hen and the duck sat in the sun.
 - The frog can hop and swim. "And" joins them, and the words that are the same are said once.
 - The frog can hop. The frog can swim. Which sentence makes them one?
+- The frog hopped from rock to rock. "Hopped" means went with little jumps.
+- The frog sat a log. A word is missing. Which one?
+- The frog sat a on log. Two words are the wrong way round. Tap them.
 - The frog sat on a log.
+- The frog sat on a log. Now it makes sense.
+- The frog sat on a log. The missing word was "on".
+- The frog went from rock to rock.
+- The frog went from rock to rock. Which word is better than "went"?
+- The frog went from rock to rock. Which word is plain? Tap it.
 - The frog.
 - The goalkeeper wants a pink shirt. Mix pink paint for it.
 - The goat is in the boat.
 - The goat is in the…
 - The green bin is made into compost, food for the soil in gardens and on farms.
+- The hen is in shed. A word is missing. Which one?
 - The hen is in the shed.
+- The hen is in the shed. The missing word was "the".
+- The hen red is in the shed. Two words are the wrong way round. Tap them.
 - The hill is here.
 - The hut is here.
 - The king can sing.
@@ -2666,6 +2781,7 @@ exactly these, with the voices in public/audio/README.md.
 - The pond got big.
 - The rain fell all day.
 - The red hen is in the den.
+- The red hen is in the shed. Now it makes sense.
 - The red hen is in the…
 - The ref checks the sentences. Which one is right?
 - The referee points at the corner flag: corner.
@@ -2689,8 +2805,10 @@ exactly these, with the voices in public/audio/README.md.
 - The snow fell all night.
 - The spoon is on the moon.
 - The spoon is on the…
+- The sun hot. A word is missing. Which one?
 - The Sun is a star. It gives us light and keeps us warm.
 - The sun is hot.
+- The sun is hot. The missing word was "is".
 - The sun is out but it is cold. "But" tells you something different is coming.
 - The sun is strongest in the middle of the day.
 - The swing is here.
@@ -2700,6 +2818,10 @@ exactly these, with the voices in public/audio/README.md.
 - The tree is here.
 - The whale has a big tail.
 - The whale has a big…
+- The whale was so big it was as long as a bus.
+- The whale was so big it was as long as a bus. Which word is better than "big"?
+- The whale was so big it was as long as a bus. Which word is plain? Tap it.
+- The whale was so huge it was as long as a bus. "Huge" means very, very big.
 - The wind took it up.
 - The wire inside bends and stays bent.
 - The yellow bin goes to the recycling centre, where its things are made into new things.
@@ -2894,12 +3016,20 @@ exactly these, with the voices in public/audio/README.md.
 - Today we use a tablet or phone to follow a football match far away.
 - Today we use a washing machine to wash their clothes.
 - Today, what helps the referee check a goal?
+- Tom can fast. A word is missing. Which one?
 - Tom can kick, run and jump.
 - Tom can run and Tom can jump. "And" adds one more thing.
 - Tom can run fast.
+- Tom can run fast. Now it makes sense.
+- Tom can run fast. The missing word was "run".
 - Tom helped me up because I fell over. "Because" tells you why.
 - Tom kicked the ball and got a goal. "And" joins them, and the words that are the same are said once.
 - Tom kicked the ball. Tom got a goal. Which sentence makes them one?
+- Tom raced to the goal as fast as he could. "Raced" means went very fast.
+- Tom run can fast. Two words are the wrong way round. Tap them.
+- Tom went to the goal as fast as he could.
+- Tom went to the goal as fast as he could. Which word is better than "went"?
+- Tom went to the goal as fast as he could. Which word is plain? Tap it.
 - Tomorrow, Kai is going to a real World Cup match! How might Kai feel?
 - Too many cards! Use repeat to make them shorter.
 - Tooth and brush make toothbrush.
@@ -2922,6 +3052,7 @@ exactly these, with the voices in public/audio/README.md.
 - Two teams measured the hurdle in boots. Which team did it the right way?
 - Two teams measured the mat in boots. Which team did it the right way?
 - Two teams measured the skipping rope in boots. Which team did it the right way?
+- Two words are the wrong way round. Tap them.
 - Two yellow cards make a red card.
 - Under a tree
 - Under and over are opposites.
@@ -2989,13 +3120,21 @@ exactly these, with the voices in public/audio/README.md.
 - We have a hat, a cup and a bag.
 - We kick the ball and we run fast. "And" adds one more thing.
 - We play in the park and at school. "And" joins them, and the words that are the same are said once.
+- We play in the park. The missing word was "in".
 - We play in the park. We play at school. Which sentence makes them one?
+- We play Monday on. Two words are the wrong way round. Tap them.
 - We play on Monday.
+- We play on Monday. Now it makes sense.
+- We play the park. A word is missing. Which one?
 - We read a book.
 - We took the kite to the hill.
 - We went home with it.
 - We went to the beach.
 - We went to the shop.
+- We were late, so we rushed to the bus. "Rushed" means went in a hurry.
+- We were late, so we went to the bus.
+- We were late, so we went to the bus. Which word is better than "went"?
+- We were late, so we went to the bus. Which word is plain? Tap it.
 - We won the match!
 - Wears different colours from the rest of the team, and dives for the ball: that is the goalkeeper.
 - Wears different colours from the rest of the team, and dives for the ball. Whose job is it?
@@ -3342,6 +3481,8 @@ exactly these, with the voices in public/audio/README.md.
 - Where is Mars?
 - Where is Mercury?
 - Where is my hat?
+- Where is my hat? Now it makes sense.
+- Where is my hat? The missing word was "is".
 - Where is Neptune?
 - Where is Saturn?
 - Where is the bus?
@@ -3349,6 +3490,8 @@ exactly these, with the voices in public/audio/README.md.
 - Where is the spinner most likely to stop?
 - Where is Uranus?
 - Where is Venus?
+- Where my hat? A word is missing. Which one?
+- Where my is hat? Two words are the wrong way round. Tap them.
 - Where was the hare?
 - Which animal lives in Africa?
 - Which animal lives in Antarctica?
@@ -3533,6 +3676,15 @@ exactly these, with the voices in public/audio/README.md.
 - Which word goes with "sun" to make a new word?
 - Which word goes with "tooth" to make a new word?
 - Which word goes with "week" to make a new word?
+- Which word is better than "big"?
+- Which word is better than "good"?
+- Which word is better than "happy"?
+- Which word is better than "hot"?
+- Which word is better than "quiet"?
+- Which word is better than "said"?
+- Which word is better than "went"?
+- Which word is better than "wet"?
+- Which word is plain? Tap it.
 - Which word means the same as "begin"?
 - Which word means the same as "big"?
 - Which word means the same as "child"?
@@ -3581,6 +3733,7 @@ exactly these, with the voices in public/audio/README.md.
 - Would you measure a school bus in metres or centimetres?
 - Would you measure a shin pad in metres or centimetres?
 - Would you measure a swimming pool in metres or centimetres?
+- Wow words!
 - Write is a rule-breaker: yesterday I wrote.
 - Write, wrote: the i changes to o.
 - Write, wrote.
@@ -3590,6 +3743,29 @@ exactly these, with the voices in public/audio/README.md.
 - Yellow and blue make green. Let's mix it together.
 - Yes and no are opposites.
 - Yes, tie it up in a bag
+- Yes! "Big" is the plain word. The whale was so huge it was as long as a bus.
+- Yes! "Come in for lunch!" called the teacher from the end of the field. "Called" means said loudly to someone far away.
+- Yes! "Get off my grass!" yelled the man, cross with us. "Yelled" means said loudly and crossly.
+- Yes! "Goal!" shouted Tom, as loud as he could. "Shouted" means said very loudly.
+- Yes! "Good" is the plain word. Sam was kind to the new boy.
+- Yes! "Good" is the plain word. The cake was sweet, with lots of jam and cream.
+- Yes! "Happy" is the plain word. Sam was cheerful at his party, with a smile on his face.
+- Yes! "Hot" is the plain word. It was a boiling day, so we had a swim.
+- Yes! "My leg hurts!" cried Ben, with tears on his face. "Cried" means said with tears.
+- Yes! "Quiet" is the plain word. At night the house was silent, with no sound at all.
+- Yes! "Said" is the plain word. "Come in for lunch!" called the teacher from the end of the field.
+- Yes! "Said" is the plain word. "Get off my grass!" yelled the man, cross with us.
+- Yes! "Said" is the plain word. "Goal!" shouted Tom, as loud as he could.
+- Yes! "Said" is the plain word. "My leg hurts!" cried Ben, with tears on his face.
+- Yes! "Said" is the plain word. "The baby is asleep," whispered Meg.
+- Yes! "The baby is asleep," whispered Meg. "Whispered" means said very softly.
+- Yes! "Went" is the plain word. The car crashed into the wall with a bang.
+- Yes! "Went" is the plain word. The dog jumped up to catch the ball.
+- Yes! "Went" is the plain word. The ducks splashed in the pond.
+- Yes! "Went" is the plain word. The frog hopped from rock to rock.
+- Yes! "Went" is the plain word. Tom raced to the goal as fast as he could.
+- Yes! "Went" is the plain word. We were late, so we rushed to the bus.
+- Yes! "Wet" is the plain word. The dog was soaking from the rain.
 - Yes! A banana gives you quick energy, and it is easy on your tummy before you run.
 - Yes! A banana is an everyday food: it helps you grow, run and play.
 - Yes! A banana is in the fruit group. Fruit is sweet and full of goodness.
@@ -3659,6 +3835,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! An orange is in the fruit group. Fruit is sweet and full of goodness.
 - Yes! Anzac Day is in April.
 - Yes! Asking someone to join in helps them feel they belong.
+- Yes! At night the house was silent, with no sound at all. "Silent" means making no sound at all.
 - Yes! Batteries can start a fire in the truck. Take them to a battery drop-off.
 - Yes! Batteries never go in a bin: they can start a fire in the truck. Take them to a battery drop-off.
 - Yes! Being left out can make you feel sad.
@@ -3686,6 +3863,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Can I have a hot dog?
 - Yes! Can Max play?
 - Yes! Can you kick the ball?
+- Yes! Can you kick the ball? Now it makes sense.
+- Yes! Can you kick the ball? The missing word was "kick".
 - Yes! Changing the goal to suit you is cheating. It is not fair play.
 - Yes! Cheering for a teammate makes the whole team stronger.
 - Yes! Cheese is an everyday food: it helps you grow, run and play.
@@ -3700,6 +3879,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Dead flowers go in the green bin, to be made into compost.
 - Yes! Did Ted get a goal?
 - Yes! Did we win the match?
+- Yes! Did we win the match? The missing word was "win".
 - Yes! Diwali is in October or November.
 - Yes! Drink water before, during and after the game: you lose water when you sweat.
 - Yes! Eight nights, a candle more each night: Hanukkah.
@@ -3730,7 +3910,10 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! I fell over so Tom helped me up. "So" tells you what happened next.
 - Yes! I have a bat and I have a ball. "And" adds one more thing.
 - Yes! I have a big box.
+- Yes! I have a big box. Now it makes sense.
 - Yes! I kick the ball to Jack.
+- Yes! I kick the ball to Jack. Now it makes sense.
+- Yes! I kick the ball to Jack. The missing word was "to".
 - Yes! I like fish but I do not like jam. "But" tells you something different is coming.
 - Yes! I like red and green. "And" joins them, and the words that are the same are said once.
 - Yes! Ice cream is a sometimes food: a treat for a party, not for every day.
@@ -3779,6 +3962,7 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! It is Venus!
 - Yes! It started slow and got faster!
 - Yes! It stayed the same: all three notes were the same.
+- Yes! It was a boiling day, so we had a swim. "Boiling" means very, very hot.
 - Yes! It was hot so we had a swim. "So" tells you what happened next.
 - Yes! It went down: each note was lower than the one before.
 - Yes! It went up: each note was higher than the one before.
@@ -3792,11 +3976,13 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Lovely slow claps.
 - Yes! Lunar New Year is in January or February.
 - Yes! Max and Kim got the cake.
+- Yes! Max and Kim got the cake. The missing word was "got".
 - Yes! Max kicked the ball but it hit the post. "But" tells you something different is coming.
 - Yes! Meat is an everyday food: it helps you grow, run and play.
 - Yes! Meat is in the protein group. Protein helps your muscles grow strong.
 - Yes! Meg got a kite and a cake. "And" joins them, and the words that are the same are said once.
 - Yes! Meg got a kite.
+- Yes! Meg got a kite. The missing word was "got".
 - Yes! Milk is a drink and a dairy food: it makes your bones strong.
 - Yes! Milk is an everyday drink: it helps you grow, run and play.
 - Yes! Milk is in the dairy group. Dairy makes your bones and teeth strong.
@@ -3872,6 +4058,10 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Runs up and down the middle of the pitch, helping everyone: that is the midfielder.
 - Yes! Sam has a hat and a bag. "And" joins them, and the words that are the same are said once.
 - Yes! Sam has a red hat.
+- Yes! Sam has a red hat. Now it makes sense.
+- Yes! Sam has a red hat. The missing word was "a".
+- Yes! Sam was cheerful at his party, with a smile on his face. "Cheerful" means happy and smiling.
+- Yes! Sam was kind to the new boy. "Kind" means good to others, and caring.
 - Yes! Scores goals: that is the forward.
 - Yes! Scoring a goal can make you feel proud.
 - Yes! Shaking hands after a game is fair play, win or lose.
@@ -3909,12 +4099,20 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! That was 5 claps.
 - Yes! That was 6 claps.
 - Yes! The bus is late.
+- Yes! The bus is late. The missing word was "is".
 - Yes! The bus was late so we had to run. "So" tells you what happened next.
+- Yes! The cake was sweet, with lots of jam and cream. "Sweet" means tasting of sugar.
+- Yes! The car crashed into the wall with a bang. "Crashed" means hit something hard.
 - Yes! The crowd clapped this one.
 - Yes! The dog is big and black. "And" joins them, and the words that are the same are said once.
 - Yes! The dog is big and the dog is black. "And" adds one more thing.
 - Yes! The dog is in the mud.
+- Yes! The dog is in the mud. Now it makes sense.
+- Yes! The dog is in the mud. The missing word was "in".
 - Yes! The dog is wet because it is raining. "Because" tells you why.
+- Yes! The dog jumped up to catch the ball. "Jumped" means went up into the air.
+- Yes! The dog was soaking from the rain. "Soaking" means wet all over.
+- Yes! The ducks splashed in the pond. "Splashed" means went in the water with a splash.
 - Yes! The end of Ramadan, a month of fasting: Eid al-Fitr.
 - Yes! The first chant was faster: the claps came quickly.
 - Yes! The first chant was louder: the crowd clapped hard.
@@ -3923,10 +4121,16 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! The first whistle was higher, like a little bird.
 - Yes! The first whistle was lower, like a big drum.
 - Yes! The fish swim in the pond.
+- Yes! The fish swim in the pond. The missing word was "in".
 - Yes! The frog can hop and swim. "And" joins them, and the words that are the same are said once.
+- Yes! The frog hopped from rock to rock. "Hopped" means went with little jumps.
 - Yes! The frog sat on a log.
+- Yes! The frog sat on a log. Now it makes sense.
+- Yes! The frog sat on a log. The missing word was "on".
 - Yes! The green bin is made into compost, food for the soil in gardens and on farms.
 - Yes! The hen is in the shed.
+- Yes! The hen is in the shed. The missing word was "the".
+- Yes! The red hen is in the shed. Now it makes sense.
 - Yes! The second chant was faster: the claps came quickly.
 - Yes! The second chant was louder: the crowd clapped hard.
 - Yes! The second chant was slower: the claps took their time.
@@ -3934,8 +4138,10 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! The second whistle was higher, like a little bird.
 - Yes! The second whistle was lower, like a big drum.
 - Yes! The sun is hot.
+- Yes! The sun is hot. The missing word was "is".
 - Yes! The sun is out but it is cold. "But" tells you something different is coming.
 - Yes! The top and the bottom match, like a mirror.
+- Yes! The whale was so huge it was as long as a bus. "Huge" means very, very big.
 - Yes! The yellow bin goes to the recycling centre, where its things are made into new things.
 - Yes! There is no dairy food. Some cheese would fill the gap.
 - Yes! There is no fruit food. An apple would fill the gap.
@@ -3953,8 +4159,11 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! Tins are melted and made into new tins and cans.
 - Yes! Tom can run and Tom can jump. "And" adds one more thing.
 - Yes! Tom can run fast.
+- Yes! Tom can run fast. Now it makes sense.
+- Yes! Tom can run fast. The missing word was "run".
 - Yes! Tom helped me up because I fell over. "Because" tells you why.
 - Yes! Tom kicked the ball and got a goal. "And" joins them, and the words that are the same are said once.
+- Yes! Tom raced to the goal as fast as he could. "Raced" means went very fast.
 - Yes! Tripping someone on purpose is not fair play: it can hurt them.
 - Yes! Trying, with help, is brave.
 - Yes! Use both sides first. Then it can go in the yellow bin.
@@ -3967,7 +4176,10 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! We had to run because the bus was late. "Because" tells you why.
 - Yes! We kick the ball and we run fast. "And" adds one more thing.
 - Yes! We play in the park and at school. "And" joins them, and the words that are the same are said once.
+- Yes! We play in the park. The missing word was "in".
 - Yes! We play on Monday.
+- Yes! We play on Monday. Now it makes sense.
+- Yes! We were late, so we rushed to the bus. "Rushed" means went in a hurry.
 - Yes! Wears different colours from the rest of the team, and dives for the ball: that is the goalkeeper.
 - Yes! Weeds from the garden go in the green bin, to be made into compost.
 - Yes! What a big cake!
@@ -3975,6 +4187,8 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! What a shot!
 - Yes! Where did the ball go?
 - Yes! Where is my hat?
+- Yes! Where is my hat? Now it makes sense.
+- Yes! Where is my hat? The missing word was "is".
 - Yes! Where is the bus?
 - Yes! White and black make grey.
 - Yes! White makes a colour lighter.

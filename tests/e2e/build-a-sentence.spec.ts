@@ -1,10 +1,11 @@
 /* Build a Sentence: the sentence is said and built from its tiles in the
  * order heard, then written properly; a tile out of turn shakes and the
- * sentence is said again; joining words and two into one answered right. */
+ * sentence is said again; joining words and two into one answered right;
+ * a missing word put in, and two words the wrong way round tapped. */
 
 import { expect, test, type Page } from '@playwright/test';
 import { expectTapTargets, noProblems, openGame, recordSpeech, said, seed, watchPage } from './helpers';
-import { SENTENCE_STEPS, tileOf, wordsOf, type Task } from '../../src/content/sentences';
+import { MISSINGS, SENTENCE_STEPS, SWAPS, tileOf, wordsOf, type Task } from '../../src/content/sentences';
 
 const stage = (page: Page) => page.locator('.bs-stage');
 
@@ -64,4 +65,49 @@ test.describe('Build a Sentence', () => {
       noProblems(watch);
     });
   }
+
+  test('missing: the sentence without its word, then the word put in its place', async ({ page }) => {
+    const watch = watchPage(page);
+    await startAt(page, 'missing');
+    const shown = (await page.locator('.bs-sentence').textContent())!;
+    const m = MISSINGS.find((x) => x.shown === shown)!;
+    expect(m, shown).toBeTruthy();
+    await expect(stage(page)).toHaveAttribute('data-answer', m.word);
+    await expect.poll(async () => (await said(page)).join(' | ')).toContain(`${m.shown} A word is missing.`);
+    await expectTapTargets(page, '.mx-choice');
+    await page.locator(`.mx-choice[data-n=${JSON.stringify(m.word)}]`).click();
+    await expect(page.locator('.bs-sentence')).toHaveText(m.full);
+    await expect(page.locator('.bs-blank.filled')).toHaveText(m.word);
+    await expect(page.locator('.mx-note')).toContainText(`Yes! ${m.full}`);
+    noProblems(watch);
+  });
+
+  test('swap: the two muddled words tapped change places; another word first shakes and is not right first time', async ({ page }) => {
+    const watch = watchPage(page);
+    await startAt(page, 'swap');
+    const [a, b] = (await stage(page).getAttribute('data-answer'))!.split(' ');
+    const shown = (await page.locator('.bs-word').allTextContents()).join(' ');
+    const s = SWAPS.find((x) => x.words.join(' ') === shown)!;
+    expect(s, shown).toBeTruthy();
+    await expectTapTargets(page, '.bs-word');
+    await page.locator('.bs-word[data-at="0"]').click();
+    await expect(page.locator('.mx-note')).toContainText('Read it again.');
+    await page.locator(`.bs-word[data-at="${a}"]`).click();
+    await expect(page.locator(`.bs-word[data-at="${a}"]`)).toHaveClass(/picked/);
+    await page.locator(`.bs-word[data-at="${b}"]`).click();
+    await expect(page.locator('.bs-done')).toHaveText(s.full);
+    await expect(page.locator('.bs-fixed')).toHaveCount(2);
+    await expect(page.locator('.mx-note')).toContainText(`${s.full} Now it makes sense.`);
+    await expect(page.locator('.mx-note')).not.toContainText('Yes!');
+    noProblems(watch);
+  });
+
+  test('swap: the two found first time is right first time', async ({ page }) => {
+    await startAt(page, 'swap');
+    const [a, b] = (await stage(page).getAttribute('data-answer'))!.split(' ');
+    await page.locator(`.bs-word[data-at="${b}"]`).click();
+    await page.locator(`.bs-word[data-at="${a}"]`).click();
+    await expect(page.locator('.mx-note')).toContainText('Yes! ');
+    await expect(page.locator('.score')).toContainText('Right first time 1', { timeout: 15_000 });
+  });
 });

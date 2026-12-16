@@ -94,8 +94,14 @@ src/content/punctuation.ts Punctuation Ref: the sentences (PUNCTUATION_SENTENCES
                        right) with one mistake taken out, and the rule for each
 src/content/sentences.ts Build a Sentence: PUNCTUATION_SENTENCES heard then built a
                        word at a time, joining words (JOIN_SENTENCES in
-                       words.ts, never offering one that would also fit) and
-                       two sentences made one (TWO_SENTENCES)
+                       words.ts, never offering one that would also fit),
+                       two sentences made one (TWO_SENTENCES), and does it make
+                       sense: a word left out (SENSE_MISSING) or two swapped
+                       (SENSE_SWAPS)
+src/content/wow-words.ts Wow Words: a plain word (said, went, big) swapped for one
+                       that says more, chosen from words that do not fit what
+                       is happening (WOW_SAID, WOW_WENT, WOW_DESCRIBE in
+                       words.ts), then the plain word spotted in a sentence
 src/content/verbs.ts   Match Report: the doing words that break the -ed rule
                        (PAST_TENSES in words.ts, run ran @2, in families that
                        change the same way), the mistake a child makes (runned,
