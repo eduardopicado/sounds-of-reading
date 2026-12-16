@@ -978,6 +978,9 @@ export interface JumpStep extends Step {
   /** jump to the next ten (or hundred) first, then the rest: 38 + 25 is
       38 → 40 → 63 (Years 3–4) */
   bridge?: 10 | 100;
+  /** checking a take-away rather than doing one: a count back with one
+      count wrong to find, or the answer added back to see it gets home */
+  check?: 'wrong-count' | 'add-back';
 }
 
 export const JUMP_STEPS: JumpStep[] = [
@@ -997,6 +1000,10 @@ export const JUMP_STEPS: JumpStep[] = [
   { name: 'Back to the ten first', op: '-', top: 100, tens: true, b: 'tens-ones', bridge: 10 },
   { name: 'To the next hundred first', op: '+', top: 1000, tens: true, sizes: [100, 10], b: 'hundreds-tens', bridge: 100 },
   { name: 'Jump on in thousands to 10 000', op: '+', top: 10000, tens: true, sizes: [1000, 100], b: 'thousands' },
+  /* checking a take-away, after the others so a saved step keeps its place:
+     a count back gone wrong, and adding back to see it gets home */
+  { name: 'Find the wrong count', op: '-', top: 20, tens: false, b: 'ones', check: 'wrong-count' },
+  { name: 'Check by adding back', op: '-', top: 20, tens: false, b: 'ones', check: 'add-back' },
 ];
 
 /** the jumps a step gives him, biggest first */
@@ -1051,6 +1058,71 @@ export function jumpQuestion(step: JumpStep, last?: JumpQuestion): JumpQuestion 
     if (last && last.a === a && last.b === b) continue;
     return { a, b, op: step.op, answer };
   }
+}
+
+/**
+ * A count back with one count wrong, the slips children make: a number
+ * skipped (18 − 5: 17, 16, 14, 13, 12), or the number started on counted as
+ * the first jump (18, 17, 16, 15, 14). Every count is a different number, so
+ * the wrong one is one button.
+ */
+export interface WrongCount { a: number; b: number; counts: number[]; wrong: number; why: string }
+
+export function wrongCount(last?: WrongCount): WrongCount {
+  for (;;) {
+    const b = rand(3, 6);
+    const a = rand(b + 6, 20);
+    const answer = a - b;
+    let counts: number[];
+    let wrong: number;
+    let why: string;
+    if (Math.random() < 0.6) {
+      /* a number skipped, after the first count */
+      const at = rand(1, b - 1);
+      counts = Array.from({ length: b }, (_, i) => a - 1 - i - (i >= at ? 1 : 0));
+      wrong = counts[at];
+      why = `After ${counts[at - 1]} comes ${counts[at - 1] - 1}, not ${wrong}. ${a} − ${b} = ${answer}.`;
+    } else {
+      counts = Array.from({ length: b }, (_, i) => a - i);
+      wrong = a;
+      why = `We do not count the ${a} we start on: the first jump lands on ${a - 1}. ${a} − ${b} = ${answer}.`;
+    }
+    if (last && last.a === a && last.b === b && last.wrong === wrong) continue;
+    return { a, b, counts, wrong, why };
+  }
+}
+
+/**
+ * A take-away to check by adding back: 18 − 5 = 13, and 13 + 5 is 18 again,
+ * so it is right. A third of them are wrong by one, the slip a count back
+ * makes, and adding back does not get home.
+ */
+export interface AddBack { a: number; b: number; claim: number; answer: number; right: boolean; why: string }
+
+export function addBack(last?: AddBack): AddBack {
+  for (;;) {
+    const b = rand(2, 9);
+    const a = rand(b + 3, 20);
+    const right = Math.random() < 2 / 3;
+    const claim = right ? a - b : a - b + (Math.random() < 0.5 ? 1 : -1);
+    const answer = claim + b;
+    if (claim < 1) continue;
+    const why = right
+      ? `${claim} + ${b} = ${a}: back to ${a}, so ${a} − ${b} = ${claim} is right.`
+      : `${claim} + ${b} = ${answer}, not ${a}, so ${a} − ${b} is not ${claim}. It is ${a - b}.`;
+    if (last && last.a === a && last.b === b && last.claim === claim) continue;
+    return { a, b, claim, answer, right, why };
+  }
+}
+
+/** the choices for adding back: the answer, one either side, and the number it should get to */
+export function addBackChoices(q: AddBack): number[] {
+  const out = [q.answer];
+  for (const x of [q.a, q.answer + 1, q.answer - 1, q.answer + 2, q.answer - 2, q.answer + 10]) {
+    if (out.length >= 4) break;
+    if (x >= 1 && !out.includes(x)) out.push(x);
+  }
+  return out.sort((x, y) => x - y);
 }
 
 /** how far the first jump goes, to the next ten or hundred (or back to it) */
@@ -1302,9 +1374,12 @@ export interface SurveyStep extends Step {
    * scale: a column graph whose scale is numbered every 10 with a line
    * every 5, so a column can stop on a line with no number;
    * table: tallies in a table, the number for one team to fill in;
-   * total: a table of numbers, how many altogether.
+   * total: a table of numbers, how many altogether;
+   * true-false: a column graph and something said about it, more or
+   * fewer, the most or the fewest: true or false?
+   * true-sums: the same with numbers: how many more, together, twice.
    */
-  task: 'count' | 'tally' | 'most' | 'column' | 'more' | 'key' | 'scale' | 'table' | 'total';
+  task: 'count' | 'tally' | 'most' | 'column' | 'more' | 'key' | 'scale' | 'table' | 'total' | 'true-false' | 'true-sums';
   /** how many teams were voted for */
   teams: number;
   /** the most votes a team can get */
@@ -1327,6 +1402,10 @@ export const SURVEY_STEPS: SurveyStep[] = [
   { name: 'Read the scale', task: 'scale', teams: 4, max: 50, key: 5 },
   { name: 'Tallies into a table', task: 'table', teams: 4, max: 30 },
   { name: 'How many altogether?', task: 'total', teams: 4, max: 30 },
+  /* comparing, after the others so a saved step keeps its place: is what is
+     said about the graph true? */
+  { name: 'True or false?', task: 'true-false', teams: 3, max: 10 },
+  { name: 'More, together, twice', task: 'true-sums', teams: 4, max: 10 },
 ];
 
 export interface SurveyQuestion {
@@ -1337,9 +1416,80 @@ export interface SurveyQuestion {
   /** for "how many more": the team compared with, which got fewer */
   other: number;
   answer: number;
+  /** for true or false: what is said about the graph */
+  claim?: Claim;
+}
+
+/**
+ * Something said about a column graph, true or not: team a got more votes
+ * than team b, the most, n more, n together, twice as many. One true and one
+ * false as often as each other, and a false one is near the truth (one or
+ * two out), so it is read and not guessed.
+ */
+export interface Claim {
+  kind: 'more' | 'fewer' | 'most' | 'fewest' | 'diff' | 'together' | 'twice';
+  a: number;
+  b: number;
+  /** the number it says, for diff and together */
+  n: number;
+  truth: boolean;
+}
+
+const CLAIM_KINDS: Record<'true-false' | 'true-sums', Claim['kind'][]> = {
+  'true-false': ['more', 'fewer', 'most', 'fewest'],
+  'true-sums': ['diff', 'together', 'twice'],
+};
+
+/** whether a claim is true of these votes */
+export function claimHolds(c: Claim, votes: number[]): boolean {
+  const [va, vb] = [votes[c.a], votes[c.b]];
+  switch (c.kind) {
+    case 'more': return va > vb;
+    case 'fewer': return va < vb;
+    case 'most': return va === Math.max(...votes);
+    case 'fewest': return va === Math.min(...votes);
+    case 'diff': return va - vb === c.n;
+    case 'together': return va + vb === c.n;
+    default: return va === 2 * vb;
+  }
+}
+
+/** votes and a claim about them, true or false as asked */
+function claimFor(step: SurveyStep, truth: boolean): { votes: number[]; claim: Claim } | null {
+  const kind = pick(CLAIM_KINDS[step.task as 'true-false' | 'true-sums']);
+  const pool = Array.from({ length: step.max }, (_, i) => i + 1);
+  let votes = shuffle(pool).slice(0, step.teams);
+  const [a, b] = shuffle(votes.map((_, i) => i)).slice(0, 2);
+  if (kind === 'twice') {
+    /* b's votes, and a's twice them (or one off it) */
+    const vb = rand(2, Math.floor((step.max - 1) / 2));
+    const va = truth ? 2 * vb : 2 * vb + pick([1, -1]);
+    const rest = shuffle(pool.filter((v) => v !== va && v !== vb)).slice(0, step.teams - 2);
+    votes = votes.map((_, i) => (i === a ? va : i === b ? vb : rest.pop()!));
+    if (va > step.max || va === vb) return null;
+  }
+  const [va, vb] = [votes[a], votes[b]];
+  let n = 0;
+  if (kind === 'diff') {
+    if (va <= vb) return null;
+    n = truth ? va - vb : va - vb + pick([1, -1, 2]);
+    if (n < 1) return null;
+  }
+  if (kind === 'together') n = truth ? va + vb : va + vb + pick([1, -1, 2, -2]);
+  const claim: Claim = { kind, a, b, n, truth };
+  return claimHolds(claim, votes) === truth ? { votes, claim } : null;
 }
 
 export function surveyQuestion(step: SurveyStep, last?: SurveyQuestion): SurveyQuestion {
+  if (step.task === 'true-false' || step.task === 'true-sums') {
+    const truth = Math.random() < 0.5;
+    for (;;) {
+      const made = claimFor(step, truth);
+      if (!made) continue;
+      if (last && last.votes.join() === made.votes.join()) continue;
+      return { votes: made.votes, team: made.claim.a, other: made.claim.b, answer: truth ? 1 : 0, claim: made.claim };
+    }
+  }
   for (;;) {
     /* with a key, every team's votes are whole pictures; tables have bigger, busier numbers */
     const by = step.key ?? 1;
@@ -1394,6 +1544,54 @@ export function surveyChoices(step: SurveyStep, q: SurveyQuestion): number[] {
   return out.sort((x, y) => x - y);
 }
 
+/** a claim as written, with the teams' names (and flags) in it */
+export function claimText(c: Claim, names: string[]): string {
+  const [a, b] = [names[c.a], names[c.b]];
+  switch (c.kind) {
+    case 'more': return `${a} got more votes than ${b}.`;
+    case 'fewer': return `${a} got fewer votes than ${b}.`;
+    case 'most': return `${a} got the most votes.`;
+    case 'fewest': return `${a} got the fewest votes.`;
+    case 'diff': return `${a} got ${c.n} more ${c.n === 1 ? 'vote' : 'votes'} than ${b}.`;
+    case 'together': return `${a} and ${b} together got ${c.n} votes.`;
+    default: return `${a} got twice as many votes as ${b}.`;
+  }
+}
+
+/** a claim as it is said: the teams' names and the rest, each a line
+    recorded on its own (surveyLines), so the voice never changes */
+export function claimSaid(c: Claim, names: string[]): string[] {
+  const [a, b] = [names[c.a], names[c.b]];
+  switch (c.kind) {
+    case 'more': return [a, 'got more votes than', `${b}.`];
+    case 'fewer': return [a, 'got fewer votes than', `${b}.`];
+    case 'most': return [a, 'got the most votes.'];
+    case 'fewest': return [a, 'got the fewest votes.'];
+    case 'diff': return [a, `got ${c.n} more ${c.n === 1 ? 'vote' : 'votes'} than`, `${b}.`];
+    case 'together': return [a, 'and', b, `together got ${c.n} votes.`];
+    default: return [a, 'got twice as many votes as', `${b}.`];
+  }
+}
+
+/** why a claim is true or not, with the numbers, for the screen */
+export function claimHow(c: Claim, votes: number[], names: string[]): string {
+  const [a, b] = [names[c.a], names[c.b]];
+  const [va, vb] = [votes[c.a], votes[c.b]];
+  const verdict = c.truth ? 'True' : 'False';
+  const top = votes.indexOf(Math.max(...votes));
+  const low = votes.indexOf(Math.min(...votes));
+  switch (c.kind) {
+    case 'more': case 'fewer': return `${a} got ${va} and ${b} got ${vb}. ${verdict}.`;
+    case 'most': return c.truth ? `${a} got ${va}, the most. True.` : `${names[top]} got the most, with ${votes[top]}. False.`;
+    case 'fewest': return c.truth ? `${a} got ${va}, the fewest. True.` : `${names[low]} got the fewest, with ${votes[low]}. False.`;
+    case 'diff': return `${a} got ${va} and ${b} got ${vb}: that's ${va - vb} more. ${verdict}.`;
+    case 'together': return `${a} got ${va} and ${b} got ${vb}: ${va} + ${vb} = ${va + vb}. ${verdict}.`;
+    default: return `${b} got ${vb}, and twice ${vb} is ${vb} + ${vb} = ${2 * vb}. ${a} got ${va}. ${verdict}.`;
+  }
+}
+
+export const TRUE_FALSE = { ask: 'True or false?', yes: 'That is true.', no: 'That is false.' };
+
 /** what Fan Survey asks: the team asked about, and for "how many more",
     the team it is compared with */
 export function surveyAsk(step: SurveyStep, team: string, other = ''): string {
@@ -1425,6 +1623,7 @@ export function surveySaid(step: SurveyStep, q: SurveyQuestion, team: string): s
     case 'scale': return [`${v} for ${team}.`, SURVEY_TIPS.scale];
     case 'table': return [tableHow(v)];
     case 'total': return [`That's ${q.answer} altogether.`];
+    case 'true-false': case 'true-sums': return [q.answer ? TRUE_FALSE.yes : TRUE_FALSE.no];
     default: return [`${v} for ${team}.`];
   }
 }
@@ -1447,8 +1646,21 @@ export function tableHow(v: number): string {
  * are the names of the teams it can pick.
  */
 export function surveyLines(teams: string[]): string[] {
-  const out = new Set<string>(['Yes!']);
+  const out = new Set<string>(['Yes!', ...Object.values(TRUE_FALSE)]);
+  /* true or false: the teams' names, and the rest of every claim, a line each */
+  for (const team of teams) out.add(team).add(`${team}.`);
+  const claims = SURVEY_STEPS.filter((s) => s.task === 'true-false' || s.task === 'true-sums');
+  const most = Math.max(...claims.map((s) => s.max));
+  for (const kind of ['more', 'fewer', 'most', 'fewest', 'twice'] as const) {
+    for (const line of claimSaid({ kind, a: 0, b: 1, n: 0, truth: true }, ['', '']).slice(1)) if (line !== '.') out.add(line);
+  }
+  for (let n = 1; n <= most + 2; n += 1) {
+    out.add(claimSaid({ kind: 'diff', a: 0, b: 1, n, truth: true }, ['', ''])[1]);
+    out.add(claimSaid({ kind: 'together', a: 0, b: 1, n, truth: true }, ['', ''])[3]);
+  }
+  out.add('and');
   for (const step of SURVEY_STEPS) {
+    if (step.task === 'true-false' || step.task === 'true-sums') continue;
     const by = step.key ?? 1;
     const pool = Array.from({ length: step.max / by }, (_, i) => (i + 1) * by);
     for (const team of teams) {
@@ -1582,8 +1794,10 @@ export interface ShapeStep extends Step {
    * which: which shape has this many sides;
    * solid: what is this object called;
    * symmetry: is this shirt the same on both sides of the line?
+   * parts: how many flat faces, edges or corners has this solid?
+   * move: which one can roll, stack or slide?
    */
-  task: 'name' | 'sides' | 'which' | 'solid' | 'symmetry';
+  task: 'name' | 'sides' | 'which' | 'solid' | 'symmetry' | 'parts' | 'move';
   /** the flat shapes this step uses */
   shapes: string[];
 }
@@ -1596,10 +1810,103 @@ export const SHAPE_STEPS: ShapeStep[] = [
   /* Year 2: more shapes, and symmetry */
   { name: 'More shapes', task: 'name', shapes: SHAPES_2D.map((s) => s.name) },
   { name: 'Same on both sides?', task: 'symmetry', shapes: [] },
+  /* solids, after the others so a saved step keeps its place */
+  { name: 'Faces, edges and corners', task: 'parts', shapes: [] },
+  { name: 'Roll, stack or slide?', task: 'move', shapes: [] },
 ];
+
+/**
+ * The flat faces, edges and corners of each solid, and only the ones with
+ * one answer a six-year-old's book agrees on: a curved surface is not a
+ * face; the edges asked about are a box's straight ones; a cone's point is
+ * not asked about (a corner to some, a vertex or "the point" to others).
+ */
+export type Part = 'faces' | 'edges' | 'corners';
+export const PARTS: Record<Shape3D, Partial<Record<Part, number>>> = {
+  sphere: { faces: 0, corners: 0 },
+  cube: { faces: 6, edges: 12, corners: 8 },
+  'rectangular prism': { faces: 6, edges: 12, corners: 8 },
+  cylinder: { faces: 2, corners: 0 },
+  cone: { faces: 1 },
+};
+
+const capital = (t: string): string => t[0].toUpperCase() + t.slice(1);
+const an = (name: string): string => (/^[aeiou]/.test(name) ? `an ${name}` : `a ${name}`);
+
+/** why a solid has so many: said after the answer */
+export function partsWhy(shape: Shape3D, part: Part): string {
+  const it = capital(an(shape));
+  const n = PARTS[shape][part]!;
+  if (part === 'faces') {
+    if (shape === 'sphere') return 'A sphere has no flat faces: it is curved all over.';
+    if (shape === 'cylinder') return 'A cylinder has 2 flat faces, one at each end, and a curved side.';
+    if (shape === 'cone') return 'A cone has 1 flat face, the circle at the bottom, and a curved side that comes to a point.';
+    return `${it} has 6 flat faces: 3 we can see, and 3 hidden at the back and underneath.`;
+  }
+  if (part === 'edges') return `${it} has 12 edges: 4 round the top, 4 round the bottom, and 4 going up.`;
+  if (n === 8) return `${it} has 8 corners: 4 on top and 4 underneath.`;
+  return shape === 'sphere' ? 'A sphere has no corners: it is curved all over.' : 'A cylinder has no corners: its edges are curved.';
+}
+
+/** the numbers offered: for a box, the faces, edges and corners mixed up,
+    and the 3 faces he can see; for a curved solid, small numbers */
+export function partsChoices(shape: Shape3D, part: Part): string[] {
+  const box = shape === 'cube' || shape === 'rectangular prism';
+  /* edges are only asked of a box */
+  return box || part === 'edges' ? ['3', '6', '8', '12'] : ['0', '1', '2', '3'];
+}
+
+/** roll, stack or slide: the question, the right solid, the others offered,
+    and why. The cone is never offered: it rolls round in a circle, and
+    training cones stack one inside another, so it would be two answers */
+export type MoveKind = 'roll' | 'not-stack' | 'both' | 'slide';
+export interface MoveQuestion { kind: MoveKind; ask: string; answer: Shape3D; options: Shape3D[]; why: string }
+
+const BOXES: Shape3D[] = ['cube', 'rectangular prism'];
+
+/** the solids' questions and answers, which never change, for the recordings */
+export function solidLines(): string[] {
+  const out = new Set<string>();
+  for (const shape of SHAPES_3D) {
+    for (const part of Object.keys(PARTS[shape]) as Part[]) {
+      out.add(`How many ${part === 'faces' ? 'flat faces' : part} has this ${shape}?`);
+      for (const why of [partsWhy(shape, part)]) out.add(why).add(`Yes! ${why}`);
+    }
+  }
+  for (const kind of ['roll', 'not-stack', 'both', 'slide'] as MoveKind[]) {
+    for (let i = 0; i < 20; i += 1) {
+      const q = moveQuestion(kind);
+      out.add(q.ask).add(q.why).add(`Yes! ${q.why}`);
+    }
+  }
+  return [...out];
+}
+
+export function moveQuestion(kind: MoveKind): MoveQuestion {
+  if (kind === 'roll') {
+    const answer = pick<Shape3D>(['sphere', 'cylinder']);
+    const why = answer === 'sphere' ? 'A sphere is curved all over, so it rolls any way.' : 'A cylinder rolls on its curved side.';
+    return { kind, ask: 'Which one can roll?', answer, options: [answer, ...BOXES], why };
+  }
+  if (kind === 'not-stack') {
+    return { kind, ask: 'Which one can not be stacked?', answer: 'sphere', options: ['sphere', ...shuffle<Shape3D>([...BOXES, 'cylinder']).slice(0, 2)],
+      why: 'A sphere is curved all over, so another one rolls off the top.' };
+  }
+  if (kind === 'both') {
+    return { kind, ask: 'Which one can roll and stack?', answer: 'cylinder', options: ['cylinder', 'sphere', pick(BOXES)],
+      why: 'A cylinder rolls on its curved side, and stacks on its flat faces.' };
+  }
+  const answer = pick(BOXES);
+  return { kind, ask: 'Which one slides, but can not roll?', answer, options: [answer, 'sphere', 'cylinder'],
+    why: `${capital(an(answer))} has only flat faces, so it slides, and has no curved side to roll on.` };
+}
 
 export interface ShapeQuestion {
   shape: string;
+  /** parts: which to count */
+  part?: Part;
+  /** move: the question */
+  move?: MoveQuestion;
   /** for sides: ask about sides or corners */
   corners: boolean;
   /** for symmetry: is the design the same both sides */
@@ -1630,6 +1937,16 @@ export function shapeQuestion(step: ShapeStep, last?: ShapeQuestion): ShapeQuest
     } else if (step.task === 'solid') {
       answer = shape;
       options = [shape, ...shuffle(SHAPES_3D.filter((s) => s !== shape)).slice(0, 3)];
+    } else if (step.task === 'parts') {
+      const solidShape = shape as Shape3D;
+      const part = pick((['faces', 'edges', 'corners'] as Part[]).filter((p) => PARTS[solidShape][p] !== undefined));
+      const q = { shape, corners, same, part, answer: String(PARTS[solidShape][part]), options: partsChoices(solidShape, part) };
+      if (last && last.shape === q.shape && last.part === q.part) continue;
+      return q;
+    } else if (step.task === 'move') {
+      const move = moveQuestion(pick<MoveKind>(['roll', 'not-stack', 'both', 'slide']));
+      if (last && last.move && last.move.kind === move.kind && last.answer === move.answer) continue;
+      return { shape: move.answer, corners, same, move, answer: move.answer, options: shuffle(move.options) };
     } else {
       shape = 'shirt';
       answer = same ? 'Yes' : 'No';
