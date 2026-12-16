@@ -5,15 +5,18 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**4863 clips, about 177532 characters.**
+**5009 clips, about 179890 characters.**
 
-## English (Stuart, Australian): 4030
+## English (Stuart, Australian): 4176
 
+- "Come and sit by me."
 - "Good try! Next time."
 - "Ha ha, you missed!"
 - "Nice goal."
+- "That is good work!"
 - "That was lucky. You're rubbish."
 - "You played well. Let's play again!"
+- "You start."
 - "You're useless!"
 - "Your team is bad."
 - A baby grows into a grown-up.
@@ -23,11 +26,14 @@ exactly these, with the voices in public/audio/README.md.
 - A banana gives you quick energy, and it is easy on your tummy before you run.
 - A banana is an everyday food: it helps you grow, run and play.
 - A banana is in the fruit group. Fruit is sweet and full of goodness.
+- a bat
 - A bee is in the tree.
 - A bee is in the…
 - A big barking dog can make you feel scared.
 - A big dog runs onto the pitch, barking at Noah. How might Noah feel?
+- a big kick.
 - A big push
+- a big storm.
 - A bigger push makes it go faster.
 - A bigger push makes the ball go further.
 - A bigger push makes the swing go higher.
@@ -84,6 +90,7 @@ exactly these, with the voices in public/audio/README.md.
 - A defender fouled inside his own box: penalty!
 - A defender plays near their own goal.
 - A dog
+- A dog went
 - A dog.
 - A doughnut
 - A doughnut is a sometimes food: a treat for a party, not for every day.
@@ -91,6 +98,7 @@ exactly these, with the voices in public/audio/README.md.
 - A drink bottle is about 25 centimetres tall.
 - A drink bottle is small: centimetres. A centimetre is about as wide as your finger.
 - A drink bottle you fill up
+- A duck sat
 - A feather pen came before a computer.
 - A feather pen came before a pen.
 - A feather pen, then a pen, then a computer.
@@ -106,6 +114,7 @@ exactly these, with the voices in public/audio/README.md.
 - A football pitch is about 100 metres long.
 - A football pitch is big: metres. A metre is 100 centimetres, about one big step.
 - A forward plays near the other team's goal.
+- A fox and a frog
 - A frog
 - A gentle throw
 - A glass jar
@@ -123,6 +132,7 @@ exactly these, with the voices in public/audio/README.md.
 - A grown-up
 - A hard kick
 - A hat
+- A hat,
 - A hen
 - A high five from a teammate feels happy.
 - A horse and cart came before a plane.
@@ -146,6 +156,7 @@ exactly these, with the voices in public/audio/README.md.
 - A little late. Clap right as the drum goes.
 - A lollipop is a sometimes food: a treat for a party, not for every day.
 - A lollipop is a sometimes food. Swap it for an everyday one.
+- A long shot,
 - A lunchbox
 - A lunchbox can be washed and used every day. Plastic wrap is used once.
 - A mango
@@ -238,6 +249,7 @@ exactly these, with the voices in public/audio/README.md.
 - A television came before a tablet or phone.
 - A tin of old paint
 - A tin of old paint. Where does it go?
+- a tin of pins?
 - A tree, presents, and in Australia, summer: Christmas.
 - A tree, presents, and in Australia, summer. Which special day is it?
 - A tyre is made of rubber.
@@ -266,6 +278,8 @@ exactly these, with the voices in public/audio/README.md.
 - About how wide is a goal?
 - After the match, which helps your muscles get strong again?
 - After training, which drink also helps your bones?
+- all day.
+- all round the park
 - All sorted for bin night!
 - An accident is a free kick, with no card.
 - An apple
@@ -314,6 +328,17 @@ exactly these, with the voices in public/audio/README.md.
 - An orange
 - An orange is an everyday food: it helps you grow, run and play.
 - An orange is in the fruit group. Fruit is sweet and full of goodness.
+- and a bell.
+- and a chair.
+- and down the side.
+- and hop.
+- and I sit.
+- and I spin.
+- and it is in!
+- and it went
+- and kick the ball.
+- and read a book.
+- and the ants snap.
 - and the crab,
 - and the crab.
 - and the cup,
@@ -390,9 +415,12 @@ exactly these, with the voices in public/audio/README.md.
 - Are strawberries an everyday food or a sometimes food?
 - Are the two tunes the same or different?
 - Arguing with the referee is a yellow card.
+- as fast as I can.
+- as the ants spin.
 - Ask them to play
 - Asking someone to join in helps them feel they belong.
 - At the farm.
+- at the gate.
 - At three I went home.
 - At three.
 - August comes after July.
@@ -403,6 +431,7 @@ exactly these, with the voices in public/audio/README.md.
 - Ava is picked to be captain. How might Ava feel?
 - Back and front are opposites.
 - Back and pack make backpack.
+- back on the log.
 - Backpack is back and pack.
 - bath, tub, bathtub
 - bathtub
@@ -413,6 +442,7 @@ exactly these, with the voices in public/audio/README.md.
 - Bedroom is bed and room.
 - Bedtime is bed and time.
 - Before television, people listened to the match on the radio.
+- Before the match,
 - Before, during and after
 - Begin and start mean the same.
 - Being left out can make you feel sad.
@@ -471,6 +501,8 @@ exactly these, with the voices in public/audio/README.md.
 - Camels live in the deserts of Africa and Asia, and can go for days without water.
 - Can I have a hot dog?
 - Can Max play?
+- can not get the duck.
+- Can we play
 - Can you kick the ball?
 - Care follows the rule: yesterday I cared.
 - Celebrate Aboriginal and Torres Strait Islander culture
@@ -553,6 +585,7 @@ exactly these, with the voices in public/audio/README.md.
 - Do people live there? No.
 - Do people live there? Yes!
 - Do they rhyme?
+- do you like?
 - Do you put recycling in the yellow bin in a plastic bag?
 - Do, did.
 - Does it follow the rule, or break it?
@@ -648,6 +681,7 @@ exactly these, with the voices in public/audio/README.md.
 - Fast and quick mean the same.
 - Fast and slow are opposites.
 - Faster! Fast claps come quickly, one after another.
+- Father got it down
 - Father's Day
 - Father's Day is in September.
 - February comes after January.
@@ -661,6 +695,8 @@ exactly these, with the voices in public/audio/README.md.
 - Feel is a rule-breaker: yesterday I felt.
 - Feel, felt: the ee changes to e.
 - Feel, felt.
+- fell in a tree.
+- fell in the pond!
 - Festa Junina
 - Festa Junina is in June.
 - Fill your drink bottle at the tap, again and again.
@@ -671,6 +707,7 @@ exactly these, with the voices in public/audio/README.md.
 - Fish follows the rule: yesterday I fished.
 - Fish is an everyday food: it helps you grow, run and play.
 - Fish is in the protein group. Protein helps your muscles grow strong.
+- Five of us
 - Five.
 - Fix follows the rule: yesterday I fixed.
 - Fix it
@@ -685,6 +722,8 @@ exactly these, with the voices in public/audio/README.md.
 - Folding bends the paper into a new shape; it is still paper.
 - Foot and ball make football.
 - Football is foot and ball.
+- for it.
+- for lunch.
 - Friday comes after Thursday.
 - Friday comes before Saturday.
 - From the side, we see half of its lit half: a half moon.
@@ -768,6 +807,7 @@ exactly these, with the voices in public/audio/README.md.
 - Gorillas live in the rainforest.
 - Gorillas live in the rainforests of Africa, and they are the biggest apes.
 - Got it! The program worked.
+- got one too.
 - Grab the gloves and run
 - Grains
 - Grapes
@@ -797,11 +837,14 @@ exactly these, with the voices in public/audio/README.md.
 - Hard plastic
 - Hard plastic is strong, and stops a kick from hurting.
 - Have a go, and ask the coach for help
+- have a kite.
 - Have is a rule-breaker: yesterday I had.
 - Have, had.
 - Having to own up can make you feel worried. Telling the truth is still the right thing.
 - He argued with the referee.
+- He did a big kick,
 - He got his second yellow card.
+- He got the frog
 - He made a dangerous tackle that could badly hurt someone.
 - He pulled a shirt to stop a fast attack.
 - He stopped a goal with his hand, on the goal line.
@@ -907,31 +950,47 @@ exactly these, with the voices in public/audio/README.md.
 - I can run and jump. "And" joins them, and the words that are the same are said once.
 - I can run fast but I did not win. "But" tells you something different is coming.
 - I can run. I can jump. Which sentence makes them one?
+- I come home
 - I cut my leg.
+- I draw a bear
+- I draw my friend
 - I fell off my bike.
 - I fell over so Tom helped me up. "So" tells you what happened next.
+- I get it
 - I go to the park.
 - I got a cup of water.
 - I got in bed.
 - I got my bag.
+- I had a shot like that.
 - I had a sip.
 - I have a bat and I have a ball. "And" adds one more thing.
+- I have a dream
 - I have a red, a blue and a green kite.
+- I hit the bell
 - I is always a capital letter.
 - I kick the ball in the net.
 - I kick the ball to Jack.
+- I like
 - I like fish but I do not like jam. "But" tells you something different is coming.
 - I like red and green. "And" joins them, and the words that are the same are said once.
 - I like red. I like green. Which sentence makes them one?
 - I put on my boots.
+- I ride
 - I sat at my desk all day.
 - I saw a cat with a big paw.
 - I saw a cat with a big…
+- I saw a hare
+- I sit
+- I spin
+- I tip,
+- I took
 - I was hot.
 - I went to school.
 - I went to sleep.
 - I went to the tent.
 - I went to the…
+- I wish
+- I would like
 - Ice cream
 - Ice cream is a sometimes food: a treat for a party, not for every day.
 - Ice cream is a sometimes food. Swap it for an everyday one.
@@ -948,6 +1007,7 @@ exactly these, with the voices in public/audio/README.md.
 - In Australia, which season is Christmas in?
 - In Australia, which season is July in?
 - In autumn many trees drop their leaves.
+- in my dish!
 - In spring the flowers come out.
 - in the bag,
 - in the bag.
@@ -962,15 +1022,20 @@ exactly these, with the voices in public/audio/README.md.
 - in the box.
 - in the car,
 - in the car.
+- in the goal.
 - in the house,
 - in the house.
 - in the hut,
 - in the hut.
 - In the morning it was white.
+- in the mud.
 - in the nest,
 - in the nest.
 - in the net,
 - In the net.
+- in the pond.
+- in the rain
+- in the rain?
 - In the train, out in the rain.
 - In the train, out in the…
 - in the tree,
@@ -986,6 +1051,7 @@ exactly these, with the voices in public/audio/README.md.
 - Inside
 - Inside is in and side.
 - Is a banana an everyday food or a sometimes food?
+- is a big day.
 - Is a capsicum an everyday food or a sometimes food?
 - Is a carrot an everyday food or a sometimes food?
 - Is a cucumber an everyday food or a sometimes food?
@@ -1000,6 +1066,7 @@ exactly these, with the voices in public/audio/README.md.
 - Is an apple an everyday food or a sometimes food?
 - Is an egg an everyday food or a sometimes food?
 - Is an orange an everyday food or a sometimes food?
+- is at the end.
 - Is bread an everyday food or a sometimes food?
 - Is broccoli an everyday food or a sometimes food?
 - Is cake an everyday food or a sometimes food?
@@ -1009,6 +1076,7 @@ exactly these, with the voices in public/audio/README.md.
 - Is corn an everyday food or a sometimes food?
 - Is fish an everyday food or a sometimes food?
 - Is ice cream an everyday food or a sometimes food?
+- Is it
 - Is it a push or a pull?
 - Is it bigger than Earth? No.
 - Is it bigger than Earth? Yes!
@@ -1030,13 +1098,16 @@ exactly these, with the voices in public/audio/README.md.
 - Is it the smallest planet? Yes!
 - Is meat an everyday food or a sometimes food?
 - Is milk an everyday drink or a sometimes drink?
+- is on the street.
 - Is pasta an everyday food or a sometimes food?
 - Is Pat at school?
 - Is porridge an everyday food or a sometimes food?
 - Is rice an everyday food or a sometimes food?
 - Is soft drink an everyday drink or a sometimes drink?
+- is the bike race.
 - Is the cake for me?
 - is the odd one out.
+- is top dog.
 - Is watermelon an everyday food or a sometimes food?
 - It asks something, so it ends with a question mark.
 - It fell in the net!
@@ -1087,6 +1158,7 @@ exactly these, with the voices in public/audio/README.md.
 - It is a shout or a surprise, so it ends with an exclamation mark.
 - It is a smiley face, the same on both sides.
 - It is a smiley face!
+- it is a tin of ants!
 - It is a tree, the same on both sides.
 - It is a tree!
 - It is a trophy, the same on both sides.
@@ -1194,6 +1266,7 @@ exactly these, with the voices in public/audio/README.md.
 - It turns to stone
 - It turns to water
 - It was hot so we had a swim. "So" tells you what happened next.
+- It went
 - It went down: each note was lower than the one before.
 - It went over the goal line, and a defender touched it last: corner.
 - It went over the goal line, and an attacker touched it last: goal kick.
@@ -1294,6 +1367,7 @@ exactly these, with the voices in public/audio/README.md.
 - Light and house make lighthouse.
 - Light little oil lamps
 - Lighthouse is light and house.
+- line up
 - Lions live on the grassland.
 - lip, stick, lipstick
 - lipstick
@@ -1412,6 +1486,7 @@ exactly these, with the voices in public/audio/README.md.
 - Look, look, a…
 - Losing a game can make you feel sad.
 - Losing is part of playing. Good sports keep trying.
+- lots of sap.
 - Loud and quiet are opposites.
 - Low and high are opposites.
 - Lunar New Year
@@ -1510,10 +1585,16 @@ exactly these, with the voices in public/audio/README.md.
 - Most lions live in Africa, and a few live in a forest in India, in Asia.
 - Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
 - Mother hugged me.
+- Mother said,
 - Mother's Day
 - Mother's Day is in May.
 - mush, room, mushroom
 - mushroom
+- My brother and I
+- My brother said,
+- My father and I
+- My friend
+- My friend and I
 - NAIDOC Week
 - NAIDOC Week is in July.
 - Name follows the rule: yesterday I named.
@@ -1546,6 +1627,7 @@ exactly these, with the voices in public/audio/README.md.
 - Night! The house is on the side away from the Sun. The Earth turns, so it will be day there soon.
 - No and yes are opposites.
 - No notes this time. Listen, then copy the chant.
+- No,
 - No, put it in loose
 - No. Numbers on shirts came much later, so people could tell the players apart.
 - No. The Moon shines because the Sun lights it up.
@@ -1575,12 +1657,15 @@ exactly these, with the voices in public/audio/README.md.
 - October or November
 - Octopuses live in the ocean, and have eight arms.
 - Octopuses live in the ocean.
+- of a boat
 - Oh no, the ball is in the pond!
 - Old and new are opposites.
 - Old boots were heavy leather, up over the ankle, with hard toes.
 - Old paint never goes in a bin, or down the drain. Take it to a drop-off.
 - On a road
+- on a rock
 - On a rock.
+- on a windy day.
 - On Anzac Day, people remember the people who served in wars.
 - On Anzac Day, what do people do?
 - On Christmas, people give presents and eat a big lunch.
@@ -1603,14 +1688,17 @@ exactly these, with the voices in public/audio/README.md.
 - On NAIDOC Week, what do people do?
 - On Remembrance Day, people keep a minute's silence at eleven o'clock.
 - On Remembrance Day, what do people do?
+- on the ants!
 - on the bed,
 - on the bed.
 - on the bench,
 - on the bench.
 - on the log,
 - on the log.
+- on the sea.
 - on the ship,
 - on the ship.
+- Once a week
 - One arm out, the way the kick goes: free kick.
 - One goal more, what a score!
 - One goal more, what a…
@@ -1690,6 +1778,7 @@ exactly these, with the voices in public/audio/README.md.
 - Plastic wrap
 - Play and ground make playground.
 - Play follows the rule: yesterday I played.
+- play for the school team.
 - Play, play, play all day!
 - Play, play, play all…
 - Playground is play and ground.
@@ -1885,6 +1974,7 @@ exactly these, with the voices in public/audio/README.md.
 - Sand and water combine into wet sand that holds a shape.
 - sand, wich, sandwich
 - sandwich
+- sat on a log.
 - Saturday comes after Friday.
 - Saturday comes before Sunday.
 - Saturn comes after Jupiter.
@@ -2002,6 +2092,7 @@ exactly these, with the voices in public/audio/README.md.
 - snowman
 - Snowman is snow and man.
 - Snowy
+- so fast.
 - Socks
 - soft
 - soft and bendy
@@ -2138,6 +2229,7 @@ exactly these, with the voices in public/audio/README.md.
 - Taking your shirt off is a yellow card, even after a goal.
 - Talk to a friend or a grown-up
 - Talking about a worry can make it feel smaller.
+- Tap a scoop to hear it, then say it in one go.
 - Tap every continent where bison live.
 - Tap every continent where camels live.
 - Tap every continent where crocodiles live.
@@ -2558,6 +2650,9 @@ exactly these, with the voices in public/audio/README.md.
 - That was 9 claps. The chant needed 6.
 - That was quick! Slow claps take their time.
 - That was the chant. Watch the notes as the crowd claps it.
+- The ants had
+- The ants nip
+- The ants sat
 - The ants.
 - The apostrophe goes where the letters were taken out: can not, can't.
 - The apostrophe goes where the letters were taken out: did not, didn't.
@@ -2598,6 +2693,7 @@ exactly these, with the voices in public/audio/README.md.
 - The crab is here.
 - The crowd clapped this one.
 - The days of the week start with a capital letter.
+- The dog
 - The dog got wet.
 - The dog is big and black. "And" joins them, and the words that are the same are said once.
 - The dog is big and the dog is black. "And" adds one more thing.
@@ -2605,6 +2701,7 @@ exactly these, with the voices in public/audio/README.md.
 - The dog is in the mud.
 - The dog is wet because it is raining. "Because" tells you why.
 - The dog jumped in the pond.
+- The dog sat
 - The dog sat on a log.
 - The dog sat on a…
 - The dog shook, and we got wet too!
@@ -2627,10 +2724,13 @@ exactly these, with the voices in public/audio/README.md.
 - The first whistle was lower, like a big drum.
 - The fish swim in the pond.
 - The flag is here.
+- The football
 - The foul was outside the box: free kick.
+- The fox
 - The fox, the hen and the duck sat in the sun.
 - The frog can hop and swim. "And" joins them, and the words that are the same are said once.
 - The frog can hop. The frog can swim. Which sentence makes them one?
+- The frog can jump
 - The frog sat on a log.
 - The frog.
 - The goalkeeper wants a pink shirt. Mix pink paint for it.
@@ -2640,8 +2740,10 @@ exactly these, with the voices in public/audio/README.md.
 - The hen is in the shed.
 - The hill is here.
 - The hut is here.
+- The kid
 - The king can sing.
 - The king can…
+- The kite flies
 - The light is so bright.
 - The light is so…
 - The log is here.
@@ -2664,6 +2766,7 @@ exactly these, with the voices in public/audio/README.md.
 - The player went past it. The player has to stop on the ball. Try again.
 - The player went past the goal. The player has to stop in it. Try again.
 - The pond got big.
+- The rain
 - The rain fell all day.
 - The red hen is in the den.
 - The red hen is in the…
@@ -2693,8 +2796,11 @@ exactly these, with the voices in public/audio/README.md.
 - The sun is hot.
 - The sun is out but it is cold. "But" tells you something different is coming.
 - The sun is strongest in the middle of the day.
+- the sun was out.
 - The swing is here.
+- The team play
 - The tent is here.
+- the thick one.
 - The top and the bottom match, like a mirror.
 - The treasure is here.
 - The tree is here.
@@ -2715,6 +2821,8 @@ exactly these, with the voices in public/audio/README.md.
 - then 3 squares north.
 - then 3 squares south.
 - then 3 squares west.
+- Then a dog
+- Then I put them back
 - Then I was not hot.
 - Then it fell in a tree.
 - then tap the bat.
@@ -2757,7 +2865,10 @@ exactly these, with the voices in public/audio/README.md.
 - then tap the tiger.
 - then tap the whale.
 - then tap the zebra.
+- Then the frog
+- Then the kite
 - Then the sun was out, and the snow went away.
+- Then the train
 - There are blue bibs and other colours too, so blue could happen, or not: possible.
 - There are green bibs and other colours too, so green could happen, or not: possible.
 - There are no blue bibs in the bag, so it cannot happen: impossible.
@@ -2770,6 +2881,7 @@ exactly these, with the voices in public/audio/README.md.
 - There are no yellow bibs in the bag: impossible.
 - There are red bibs and other colours too, so red could happen, or not: possible.
 - There are yellow bibs and other colours too, so yellow could happen, or not: possible.
+- There is a shell
 - There is hair on the chair.
 - There is hair on the…
 - There is lightning. Where should you go?
@@ -2783,6 +2895,7 @@ exactly these, with the voices in public/audio/README.md.
 - There is no protein food. An egg would fill the gap.
 - There is no vegetable food yet. Swap one for a vegetable food.
 - There is no vegetable food. Some carrot sticks would fill the gap.
+- There was
 - There was no internet: they looked in books, or asked a grown-up.
 - They don’t rhyme.
 - They played records and listened to the radio. Ask them what songs they liked!
@@ -2833,6 +2946,8 @@ exactly these, with the voices in public/audio/README.md.
 - Tigers live in the forest.
 - Tins are melted and made into new tins and cans.
 - Tired
+- to the pond.
+- to win.
 - Today I blow. Yesterday I…
 - Today I come. Yesterday I…
 - Today I cut. Yesterday I…
@@ -2902,6 +3017,7 @@ exactly these, with the voices in public/audio/README.md.
 - Tom kicked the ball. Tom got a goal. Which sentence makes them one?
 - Tomorrow, Kai is going to a real World Cup match! How might Kai feel?
 - Too many cards! Use repeat to make them shorter.
+- took it!
 - Tooth and brush make toothbrush.
 - tooth, brush, toothbrush
 - toothbrush
@@ -2928,7 +3044,10 @@ exactly these, with the voices in public/audio/README.md.
 - Up and down are opposites.
 - Up and down, all over town.
 - Up and down, all over…
+- up the hill
 - up, set, upset
+- up, up, up!
+- up, up, up.
 - upset
 - Uranus comes after Saturn.
 - Uranus could still be it. Look at the answer again.
@@ -2971,6 +3090,7 @@ exactly these, with the voices in public/audio/README.md.
 - Waits near the other team's goal for a pass to shoot. Whose job is it?
 - Walk away and count to ten
 - Walking away and counting gives a big feeling time to settle. Hitting hurts.
+- was on the roof.
 - Water is the best drink when you are thirsty from running.
 - Water to drink
 - Watermelon
@@ -2978,6 +3098,9 @@ exactly these, with the voices in public/audio/README.md.
 - Watermelon is in the fruit group. Fruit is sweet and full of goodness.
 - waterproof
 - Waves
+- we catch the ball
+- we go on a train.
+- We go to the hill
 - We got in the car.
 - We got jam, cake and milk.
 - We got some milk.
@@ -2985,16 +3108,25 @@ exactly these, with the voices in public/audio/README.md.
 - We had a swim because it was hot. "Because" tells you why.
 - We had a swim in the sea.
 - We had fun in the snow.
+- We had to look
 - We had to run because the bus was late. "Because" tells you why.
+- we have a big match.
 - We have a hat, a cup and a bag.
 - We kick the ball and we run fast. "And" adds one more thing.
+- We never stop after "a": it goes with the word after it.
+- We never stop after "my": it goes with the word after it.
+- We never stop after "the": it goes with the word after it.
+- We play
 - We play in the park and at school. "And" joins them, and the words that are the same are said once.
 - We play in the park. We play at school. Which sentence makes them one?
 - We play on Monday.
 - We read a book.
+- We sat
+- We sit
 - We took the kite to the hill.
 - We went home with it.
 - We went to the beach.
+- We went to the shop
 - We went to the shop.
 - We won the match!
 - Wears different colours from the rest of the team, and dives for the ball: that is the goalkeeper.
@@ -3010,6 +3142,8 @@ exactly these, with the voices in public/audio/README.md.
 - week, end, weekend
 - weekend
 - Weekend is week and end.
+- went to the park.
+- went up and down.
 - Wet and dry are opposites.
 - Wet sand for building
 - Whales live in every ocean, and the blue whale is the biggest animal there has ever been.
@@ -3365,6 +3499,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which colour can't you make by mixing other paints?
 - Which continent is north of Central America?
 - Which continent is south of Central America?
+- Which fish
 - Which food group are blueberries in?
 - Which food group are grapes in?
 - Which food group are peas in?
@@ -3417,6 +3552,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which one is in a different food group?
 - Which one is the same on both sides of the mirror?
 - Which one never goes in any bin?
+- Which one reads like talking?
 - Which one rhymes with
 - Which part repeats?
 - Which picture does the code make?
@@ -3560,6 +3696,7 @@ exactly these, with the voices in public/audio/README.md.
 - Who fell in the pond?
 - Who took the football?
 - Whose job is it?
+- will help him.
 - Will you come with me?
 - Win is a rule-breaker: yesterday I won.
 - win, ter, winter
@@ -3569,6 +3706,10 @@ exactly these, with the voices in public/audio/README.md.
 - Winter is June, July and August.
 - Winter is the coldest season.
 - Wish follows the rule: yesterday I wished.
+- with a long stick.
+- with a prize!
+- with long hair.
+- with the bat.
 - With the Moon here, what shape do we see from the Earth?
 - Wood is hard and not bendy: bent too far, it breaks.
 - Wood is hard.
@@ -3966,6 +4107,9 @@ exactly these, with the voices in public/audio/README.md.
 - Yes! We had a swim because it was hot. "Because" tells you why.
 - Yes! We had to run because the bus was late. "Because" tells you why.
 - Yes! We kick the ball and we run fast. "And" adds one more thing.
+- Yes! We never stop after "a": it goes with the word after it.
+- Yes! We never stop after "my": it goes with the word after it.
+- Yes! We never stop after "the": it goes with the word after it.
 - Yes! We play in the park and at school. "And" joins them, and the words that are the same are said once.
 - Yes! We play on Monday.
 - Yes! Wears different colours from the rest of the team, and dives for the ball: that is the goalkeeper.
@@ -4017,6 +4161,8 @@ exactly these, with the voices in public/audio/README.md.
 - You pick one bib without looking. Will it be yellow?
 - You played it back!
 - You pretend to be hurt, so the referee gives you a free kick. Is it fair play?
+- You read it in scoops!
+- You read it in scoops! Which one reads like talking?
 - You shake hands with the other team after the game. Is it fair play?
 - You shout at the referee when you do not like a call. Is it fair play?
 - You squash play-dough flat. What changed?
