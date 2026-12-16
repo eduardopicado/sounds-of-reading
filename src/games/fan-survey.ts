@@ -12,6 +12,11 @@
  * total of a table. The wrong choices are the slips made reading them:
  * counting the pictures and not the fans, a gate of five counted as one.
  *
+ * Then something said about a column graph, true or false: Brazil got more
+ * votes than Spain; Brazil got 3 more; Brazil and Spain together got 11;
+ * Brazil got twice as many. A false one is near the truth, so the graph is
+ * read and not guessed.
+ *
  * The teams are countries with their flags, so every picture says which
  * team it is without a crest. */
 
@@ -20,7 +25,8 @@ import { sfx } from '../lib/sfx';
 import { say, sayInTurn } from '../lib/speech';
 import { shuffle } from '../lib/random';
 import {
-  SURVEY_STEPS, choices, countIn, surveyAsk, surveyChoices, surveyQuestion, surveySaid, tableHow, type SurveyQuestion, type SurveyStep,
+  SURVEY_STEPS, TRUE_FALSE, choices, claimHow, claimSaid, claimText, countIn, surveyAsk, surveyChoices, surveyQuestion, surveySaid, tableHow,
+  type SurveyQuestion, type SurveyStep,
 } from '../content/maths';
 import { mountMaths, type Kit } from './maths-kit';
 import { flagCountries, strong, type Team } from './teams';
@@ -161,6 +167,20 @@ function build(kit: Kit) {
         const answer = label(teams[q.answer]);
         kit.choices.revealWord(answer, picked);
         return finish(picked === answer, `${teams[q.answer].name} got the most: ${q.votes[q.answer]} votes.`, surveySaid(step, q, teams[q.answer].name));
+      }
+
+      if (q.claim) {
+        /* true or false: the graph, and what is said about it */
+        columns(q, teams, step.max);
+        board.prepend(el('p', { class: 'fs-claim', text: claimText(q.claim, teams.map(label)) }));
+        const answer = q.answer ? 'true' : 'false';
+        board.dataset.answer = answer;
+        ask.textContent = TRUE_FALSE.ask;
+        const names = teams.map((t) => t.name);
+        sayInTurn([...claimSaid(q.claim, names), TRUE_FALSE.ask]);
+        const picked = await kit.choices.askWords(['true', 'false'], (k) => (k === 'true' ? '✅ True' : '❌ False'));
+        kit.choices.revealWord(answer, picked);
+        return finish(picked === answer, claimHow(q.claim, q.votes, names), surveySaid(step, q, team.name));
       }
 
       if (step.task === 'count') crowd(q, teams);

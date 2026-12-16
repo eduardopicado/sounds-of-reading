@@ -3,11 +3,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   BOARD_STEPS, GRID, STEP_OF, boardQuestion, compassHelp, gridRef, refSquare, turnPath, turnWhy, turned,
-  SHAPE_STEPS, SHAPES_3D, shapeQuestion, sidesOf,
+  SHAPE_STEPS, SHAPES_3D, shapeQuestion, sidesOf, PARTS, moveQuestion, partsChoices, partsWhy, type MoveKind,
   FACT_STEPS, factQuestion, factText, family,
-  SURVEY_STEPS, countIn, surveyChoices, surveyQuestion,
+  SURVEY_STEPS, countIn, surveyChoices, surveyQuestion, claimHolds, claimSaid, claimText, claimHow,
   CLOCK_STEPS, DAYS, MONTHS, clockQuestion, seasonOf, timeWords, digital, time24, duration, ampm, countOn,
-  JUMP_STEPS, bridgeOf, jumpQuestion, jumpsFor, sizesOf,
+  JUMP_STEPS, bridgeOf, jumpQuestion, jumpsFor, sizesOf, wrongCount, addBack, addBackChoices,
   FRACTION_STEPS, fractionQuestion,
   DRILL_STEPS, drillChoices, drillQuestion, drillWorkOut, type DrillQuestion,
   LINEUP, LINEUP_STEPS, LINEUP_TABLE, LINEUP_TEAM, lineupAsk, lineupChoices, lineupQuestion, lineupWhy, type LineupQuestion,
@@ -711,6 +711,43 @@ describe('Jump Line', () => {
     }
   });
 
+  it('checks a take-away after the others, so a saved step keeps its place', () => {
+    expect(JUMP_STEPS.slice(-2).map((s) => s.check)).toEqual(['wrong-count', 'add-back']);
+  });
+
+  it('counts back with exactly one count wrong, the first that is not one less', () => {
+    const kinds = new Set<string>();
+    for (let i = 0; i < MANY; i += 1) {
+      const q = wrongCount();
+      expect(q.counts).toHaveLength(q.b);
+      expect(new Set(q.counts).size).toBe(q.b);
+      const at = q.counts.findIndex((c, k) => c !== q.a - 1 - k);
+      expect(at).toBeGreaterThanOrEqual(0);
+      expect(q.counts[at]).toBe(q.wrong);
+      expect(q.why).toContain(`${q.a} − ${q.b} = ${q.a - q.b}`);
+      kinds.add(q.wrong === q.a ? 'start' : 'skip');
+      expect(q.a - q.b).toBeGreaterThanOrEqual(1);
+    }
+    expect(kinds).toEqual(new Set(['start', 'skip']));
+  });
+
+  it('adds back to check a take-away: right when it gets home, and offers the sum among four', () => {
+    let rights = 0;
+    for (let i = 0; i < MANY; i += 1) {
+      const q = addBack();
+      expect(q.answer).toBe(q.claim + q.b);
+      expect(q.right).toBe(q.answer === q.a);
+      expect(Math.abs(q.claim - (q.a - q.b))).toBeLessThanOrEqual(1);
+      if (q.right) rights += 1;
+      const c = addBackChoices(q);
+      expect(c).toHaveLength(4);
+      expect(new Set(c).size).toBe(4);
+      expect(c).toContain(q.answer);
+    }
+    expect(rights / MANY).toBeGreaterThan(0.5);
+    expect(rights / MANY).toBeLessThan(0.8);
+  });
+
   it('jumps tens then ones, and the jumps add up to the second number', () => {
     expect(jumpsFor({ a: 38, b: 25, op: '+', answer: 63 }, true)).toEqual([10, 10, 1, 1, 1, 1, 1]);
     expect(jumpsFor({ a: 9, b: 3, op: '-', answer: 6 }, false)).toEqual([-1, -1, -1]);
@@ -725,7 +762,7 @@ describe('Jump Line', () => {
   });
 
   it('goes on, for Years 3–4, to 1000 and 10 000, and to the next ten or hundred first', () => {
-    const top = JUMP_STEPS.slice(7);
+    const top = JUMP_STEPS.slice(7).filter((s) => !s.check);
     expect(top.map((s) => s.top)).toEqual([1000, 1000, 1000, 100, 100, 1000, 10000]);
     for (const step of top) {
       const sizes = sizesOf(step);
@@ -887,6 +924,7 @@ describe('Fan Survey', () => {
           expect(q.votes[q.other]).toBeLessThan(q.votes[q.team]);
           expect(q.answer).toBe(q.votes[q.team] - q.votes[q.other]);
         } else if (step.task === 'total') expect(q.answer).toBe(q.votes.reduce((a, b) => a + b, 0));
+        else if (q.claim) expect(q.answer).toBe(q.claim.truth ? 1 : 0);
         else expect(q.answer).toBe(q.votes[q.team]);
       }
     }
@@ -897,7 +935,7 @@ describe('Fan Survey', () => {
   });
 
   it('goes on, for Years 3–4, to pictures of many fans, a scale, and tables', () => {
-    const top = SURVEY_STEPS.slice(5);
+    const top = SURVEY_STEPS.slice(5, 11);
     expect(top.map((s) => [s.task, s.key])).toEqual([['key', 2], ['key', 5], ['key', 10], ['scale', 5], ['table', undefined], ['total', undefined]]);
     for (const step of top) {
       for (let i = 0; i < MANY; i += 1) {
@@ -924,6 +962,48 @@ describe('Fan Survey', () => {
     expect(surveyChoices(at('table'), { votes: [18, 4, 9, 22], team: 0, other: 0, answer: 18 })).toEqual(expect.arrayContaining([6, 15]));
     expect(surveyChoices(at('total'), { votes: [12, 9, 15, 7], team: 0, other: 0, answer: 43 })).toContain(36);
     expect(countIn(5, 4)).toBe('5, 10, 15, 20');
+  });
+});
+
+describe('Fan Survey: true or false', () => {
+  const claimSteps = SURVEY_STEPS.filter((s) => s.task === 'true-false' || s.task === 'true-sums');
+  const names = ['Brazil', 'Spain', 'France', 'Italy'];
+
+  it('comes after the others, so a saved step keeps its place', () => {
+    expect(SURVEY_STEPS.slice(-2).map((s) => s.task)).toEqual(['true-false', 'true-sums']);
+  });
+
+  it('says something about the graph that is true, or false, as the answer says, about as often each way', () => {
+    for (const step of claimSteps) {
+      let trues = 0;
+      for (let i = 0; i < MANY; i += 1) {
+        const q = surveyQuestion(step);
+        const c = q.claim!;
+        expect(c.a).not.toBe(c.b);
+        expect(claimHolds(c, q.votes)).toBe(c.truth);
+        expect(q.answer).toBe(c.truth ? 1 : 0);
+        if (c.truth) trues += 1;
+        /* a false number is near the truth, so the graph is read */
+        if (c.kind === 'diff') { expect(q.votes[c.a]).toBeGreaterThan(q.votes[c.b]); expect(Math.abs(c.n - (q.votes[c.a] - q.votes[c.b]))).toBeLessThanOrEqual(2); }
+        if (c.kind === 'together') expect(Math.abs(c.n - (q.votes[c.a] + q.votes[c.b]))).toBeLessThanOrEqual(2);
+        if (c.kind === 'twice') expect(Math.abs(q.votes[c.a] - 2 * q.votes[c.b])).toBeLessThanOrEqual(1);
+        /* what is said is what is written, a line at a time */
+        expect(claimSaid(c, names).join(' ')).toBe(claimText(c, names));
+        expect(claimHow(c, q.votes, names)).toMatch(c.truth ? /True\.$/ : /False\.$/);
+      }
+      expect(trues / MANY).toBeGreaterThan(0.35);
+      expect(trues / MANY).toBeLessThan(0.65);
+    }
+  });
+
+  it('asks every kind: more, fewer, most, fewest; then how many more, together, twice', () => {
+    const kinds = (task: string) => {
+      const step = SURVEY_STEPS.find((s) => s.task === task)!;
+      return new Set(Array.from({ length: MANY }, () => surveyQuestion(step).claim!.kind));
+    };
+    expect([...kinds('true-false')].sort()).toEqual(['fewer', 'fewest', 'more', 'most']);
+    expect([...kinds('true-sums')].sort()).toEqual(['diff', 'together', 'twice']);
+    expect(claimText({ kind: 'diff', a: 0, b: 1, n: 1, truth: true }, names)).toBe('Brazil got 1 more vote than Spain.');
   });
 });
 
@@ -970,6 +1050,44 @@ describe('Kit and Ball Shapes', () => {
         if (step.task === 'symmetry') expect(q.answer).toBe(q.same ? 'Yes' : 'No');
         /* "which shape has 4 sides" must have one answer: never a square and a rectangle together */
         if (step.task === 'which') expect(new Set(q.options.map(sidesOf)).size).toBe(q.options.length);
+      }
+    }
+  });
+
+  it('counts flat faces, edges and corners, and offers the count among the choices', () => {
+    expect(PARTS.cube).toEqual({ faces: 6, edges: 12, corners: 8 });
+    expect(PARTS.cylinder.faces).toBe(2);
+    expect(PARTS.cone.faces).toBe(1);
+    expect(PARTS.sphere.faces).toBe(0);
+    /* a cone's point is never asked about, nor a curved solid's edges */
+    expect(PARTS.cone.corners).toBeUndefined();
+    expect(PARTS.cylinder.edges).toBeUndefined();
+    for (const shape of SHAPES_3D) {
+      for (const [part, n] of Object.entries(PARTS[shape])) {
+        expect(partsChoices(shape, part as 'faces')).toContain(String(n));
+        expect(partsWhy(shape, part as 'faces')).toMatch(n ? new RegExp(`\\b${n}\\b`) : /no/);
+      }
+    }
+    const step = SHAPE_STEPS.find((s) => s.task === 'parts')!;
+    const asked = new Set(Array.from({ length: MANY }, () => { const q = shapeQuestion(step); return `${q.shape} ${q.part}`; }));
+    expect(asked.size).toBe(Object.values(PARTS).reduce((n, p) => n + Object.keys(p).length, 0));
+  });
+
+  it('rolls, stacks and slides with exactly one answer, and never offers the cone', () => {
+    const ROLLS = new Set(['sphere', 'cylinder']);
+    const STACKS = new Set(['cube', 'rectangular prism', 'cylinder']);
+    const fits: Record<MoveKind, (s: string) => boolean> = {
+      roll: (s) => ROLLS.has(s),
+      'not-stack': (s) => !STACKS.has(s),
+      both: (s) => ROLLS.has(s) && STACKS.has(s),
+      slide: (s) => !ROLLS.has(s),
+    };
+    for (const kind of Object.keys(fits) as MoveKind[]) {
+      for (let i = 0; i < 50; i += 1) {
+        const q = moveQuestion(kind);
+        expect(q.options).not.toContain('cone');
+        expect(new Set(q.options).size).toBe(3);
+        expect(q.options.filter(fits[kind]), `${kind}: ${q.options}`).toEqual([q.answer]);
       }
     }
   });

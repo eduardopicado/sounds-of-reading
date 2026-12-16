@@ -99,7 +99,7 @@ import {
 } from '../src/content/commentary';
 import { TEAMS, flagCountries, real } from '../src/games/teams';
 import { RECORDED_NAMES } from '../src/lib/name';
-import { surveyLines } from '../src/content/maths';
+import { solidLines, surveyLines } from '../src/content/maths';
 import { saysLines } from '../src/content/coach-says';
 import { ALL_BIG_WORDS, bigSaid } from '../src/content/big-words';
 
@@ -240,6 +240,8 @@ export function clips(): Clip[] {
   for (const w of ALL_BIG_WORDS) { add(w.text); add(bigSaid(w)); }
   /* Fan Survey: every question and every answer, for every team it can pick */
   for (const line of surveyLines(flagCountries().map((t) => t.name))) add(line);
+  /* Kit and Ball Shapes: the solids' faces, edges and corners, and roll, stack or slide */
+  for (const line of solidLines()) add(line);
   /* Read and Point's stories, a sentence and a word at a time, and Flash Phrases */
   for (const line of [...storyLines(), ...phraseLines()]) add(line);
   /* Beat Your Time: what it says (the stories are Read and Point's) */
