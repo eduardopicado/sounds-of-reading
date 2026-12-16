@@ -46,19 +46,26 @@ test.describe('words for a trip', () => {
 
   test('stops when asked, and carries on from there', async ({ page }) => {
     const { card, said, total } = await open(page);
-    /* slow downloads, so there is time to stop */
+    /* two downloads come straight through, and the rest are held until Stop
+       is tapped, so it is always still saving then. (A delay was not enough:
+       a handful of words six at a time is saved in a second, and a busy
+       test machine could take longer than that to tap Stop.) */
+    let through = 2;
+    let release = (): void => undefined;
+    const stopped = new Promise<void>((r) => { release = r; });
     await page.route(/\/audio\/[0-9a-z]+\.mp3$/, async (route) => {
-      await new Promise((r) => setTimeout(r, 400));
-      /* Stop cancels the downloads still held here */
+      if (through > 0) { through -= 1; await route.continue(); return; }
+      await stopped;
+      /* Stop has cancelled the downloads held here */
       await route.continue().catch(() => undefined);
     });
     await card.getByRole('button', { name: /Save all words/ }).click();
-    await expect(said).toHaveText(new RegExp(`^Saving… \\d+ of ${total} words$`));
+    await expect(said).toHaveText(`Saving… 2 of ${total} words`);
     await card.getByRole('button', { name: '■ Stop' }).click();
-    await expect(said).toHaveText(new RegExp(`^Stopped\\. \\d+ of ${total} words are on this iPad; tap Save to carry on\\.$`));
-    const part = await savedCount(page);
-    expect(part).toBeLessThan(total);
+    await expect(said).toHaveText(`Stopped. 2 of ${total} words are on this iPad; tap Save to carry on.`);
+    expect(await savedCount(page)).toBe(2);
     /* Save again finishes the rest */
+    release();
     await page.unroute(/\/audio\/[0-9a-z]+\.mp3$/);
     await card.getByRole('button', { name: /Save all words/ }).click();
     await expect(said).toHaveText(new RegExp(`^All ${total} words are saved\\.`));
