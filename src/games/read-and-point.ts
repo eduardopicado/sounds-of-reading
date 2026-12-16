@@ -6,9 +6,14 @@
  * short story at his level (STORIES in words.ts: every word one he can read)
  * and the pointing is a tap.
  *
- * Two ways to play, chosen in ⚙. One word: "Find every the", and a count of
+ * Three ways to play, chosen in ⚙. One word: "Find every the", and a count of
  * how many there are, so he knows when he has them all. Every sight word:
  * all the words from the school's list up to his level, wherever they are.
+ * Read in scoops: the story in phrases, a curve under each, the way his
+ * teacher marks a book. He taps each scoop in turn to hear it and says it
+ * after, in one go, as talking sounds; then one of its sentences scooped
+ * two ways, and which reads like talking ("The ants sat / in a tin", not
+ * "The ants sat in a / tin").
  *
  * A tap on the wrong word says that word aloud. That is the useful part of
  * a mistake here: he tapped "they" thinking it was "the", and now he has
@@ -27,10 +32,10 @@ import { read, write } from '../lib/storage';
 import { settings } from '../lib/settings';
 import { ALL_STORIES, LEVELS, type Level, type SightWord, type Story } from '../content/index';
 import { TRICKY, sightSetsUpTo, sightWordsIn } from '../content/sight';
-import { findLine, huntFor, pieces } from '../content/stories';
+import { SCOOPS, askable, findLine, huntFor, pieces, scoopsOf } from '../content/stories';
 import { celebrate, counter, resultsTray, scoreLine, topbar } from '../ui/components';
 
-type Mode = 'one' | 'all';
+type Mode = 'one' | 'all' | 'scoops';
 
 /** how long to wait for a sentence that never says it has finished: some voices never do */
 const sentenceMs = (s: string): number => 1200 + s.length * 75;
@@ -42,8 +47,10 @@ export function mount(root: HTMLElement): () => void {
   const modeSel = el('select', { 'aria-label': 'What to find' },
     el('option', { value: 'one', text: 'One sight word' }),
     el('option', { value: 'all', text: 'Every sight word' }),
+    el('option', { value: 'scoops', text: 'Read in scoops' }),
   );
-  modeSel.value = read<string>('point-mode', 'one') === 'all' ? 'all' : 'one';
+  const savedMode = read<string>('point-mode', 'one');
+  modeSel.value = savedMode === 'all' || savedMode === 'scoops' ? savedMode : 'one';
   /* the levels that have stories; past the last of them, all of them */
   const storyTop = Math.max(...ALL_STORIES.map((s) => s.level));
   const levelSel = el('select', { 'aria-label': 'Stories up to' },
@@ -74,6 +81,8 @@ export function mount(root: HTMLElement): () => void {
   const tally = el('span', { class: 'rp-tally', 'aria-live': 'polite' });
   const ask = el('div', { class: 'rp-ask' }, find, hear, tally);
   const note = el('p', { class: 'rp-note', 'aria-live': 'polite' });
+  /* Read in scoops: one sentence scooped two ways */
+  const which = el('div', { class: 'rp-which', hidden: 'hidden' });
   const readBtn = el('button', { class: 'btn ghost', type: 'button', text: '🔊 Read it to me', on: { click: () => readAloud() } });
   const nextBtn = el('button', { class: 'btn', type: 'button', text: 'Next story ▶', hidden: 'hidden', on: { click: () => next() } });
   const actions = el('div', { class: 'row rp-actions' }, readBtn, nextBtn);
@@ -91,7 +100,7 @@ export function mount(root: HTMLElement): () => void {
     }),
     panel,
     scoreLine(el('span', {}, storyNum.node, ' of ', totalEl), foundCount.node),
-    ask, book, note, actions, results.node,
+    ask, book, which, note, actions, results.node,
   );
 
   let queue: Story[] = [];
@@ -100,6 +109,9 @@ export function mount(root: HTMLElement): () => void {
   let target: string | null = null;
   let wanted = new Set<string>();
   let words: { word: string; node: HTMLButtonElement; found: boolean; sentence: number }[] = [];
+  /** Read in scoops: the scoops, and the next to read */
+  let scoops: HTMLButtonElement[] = [];
+  let nextScoop = 0;
   let toFind = 0;
   let found = 0;
   let misses = 0;
@@ -124,6 +136,7 @@ export function mount(root: HTMLElement): () => void {
     totalEl.textContent = String(queue.length);
     results.hide();
     for (const n of [ask, book, note, actions]) n.hidden = false;
+    foundCount.node.hidden = mode() === 'scoops';
     show();
   }
 
@@ -135,6 +148,10 @@ export function mount(root: HTMLElement): () => void {
     nextBtn.hidden = true;
     note.textContent = '';
     found = 0; misses = 0;
+    which.hidden = true;
+    which.replaceChildren();
+    scoops = [];
+    if (mode() === 'scoops') { showScoops(story); return; }
 
     const sightTexts = new Set(sight.map((w) => w.text.toLowerCase()));
     target = mode() === 'one' ? huntFor(story, sight) : null;
@@ -162,7 +179,88 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function drawTally(): void {
-    tally.textContent = `${found} of ${toFind}`;
+    tally.textContent = mode() === 'scoops' ? `${nextScoop} of ${scoops.length} scoops` : `${found} of ${toFind}`;
+  }
+
+  /* ── Read in scoops ──────────────────────────────────────────────────── */
+
+  function showScoops(story: Story): void {
+    target = null;
+    words = [];
+    nextScoop = 0;
+    scoops = scoopsOf(story).map((text, k) => {
+      const b = el('button', { class: 'rp-scoop', type: 'button', text, dataset: { scoop: String(k) } });
+      b.addEventListener('click', () => tapScoop(k));
+      return b;
+    });
+    page.replaceChildren(...scoops.flatMap((b, k) => (k ? [' ', b] : [b])));
+    find.replaceChildren('Read it in scoops');
+    hear.hidden = true;
+    markNext();
+    drawTally();
+    say(SCOOPS.ask);
+  }
+
+  function markNext(): void {
+    scoops.forEach((b, k) => b.classList.toggle('next', k === nextScoop));
+  }
+
+  function tapScoop(k: number): void {
+    reading += 1;
+    for (const b of scoops) b.classList.remove('reading');
+    const b = scoops[k];
+    if (k < nextScoop) { say(b.textContent ?? ''); return; }
+    if (k > nextScoop) {
+      /* in order: the one to read next shows itself */
+      replay(scoops[nextScoop], 'nope');
+      return;
+    }
+    b.classList.add('read');
+    nextScoop += 1;
+    markNext();
+    drawTally();
+    const text = b.textContent ?? '';
+    if (nextScoop < scoops.length) { say(text); return; }
+    /* the last one: said, then the question */
+    const story = queue[index];
+    let asked = false;
+    const go = (): void => { if (asked) return; asked = true; life.later(() => askWhich(story), 300); };
+    say(text, { onEnd: go });
+    life.later(go, sentenceMs(text));
+  }
+
+  /** one of the story's sentences scooped right and wrong: which reads like talking? */
+  function askWhich(story: Story): void {
+    const qs = askable(story);
+    if (!qs.length) { endScoops(); return; }
+    const q = qs[Math.floor(Math.random() * qs.length)];
+    const way = (kind: 'right' | 'bad', parts: string[]) => {
+      const b = el('button', { class: 'rp-way', type: 'button', dataset: { way: kind }, 'aria-label': parts.join(' / ') },
+        ...parts.flatMap((p, i) => [...(i ? [' '] : []), el('span', { class: 'rp-way-scoop', text: p })])) as HTMLButtonElement;
+      b.addEventListener('click', () => {
+        for (const w of ways) w.disabled = true;
+        const ok = kind === 'right';
+        right.classList.add('right');
+        if (!ok) { b.classList.add('wrong'); misses += 1; sfx.wrong(); } else sfx.right();
+        const said = ok ? `Yes! ${q.why}` : q.why;
+        note.textContent = said;
+        say(said);
+        endScoops();
+      });
+      return b;
+    };
+    const right = way('right', q.right);
+    const ways = shuffle([right, way('bad', q.bad.scoops)]);
+    which.replaceChildren(el('p', { class: 'rp-which-ask', text: SCOOPS.which }), el('div', { class: 'rp-ways' }, ...ways));
+    which.hidden = false;
+    note.textContent = SCOOPS.done;
+    say(`${SCOOPS.done} ${SCOOPS.which}`);
+  }
+
+  function endScoops(): void {
+    log.push({ story: queue[index], misses });
+    nextBtn.hidden = false;
+    nextBtn.textContent = index + 1 < queue.length ? 'Next story ▶' : 'Finish';
   }
 
   function tap(entry: { word: string; node: HTMLButtonElement; found: boolean }): void {
@@ -210,28 +308,32 @@ export function mount(root: HTMLElement): () => void {
     show();
   }
 
-  /** the story aloud, one sentence at a time, each lit as it is read */
+  /** the story aloud, one sentence at a time, each lit as it is read; in
+      scoops, a scoop at a time */
   function readAloud(): void {
     const story = queue[index];
     if (!story) return;
     const me = (reading += 1);
+    const inScoops = mode() === 'scoops';
+    const lines = inScoops ? scoopsOf(story) : story.sentences;
     const light = (n: number): void => {
-      for (const w of words) w.node.classList.toggle('reading', w.sentence === n);
+      if (inScoops) scoops.forEach((b, k) => b.classList.toggle('reading', k === n));
+      else for (const w of words) w.node.classList.toggle('reading', w.sentence === n);
     };
     const step = (n: number): void => {
       if (me !== reading || !life.alive()) return;
-      if (n >= story.sentences.length) { light(-1); return; }
+      if (n >= lines.length) { light(-1); return; }
       light(n);
       let moved = false;
-      const go = (): void => { if (moved) return; moved = true; life.later(() => step(n + 1), 250); };
-      say(story.sentences[n], { onEnd: go });
-      life.later(go, sentenceMs(story.sentences[n]));
+      const go = (): void => { if (moved) return; moved = true; life.later(() => step(n + 1), inScoops ? 400 : 250); };
+      say(lines[n], { onEnd: go });
+      life.later(go, sentenceMs(lines[n]));
     };
     step(0);
   }
 
   function finish(): void {
-    for (const n of [ask, book, note, actions]) n.hidden = true;
+    for (const n of [ask, book, which, note, actions]) n.hidden = true;
     resultList.replaceChildren(...log.map((e) => el('li', { class: e.misses ? 'miss' : '' },
       e.story.title, e.misses ? el('span', { class: 'mk', text: `${e.misses} to look at again` }) : '')));
     results.show(awardFace('read-and-point', '👉'));
