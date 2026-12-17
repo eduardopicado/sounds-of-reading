@@ -19,6 +19,7 @@ import { hushSfx, sfx } from '../lib/sfx';
 import { praise } from '../lib/name';
 import { cancelSpeech, say, type SayOptions, type Utterance } from '../lib/speech';
 import { awardFace } from '../lib/stickers';
+import { MEDAL_CHEER, MEDAL_FACE, MEDAL_NAME, medalForStep, medalLine, medalsOf, winMedal } from '../lib/medals';
 import { markPlayed } from '../lib/played';
 import { markAnswer } from '../lib/practice';
 import { here as warmUpHere } from '../lib/warm-up';
@@ -166,8 +167,10 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
   const lenSel = el('select', { 'aria-label': 'How many questions' },
     ...(game.lengths ?? [8, 12]).map((n) => el('option', { value: String(n), text: `${n} ${(game.unit ?? 'question').toLowerCase()}${n === 1 ? '' : 's'}` })),
   );
+  /* each step with the medal a perfect round started on it wins (src/lib/medals.ts) */
+  const medalAt = (i: number) => medalForStep(i, game.steps.length);
   const stepSel = el('select', { 'aria-label': 'Start at' },
-    ...game.steps.map((s, i) => el('option', { value: String(i), text: `Start at: ${s.name}` })));
+    ...game.steps.map((s, i) => el('option', { value: String(i), text: `Start at: ${s.name} ${MEDAL_FACE[medalAt(i)]}` })));
   /* Pro starts a step above where he got to */
   stepSel.value = String(Math.min(game.steps.length - 1, saved() + (pro() ? 1 : 0)));
   /* a stop in the warm-up (src/lib/warm-up.ts): the step he has been
@@ -217,17 +220,20 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
 
   const summary = el('p', {});
   const prize = el('span', { class: 'sticker fresh', hidden: 'hidden' });
+  const medalEl = el('p', { class: 'medal-won', hidden: 'hidden' });
   const resultsRow = el('div', { class: 'row', style: { marginTop: '14px' } },
     el('button', { class: warm ? 'btn ghost' : 'btn', type: 'button', text: 'Play again', on: { click: () => start() } }));
   const results = el('div', { class: 'tray results', hidden: 'hidden' },
-    el('h2', {}, 'Full time! ', prize), summary, resultsRow);
+    el('h2', {}, 'Full time! ', prize), medalEl, summary, resultsRow);
 
   /* nothing is asked until he taps Start: a question that flashes up while
      the page is still settling, or before he has sat down, is not a fair one */
   const readyStep = el('p', { class: 'mx-ready-step' });
+  /* the medal this step wins, or that he has it; not in a warm-up's short round */
+  const readyMedal = el('p', { class: 'mx-ready-medal', hidden: warm ? 'hidden' : undefined });
   const startBtn = el('button', { class: 'btn mx-go', type: 'button', text: '▶ Start', on: { click: () => start() } });
   const readyEl = el('div', { class: 'tray mx-ready' },
-    readyStep, el('p', { class: 'mx-ready-how', text: game.tagline }), startBtn);
+    readyStep, readyMedal, el('p', { class: 'mx-ready-how', text: game.tagline }), startBtn);
 
   const score = scoreLine(el('span', {}, pos.node, ' of ', totalEl), firsts.node, stepEl);
 
@@ -293,6 +299,10 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
     life.clear();
     round += 1;
     readyStep.textContent = game.steps[Number(stepSel.value)].name;
+    const medal = medalAt(Number(stepSel.value));
+    readyMedal.textContent = medalsOf(game.id).includes(medal)
+      ? `${MEDAL_FACE[medal]} You have the ${MEDAL_NAME[medal]} medal from here`
+      : `${MEDAL_FACE[medal]} Every one right first time wins ${MEDAL_NAME[medal]}`;
     show('ready');
   }
 
@@ -313,13 +323,17 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
     const sticker = right * 2 >= n ? awardFace(game.id, game.face) : null;
     prize.hidden = !sticker;
     prize.textContent = sticker?.face ?? '';
+    /* every one right first time, a whole round: the medal of the step it started on */
+    const medal = right === n && !warm ? winMedal(game.id, medalAt(from)) : null;
+    medalEl.hidden = !medal;
+    medalEl.textContent = medal ? medalLine(medal, 'step') : '';
     stepSel.value = String(to);
     stepEl.textContent = '';
     offerWarmNext(resultsRow);
     show('results');
     sfx.whistle();
     life.later(() => { sfx.win(); confetti(); }, 350);
-    praise(right === n ? 'Every one right!' : game.cheer ?? 'Good counting!');
+    praise(medal?.fresh ? MEDAL_CHEER[medal.medal] : right === n ? 'Every one right!' : game.cheer ?? 'Good counting!');
   }
 
   root.append(node);

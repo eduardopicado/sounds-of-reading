@@ -119,6 +119,8 @@ const UI_LINES = [
      the content test checks every cheer is here */
   'Good counting!', 'Good map reading!', 'Good planning!', 'Good taking!', 'Good looking!', 'Good hunting!',
   'Good moving!', 'Ready to play!', 'Good finding!', 'Good sprinting!', 'That is it!',
+  /* a medal won (src/lib/medals.ts), and in Bingo after "Bingo!" */
+  'Bronze medal!', 'Silver medal!', 'Gold medal!', 'Bingo! Bronze medal!', 'Bingo! Silver medal!', 'Bingo! Gold medal!',
 ];
 
 /* The games' questions and instructions that are always the same words. A

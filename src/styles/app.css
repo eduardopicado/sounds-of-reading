@@ -328,6 +328,20 @@ select, input[type="text"] {
    that earned nothing showed an empty mustard square where the prize goes */
 .sticker[hidden] { display: none; }
 
+/* medals (src/lib/medals.ts): won by a round with every one right first time */
+.medal-shelf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.medal {
+  display: inline-flex; align-items: center; gap: 2px; padding: 4px 8px 4px 4px; border-radius: 14px;
+  background: rgba(255, 246, 231, .12); line-height: 1;
+}
+.medal.gold { background: rgba(243, 178, 41, .28); }
+.medal .medal-face { font-size: 28px; }
+.medal .medal-game { font-size: 20px; }
+.medal-count { font-size: .8em; color: var(--on-deep-soft); font-weight: 600; }
+/* what the round's medal says, at the top of the results */
+.medal-won { margin: 4px 0 10px; font: 700 18px/1.4 var(--reading); color: var(--on-deep); }
+.medal-won[hidden] { display: none; }
+
 /* ── Pro mode and the coach ──────────────────────────────────────────────── */
 
 /* beside a game's title when Pro is on: dark ink on mustard, like a button */

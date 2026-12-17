@@ -26,6 +26,7 @@ import { celebrate, counter, createSetup, resultsTray, scoreLine, topbar } from 
 import { award } from '../lib/stickers';
 import { mark } from '../lib/coach';
 import { CONTRASTS, contrastFor, contrastSpan, obeysRule, type Contrast } from '../content/contrasts';
+import { MEDAL_CHEER, medalLine, roundMedal } from '../lib/medals';
 
 export function mount(root: HTMLElement): () => void {
   const life = lifetime();
@@ -254,8 +255,9 @@ export function mount(root: HTMLElement): () => void {
       resultList.append(li);
     }
     const sticker = award(log.map((entry) => entry.word.sound));
-    results.show(sticker);
-    celebrate(firstTry === log.length ? 'Every one right!' : 'Good spelling!');
+    const medal = roundMedal('same-sound', firstTry === log.length, log.map((entry) => sound(entry.word.sound).level));
+    results.show(sticker, medal && medalLine(medal, 'level'));
+    celebrate(medal?.fresh ? MEDAL_CHEER[medal.medal] : firstTry === log.length ? 'Every one right!' : 'Good spelling!');
   }
 
   root.append(node);

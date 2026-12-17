@@ -37,6 +37,7 @@ import { ALL_SIGHT_WORDS, SIGHT_SETS, type SightWord } from '../content/index';
 import { TRICKY, lookalikes, sightSetsUpTo } from '../content/sight';
 import { celebrate, chip, counter, resultsTray, scoreLine, topbar } from '../ui/components';
 import { pro, settings } from '../lib/settings';
+import { MEDAL_CHEER, medalLine, roundMedal } from '../lib/medals';
 
 /** how long the word stays on screen before he has to remember it */
 const LOOK_MS = 1600;
@@ -236,8 +237,10 @@ export function mount(root: HTMLElement): () => void {
       resultList.append(li);
     }
     /* a tricky word practises no sound, so the sticker is the game's own */
-    results.show(awardFace('tricky-words', '🧠'));
-    celebrate(firstTry === log.length ? 'Every one!' : 'Good looking!');
+    /* a sight word's level is the school level that teaches it */
+    const medal = roundMedal('tricky-words', firstTry === log.length, log.map((entry) => entry.word.level));
+    results.show(awardFace('tricky-words', '🧠'), medal && medalLine(medal, 'level'));
+    celebrate(medal?.fresh ? MEDAL_CHEER[medal.medal] : firstTry === log.length ? 'Every one!' : 'Good looking!');
   }
 
   drawSets();
