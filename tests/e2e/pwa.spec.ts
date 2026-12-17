@@ -1,7 +1,7 @@
 /* The app-ness: installable, offline, and quiet on the network. */
 
 import { expect, test } from '@playwright/test';
-import { noProblems, noRecordings, openGame, watchPage } from './helpers';
+import { noProblems, noRecordings, openGame, seed, watchPage } from './helpers';
 import { GAMES } from '../../src/games/catalog';
 
 test.describe('progressive web app', () => {
@@ -24,6 +24,8 @@ test.describe('progressive web app', () => {
 
   test('keeps playing in airplane mode once it has been opened', async ({ page, context }) => {
     const watch = watchPage(page);
+    /* the reading section open, so Word Builder's tile is on the screen */
+    await seed(page, { 'home-open': ['reading'] });
     await page.goto('/');
     /* let the service worker install and precache */
     await page.waitForFunction(() => navigator.serviceWorker?.controller !== null, null, { timeout: 20_000 })

@@ -3,7 +3,8 @@
  * finger that moves is scrolling, not holding; and it is kept after a reload. */
 
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { expectTapTargets, noProblems, watchPage } from './helpers';
+import { expectTapTargets, noProblems, seed, watchPage } from './helpers';
+import { SECTIONS } from '../../src/games/catalog';
 
 /** a finger held on a tile for a moment, then lifted */
 async function hold(page: Page, tile: Locator, ms = 900): Promise<void> {
@@ -15,6 +16,9 @@ async function hold(page: Page, tile: Locator, ms = 900): Promise<void> {
 }
 
 test.describe('My games', () => {
+  /* every section open, so the tiles held here are on the screen */
+  test.beforeEach(async ({ page }) => { await seed(page, { 'home-open': SECTIONS.map((s) => s.id) }); });
+
   test('holding a tile stars it into My games without opening it, and holding again takes it out', async ({ page }) => {
     const watch = watchPage(page);
     await page.goto('/');

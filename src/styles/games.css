@@ -978,6 +978,23 @@
 /* ── home: the sections of tiles ───────────────────────────────────────── */
 
 .tiles-head { margin: 18px 0 0; font-family: var(--display); font-size: 20px; color: var(--on-deep); }
+/* a section folded to its first row: as many tiles as the grid has columns
+   (.tiles: two, three from 620px, four on an iPad on its side) */
+.tiles.folded > :nth-child(n+3) { display: none; }
+.fold-row { display: flex; justify-content: center; margin-top: 10px; }
+.fold-btn { min-height: 44px; padding: 8px 18px; }
+/* and no button for a section that fits in one row anyway */
+.fold-btn[data-n="1"], .fold-btn[data-n="2"] { display: none; }
+@media (min-width: 620px) {
+  .tiles.folded > :nth-child(n+3) { display: flex; }
+  .tiles.folded > :nth-child(n+4) { display: none; }
+  .fold-btn[data-n="3"] { display: none; }
+}
+@media (orientation: landscape) and (min-width: 900px) {
+  .tiles.folded > :nth-child(n+4) { display: flex; }
+  .tiles.folded > :nth-child(n+5) { display: none; }
+  .fold-btn[data-n="4"] { display: none; }
+}
 
 /* ── maths games (the shared frame and its four games) ─────────────────── */
 
