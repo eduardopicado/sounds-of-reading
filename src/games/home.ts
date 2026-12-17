@@ -17,6 +17,7 @@ import { stickers } from '../lib/stickers';
 import { played } from '../lib/played';
 import { favourites, isFavourite, toggleFavourite } from '../lib/favourites';
 import { settings } from '../lib/settings';
+import { read, write } from '../lib/storage';
 import { current as currentProfile, label as profileLabel, several } from '../lib/profiles';
 import { closeMove, maybeLevelUp, undoMove, unseenMove, weakSounds } from '../lib/coach';
 import { begin as beginWarmUp, nameOf as warmUpName, state as warmUpState } from '../lib/warm-up';
@@ -173,11 +174,41 @@ export function mount(root: HTMLElement): () => void {
     return link;
   };
 
-  const sections = SECTIONS.flatMap((section) => [
-    el('h2', { class: 'tiles-head', text: section.title }),
-    el('div', { class: 'tiles', dataset: { section: section.id } },
-      ...GAMES.filter((t) => t.section === section.id).map((t) => tileLink(t))),
-  ]);
+  /* ── the sections, each folded to its first row ─────────────────────── */
+
+  /* With ninety games, home was a long scroll. Each section shows one row
+     (two tiles on a phone, three on an iPad upright, four on its side: the
+     CSS knows the columns), and "Show all" opens the rest. What he opens
+     stays open, for each profile. My games and the coach's picks above are
+     always open. */
+  const opened = new Set(read<unknown[]>('home-open', []).filter((id): id is string => typeof id === 'string'));
+  const sections = SECTIONS.flatMap((section) => {
+    const games = GAMES.filter((t) => t.section === section.id);
+    const head = el('h2', { class: 'tiles-head', text: section.title });
+    const tiles = el('div', { class: 'tiles', id: `tiles-${section.id}`, dataset: { section: section.id } },
+      ...games.map((t) => tileLink(t)));
+    /* hidden by the CSS when the section fits in one row */
+    const more = el('button', {
+      class: 'btn ghost small fold-btn', type: 'button', 'aria-controls': tiles.id, dataset: { n: String(Math.min(games.length, 5)) },
+    }) as HTMLButtonElement;
+    const draw = (): void => {
+      const open = opened.has(section.id);
+      tiles.classList.toggle('folded', !open);
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = open ? 'Show fewer ▴' : `Show all ${games.length} games ▾`;
+    };
+    more.addEventListener('click', () => {
+      sfx.tap();
+      const open = !opened.has(section.id);
+      if (open) opened.add(section.id); else opened.delete(section.id);
+      write('home-open', [...opened]);
+      draw();
+      /* folded up from far down the list, back to its heading */
+      if (!open && head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: 'start' });
+    });
+    draw();
+    return [head, tiles, el('div', { class: 'fold-row' }, more)];
+  });
 
   /* ── my games ───────────────────────────────────────────────────────── */
 

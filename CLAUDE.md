@@ -284,8 +284,10 @@ src/games/catalog.ts   every game, once: its address, tile, section, ladder and
                        routes, the home tiles, the progress card and the
                        tests are made from it. Each game's code is fetched
                        when it is first opened
-src/games/             one file per game, plus home.ts (tiles by section, the
-                       warm-up and the coach's picks) and grown-ups.ts (the settings, opened
+src/games/             one file per game, plus home.ts (tiles by section, each
+                       folded to its first row with Show all, what he opens
+                       kept per profile; the warm-up and the coach's picks)
+                       and grown-ups.ts (the settings, opened
                        by holding a button on home for three seconds)
                        maths-kit.ts: the frame every maths game sits in (round,
                        levels, results, the Start screen); a maths game only

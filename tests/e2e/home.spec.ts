@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { expectTapTargets, noProblems, openGame, recordSpeech, said, watchPage } from './helpers';
+import { expectTapTargets, noProblems, openGame, recordSpeech, said, seed, watchPage } from './helpers';
 import { GAMES, SECTIONS } from '../../src/games/catalog';
 
 test.describe('every game', () => {
@@ -16,6 +16,8 @@ test.describe('every game', () => {
        (two minutes for the catalog), so two a game ran out on a busy runner */
     test.setTimeout(Math.max(90_000, GAMES.length * 3_000));
     const watch = watchPage(page);
+    /* every section open, so every tile can be tapped */
+    await seed(page, { 'home-open': SECTIONS.map((s) => s.id) });
     await page.goto('/');
 
     const names = await page.locator('.tile-link .name').allTextContents();
@@ -40,6 +42,7 @@ test.describe('every game', () => {
 test.describe('home screen', () => {
   test('a game no emoji draws has its own picture, loaded and the emoji\'s size', async ({ page }) => {
     const watch = watchPage(page);
+    await seed(page, { 'home-open': SECTIONS.map((s) => s.id) });
     await page.goto('/');
     for (const game of GAMES.filter((g) => g.art)) {
       const art = page.locator(`.tile-link[data-game="${game.path}"] img.emoji.art`);
@@ -269,6 +272,57 @@ test.describe("the coach's picks", () => {
   });
 });
 
+test.describe('sections folded to a row', () => {
+  test.use({ serviceWorkers: 'block' });
+  /* the tiles in a row: two on a phone, three on an iPad upright, four on its side */
+  const perRow = (page: import('@playwright/test').Page): number => {
+    const { width, height } = page.viewportSize()!;
+    return width > height && width >= 900 ? 4 : width >= 620 ? 3 : 2;
+  };
+  const shown = (page: import('@playwright/test').Page, section: string) =>
+    page.locator(`.tiles[data-section="${section}"] .tile-link:visible`);
+
+  test('each section shows one row, and Show all opens the rest and stays open', async ({ page }) => {
+    const watch = watchPage(page);
+    await page.goto('/');
+    const row = perRow(page);
+    for (const section of SECTIONS) {
+      const n = GAMES.filter((g) => g.section === section.id).length;
+      await expect(shown(page, section.id), section.id).toHaveCount(Math.min(n, row));
+      const more = page.locator(`#tiles-${section.id} + .fold-row .fold-btn`);
+      /* a button only where there is more than a row */
+      if (n > row) await expect(more, section.id).toHaveText(`Show all ${n} games ▾`);
+      else await expect(more, section.id).toBeHidden();
+    }
+    const reading = GAMES.filter((g) => g.section === 'reading').length;
+    const more = page.locator('#tiles-reading + .fold-row .fold-btn');
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    await expectTapTargets(page, '.fold-btn');
+    await more.click();
+    await expect(shown(page, 'reading')).toHaveCount(reading);
+    await expect(more).toHaveText('Show fewer ▴');
+    await expect(more).toHaveAttribute('aria-expanded', 'true');
+    /* still open when he comes back */
+    await page.locator('.tile-link[data-game="rhyme-time"]').click();
+    await page.getByRole('button', { name: 'Back to the games' }).click();
+    await expect(shown(page, 'reading')).toHaveCount(reading);
+    await expect(shown(page, 'maths')).toHaveCount(row);
+    /* and folded again */
+    await page.locator('#tiles-reading + .fold-row .fold-btn').click();
+    await expect(shown(page, 'reading')).toHaveCount(row);
+    await page.reload();
+    await expect(shown(page, 'reading')).toHaveCount(row);
+    noProblems(watch);
+  });
+
+  test('My games and the coach\'s picks are never folded', async ({ page }) => {
+    await seed(page, { favourites: GAMES.slice(0, 7).map((g) => g.path) });
+    await page.goto('/');
+    await expect(page.locator('.mine-link:visible')).toHaveCount(7);
+    await expect(page.locator('.pick-link:visible')).toHaveCount(3);
+  });
+});
+
 test.describe('a game that will not open', () => {
   /* with the offline worker out of the way, so the page asks for the file itself */
   test.use({ serviceWorkers: 'block' });
@@ -277,6 +331,7 @@ test.describe('a game that will not open', () => {
     const errors: string[] = [];
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.route('**/assets/sound-sort-*.js', (route) => route.abort());
+    await seed(page, { 'home-open': ['reading'] });
     await page.goto('/');
     await page.locator('.tile-link[data-game="sound-sort"]').click();
     await expect(page.locator('.route-error h1')).toHaveText('Oops!');
