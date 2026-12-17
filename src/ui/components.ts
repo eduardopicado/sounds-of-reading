@@ -446,8 +446,9 @@ export function counter(label: string, initial = '0'): { node: HTMLElement; set:
 
 export interface ResultsTray {
   node: HTMLElement;
-  /** show it, with the sticker just won — none for a round that won none */
-  show: (sticker?: { face: string } | null) => void;
+  /** show it, with the sticker just won — none for a round that won none —
+      and what a perfect round's medal says (src/lib/medals.ts) */
+  show: (sticker?: { face: string } | null, medal?: string | null) => void;
   hide: () => void;
 }
 
@@ -458,14 +459,17 @@ export interface ResultsTray {
  */
 export function resultsTray(title: string | Node, body: Node, ...actions: HTMLElement[]): ResultsTray {
   const prize = el('span', { class: 'sticker fresh', hidden: 'hidden' });
+  const medalEl = el('p', { class: 'medal-won', hidden: 'hidden' });
   const row = el('div', { class: 'row', style: { marginTop: '14px' } }, ...actions);
   const node = el('div', { class: 'tray results', hidden: 'hidden' },
-    el('h2', {}, title, ' ', prize), body, row);
+    el('h2', {}, title, ' ', prize), medalEl, body, row);
   return {
     node,
-    show: (sticker) => {
+    show: (sticker, medal) => {
       prize.hidden = !sticker;
       prize.textContent = sticker?.face ?? '';
+      medalEl.hidden = !medal;
+      medalEl.textContent = medal ?? '';
       offerWarmNext(row);
       node.hidden = false;
     },

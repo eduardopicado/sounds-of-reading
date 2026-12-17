@@ -38,6 +38,7 @@ import { TRICKY, buildable, magnetFor, sightTiles, sightWordsIn } from '../conte
 import type { Tones } from '../lib/colour';
 import { shuffle } from '../lib/random';
 import { celebrate, counter, createSetup, resultsTray, scoreLine, topbar } from '../ui/components';
+import { MEDAL_CHEER, medalLine, roundMedal } from '../lib/medals';
 
 /** the longest word for letter tiles: more slots than this do not fit a phone */
 const MAX_LETTERS = 7;
@@ -317,8 +318,10 @@ export function mount(root: HTMLElement): () => void {
     const practised = log.flatMap((e) => (e.item.word ? [e.item.word.sound] : []));
     /* sight words practise no sound, so their sticker is the game's own */
     const sticker = practised.length ? award(practised) : awardFace('build-the-word', '🔤');
-    results.show(sticker);
-    celebrate(firsts === log.length ? 'Every one right!' : 'Good spelling!');
+    const levels = log.map((e) => (e.item.word ? sound(e.item.word.sound).level : e.item.sight?.level));
+    const medal = roundMedal('build-the-word', firsts === log.length, levels);
+    results.show(sticker, medal && medalLine(medal, 'level'));
+    celebrate(medal?.fresh ? MEDAL_CHEER[medal.medal] : firsts === log.length ? 'Every one right!' : 'Good spelling!');
   }
 
   root.append(node);

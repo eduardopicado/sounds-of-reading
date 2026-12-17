@@ -21,6 +21,7 @@ import { TRICKY, sightBoard } from '../content/sight';
 import type { Tones } from '../lib/colour';
 import { createSetup, topbar, winOverlay } from '../ui/components';
 import { award, awardFace } from '../lib/stickers';
+import { MEDAL_CHEER, medalLine, roundMedal } from '../lib/medals';
 import { pro } from '../lib/settings';
 import { mark } from '../lib/coach';
 
@@ -87,6 +88,8 @@ export function mount(root: HTMLElement): () => void {
   let called = new Set<string>();
   let calls = 0;
   let won = false;
+  /* a word tapped that had not been called: no medal for this card */
+  let slips = 0;
   let size = 3;
 
   function deal(): void {
@@ -147,7 +150,7 @@ export function mount(root: HTMLElement): () => void {
     }
 
     queue = shuffle(cells.filter((c) => !c.free));
-    current = null; called = new Set(); calls = 0; won = false;
+    current = null; called = new Set(); calls = 0; won = false; slips = 0;
     calledList.replaceChildren(el('span', { class: 'empty', text: 'No words yet.' }));
     pic.textContent = '🎲';
     reveal.replaceChildren();
@@ -190,6 +193,7 @@ export function mount(root: HTMLElement): () => void {
     const entry = cell.entry;
     if (won || cell.marked || !entry) return;
     if (!called.has(entry.text)) {
+      slips += 1;
       sfx.wrong();
       replay(cell.node, 'nope');
       /* the word he was listening for is the one he missed */
@@ -234,11 +238,14 @@ export function mount(root: HTMLElement): () => void {
   function finish(what: string): void {
     won = true;
     callBtn.disabled = true;
-    say('Bingo! Well done!');
     const practised = cells.flatMap((c) => (c.marked && c.entry?.word ? [c.entry.word.sound] : []));
     /* sight words practise no sound, so their sticker is the game's own */
     const prize = practised.length ? award(practised)?.face : awardFace('bingo', '🎯').face;
-    life.later(() => win.show(`You filled ${what} in ${calls} words.`, prize), 450);
+    /* no word tapped before it was called: a medal by the hardest sound's level */
+    const medal = roundMedal('bingo', slips === 0, practised.map((id) => sound(id).level));
+    say(medal?.fresh ? `Bingo! ${MEDAL_CHEER[medal.medal]}` : 'Bingo! Well done!');
+    const told = medal ? ` ${medalLine(medal, 'level')}` : '';
+    life.later(() => win.show(`You filled ${what} in ${calls} words.${told}`, prize), 450);
   }
 
   callBtn.addEventListener('click', call);

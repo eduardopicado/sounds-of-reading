@@ -256,7 +256,12 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        time or not), warm-up.ts (the warm-up on home: the
                        steps he has missed lately and Real or Silly?, short
                        rounds in the games themselves, Next from one to the
-                       next, planned once a day), stickers.ts, crests.ts (team crests a grown-up adds,
+                       next, planned once a day), stickers.ts (one for every
+                       round finished), medals.ts (bronze, silver and gold for
+                       a round with every one right first time: by the step
+                       it started on, a third of the ladder each, or by the
+                       reading level of its words; kept for good, one of
+                       each per game), crests.ts (team crests a grown-up adds,
                        kept on the device), colour.ts, highlight.ts (a word with
                        its sound marked), router.ts, life.ts (a game's timers),
                        strokes.ts (judging a traced stroke), drag.ts (one finger

@@ -21,6 +21,7 @@ import { award } from '../lib/stickers';
 import { pro } from '../lib/settings';
 import { coachPick, mark } from '../lib/coach';
 import { here as warmUpHere } from '../lib/warm-up';
+import { MEDAL_CHEER, medalLine, roundMedal } from '../lib/medals';
 
 export function mount(root: HTMLElement): () => void {
   const life = lifetime();
@@ -170,8 +171,9 @@ export function mount(root: HTMLElement): () => void {
       resultList.append(li);
     }
     const sticker = award(log.map((entry) => entry.word.sound));
-    results.show(sticker);
-    celebrate(right === log.length ? 'Perfect!' : 'Good reading!');
+    const medal = roundMedal('real-or-silly', right === log.length, log.map((entry) => sound(entry.word.sound).level), !!warm);
+    results.show(sticker, medal && medalLine(medal, 'level'));
+    celebrate(medal?.fresh ? MEDAL_CHEER[medal.medal] : right === log.length ? 'Perfect!' : 'Good reading!');
   }
 
   realBtn.addEventListener('click', () => answer(true));

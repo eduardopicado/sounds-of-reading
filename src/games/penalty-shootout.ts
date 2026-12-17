@@ -36,6 +36,7 @@ import { confetti, createSetup, resultsTray, topbar } from '../ui/components';
 import { read, write } from '../lib/storage';
 import { RIVALS, TEAMS, YOU, kit, label, player, real, teamById, type Team } from './teams';
 import { narrate, narrationSelect } from './narration';
+import { medalLine, roundMedal } from '../lib/medals';
 
 /* Where the shootout is, as one value: waiting for kick-off; his kick,
    aiming (a word tapped, or the ball flicked); in goal, listening while the
@@ -495,7 +496,9 @@ export function mount(root: HTMLElement): () => void {
     /* a sticker for a win or a draw — the words were read either way, but a
        win should feel like one */
     const sticker = won || level ? award(log.map((k) => k.word.sound)) : null;
-    results.show(sticker);
+    /* every word read right, his kicks and his saves: a medal, whoever won */
+    const medal = roundMedal('penalty-shootout', log.length > 0 && log.every((k) => k.ok), log.map((k) => sound(k.word.sound).level));
+    results.show(sticker, medal && medalLine(medal, 'level'));
     sfx.whistle();
     if (won || level) {
       later(() => { sfx.win(); confetti(); }, 350);

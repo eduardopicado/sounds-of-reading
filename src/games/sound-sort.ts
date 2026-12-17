@@ -25,6 +25,7 @@ import { read, write } from '../lib/storage';
 import { celebrate, counter, createSetup, resultsTray, scoreLine, topbar } from '../ui/components';
 import { award } from '../lib/stickers';
 import { mark } from '../lib/coach';
+import { MEDAL_CHEER, medalLine, roundMedal } from '../lib/medals';
 
 
 export function mount(root: HTMLElement): () => void {
@@ -243,8 +244,10 @@ export function mount(root: HTMLElement): () => void {
       resultList.append(li);
     }
     const sticker = award(log.map((entry) => entry.word.sound));
-    results.show(sticker);
-    celebrate(firstTry === log.length ? 'Perfect sorting!' : 'Nice work!');
+    /* every one first time: a medal by the hardest sound's level (src/lib/medals.ts) */
+    const medal = roundMedal('sound-sort', firstTry === log.length, log.map((entry) => sound(entry.word.sound).level));
+    results.show(sticker, medal && medalLine(medal, 'level'));
+    celebrate(medal?.fresh ? MEDAL_CHEER[medal.medal] : firstTry === log.length ? 'Perfect sorting!' : 'Nice work!');
   }
 
   /* dragging, as well as tapping — the prototype supported both and the child
