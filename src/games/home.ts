@@ -14,6 +14,7 @@ import { sfx } from '../lib/sfx';
 import { PRACTICE_SOUNDS, sound, type Sound } from '../content/index';
 import { confetti } from '../ui/components';
 import { stickers } from '../lib/stickers';
+import { MEDAL_FACE, MEDAL_NAME, allMedals, bestMedal } from '../lib/medals';
 import { played } from '../lib/played';
 import { favourites, isFavourite, toggleFavourite } from '../lib/favourites';
 import { settings } from '../lib/settings';
@@ -169,6 +170,9 @@ export function mount(root: HTMLElement): () => void {
       el('span', { class: 'name', text: tile.name }),
       el('span', { class: 'what', text: tile.what }),
     );
+    /* the best medal he has won in it, in the corner the star is not in */
+    const medal = bestMedal(tile.path);
+    if (medal) link.append(el('span', { class: 'tile-medal', text: MEDAL_FACE[medal], 'aria-label': `${MEDAL_NAME[medal]} medal` }));
     holdToStar(link, tile);
     return link;
   };
@@ -281,6 +285,25 @@ export function mount(root: HTMLElement): () => void {
   }
   const bookTray = el('div', { class: 'tray' }, el('h2', {}, 'Your stickers'), book);
 
+  /* the medals: gold first, each with its game's picture (src/lib/medals.ts) */
+  const won = allMedals();
+  const shelf = el('div', { class: 'medal-shelf' });
+  if (!won.length) {
+    shelf.append(el('span', { class: 'empty', text: 'Get every one right first time in a round to win a medal: 🥉 bronze, then 🥈 silver and 🥇 gold on harder steps.' }));
+  }
+  for (const m of won) {
+    const game = GAMES.find((g) => g.path === m.game);
+    if (!game) continue;
+    const label = `${MEDAL_NAME[m.medal]} medal, ${game.name}`;
+    shelf.append(el('span', { class: `medal ${m.medal}`, title: label, 'aria-label': label },
+      el('span', { class: 'medal-face', text: MEDAL_FACE[m.medal], 'aria-hidden': 'true' }),
+      el('span', { class: 'medal-game', text: game.emoji, 'aria-hidden': 'true' })));
+  }
+  const count = (medal: 'gold' | 'silver' | 'bronze'): number => won.filter((m) => m.medal === medal).length;
+  const medalTray = el('div', { class: 'tray medals' },
+    el('h2', {}, 'Your medals', won.length ? el('span', { class: 'medal-count', text: ` 🥇 ${count('gold')} · 🥈 ${count('silver')} · 🥉 ${count('bronze')}` }) : ''),
+    shelf);
+
   const grownUps = holdButton('⚙ Grown-ups', () => { sfx.tap(); go('grown-ups'); });
 
   /* with more than one profile, whose this is, always (src/lib/profiles.ts);
@@ -304,6 +327,7 @@ export function mount(root: HTMLElement): () => void {
     warmUp,
     picks,
     ...sections,
+    medalTray,
     bookTray,
     el('div', { class: 'grown-ups-row' }, grownUps.node),
   );

@@ -35,6 +35,7 @@ import { pieces, type Piece } from '../content/graphemes';
 import { confetti, counter, createSetup, resultsTray, scoreLine, topbar } from '../ui/components';
 import { TEAMS, YOU, label, player, rivalFor, teamById, type Team } from './teams';
 import { narrate, narrationSelect } from './narration';
+import { MEDAL_CHEER, medalLine, roundMedal } from '../lib/medals';
 
 /** how long the goal or the save stays on screen before the next word:
     long enough for the commentator's shout and then the word */
@@ -327,10 +328,11 @@ export function mount(root: HTMLElement): () => void {
       resultList.append(li);
     }
     const sticker = award(log.map((e) => e.word.sound));
-    results.show(sticker);
+    const medal = roundMedal('pass-and-shoot', scored === log.length, log.map((e) => sound(e.word.sound).level));
+    results.show(sticker, medal && medalLine(medal, 'level'));
     sfx.whistle();
     later(() => { sfx.win(); confetti(); }, 350);
-    say(scored === log.length ? 'Every one a goal!' : 'Good passing!');
+    say(medal?.fresh ? MEDAL_CHEER[medal.medal] : scored === log.length ? 'Every one a goal!' : 'Good passing!');
   }
 
   /* a turned phone moves every player; put the ball back at the right feet */

@@ -34,6 +34,7 @@ import { ALL_STORIES, LEVELS, type Level, type SightWord, type Story } from '../
 import { TRICKY, sightSetsUpTo, sightWordsIn } from '../content/sight';
 import { SCOOPS, askable, findLine, huntFor, pieces, scoopsOf } from '../content/stories';
 import { celebrate, counter, resultsTray, scoreLine, topbar } from '../ui/components';
+import { MEDAL_CHEER, medalLine, roundMedal } from '../lib/medals';
 
 type Mode = 'one' | 'all' | 'scoops';
 
@@ -336,8 +337,9 @@ export function mount(root: HTMLElement): () => void {
     for (const n of [ask, book, which, note, actions]) n.hidden = true;
     resultList.replaceChildren(...log.map((e) => el('li', { class: e.misses ? 'miss' : '' },
       e.story.title, e.misses ? el('span', { class: 'mk', text: `${e.misses} to look at again` }) : '')));
-    results.show(awardFace('read-and-point', '👉'));
-    celebrate(log.every((e) => !e.misses) ? 'Every one first time!' : 'Good reading!');
+    const medal = roundMedal('read-and-point', log.every((e) => !e.misses), log.map((e) => e.story.level));
+    results.show(awardFace('read-and-point', '👉'), medal && medalLine(medal, 'level'));
+    celebrate(medal?.fresh ? MEDAL_CHEER[medal.medal] : log.every((e) => !e.misses) ? 'Every one first time!' : 'Good reading!');
   }
 
   root.append(node);

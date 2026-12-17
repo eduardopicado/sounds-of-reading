@@ -51,7 +51,7 @@ test('every game in the maths frame opens on the same Start screen, so one check
   await page.goto(`/#/${ON_START[0].path}`);
   await expect(page.locator('.mx-ready')).toBeVisible();
   const first = await shape();
-  expect(first).toBe('div.wrap div.mx-ready.tray p.mx-ready-step p.mx-ready-how button.btn.mx-go');
+  expect(first).toBe('div.wrap div.mx-ready.tray p.mx-ready-step p.mx-ready-medal p.mx-ready-how button.btn.mx-go');
   for (const g of ON_START.slice(1)) {
     await page.goto(`/#/${g.path}`);
     await expect(page.locator('.mx-ready'), g.path).toBeVisible();

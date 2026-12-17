@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**5482 clips, about 206282 characters.**
+**5488 clips, about 206383 characters.**
 
-## English (Stuart, Australian): 4635
+## English (Stuart, Australian): 4641
 
 - "Big" is the plain word. The whale was so huge it was as long as a bus.
 - "Come and sit by me."
@@ -537,6 +537,9 @@ exactly these, with the voices in public/audio/README.md.
 - Between the red and yellow flags
 - Big and large mean the same.
 - Bin night! Put each thing in its bin.
+- Bingo! Bronze medal!
+- Bingo! Gold medal!
+- Bingo! Silver medal!
 - Bins all sorted!
 - Biscuits are a sometimes food: a treat for a party, not for every day.
 - Biscuits are a sometimes food. Swap them for an everyday one.
@@ -571,6 +574,7 @@ exactly these, with the voices in public/audio/README.md.
 - Broccoli
 - Broccoli is an everyday food: it helps you grow, run and play.
 - Broccoli is in the vegetable group. Vegetables keep you well and help you grow.
+- Bronze medal!
 - buck, et, bucket
 - bucket
 - Bump! The player hit a cone. Fix the program and try again.
@@ -889,6 +893,7 @@ exactly these, with the voices in public/audio/README.md.
 - Goal! The program worked.
 - Goalpost is goal and post.
 - Gold and fish make goldfish.
+- Gold medal!
 - Goldfish is gold and fish.
 - Good calendar reading!
 - Good choosing!
@@ -2255,6 +2260,7 @@ exactly these, with the voices in public/audio/README.md.
 - Shut is a rule-breaker: it does not change. Yesterday I shut.
 - Shut, shut: it does not change at all.
 - Shut, shut.
+- Silver medal!
 - Sing a song all day long.
 - Sing a song all day…
 - Sing is a rule-breaker: yesterday I sang.
