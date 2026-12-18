@@ -19,10 +19,14 @@
  * a mistake here: he tapped "they" thinking it was "the", and now he has
  * heard the difference. A word found lights up, its tricky letters marked,
  * as in Tricky Words. "Read it to me" reads the story a sentence at a time
- * with the sentence lit, for reading along, at any point. */
+ * with the sentence lit, for reading along, at any point.
+ *
+ * Where a story is, is one Phase, and to() draws what that phase shows; the
+ * reading aloud is its own small machine (a lifetime while it reads), which
+ * a tap, the next story or leaving stops in one place, stopReading(). */
 
 import { el, replay } from '../lib/dom';
-import { lifetime } from '../lib/life';
+import { lifetime, type Life } from '../lib/life';
 import { shuffle } from '../lib/random';
 import { say } from '../lib/speech';
 import { sfx } from '../lib/sfx';
@@ -37,6 +41,31 @@ import { celebrate, counter, resultsTray, scoreLine, topbar } from '../ui/compon
 import { MEDAL_CHEER, medalLine, roundMedal } from '../lib/medals';
 
 type Mode = 'one' | 'all' | 'scoops';
+
+/** where a story is */
+type Phase =
+  /** finding sight words: one word, or every one */
+  | 'hunting'
+  /** every one found: on to the next story */
+  | 'found'
+  /** read in scoops, each in turn */
+  | 'scooping'
+  /** every scoop read: which way reads like talking? */
+  | 'which'
+  /** answered: on to the next story */
+  | 'answered'
+  /** the round is over */
+  | 'results';
+
+/** what each phase shows; the rest is hidden */
+const SHOWS: Record<Phase, { story: boolean; which: boolean; next: boolean }> = {
+  hunting: { story: true, which: false, next: false },
+  found: { story: true, which: false, next: true },
+  scooping: { story: true, which: false, next: false },
+  which: { story: true, which: true, next: false },
+  answered: { story: true, which: true, next: true },
+  results: { story: false, which: false, next: false },
+};
 
 /** how long to wait for a sentence that never says it has finished: some voices never do */
 const sentenceMs = (s: string): number => 1200 + s.length * 75;
@@ -118,14 +147,36 @@ export function mount(root: HTMLElement): () => void {
   let misses = 0;
   let totalFound = 0;
   let log: { story: Story; misses: number }[] = [];
-  /** stops the story being read aloud */
-  let reading = 0;
+  /** set only through to(), which draws it */
+  let phase: Phase = 'hunting';
+  /** the story being read aloud, or null */
+  let reader: Life | null = null;
 
   const mode = (): Mode => modeSel.value as Mode;
 
+  function to(p: Phase): void {
+    phase = p;
+    node.dataset.phase = p;
+    const v = SHOWS[p];
+    for (const n of [ask, book, note, actions]) n.hidden = !v.story;
+    /* a story with no sentence to ask about has nothing to show here */
+    which.hidden = !v.which || !which.childElementCount;
+    nextBtn.hidden = !v.next;
+    nextBtn.textContent = index + 1 < queue.length ? 'Next story ▶' : 'Finish';
+    if (p !== 'results') results.hide();
+  }
+
+  /** stops the reading aloud, and nothing stays lit */
+  function stopReading(): void {
+    reader?.end();
+    reader = null;
+    for (const w of words) w.node.classList.remove('reading');
+    for (const b of scoops) b.classList.remove('reading');
+  }
+
   function start(): void {
     life.clear();
-    reading += 1;
+    stopReading();
     const upTo = Number(levelSel.value) as Level;
     sight = sightWordsIn(sightSetsUpTo([upTo]));
     /* his own level first, then the levels below it, each shuffled */
@@ -135,24 +186,21 @@ export function mount(root: HTMLElement): () => void {
     index = 0; totalFound = 0; log = [];
     foundCount.set(0);
     totalEl.textContent = String(queue.length);
-    results.hide();
-    for (const n of [ask, book, note, actions]) n.hidden = false;
     foundCount.node.hidden = mode() === 'scoops';
-    show();
+    begin();
   }
 
-  function show(): void {
-    reading += 1;
+  /** the story at index, from the start */
+  function begin(): void {
+    stopReading();
     const story = queue[index];
     storyNum.set(index + 1);
     title.textContent = story.title;
-    nextBtn.hidden = true;
     note.textContent = '';
     found = 0; misses = 0;
-    which.hidden = true;
     which.replaceChildren();
     scoops = [];
-    if (mode() === 'scoops') { showScoops(story); return; }
+    if (mode() === 'scoops') { beginScoops(story); return; }
 
     const sightTexts = new Set(sight.map((w) => w.text.toLowerCase()));
     target = mode() === 'one' ? huntFor(story, sight) : null;
@@ -176,6 +224,7 @@ export function mount(root: HTMLElement): () => void {
       : ['Find every sight word']));
     hear.hidden = !target;
     drawTally();
+    to('hunting');
     say(findLine(target));
   }
 
@@ -185,7 +234,7 @@ export function mount(root: HTMLElement): () => void {
 
   /* ── Read in scoops ──────────────────────────────────────────────────── */
 
-  function showScoops(story: Story): void {
+  function beginScoops(story: Story): void {
     target = null;
     words = [];
     nextScoop = 0;
@@ -199,6 +248,7 @@ export function mount(root: HTMLElement): () => void {
     hear.hidden = true;
     markNext();
     drawTally();
+    to('scooping');
     say(SCOOPS.ask);
   }
 
@@ -207,10 +257,11 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function tapScoop(k: number): void {
-    reading += 1;
-    for (const b of scoops) b.classList.remove('reading');
+    /* a tap stops the story being read aloud: he is reading it now */
+    stopReading();
     const b = scoops[k];
-    if (k < nextScoop) { say(b.textContent ?? ''); return; }
+    /* one already read, or every one read: heard again */
+    if (phase !== 'scooping' || k < nextScoop) { say(b.textContent ?? ''); return; }
     if (k > nextScoop) {
       /* in order: the one to read next shows itself */
       replay(scoops[nextScoop], 'nope');
@@ -232,6 +283,8 @@ export function mount(root: HTMLElement): () => void {
 
   /** one of the story's sentences scooped right and wrong: which reads like talking? */
   function askWhich(story: Story): void {
+    /* only for the story still being read, and only once */
+    if (phase !== 'scooping' || queue[index] !== story) return;
     const qs = askable(story);
     if (!qs.length) { endScoops(); return; }
     const q = qs[Math.floor(Math.random() * qs.length)];
@@ -239,6 +292,7 @@ export function mount(root: HTMLElement): () => void {
       const b = el('button', { class: 'rp-way', type: 'button', dataset: { way: kind }, 'aria-label': parts.join(' / ') },
         ...parts.flatMap((p, i) => [...(i ? [' '] : []), el('span', { class: 'rp-way-scoop', text: p })])) as HTMLButtonElement;
       b.addEventListener('click', () => {
+        if (phase !== 'which') return;
         for (const w of ways) w.disabled = true;
         const ok = kind === 'right';
         right.classList.add('right');
@@ -253,22 +307,21 @@ export function mount(root: HTMLElement): () => void {
     const right = way('right', q.right);
     const ways = shuffle([right, way('bad', q.bad.scoops)]);
     which.replaceChildren(el('p', { class: 'rp-which-ask', text: SCOOPS.which }), el('div', { class: 'rp-ways' }, ...ways));
-    which.hidden = false;
     note.textContent = SCOOPS.done;
+    to('which');
     say(`${SCOOPS.done} ${SCOOPS.which}`);
   }
 
   function endScoops(): void {
     log.push({ story: queue[index], misses });
-    nextBtn.hidden = false;
-    nextBtn.textContent = index + 1 < queue.length ? 'Next story ▶' : 'Finish';
+    to('answered');
   }
 
   function tap(entry: { word: string; node: HTMLButtonElement; found: boolean }): void {
     /* a tap stops the story being read aloud: he is reading it now */
-    reading += 1;
-    for (const w of words) w.node.classList.remove('reading');
-    if (entry.found) { say(entry.word); return; }
+    stopReading();
+    /* one found already, or every one found: heard again, never a miss */
+    if (entry.found || phase !== 'hunting') { say(entry.word); return; }
     if (!wanted.has(entry.word)) {
       /* the useful part of a mistake: he hears what he tapped */
       misses += 1;
@@ -294,27 +347,27 @@ export function mount(root: HTMLElement): () => void {
   }
 
   function done(): void {
-    const story = queue[index];
-    log.push({ story, misses });
+    log.push({ story: queue[index], misses });
     note.textContent = target ? `You found every ${target}!` : 'You found every sight word!';
     sfx.win();
-    nextBtn.hidden = false;
-    nextBtn.textContent = index + 1 < queue.length ? 'Next story ▶' : 'Finish';
+    to('found');
   }
 
   function next(): void {
-    reading += 1;
+    if (phase !== 'found' && phase !== 'answered') return;
     index += 1;
     if (index >= queue.length) { finish(); return; }
-    show();
+    begin();
   }
 
   /** the story aloud, one sentence at a time, each lit as it is read; in
       scoops, a scoop at a time */
   function readAloud(): void {
     const story = queue[index];
-    if (!story) return;
-    const me = (reading += 1);
+    if (!story || phase === 'results') return;
+    stopReading();
+    const me = lifetime();
+    reader = me;
     const inScoops = mode() === 'scoops';
     const lines = inScoops ? scoopsOf(story) : story.sentences;
     const light = (n: number): void => {
@@ -322,19 +375,20 @@ export function mount(root: HTMLElement): () => void {
       else for (const w of words) w.node.classList.toggle('reading', w.sentence === n);
     };
     const step = (n: number): void => {
-      if (me !== reading || !life.alive()) return;
-      if (n >= lines.length) { light(-1); return; }
+      if (!me.alive()) return;
+      if (n >= lines.length) { stopReading(); return; }
       light(n);
       let moved = false;
-      const go = (): void => { if (moved) return; moved = true; life.later(() => step(n + 1), inScoops ? 400 : 250); };
+      const go = (): void => { if (moved) return; moved = true; me.later(() => step(n + 1), inScoops ? 400 : 250); };
       say(lines[n], { onEnd: go });
-      life.later(go, sentenceMs(lines[n]));
+      me.later(go, sentenceMs(lines[n]));
     };
     step(0);
   }
 
   function finish(): void {
-    for (const n of [ask, book, which, note, actions]) n.hidden = true;
+    stopReading();
+    to('results');
     resultList.replaceChildren(...log.map((e) => el('li', { class: e.misses ? 'miss' : '' },
       e.story.title, e.misses ? el('span', { class: 'mk', text: `${e.misses} to look at again` }) : '')));
     const medal = roundMedal('read-and-point', log.every((e) => !e.misses), log.map((e) => e.story.level));
@@ -344,5 +398,5 @@ export function mount(root: HTMLElement): () => void {
 
   root.append(node);
   start();
-  return () => { reading += 1; life.end(); };
+  return () => { stopReading(); life.end(); };
 }
