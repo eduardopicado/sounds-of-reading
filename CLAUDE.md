@@ -244,11 +244,13 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        effects, made from tones or recorded, and the music
                        game's claps, drum and whistle on the audio clock), audio.ts and
                        clip-id.ts (recorded words, and which voice says
-                       them: public/audio/README.md), word-cache.ts (the
+                       them: public/audio/README.md; a list that could not
+                       be fetched is asked for again), word-cache.ts (the
                        words are not installed with the app but saved as each
                        is first heard; offline, one never heard is said by
                        the device voice), save-words.ts (Grown-ups' Words for
-                       a trip: every one saved at once before going offline),
+                       a trip: every one saved at once before going offline,
+                       the card drawn from one TripState),
                        storage.ts,
                        settings.ts, coach.ts (the record of how each sound is
                        going), practice.ts (the same for each step of the
@@ -270,7 +272,8 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        then the answer shown until what is said has finished
                        and what is written has been read), recorder.ts (the
                        microphone, for Be the Commentator), dom.ts, random.ts,
-                       update.ts (the "new version, tap to update" button),
+                       update.ts (the "new version, tap to update" button,
+                       given back if a tap has not reloaded in 10 seconds),
                        backup.ts (his progress saved to a file from Grown-ups
                        and put back, all or nothing; storage.ts reads and
                        replaces the lot), profiles.ts (who is playing:

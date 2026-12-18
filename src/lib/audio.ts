@@ -18,17 +18,79 @@
 import { clipId, speakable } from './clip-id';
 import { WORD_CACHE, clipIdOf } from './word-cache';
 
-/** ids we have a file for; empty until the manifest loads, or if it never does */
-let have: Set<string> | null = null;
-let loading: Promise<void> | null = null;
+/**
+ * A list of recordings (a manifest), and where it has got to:
+ * - idle: not asked for yet;
+ * - loading: on its way;
+ * - ready: here. A build with no recordings has none, and its list is
+ *   missing (a 404): that is ready and empty, every word to the device voice;
+ * - failed: it could not be fetched (no internet the first time the app
+ *   opened). Not the same as "no recordings": it is asked for again when
+ *   the device comes back online, or when the list is next wanted, so the
+ *   recorded voice comes back without closing the app.
+ */
+type ListState =
+  | { kind: 'idle' }
+  | { kind: 'loading'; done: Promise<void> }
+  | { kind: 'ready'; ids: Set<string> }
+  | { kind: 'failed'; url: string };
+
+interface List {
+  state: ListState;
+  /** fetch it, unless it is here or on its way */
+  load: (url: string) => Promise<void>;
+  has: (id: string) => boolean;
+  size: () => number;
+}
+
+function list(arrived: (url: string) => void): List {
+  const me: List = {
+    state: { kind: 'idle' },
+    load: (url) => {
+      const st = me.state;
+      if (st.kind === 'loading') return st.done;
+      if (st.kind === 'ready') return Promise.resolve();
+      /* loading before the fetch starts, so a fetch that fails at once
+         still ends as failed, not loading */
+      let settle = (): void => undefined;
+      const done = new Promise<void>((resolve) => { settle = resolve; });
+      me.state = { kind: 'loading', done };
+      void (async () => {
+        try {
+          const res = await fetch(url, { cache: 'force-cache' });
+          const got: unknown = res.ok ? await res.json() : [];
+          me.state = { kind: 'ready', ids: new Set(Array.isArray(got) ? got.filter((x): x is string => typeof x === 'string') : []) };
+          if (res.ok) arrived(url);
+        } catch {
+          me.state = { kind: 'failed', url };
+        } finally {
+          settle();
+        }
+      })();
+      return done;
+    },
+    has: (id) => me.state.kind === 'ready' && me.state.ids.has(id),
+    size: () => (me.state.kind === 'ready' ? me.state.ids.size : 0),
+  };
+  return me;
+}
+
 let base = '';
+/** the words: ids we have a file for */
+const clips = list((url) => { if (!base) setClipBase(url.replace(/\/[^/]*$/, '')); });
 
 /* The sounds on their own ("sss", "sh", "ai" as in rain), one per phoneme
    (PHONEMES in src/content/words.ts), in a folder and a manifest of their
    own: the sound "a" and the word "a" are never the same clip. */
-let sounds: Set<string> | null = null;
-let soundsLoading: Promise<void> | null = null;
 let soundBase = '';
+const sounds = list((url) => { soundBase = url.replace(/\/[^/]*$/, ''); });
+
+/* a list that failed for want of internet is asked for again when it is back */
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('online', () => {
+    for (const l of [clips, sounds]) if (l.state.kind === 'failed') void l.load(l.state.url);
+  });
+}
 
 /** where the clips live, relative to the page, so any deploy path works */
 export function setClipBase(url: string): void {
@@ -38,23 +100,12 @@ export function setClipBase(url: string): void {
 /**
  * Loads the list of clips we shipped.
  *
- * A missing or unreadable manifest is not an error: it means this build has
- * no recorded audio, and every word goes to the device voice instead.
+ * A missing manifest is not an error: it means this build has no recorded
+ * audio, and every word goes to the device voice instead. One that could
+ * not be fetched is tried again (ListState above).
  */
-export async function loadClips(url = './audio/clips.json'): Promise<void> {
-  if (loading) return loading;
-  loading = (async () => {
-    try {
-      const res = await fetch(url, { cache: 'force-cache' });
-      if (!res.ok) { have = new Set(); return; }
-      const list: unknown = await res.json();
-      have = new Set(Array.isArray(list) ? list.filter((x): x is string => typeof x === 'string') : []);
-      if (!base) setClipBase(url.replace(/\/[^/]*$/, ''));
-    } catch {
-      have = new Set();
-    }
-  })();
-  return loading;
+export function loadClips(url = './audio/clips.json'): Promise<void> {
+  return clips.load(url);
 }
 
 /**
@@ -62,20 +113,8 @@ export async function loadClips(url = './audio/clips.json'): Promise<void> {
  * that needs a bare sound stays hidden: the device voice would say a letter's
  * name instead.
  */
-export async function loadSounds(url = './audio/sounds/sounds.json'): Promise<void> {
-  if (soundsLoading) return soundsLoading;
-  soundsLoading = (async () => {
-    try {
-      const res = await fetch(url, { cache: 'force-cache' });
-      if (!res.ok) { sounds = new Set(); return; }
-      const list: unknown = await res.json();
-      sounds = new Set(Array.isArray(list) ? list.filter((x): x is string => typeof x === 'string') : []);
-      soundBase = url.replace(/\/[^/]*$/, '');
-    } catch {
-      sounds = new Set();
-    }
-  })();
-  return soundsLoading;
+export function loadSounds(url = './audio/sounds/sounds.json'): Promise<void> {
+  return sounds.load(url);
 }
 
 /* The recorded words already on the iPad. The service worker saves each
@@ -99,8 +138,9 @@ export async function loadKept(): Promise<void> {
 /** every recorded word's address, for saving them all at once (Grown-ups,
     src/lib/save-words.ts); none when this build has no recordings */
 export async function recordedWords(): Promise<string[]> {
-  await loadClips();
-  return have ? [...have].map((id) => `${base}/${id}.mp3`) : [];
+  /* asked for again here if it failed: Grown-ups opened with the internet back */
+  await (clips.state.kind === 'failed' ? clips.load(clips.state.url) : loadClips());
+  return clips.state.kind === 'ready' ? [...clips.state.ids].map((id) => `${base}/${id}.mp3`) : [];
 }
 
 /** is the device offline, so only what is saved can play? */
@@ -108,19 +148,19 @@ const offline = (): boolean => typeof navigator !== 'undefined' && navigator.onL
 
 /** is there a recording of this sound (a key of PHONEMES)? */
 export function hasSound(phoneme: string): boolean {
-  return !!sounds?.has(phoneme);
+  return sounds.has(phoneme);
 }
 
 /** the list of recordings, while it is still on its way: a word said before
     it arrives would miss its recording and go to the device voice */
 export function clipsPending(): Promise<void> | null {
-  return have === null && loading ? loading : null;
+  return clips.state.kind === 'loading' ? clips.state.done : null;
 }
 
 /** is there a recording of this, or does it need the device voice? */
 export function hasClip(text: string): boolean {
-  if (!have || !text) return false;
-  return have.has(clipId(text));
+  if (!text) return false;
+  return clips.has(clipId(text));
 }
 
 /* One element plays every recording.
@@ -153,7 +193,7 @@ const element = (): HTMLAudioElement => {
  * Safari has marked the element as started by a tap.
  */
 export function unlockClips(): void {
-  if (unlocked || (!have?.size && !sounds?.size)) return;
+  if (unlocked || (!clips.size() && !sounds.size())) return;
   try {
     const audio = element();
     /* saying a word already, so already allowed */

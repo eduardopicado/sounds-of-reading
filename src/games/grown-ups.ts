@@ -15,7 +15,7 @@ import { read } from '../lib/storage';
 import { describeVoice, englishVoices, onVoicesChanged, onlyCompactVoices, say } from '../lib/speech';
 import { hasClip, loadKept, recordedWords } from '../lib/audio';
 import { WORD_CACHE } from '../lib/word-cache';
-import { countLine, countSaved, endLine, saveWords, savingLine, sizeOf, type SaveCount } from '../lib/save-words';
+import { countSaved, saveWords, tripView, type SaveCount, type TripState } from '../lib/save-words';
 import { LEVELS, PRACTICE_SOUNDS, sound, type Level, type Sound } from '../content/index';
 import { chip, confirmButton, topbar } from '../ui/components';
 import { clearStickers } from '../lib/stickers';
@@ -579,22 +579,22 @@ export function mount(root: HTMLElement): () => void {
   const wordsCard = card('Words for a trip', 'words',
     el('p', { class: 'tag', text: 'Each recorded word is saved on this iPad the first time he hears it. With no internet, a word he hasn’t heard yet is said by the iPad’s own voice instead. Before a trip, save them all here, and keep this page open until it finishes.' }),
     el('div', { class: 'row' }, wordsButton), wordsBar, wordsSaid);
-  /* shown once it knows there are recordings and somewhere to keep them */
-  wordsCard.hidden = true;
-  /** the saving under way, stopped by the button or by leaving the page */
-  let saving: AbortController | null = null;
-  let wordsLeft = 0;
-
-  const showWords = (count: SaveCount): void => {
-    wordsLeft = count.total - count.saved;
-    wordsBar.max = Math.max(1, count.total);
-    wordsBar.value = count.saved;
-    wordsSaid.textContent = saving ? savingLine(count) : countLine(count);
+  /** where the card is (TripState in src/lib/save-words.ts): set only
+      through showTrip, which draws all of it */
+  let trip: TripState = { kind: 'counting' };
+  const showTrip = (next: TripState): void => {
+    trip = next;
+    const v = tripView(next);
+    wordsCard.hidden = !v.shown;
+    wordsCard.dataset.state = next.kind;
+    wordsButton.textContent = v.button;
+    wordsButton.disabled = !v.live;
+    wordsSaid.textContent = v.said;
+    wordsBar.hidden = !v.bar;
+    wordsBar.max = Math.max(1, v.bar?.total ?? 1);
+    wordsBar.value = v.bar?.saved ?? 0;
   };
-  const showWordsButton = (): void => {
-    wordsButton.textContent = saving ? '■ Stop' : wordsLeft ? `⬇️ Save all words (${sizeOf(wordsLeft)})` : '✅ All saved';
-    wordsButton.disabled = !saving && !wordsLeft;
-  };
+  showTrip(trip);
 
   async function wordStore(): Promise<Cache | null> {
     try {
@@ -604,32 +604,34 @@ export function mount(root: HTMLElement): () => void {
     }
   }
 
-  async function drawWords(): Promise<void> {
+  /** shown once it knows there are recordings and somewhere to keep them */
+  async function countWords(): Promise<void> {
     const [store, urls] = await Promise.all([wordStore(), recordedWords()]);
-    if (!store || !urls.length || saving) return;
-    showWords(await countSaved(urls, store));
-    showWordsButton();
-    wordsCard.hidden = false;
+    if (!store || !urls.length) { showTrip({ kind: 'none' }); return; }
+    showTrip({ kind: 'ready', count: await countSaved(urls, store) });
   }
 
   wordsButton.addEventListener('click', () => {
-    if (saving) { saving.abort(); return; }
-    const mine = new AbortController();
-    saving = mine;
-    showWordsButton();
-    wordsBar.hidden = false;
+    if (trip.kind === 'saving') {
+      trip.stop.abort();
+      showTrip({ kind: 'stopping', count: trip.count });
+      return;
+    }
+    if (trip.kind !== 'ready') return;
+    const stop = new AbortController();
+    showTrip({ kind: 'saving', count: trip.count, stop });
     /* asks the iPad to keep them when it is short of space */
     try { void navigator.storage?.persist?.().catch(() => undefined); } catch { /* not offered here */ }
+    const progress = (count: SaveCount): void => {
+      if (trip.kind === 'saving') showTrip({ kind: 'saving', count, stop });
+      else if (trip.kind === 'stopping') showTrip({ kind: 'stopping', count });
+    };
     void (async () => {
       const [store, urls] = await Promise.all([wordStore(), recordedWords()]);
       const result = store
-        ? await saveWords(urls, { store, signal: mine.signal, onProgress: showWords })
+        ? await saveWords(urls, { store, signal: stop.signal, onProgress: progress })
         : { saved: 0, total: urls.length, failed: 0, outcome: 'full' as const };
-      saving = null;
-      wordsBar.hidden = true;
-      showWords(result);
-      showWordsButton();
-      wordsSaid.textContent = endLine(result);
+      showTrip({ kind: 'ready', count: result, ended: result });
       /* the games now know these words are here, with no signal */
       void loadKept();
     })();
@@ -672,11 +674,11 @@ export function mount(root: HTMLElement): () => void {
   );
 
   draw();
-  void drawWords();
+  void countWords();
   root.append(node);
   return () => {
     stopWatchingVoices();
     /* leaving stops the saving; what is saved stays saved */
-    saving?.abort();
+    if (trip.kind === 'saving') trip.stop.abort();
   };
 }

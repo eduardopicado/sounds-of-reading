@@ -5,7 +5,7 @@
  *   npm run test:unit */
 
 import { describe, expect, it } from 'vitest';
-import { countLine, countSaved, endLine, saveWords, savingLine, sizeOf, type WordStore } from '../../src/lib/save-words';
+import { countLine, countSaved, endLine, saveWords, savingLine, sizeOf, tripView, type WordStore } from '../../src/lib/save-words';
 
 const at = (id: string) => `https://app.test/audio/${id}.mp3`;
 
@@ -115,5 +115,35 @@ describe('saving every word for a trip', () => {
     expect(endLine({ saved: 4396, total: 4396, failed: 0, outcome: 'done' })).toMatch(/^All 4,396 words are saved\./);
     expect(sizeOf(4396)).toBe('about 67 MB');
     expect(sizeOf(10)).toBe('under 1 MB');
+  });
+});
+
+describe('the Words for a trip card, in each of its states', () => {
+  const count = { saved: 2, total: 6 };
+
+  it('is not shown until it knows there is something to save and somewhere to keep it', () => {
+    expect(tripView({ kind: 'counting' }).shown).toBe(false);
+    expect(tripView({ kind: 'none' }).shown).toBe(false);
+  });
+
+  it('offers to save the rest, or says they are all saved', () => {
+    expect(tripView({ kind: 'ready', count })).toEqual({
+      shown: true, button: '⬇️ Save all words (under 1 MB)', live: true, said: '2 of 6 words are on this iPad.', bar: null,
+    });
+    const all = tripView({ kind: 'ready', count: { saved: 6, total: 6 } });
+    expect([all.button, all.live, all.said]).toEqual(['✅ All saved', false, 'All 6 words are on this iPad.']);
+  });
+
+  it('says how the last saving ended until the next tap', () => {
+    const v = tripView({ kind: 'ready', count, ended: { ...count, failed: 0, outcome: 'stopped' } });
+    expect([v.button, v.live, v.said]).toEqual(['⬇️ Save all words (under 1 MB)', true,
+      'Stopped. 2 of 6 words are on this iPad; tap Save to carry on.']);
+  });
+
+  it('can be stopped while saving, and cannot be tapped again while it stops', () => {
+    const saving = tripView({ kind: 'saving', count, stop: new AbortController() });
+    expect(saving).toEqual({ shown: true, button: '■ Stop', live: true, said: 'Saving… 2 of 6 words', bar: count });
+    const stopping = tripView({ kind: 'stopping', count });
+    expect([stopping.button, stopping.live, stopping.said, stopping.bar]).toEqual(['Stopping…', false, 'Saving… 2 of 6 words', count]);
   });
 });
