@@ -35,6 +35,52 @@ describe('recorded clips', () => {
   });
   afterEach(() => { vi.unstubAllGlobals(); });
 
+  it('a list that could not be fetched is asked for again: when back online, or when next wanted', async () => {
+    let calls = 0;
+    let up = false;
+    const listeners: Record<string, () => void> = {};
+    vi.stubGlobal('window', { addEventListener: (type: string, f: () => void) => { listeners[type] = f; } });
+    vi.stubGlobal('fetch', async () => {
+      calls += 1;
+      if (!up) throw new TypeError('Failed to fetch');
+      return { ok: true, json: async () => [clipId('cat')] };
+    });
+    const audio = await import('../../src/lib/audio');
+    await audio.loadClips('./audio/clips.json');
+    expect(audio.hasClip('cat')).toBe(false);
+    /* the device voice says it meanwhile, with no wait for a list that is not coming */
+    expect(audio.clipsPending()).toBeNull();
+    up = true;
+    listeners.online();
+    await audio.clipsPending();
+    expect(audio.hasClip('cat')).toBe(true);
+    expect(calls).toBe(2);
+    /* and once here, never fetched again */
+    await audio.loadClips('./audio/clips.json');
+    expect(calls).toBe(2);
+  });
+
+  it('a build with no recordings (no list at all) is not asked again', async () => {
+    let calls = 0;
+    vi.stubGlobal('fetch', async () => { calls += 1; return { ok: false, json: async () => { throw new Error('not json'); } }; });
+    const audio = await import('../../src/lib/audio');
+    await audio.loadClips('./audio/clips.json');
+    await audio.loadClips('./audio/clips.json');
+    expect(await audio.recordedWords()).toEqual([]);
+    expect(calls).toBe(1);
+  });
+
+  it('is on its way from the moment it is asked for, even if the fetch fails at once', async () => {
+    vi.stubGlobal('fetch', () => { throw new TypeError('no fetch here'); });
+    const audio = await import('../../src/lib/audio');
+    const asked = audio.loadClips('./audio/clips.json');
+    await asked;
+    /* failed, not stuck on its way */
+    expect(audio.clipsPending()).toBeNull();
+    vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => [clipId('dog')] }));
+    expect(await audio.recordedWords()).toEqual([`./audio/${clipId('dog')}.mp3`]);
+  });
+
   it('reports the end of a clip to the caller who asked, once', async () => {
     const audio = await import('../../src/lib/audio');
     await audio.loadClips('./audio/clips.json');

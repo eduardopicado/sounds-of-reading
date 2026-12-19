@@ -63,6 +63,7 @@ test.describe('words for a trip', () => {
     await expect(said).toHaveText(`Saving… 2 of ${total} words`);
     await card.getByRole('button', { name: '■ Stop' }).click();
     await expect(said).toHaveText(`Stopped. 2 of ${total} words are on this iPad; tap Save to carry on.`);
+    await expect(card).toHaveAttribute('data-state', 'ready');
     expect(await savedCount(page)).toBe(2);
     /* Save again finishes the rest */
     release();

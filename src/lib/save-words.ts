@@ -88,6 +88,53 @@ export function endLine(r: SaveResult): string {
   }
 }
 
+/** where Words for a trip is. Each state is everything the card shows, and
+    the only way between them is Grown-ups' card setting the next one */
+export type TripState =
+  /** finding out how many are saved; the card is not shown yet */
+  | { kind: 'counting' }
+  /** no recordings in this build, or nowhere on the device to keep them */
+  | { kind: 'none' }
+  /** waiting for a tap, with how the last saving ended if there was one */
+  | { kind: 'ready'; count: SaveCount; ended?: SaveResult }
+  /** saving, with what stops it */
+  | { kind: 'saving'; count: SaveCount; stop: AbortController }
+  /** Stop tapped: the downloads under way are being cancelled */
+  | { kind: 'stopping'; count: SaveCount };
+
+/** what the card shows in a state */
+export interface TripView {
+  shown: boolean;
+  button: string;
+  /** can the button be tapped? */
+  live: boolean;
+  said: string;
+  /** the progress bar, shown while saving */
+  bar: SaveCount | null;
+}
+
+export function tripView(s: TripState): TripView {
+  switch (s.kind) {
+    case 'counting':
+    case 'none':
+      return { shown: false, button: '', live: false, said: '', bar: null };
+    case 'ready': {
+      const left = s.count.total - s.count.saved;
+      return {
+        shown: true,
+        button: left > 0 ? `⬇️ Save all words (${sizeOf(left)})` : '✅ All saved',
+        live: left > 0,
+        said: s.ended ? endLine(s.ended) : countLine(s.count),
+        bar: null,
+      };
+    }
+    case 'saving':
+      return { shown: true, button: '■ Stop', live: true, said: savingLine(s.count), bar: s.count };
+    case 'stopping':
+      return { shown: true, button: 'Stopping…', live: false, said: savingLine(s.count), bar: s.count };
+  }
+}
+
 const navigatorOffline =(): boolean => typeof navigator !== 'undefined' && navigator.onLine === false;
 
 const isFull = (e: unknown): boolean =>
