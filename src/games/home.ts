@@ -7,6 +7,8 @@
 
 import { childName } from '../lib/name';
 import { el } from '../lib/dom';
+import { lifetime, type Life } from '../lib/life';
+import { press } from '../lib/press';
 import { pick } from '../lib/random';
 import { go } from '../lib/router';
 import { saySoundThen } from '../lib/speech';
@@ -79,34 +81,22 @@ export function coachPicks(seed = today()): Pick[] {
 const HOLD_MS = 3000;
 
 /** a button that only works when held down for three seconds, with a bar
-    that fills while it is held; a tap just says what to do */
-function holdButton(label: string, onDone: () => void, rest = 'Hold for 3 seconds', cls = ''): { node: HTMLButtonElement; stop: () => void } {
-  let timer = 0;
+    that fills while it is held; a tap just says what to do. A grown-up's
+    finger drifts over three seconds, so it may slide further than a tile's */
+function holdButton(life: Life, label: string, onDone: () => void, rest = 'Hold for 3 seconds', cls = ''): HTMLButtonElement {
   const hint = el('span', { class: 'hold-hint', text: rest });
   const node = el('button', { class: `hold-btn${cls ? ` ${cls}` : ''}`, type: 'button', vars: { '--hold': `${HOLD_MS}ms` } },
-    el('span', { class: 'hold-fill', 'aria-hidden': 'true' }), el('span', { class: 'hold-label', text: label }), hint);
-  const stop = (): void => {
-    window.clearTimeout(timer);
-    timer = 0;
-    node.classList.remove('holding');
-  };
-  const start = (): void => {
-    if (timer) return;
-    node.classList.add('holding');
-    hint.textContent = 'Keep holding…';
-    timer = window.setTimeout(() => { stop(); onDone(); }, HOLD_MS);
-  };
-  const letGo = (): void => {
-    if (timer) hint.textContent = rest;
-    stop();
-  };
-  node.addEventListener('pointerdown', (e) => { e.preventDefault(); start(); });
-  for (const type of ['pointerup', 'pointerleave', 'pointercancel']) node.addEventListener(type, letGo);
-  node.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); start(); } });
-  node.addEventListener('keyup', letGo);
-  /* iOS opens its callout menu on a long press; the page must not */
-  node.addEventListener('contextmenu', (e) => e.preventDefault());
-  return { node, stop };
+    el('span', { class: 'hold-fill', 'aria-hidden': 'true' }), el('span', { class: 'hold-label', text: label }), hint) as HTMLButtonElement;
+  press(node, {
+    life, ms: HOLD_MS, slide: 30, keepDown: true,
+    onFire: onDone,
+    onChange: (now) => {
+      node.classList.toggle('holding', now.kind === 'pressing');
+      node.dataset.press = now.kind;
+      hint.textContent = now.kind === 'pressing' ? 'Keep holding…' : rest;
+    },
+  });
+  return node;
 }
 
 /** the game's picture where it has one, and its emoji otherwise */
@@ -119,44 +109,22 @@ export const tileArt = (tile: Game): HTMLElement => (tile.art
 const STAR_MS = 700;
 
 export function mount(root: HTMLElement): () => void {
-  /* the timers of tiles being held, stopped if he leaves home mid-hold */
-  const holding = new Set<number>();
+  /* the holds' timers, stopped if he leaves home mid-hold */
+  const life = lifetime();
 
   /** held for a moment, a tile is starred into My games, or out again; the
       tap that ends the hold does not open the game. A finger that moves is
-      scrolling, not holding */
+      scrolling, not holding (src/lib/press.ts) */
   const holdToStar = (link: HTMLElement, tile: Game): void => {
-    let timer = 0;
-    let held = false;
-    let from = { x: 0, y: 0 };
-    const stop = (): void => {
-      window.clearTimeout(timer);
-      holding.delete(timer);
-      timer = 0;
-      link.classList.remove('starring');
-    };
-    link.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      stop();
-      held = false;
-      from = { x: e.clientX, y: e.clientY };
-      link.classList.add('starring');
-      timer = window.setTimeout(() => {
-        stop();
-        held = true;
-        starred(tile, toggleFavourite(tile.path));
-      }, STAR_MS);
-      holding.add(timer);
+    press(link, {
+      life, ms: STAR_MS,
+      onFire: () => starred(tile, toggleFavourite(tile.path)),
+      onChange: (now) => {
+        link.classList.toggle('starring', now.kind === 'pressing');
+        link.dataset.press = now.kind;
+      },
+      onKeyTap: () => link.click(),
     });
-    link.addEventListener('pointermove', (e) => { if (timer && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) stop(); });
-    for (const type of ['pointerup', 'pointerleave', 'pointercancel']) link.addEventListener(type, stop);
-    link.addEventListener('click', (e) => {
-      if (!held) return;
-      held = false;
-      e.preventDefault();
-    });
-    /* iOS opens a link's preview on a long press; this one is ours */
-    link.addEventListener('contextmenu', (e) => e.preventDefault());
   };
 
   const tileLink = (tile: Game, cls = 'tile-link'): HTMLElement => {
@@ -335,16 +303,16 @@ export function mount(root: HTMLElement): () => void {
     el('h2', {}, 'Your medals', won.length ? el('span', { class: 'medal-count', text: ` 🥇 ${count('gold')} · 🥈 ${count('silver')} · 🥉 ${count('bronze')}` }) : ''),
     shelf);
 
-  const grownUps = holdButton('⚙ Grown-ups', () => { sfx.tap(); go('grown-ups'); });
+  const grownUps = holdButton(life, '⚙ Grown-ups', () => { sfx.tap(); go('grown-ups'); });
 
   /* with more than one profile, whose this is, always (src/lib/profiles.ts);
      held for three seconds it opens Grown-ups, where they are switched */
   const playing = several() ? currentProfile() : null;
   const badge = playing
-    ? holdButton(`${playing.emoji} Playing as ${profileLabel(playing)}`, () => { sfx.tap(); go('grown-ups'); }, 'Hold to change', 'profile-badge')
+    ? holdButton(life, `${playing.emoji} Playing as ${profileLabel(playing)}`, () => { sfx.tap(); go('grown-ups'); }, 'Hold to change', 'profile-badge')
     : null;
   const node = el('div', { class: 'wrap wide' },
-    badge ? el('div', { class: 'profile-row' }, badge.node) : null,
+    badge ? el('div', { class: 'profile-row' }, badge) : null,
     el('div', { style: { textAlign: 'center', marginBottom: '14px' } },
       el('h1', {}, 'Sounds of ', el('span', { class: 'swash', text: 'Reading' })),
       el('p', { class: 'tag', text: childName() ? `Olá, ${childName()}! Pick a game.` : 'Pick a game.' }),
@@ -360,14 +328,10 @@ export function mount(root: HTMLElement): () => void {
     ...sections,
     medalTray,
     bookTray,
-    el('div', { class: 'grown-ups-row' }, grownUps.node),
+    el('div', { class: 'grown-ups-row' }, grownUps),
   );
 
   drawMine();
   root.append(node);
-  return () => {
-    grownUps.stop();
-    badge?.stop();
-    for (const timer of holding) window.clearTimeout(timer);
-  };
+  return () => life.end();
 }

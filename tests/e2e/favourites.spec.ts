@@ -68,4 +68,22 @@ test.describe('My games', () => {
     await page.locator('.tile-link[data-game="bin-sort"]').click();
     await expect(page).toHaveURL(/#\/bin-sort/);
   });
+
+  test('a key works as a finger: Enter held stars a game, and a quick Enter opens it', async ({ page }) => {
+    await page.goto('/');
+    const tile = page.locator('.tile-link[data-game="bin-sort"]');
+    await tile.scrollIntoViewIfNeeded();
+    await tile.focus();
+    await page.keyboard.down('Enter');
+    await expect(tile).toHaveAttribute('data-press', 'pressing');
+    await page.waitForTimeout(900);
+    await page.keyboard.up('Enter');
+    expect(page.url()).not.toContain('#/bin-sort');
+    await expect(page.locator('.mine-link[data-game="bin-sort"]')).toBeVisible();
+    await expect(tile).toHaveAttribute('data-press', 'idle');
+    /* a tap of the key, after the hold, opens it */
+    await tile.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#\/bin-sort/);
+  });
 });
