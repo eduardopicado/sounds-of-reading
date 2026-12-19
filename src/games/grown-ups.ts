@@ -21,7 +21,7 @@ import { chip, confirmButton, topbar } from '../ui/components';
 import { clearStickers } from '../lib/stickers';
 import { cleanName, settings, updateSettings } from '../lib/settings';
 import { RECORDED_NAMES, sayName } from '../lib/name';
-import { strongSounds, weakSounds } from '../lib/coach';
+import { lastMove, moveLine, strongSounds, weakSounds } from '../lib/coach';
 import { clearCrest, crestFromFile, crestOf, setCrest } from '../lib/crests';
 import {
   MAX_PROFILES, addProfile, current as currentProfile, defaultName, label as profileLabel, profiles, removable, removeProfile,
@@ -130,6 +130,8 @@ export function mount(root: HTMLElement): () => void {
   /* ── how it is going ────────────────────────────────────────────────── */
 
   const reportEl = el('p', { class: 'coach-report' });
+  /* the last time the coach moved the week up, and what became of it */
+  const moveEl = el('p', { class: 'coach-last' });
   const mathsList = el('div', { class: 'maths-progress' });
 
   function drawReport(): void {
@@ -143,6 +145,9 @@ export function mount(root: HTMLElement): () => void {
         hard.length ? el('span', {}, el('b', { text: 'Needs practice: ' }), hard.join(', '), '.') : '',
       );
     }
+    const moved = lastMove();
+    moveEl.hidden = !moved;
+    moveEl.textContent = moved ? moveLine(moved) : '';
 
     /* each maths game remembers the step reached (src/games/maths-kit.ts) */
     const played: HTMLElement[] = [];
@@ -659,7 +664,7 @@ export function mount(root: HTMLElement): () => void {
     profileCard,
     card("This week's sounds", 'week', summary, levelRow, soundRows, thRow,
       el('p', { class: 'tag', text: 'Every reading game starts from these. A game’s ⚙ can change them for one session.' })),
-    card('How it is going', 'progress', reportEl, mathsList),
+    card('How it is going', 'progress', reportEl, moveEl, mathsList),
     card('Challenge', 'challenge', challengeRow,
       el('p', { class: 'tag', text: 'Pro mode makes every game a notch harder. The coach gives more practice to the sounds that need it, and moves the week up a level when one is mastered.' })),
     card('Sound', 'sound', soundRow, voiceRow),

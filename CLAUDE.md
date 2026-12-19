@@ -253,7 +253,8 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        the card drawn from one TripState),
                        storage.ts,
                        settings.ts, coach.ts (the record of how each sound is
-                       going), practice.ts (the same for each step of the
+                       going, and the week moved up a level: new, kept, or
+                       put back and not tried again for a week), practice.ts (the same for each step of the
                        maths frame's games: the last answers, right first
                        time or not), warm-up.ts (the warm-up on home: the
                        steps he has missed lately and Real or Silly?, short

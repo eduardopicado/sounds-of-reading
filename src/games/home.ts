@@ -22,7 +22,7 @@ import { favourites, isFavourite, toggleFavourite } from '../lib/favourites';
 import { settings } from '../lib/settings';
 import { read, write } from '../lib/storage';
 import { current as currentProfile, label as profileLabel, several } from '../lib/profiles';
-import { closeMove, maybeLevelUp, undoMove, unseenMove, weakSounds } from '../lib/coach';
+import { keepMove, maybeLevelUp, newMove, undoMove, weakSounds } from '../lib/coach';
 import { begin as beginWarmUp, nameOf as warmUpName, state as warmUpState } from '../lib/warm-up';
 import { GAMES, SECTIONS, type Game, type Section } from './catalog';
 
@@ -254,17 +254,17 @@ export function mount(root: HTMLElement): () => void {
 
   /* when the coach has moved the week up, say so where the parent will see
      it first, and make it one tap to put back */
-  const moved = maybeLevelUp() ?? unseenMove();
+  const moved = maybeLevelUp() ?? newMove();
   const moveNote = el('div', { class: 'coach-move', role: 'status', hidden: 'hidden' });
   function drawMove(): void {
-    const m = unseenMove();
+    const m = newMove();
     moveNote.hidden = !m;
     if (!m) return;
     const top = Math.max(...m.from);
     moveNote.replaceChildren(
       el('p', {}, `🎉 Level ${top} mastered! The coach has moved this week up to levels ${m.to.join(' and ')}.`),
       el('div', { class: 'row' },
-        el('button', { class: 'btn small', type: 'button', text: 'Great, keep it', on: { click: () => { closeMove(); drawMove(); } } }),
+        el('button', { class: 'btn small', type: 'button', text: 'Great, keep it', on: { click: () => { keepMove(); drawMove(); } } }),
         el('button', { class: 'btn ghost small', type: 'button', text: 'Undo', on: { click: () => { undoMove(); drawMove(); } } }),
       ),
     );
