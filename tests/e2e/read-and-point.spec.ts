@@ -41,9 +41,20 @@ test.describe('Read and Point', () => {
       await expect(page.locator('.rp-tally')).toHaveText(`${copies} of ${copies}`);
       await expect(page.locator(`.rp-word.found`)).toHaveCount(copies);
       await expect(page.locator('.rp-note')).toHaveText(`You found every ${target}!`);
+      await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'found');
+      if (story === 2) {
+        /* once every one is found, a tap only says the word: never a miss */
+        const other = page.locator(`.rp-word:not([data-word="${target}"])`).first();
+        await other.click();
+        expect((await said(page)).at(-1)).toBe(await other.getAttribute('data-word'));
+        await expect(other).not.toHaveClass(/nope/);
+        await expect(page.locator('.rp-note')).toHaveText(`You found every ${target}!`);
+      }
       await page.getByRole('button', { name: story < 3 ? 'Next story ▶' : 'Finish' }).click();
     }
     await expect(page.locator('.results')).toBeVisible();
+    await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'results');
+    await expect(page.locator('.rp-book')).toBeHidden();
     await expect(page.locator('.results li')).toHaveCount(3);
     await expect(page.locator('.results li.miss')).toHaveCount(1);
     noProblems(watch);
@@ -107,6 +118,8 @@ test.describe('Read and Point', () => {
     }
     await expect(page.locator('.rp-scoop.read')).toHaveCount(scoops.length);
     await expect(page.locator('.rp-which')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'which');
+    await expect(page.getByRole('button', { name: 'Next story ▶' })).toBeHidden();
     await expect(page.locator('.rp-way')).toHaveCount(2);
     const right = (await page.locator('.rp-way[data-way="right"] .rp-way-scoop').allTextContents());
     const q = askable(story).find((x) => x.right.join(' / ') === right.join(' / '))!;
@@ -115,8 +128,10 @@ test.describe('Read and Point', () => {
     await page.locator('.rp-way[data-way="right"]').click();
     await expect(page.locator('.rp-note')).toHaveText(`Yes! ${q.why}`);
     await expect(page.locator('.rp-way:disabled')).toHaveCount(2);
+    await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'answered');
     await page.getByRole('button', { name: 'Next story ▶' }).click();
     await expect(page.locator('.score')).toContainText('Story 2');
+    await expect(page.locator('[data-phase]')).toHaveAttribute('data-phase', 'scooping');
     await expect(page.locator('.rp-which')).toBeHidden();
     noProblems(watch);
   });
