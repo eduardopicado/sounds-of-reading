@@ -79,11 +79,26 @@ test.describe('Short Hand, Long Hand', () => {
     await openGame(page, 'clock-trainer');
     await page.getByRole('button', { name: 'Watch one whole hour go by' }).click();
     /* the buttons rest while it runs */
+    await expect(page.locator('.ct')).toHaveAttribute('data-state', 'watching');
     await expect(page.getByRole('button', { name: 'One hour forward' })).toBeDisabled();
     await expect(page.locator('.ct-card.h')).toContainText('Now it points right at the 4', { timeout: 12000 });
     expect(await time(page)).toBe('4:00');
+    await expect(page.locator('.ct')).toHaveAttribute('data-state', 'free');
     await expect(page.getByRole('button', { name: 'One hour forward' })).toBeEnabled();
     noProblems(watch);
+  });
+
+  test('another tab stops an hour being watched, and Play gives the hands back', async ({ page }) => {
+    await openGame(page, 'clock-trainer');
+    await page.getByRole('button', { name: 'Watch one whole hour go by' }).click();
+    await tab(page, 'Set the clock').click();
+    await expect(page.locator('.ct')).toHaveAttribute('data-state', 'setting');
+    await tab(page, 'Play').click();
+    await expect(page.locator('.ct')).toHaveAttribute('data-state', 'free');
+    const at = await time(page);
+    await page.waitForTimeout(1500);
+    expect(await time(page)).toBe(at);
+    await expect(page.getByRole('button', { name: 'One hour forward' })).toBeEnabled();
   });
 
   test('leaving while an hour is being watched leaves nothing running', async ({ page }) => {
@@ -146,6 +161,11 @@ test.describe('Short Hand, Long Hand', () => {
     await page.getByRole('button', { name: 'Check my clock' }).click();
     await expect(page.locator('.ct-fb')).toContainText(`We say`);
     expect(await starCount(page)).toBe(1);
+    /* set: the hands rest, and checking again wins nothing more */
+    await expect(page.locator('.ct')).toHaveAttribute('data-state', 'set');
+    await expect(page.getByRole('button', { name: 'One hour forward' })).toBeDisabled();
+    await page.getByRole('button', { name: 'Check my clock' }).click();
+    expect(await starCount(page)).toBe(1);
   });
 
   test('Read the clock: three different times, one right; a miss brings the helpers back', async ({ page }) => {
@@ -173,6 +193,10 @@ test.describe('Short Hand, Long Hand', () => {
     await page.locator('.ct-choice[data-ok="1"]').click();
     await expect(page.locator('.ct-fb')).toContainText('Yes! It is');
     expect(await starCount(page)).toBe(0);
+    /* answered: the other choice does nothing now */
+    await expect(page.locator('.ct')).toHaveAttribute('data-state', 'answered');
+    await page.locator('.ct-choice[data-ok="0"]:not(:disabled)').click();
+    await expect(page.locator('.ct-fb')).toContainText('Yes! It is');
 
     await page.getByRole('button', { name: 'Next one' }).click();
     await page.locator('.ct-choice[data-ok="1"]').click();

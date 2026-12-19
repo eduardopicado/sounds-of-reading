@@ -51,6 +51,30 @@ const WATCH_MS = 600;
 
 type Mode = 'explore' | 'make' | 'quiz';
 
+/** where the clock is: which of the three ways he is playing, and how far
+    the question has got. Each says whether the hands are his to turn */
+type ClockState =
+  /** Play: the hands are his */
+  | { kind: 'free' }
+  /** Play: an hour going by, the long hand jumping five minutes at a time */
+  | { kind: 'watching' }
+  /** Set the clock: turning the hands to the time asked; right first time so far? */
+  | { kind: 'setting'; target: ClockTime; firstTry: boolean }
+  /** Set the clock: checked and right */
+  | { kind: 'set'; target: ClockTime }
+  /** Read the clock: choosing the time the clock says */
+  | { kind: 'asking'; target: ClockTime; firstTry: boolean }
+  /** Read the clock: chosen right */
+  | { kind: 'answered'; target: ClockTime };
+
+const MODE_OF: Record<ClockState['kind'], Mode> = {
+  free: 'explore', watching: 'explore', setting: 'make', set: 'make', asking: 'quiz', answered: 'quiz',
+};
+/** the hands turn only while playing freely or setting the clock */
+const HANDS_FREE: Record<ClockState['kind'], boolean> = {
+  free: true, watching: false, setting: true, set: false, asking: false, answered: false,
+};
+
 interface Saved { stars?: number; ring?: boolean; zone?: boolean }
 
 /* ── the face ────────────────────────────────────────────────────────── */
@@ -85,16 +109,16 @@ export function mount(root: HTMLElement): () => void {
   const stepKey = `maths-step:${ID}`;
   const savedLevel = Number(read<number>(stepKey, 0));
   let level = Number.isInteger(savedLevel) ? Math.min(HANDS_STEPS.length - 1, Math.max(0, savedLevel)) : 0;
-  let mode: Mode = 'explore';
   let t: ClockTime = { h: 3, m: 25 };
-  let target: ClockTime | null = null;
+  /** set only through to(), which draws what follows from it */
+  let state: ClockState = { kind: 'free' };
+  /** the last time asked, so the next is a different one */
+  let lastTarget: ClockTime | undefined;
   let ring = saved.ring !== false;
   let zoneOn = saved.zone !== false;
   let stars = typeof saved.stars === 'number' && saved.stars > 0 ? Math.floor(saved.stars) : 0;
-  let locked = false;
-  let first = true;
-  let done = false;
-  let watching = false;
+  const mode = (): Mode => MODE_OF[state.kind];
+  const locked = (): boolean => !HANDS_FREE[state.kind];
 
   const save = (): void => { write(ID, { stars, ring, zone: zoneOn }); };
 
@@ -181,7 +205,8 @@ export function mount(root: HTMLElement): () => void {
       level = i;
       write(stepKey, level);
       drawLevels();
-      newRound();
+      const m = mode();
+      if (m !== 'explore') newRound(m);
     });
     return b;
   });
@@ -222,38 +247,41 @@ export function mount(root: HTMLElement): () => void {
   }
 
   /** the long hand moves in fives while setting the clock, until a level of every minute */
-  const snap = (): number => (mode === 'make' && HANDS_STEPS[level].minutes !== 'any' ? 5 : 1);
+  const snap = (): number => (mode() === 'make' && HANDS_STEPS[level].minutes !== 'any' ? 5 : 1);
   /** past and to: the time in words, and the minute ring's "to" side */
-  const inWords = (): boolean => mode !== 'explore' && !!HANDS_STEPS[level].words;
+  const inWords = (): boolean => mode() !== 'explore' && !!HANDS_STEPS[level].words;
 
-  function newRound(): void {
-    target = handsTarget(HANDS_STEPS[level], target ?? undefined);
-    first = true;
-    done = false;
-    nextBtn.hidden = true;
-    if (mode === 'make') {
+  function to(next: ClockState): void {
+    state = next;
+    node.dataset.state = next.kind;
+    const m = mode();
+    checkBtn.hidden = m !== 'make';
+    choices.hidden = m !== 'quiz';
+    nextBtn.hidden = next.kind !== 'set' && next.kind !== 'answered';
+    lockUI();
+  }
+
+  function newRound(m: 'make' | 'quiz'): void {
+    const target = handsTarget(HANDS_STEPS[level], lastTarget);
+    lastTarget = target;
+    if (m === 'make') {
       t = { h: 0, m: 0 };
-      locked = false;
+      to({ kind: 'setting', target, firstTry: true });
       ask.replaceChildren('Can you make the clock say ', inWords()
         ? el('b', { class: 'ct-say', text: timeWords(target.h, target.m) })
         : digits(target, true));
-      choices.hidden = true;
-      checkBtn.hidden = false;
       feedback('', ...paint(inWords() ? pastToStart(target) : 'First put the short hand in the right zone. Then move the long hand.'));
     } else {
       t = { ...target };
-      locked = true;
+      to({ kind: 'asking', target, firstTry: true });
       ask.textContent = inWords() ? 'What time is it? Say it with past or to.' : 'What time is it?';
-      checkBtn.hidden = true;
       buildChoices(target);
       feedback('', ...paint(inWords() ? 'Is the long hand on the past side or the to side?' : 'Look at the short hand first, then the long hand.'));
     }
-    lockUI();
     render();
   }
 
   function buildChoices(want: ClockTime): void {
-    choices.hidden = false;
     /* in words, each with the time it really says; otherwise in digits */
     const offered = inWords()
       ? wordsChoices(want).map((c) => ({ ...c.time, ok: c.ok, words: c.words }))
@@ -265,21 +293,21 @@ export function mount(root: HTMLElement): () => void {
         dataset: { time: `${clockHour(c.h)}:${pad(c.m)}`, ok: c.ok ? '1' : '0' },
       }, c.words ? el('span', { class: 'ct-say', text: c.words }) : digits(c));
       b.addEventListener('click', () => {
-        if (done) return;
+        if (state.kind !== 'asking') return;
+        const { firstTry } = state;
         if (c.ok) {
-          done = true;
+          to({ kind: 'answered', target: want });
           markPlayed(ID);
           b.classList.add('right');
           sfx.cheer();
           feedback('good', 'Yes! It is ', digits(want), '. We say ', el('b', { text: timeWords(want.h, want.m) }), '.');
           /* after a miss, why it is said that way */
-          if (inWords() && !first) fb.append(el('p', {}, ...paint(pastToExplained(want))));
-          if (first) star();
-          nextBtn.hidden = false;
+          if (inWords() && !firstTry) fb.append(el('p', {}, ...paint(pastToExplained(want))));
+          if (firstTry) star();
           nextBtn.focus();
         } else {
           /* that one is out, and the helpers come back on to show why */
-          first = false;
+          to({ kind: 'asking', target: want, firstTry: false });
           b.disabled = true;
           sfx.wrong();
           ring = true;
@@ -296,21 +324,18 @@ export function mount(root: HTMLElement): () => void {
   }
 
   checkBtn.addEventListener('click', () => {
-    if (done || !target) return;
-    const want = target;
+    if (state.kind !== 'setting') return;
+    const { target: want, firstTry } = state;
     if (sameTime(t, want)) {
-      done = true;
+      to({ kind: 'set', target: want });
       markPlayed(ID);
-      locked = true;
-      lockUI();
       sfx.cheer();
       feedback('good', 'You did it! That is ', digits(want), '. We say ', el('b', { text: timeWords(want.h, want.m) }), '.');
-      if (first) star();
-      nextBtn.hidden = false;
+      if (firstTry) star();
       nextBtn.focus();
       return;
     }
-    first = false;
+    to({ kind: 'setting', target: want, firstTry: false });
     sfx.wrong();
     if (clockHour(t.h) !== clockHour(want.h)) {
       const hour = clockHour(want.h);
@@ -321,7 +346,11 @@ export function mount(root: HTMLElement): () => void {
       feedback('hint', 'The hour is right! ', ...paint(inWords() ? pastToHint(want, 'minutes') : minuteHint(want.m)));
     }
   });
-  nextBtn.addEventListener('click', () => { sfx.tap(); newRound(); });
+  nextBtn.addEventListener('click', () => {
+    if (state.kind !== 'set' && state.kind !== 'answered') return;
+    sfx.tap();
+    newRound(mode() === 'make' ? 'make' : 'quiz');
+  });
 
   /* ── the hours and minutes buttons ─────────────────────────────────── */
 
@@ -329,7 +358,7 @@ export function mount(root: HTMLElement): () => void {
     /* the name starts with what the button shows, so "−1" said aloud finds it */
     const b = el('button', { class: `ct-step ${cls}`, type: 'button', text, 'aria-label': `${text}, ${label.toLowerCase()}` }) as HTMLButtonElement;
     b.addEventListener('click', () => {
-      if (locked) return;
+      if (locked()) return;
       sfx.tap();
       fn();
       render();
@@ -348,9 +377,9 @@ export function mount(root: HTMLElement): () => void {
     el('span', { class: 'ct-group' }, el('span', { class: 'ct-lab ct-mc-on-deep', text: 'Minutes' }), m5Down, m1Down, m1Up, m5Up));
 
   function lockUI(): void {
-    clock.classList.toggle('locked', locked);
-    steps.hidden = mode === 'quiz';
-    for (const b of [hUp, hDown, m1Up, m1Down, m5Up, m5Down]) b.disabled = locked;
+    clock.classList.toggle('locked', locked());
+    steps.hidden = mode() === 'quiz';
+    for (const b of [hUp, hDown, m1Up, m1Down, m5Up, m5Down]) b.disabled = locked();
     m1Up.hidden = m1Down.hidden = snap() === 5;
   }
 
@@ -402,7 +431,7 @@ export function mount(root: HTMLElement): () => void {
     });
     clock.setAttribute('aria-label', `Clock showing ${timeWords(t.h, t.m)}`);
     clock.dataset.time = `${clockHour(t.h)}:${pad(t.m)}`;
-    if (mode === 'explore') explain();
+    if (mode() === 'explore') explain();
   }
 
   /* ── dragging the hands ────────────────────────────────────────────── */
@@ -432,7 +461,7 @@ export function mount(root: HTMLElement): () => void {
   const drop = (): void => { hand = null; };
   drag(clock, {
     press: (ev) => {
-      if (locked) return false;
+      if (locked()) return false;
       const p = pointer(ev);
       const dH = apart(p.ang, hourAngle());
       const dM = apart(p.ang, t.m * 6);
@@ -442,7 +471,7 @@ export function mount(root: HTMLElement): () => void {
       move(ev);
       return true;
     },
-    move: (ev) => { if (hand && !locked) move(ev); },
+    move: (ev) => { if (hand && !locked()) move(ev); },
     release: drop,
     cancel: drop,
     slop: 0,
@@ -451,22 +480,19 @@ export function mount(root: HTMLElement): () => void {
   /* ── watching an hour go by ────────────────────────────────────────── */
 
   watchBtn.addEventListener('click', () => {
-    if (watching) return;
+    if (state.kind !== 'free') return;
     sfx.tap();
-    watching = true;
     t = { h: t.h, m: 0 };
-    locked = true;
-    lockUI();
+    to({ kind: 'watching' });
     render();
     let jumps = 0;
     const tick = (): void => {
+      if (state.kind !== 'watching') return;
       t = moveMinute(t, t.m + 5);
       jumps += 1;
       render();
       if (jumps < 12) { life.later(tick, WATCH_MS); return; }
-      watching = false;
-      locked = false;
-      lockUI();
+      to({ kind: 'free' });
       exH.textContent = `See? The long hand went all the way around, and the short hand moved to the next number. Now it points right at the ${clockHour(t.h)}.`;
     };
     life.later(tick, WATCH_MS);
@@ -484,14 +510,11 @@ export function mount(root: HTMLElement): () => void {
   function setMode(m: Mode): void {
     /* an hour being watched stops where it is */
     life.clear();
-    watching = false;
-    mode = m;
-    locked = false;
     tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     explore.hidden = m !== 'explore';
     game.hidden = m === 'explore';
     sayBtn.hidden = !settings().speech;
-    if (m === 'explore') { lockUI(); render(); } else { drawLevels(); newRound(); }
+    if (m === 'explore') { to({ kind: 'free' }); render(); } else { drawLevels(); newRound(m); }
   }
 
   const node = el('div', { class: 'wrap wide ct' },

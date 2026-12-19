@@ -49,19 +49,70 @@ describe('the coach', () => {
   });
 
   it('moves the week up once the top level is mastered, and can put it back', async () => {
-    const { mark, maybeLevelUp, unseenMove, undoMove, settings } = await load({ settings: { levels: [4, 5], sounds: ['ai'] } });
+    const { mark, maybeLevelUp, newMove, undoMove, lastMove, settings } = await load({ settings: { levels: [4, 5], sounds: ['ai'] } });
     for (let i = 0; i < 25; i += 1) mark(word('ai', 5), i >= 2);
     const move = maybeLevelUp();
     expect(move).toMatchObject({ from: [4, 5], to: [5, 6], fromSounds: ['ai'] });
     expect(settings().levels).toEqual([5, 6]);
     expect(settings().sounds).toEqual([]);
-    expect(unseenMove()).not.toBeNull();
+    expect(newMove()).not.toBeNull();
 
     undoMove();
     expect(settings().levels).toEqual([4, 5]);
     expect(settings().sounds).toEqual(['ai']);
+    expect(newMove()).toBeNull();
+    expect(lastMove()?.status).toBe('undone');
     /* and it has to be earned again */
     expect(maybeLevelUp()).toBeNull();
+  });
+
+  it('after an undo, waits a week before moving the same level up again, however well it goes', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date('2026-12-01T09:00:00Z'));
+      const { mark, maybeLevelUp, undoMove, settings } = await load({ settings: { levels: [4, 5] } });
+      for (let i = 0; i < 25; i += 1) mark(word('ai', 5), true);
+      expect(maybeLevelUp()).not.toBeNull();
+      undoMove();
+      for (let i = 0; i < 25; i += 1) mark(word('ai', 5), true);
+      vi.setSystemTime(new Date('2026-12-07T09:00:00Z'));
+      expect(maybeLevelUp()).toBeNull();
+      expect(settings().levels).toEqual([4, 5]);
+      vi.setSystemTime(new Date('2026-12-08T10:00:00Z'));
+      expect(maybeLevelUp()).toMatchObject({ to: [5, 6], status: 'new' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps a move when asked, and an undo after that changes nothing', async () => {
+    const { mark, maybeLevelUp, newMove, keepMove, undoMove, lastMove, settings } = await load({ settings: { levels: [4, 5] } });
+    for (let i = 0; i < 25; i += 1) mark(word('ai', 5), true);
+    maybeLevelUp();
+    keepMove();
+    expect(newMove()).toBeNull();
+    expect(lastMove()?.status).toBe('kept');
+    undoMove();
+    expect(lastMove()?.status).toBe('kept');
+    expect(settings().levels).toEqual([5, 6]);
+  });
+
+  it('reads a move saved before it had a status: a closed one as kept, an open one as new', async () => {
+    const move = { from: [4, 5], fromSounds: [], to: [5, 6], at: 1 };
+    const closed = await load({ coach: { sounds: {}, levels: {}, moved: { ...move, seen: true } } });
+    expect(closed.lastMove()?.status).toBe('kept');
+    expect(closed.newMove()).toBeNull();
+    const open = await load({ coach: { sounds: {}, levels: {}, moved: { ...move, seen: false } } });
+    expect(open.newMove()?.status).toBe('new');
+  });
+
+  it('says what became of the last move, for Grown-ups', async () => {
+    const { moveLine } = await load();
+    const at = new Date(2026, 11, 12, 9).getTime();
+    const made = { from: [4, 5] as never, fromSounds: [], to: [5, 6] as never, at };
+    expect(moveLine({ ...made, status: 'new' })).toBe('The coach has just moved the week up to levels 5 and 6.');
+    expect(moveLine({ ...made, status: 'kept' })).toBe('The coach moved the week up to levels 5 and 6 on 12 December.');
+    expect(moveLine({ ...made, status: 'undone', undoneAt: at })).toMatch(/^The coach moved the week up to levels 5 and 6 on 12 December, and it was put back\. It will wait at least a week/);
   });
 
   it('moves on from the school\'s level 8 to 9, and stops at the top level', async () => {
@@ -86,9 +137,9 @@ describe('the coach', () => {
   });
 
   it('reads a damaged record as an empty one rather than failing', async () => {
-    const { weakSounds, unseenMove, mark } = await load({ coach: { sounds: ['x'], levels: { 4: 7 }, moved: { from: 'x' } } });
+    const { weakSounds, newMove, mark } = await load({ coach: { sounds: ['x'], levels: { 4: 7 }, moved: { from: 'x' } } });
     expect(weakSounds()).toEqual([]);
-    expect(unseenMove()).toBeNull();
+    expect(newMove()).toBeNull();
     expect(() => mark(word('ai', 4), true)).not.toThrow();
   });
 });

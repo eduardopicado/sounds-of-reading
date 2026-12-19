@@ -91,6 +91,9 @@ test.describe('the coach', () => {
     await openGame(page, 'grown-ups');
     await expect(page.locator('.week .now')).toContainText('Level 4, 5');
     await expect(page.locator('.week .now')).toContainText('ai');
+    /* and Grown-ups says what happened */
+    await expect(page.locator('.coach-last')).toContainText('levels 5 and 6');
+    await expect(page.locator('.coach-last')).toContainText('it was put back');
 
     /* and it has to be earned again, not repeated on the next visit */
     await page.goto('/');
@@ -112,6 +115,7 @@ test.describe('the coach', () => {
     await expect(page.locator('.coach-move')).toBeHidden();
     await openGame(page, 'grown-ups');
     await expect(page.locator('.week .now')).toContainText('Level 5, 6');
+    await expect(page.locator('.coach-last')).toHaveText(/^The coach moved the week up to levels 5 and 6 on \d+ \w+\.$/);
   });
 
   test('does not move him up on too few answers, or with too many wrong', async ({ page }) => {
@@ -123,6 +127,7 @@ test.describe('the coach', () => {
     await expect(page.locator('.coach-move')).toBeHidden();
     await openGame(page, 'grown-ups');
     await expect(page.locator('.week .now')).toContainText('Level 4, 5');
+    await expect(page.locator('.coach-last')).toBeHidden();
   });
 
   test('stays out of it when switched off', async ({ page }) => {
