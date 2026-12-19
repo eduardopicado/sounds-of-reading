@@ -9,10 +9,15 @@ import { SAYS, wordCount } from '../../src/content/beat-time';
 
 /** Go, the countdown (3, 2, 1 at 700 ms each), a read of `ms`, then Finished */
 async function readFor(page: Page, ms: number, stuckOn?: string): Promise<void> {
+  const state = page.locator('[data-state]');
   await page.getByRole('button', { name: '▶ Go!' }).click();
   await expect(page.locator('.bt-count')).toBeVisible();
+  await expect(state).toHaveAttribute('data-state', 'count');
+  await expect(page.getByRole('button', { name: 'Another story' }).first()).toBeHidden();
   await page.clock.runFor(2100);
   await expect(page.getByRole('button', { name: '🏁 Finished!' })).toBeVisible();
+  await expect(state).toHaveAttribute('data-state', 'reading');
+  await expect(page.locator('.bt-count')).toBeHidden();
   if (stuckOn) await page.locator(`.rp-word[data-word="${stuckOn}"]`).first().click();
   await page.clock.runFor(ms);
   await page.getByRole('button', { name: '🏁 Finished!' }).click();
@@ -86,6 +91,8 @@ test.describe('Beat Your Time', () => {
     await readFor(page, 20_000);
     const results = page.locator('.results');
     await expect(results).toBeVisible();
+    await expect(page.locator('[data-state]')).toHaveAttribute('data-state', 'done');
+    await expect(page.locator('.bt-play')).toBeHidden();
     await expect(results.locator('.bt-lane')).toHaveCount(3);
     await expect(results.locator('.bt-lane').nth(2)).toHaveAttribute('data-place', '1');
     /* words read right in a minute, the stuck word left out */

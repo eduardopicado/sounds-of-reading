@@ -284,7 +284,10 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        home screen saying whose it is when there are several),
                        favourites.ts (My games: a home tile held for a moment
                        is starred into a row at the top, and held again comes
-                       out; per profile)
+                       out; per profile), press.ts (a press held for a
+                       moment, Grown-ups' and the tiles' alike: a slide is a
+                       scroll, the click after a hold is swallowed, and Enter
+                       or Space held works as a finger)
 src/ui/components.ts   header, setup panel, chips, win overlay
 src/ui/writing.ts      letters on writing lines, for the screen and the printed sheet
 src/games/catalog.ts   every game, once: its address, tile, section, ladder and
