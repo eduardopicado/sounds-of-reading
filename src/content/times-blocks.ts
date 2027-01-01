@@ -61,6 +61,10 @@ export const alongLine = (line: Line): Square[] => range(1, TIMES_TOP).map((k) =
 export const lineSaid = (line: Line): string =>
   line.way === 'squares' ? 'Square numbers.' : `The ${line.n} times table.`;
 
+/** and what is written at the top, short enough for one line on a phone */
+export const lineTitle = (line: Line): string =>
+  line.way === 'squares' ? 'Square numbers' : `Counting in ${line.n}s`;
+
 /** what a square says when he lands on it */
 export const squareSaid = (s: Square): string =>
   `${s.r} times ${s.c} is ${s.r * s.c}.${s.r === s.c ? ' A square number!' : ''}`;

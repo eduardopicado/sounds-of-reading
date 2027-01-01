@@ -91,9 +91,11 @@ test.describe('the whole table', () => {
     await expect(page.locator('.tt-sum')).toHaveText('5 × 12 = 60');
     await expect(page.locator('.tt-look [data-lit]')).toHaveCount(12);
 
-    /* the square numbers, stopped by a tap on another square */
+    /* the square numbers, stopped by a tap on another square. Any one of them
+       will do: each shows for under a second, so waiting for a particular one
+       can miss it */
     await page.getByRole('button', { name: 'Square numbers' }).click();
-    await expect(page.locator('.tt-sum')).toHaveText('2 × 2 = 4', { timeout: 10_000 });
+    await expect(page.locator('.tt-sum')).toHaveText(/^(\d+) × \1 = \d+$/);
     await square(page, 3, 7).click();
     await expect(page.locator('.tt-sum')).toHaveText('3 × 7 = 21');
     await page.waitForTimeout(1500);

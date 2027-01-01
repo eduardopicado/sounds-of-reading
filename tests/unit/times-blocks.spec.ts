@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   BLOCKS_STEPS, HELPERS, NUMBER_COLOURS, TO_MAKE, alongLine, blockParts, blockShown, blocksLines, blocksQuestion, blocksWhy,
-  isSquareNumber, lineSaid, rightSquare, showsNumber, squareSaid, squareTold, twinOf, waysToMake,
+  isSquareNumber, lineSaid, lineTitle, rightSquare, showsNumber, squareSaid, squareTold, twinOf, waysToMake,
   type BlocksQuestion, type Square, type Task,
 } from '../../src/content/times-blocks';
 
@@ -54,6 +54,7 @@ describe('the table', () => {
     expect(alongLine({ way: 'col', n: 5 })[2]).toEqual({ r: 3, c: 5 });
     expect(numbers({ way: 'squares' })).toEqual([1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144]);
     expect(lineSaid({ way: 'col', n: 7 })).toBe('The 7 times table.');
+    expect(lineTitle({ way: 'col', n: 7 })).toBe('Counting in 7s');
   });
 
   it('says a square, and where else its number is', () => {

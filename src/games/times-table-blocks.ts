@@ -25,7 +25,7 @@ import { sfx } from '../lib/sfx';
 import { cancelSpeech, say } from '../lib/speech';
 import { TIMES_TOP, spokenSum } from '../content/maths';
 import {
-  BLOCKS_STEPS, alongLine, blockParts, blockShown, blocksQuestion, blocksWhy, colourOf, lineSaid, rightSquare, sameSquare,
+  BLOCKS_STEPS, alongLine, blockParts, blockShown, blocksQuestion, blocksWhy, colourOf, lineSaid, lineTitle, rightSquare, sameSquare,
   showsNumber, squareSaid, squareTold, twinOf, waysToMake,
   type BlocksQuestion, type BlocksStep, type Line, type Square,
 } from '../content/times-blocks';
@@ -293,11 +293,12 @@ function lookRound(kit: Kit): Lobby {
     node.dataset.look = next.kind;
     const at = here();
     board.draw(picture());
-    top.replaceChildren(at ? sum(at) : 'Tap a square!');
+    /* as a count starts, what is about to be counted */
+    top.replaceChildren(at ? sum(at) : next.kind === 'counting' ? lineTitle(next.line) : 'Tap a square!');
     blocks.replaceChildren(...(at ? [pile(at)] : []));
     const words = at && squareTold(at);
-    told.textContent = !at ? 'See its blocks. Tap a number at the edge to count its table.'
-      : next.kind === 'square' ? `${words!.block} ${words!.also}` : words!.block;
+    told.textContent = next.kind === 'rest' ? 'See its blocks. Tap a number at the edge to count its table.'
+      : !at ? '' : next.kind === 'square' ? `${words!.block} ${words!.also}` : words!.block;
     swap.disabled = next.kind !== 'square' || next.at.r === next.at.c;
     again.disabled = !at;
   }
