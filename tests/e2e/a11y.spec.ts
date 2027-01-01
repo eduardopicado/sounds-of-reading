@@ -15,14 +15,17 @@ import { GAMES } from '../../src/games/catalog';
    the first of them, and the test after the loop makes sure they still all
    open on it; each game's own screen is checked below with a question up,
    topbar and all. Short Hand, Long Hand and Word Search open straight onto
-   their question, so the check here is the one that sees it. */
+   their question, so the check here is the one that sees it. Times Table
+   Blocks has its whole table on its Start screen, so that one is checked too. */
 const OPEN_ON_QUESTION = ['clock-trainer', 'word-search'];
+const OWN_START = ['times-table-blocks'];
 const ON_START = GAMES.filter((g) => g.ladder && !OPEN_ON_QUESTION.includes(g.path));
+const SAME_START = ON_START.filter((g) => !OWN_START.includes(g.path));
 
 const PAGES: [string, string][] = [
   ['home', '/'],
   ['Grown-ups corner', '/#/grown-ups'],
-  ...GAMES.filter((g) => !ON_START.includes(g) || g === ON_START[0])
+  ...GAMES.filter((g) => !SAME_START.includes(g) || g === SAME_START[0])
     .map((g): [string, string] => [g.name, `/#/${g.path}`]),
 ];
 
@@ -48,11 +51,11 @@ test('every game in the maths frame opens on the same Start screen, so one check
     .filter((n) => (n as HTMLElement).checkVisibility() && !n.closest('.topbar'))
     .map((n) => `${n.tagName.toLowerCase()}.${[...n.classList].sort().join('.')}`)
     .join(' '));
-  await page.goto(`/#/${ON_START[0].path}`);
+  await page.goto(`/#/${SAME_START[0].path}`);
   await expect(page.locator('.mx-ready')).toBeVisible();
   const first = await shape();
   expect(first).toBe('div.wrap div.mx-ready.tray p.mx-ready-step p.mx-ready-medal p.mx-ready-how button.btn.mx-go');
-  for (const g of ON_START.slice(1)) {
+  for (const g of SAME_START.slice(1)) {
     await page.goto(`/#/${g.path}`);
     await expect(page.locator('.mx-ready'), g.path).toBeVisible();
     expect(await shape(), g.path).toBe(first);

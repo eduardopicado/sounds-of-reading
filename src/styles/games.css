@@ -3915,3 +3915,104 @@
 @media (max-width: 560px) {
   .mir-grid { grid-template-columns: repeat(var(--w), clamp(38px, 11vw, 46px)); gap: 5px; padding: 8px; }
 }
+
+/* ── Times Table Blocks ───────────────────────────────────────────────── */
+
+/* A square is as big as the screen lets it be: the table fills a phone's
+   width, and on an iPad on its side it fits under the topbar with the blocks
+   beside it. --side is the table's width, edge numbers and all. */
+.wrap[data-game="times-table-blocks"] { --side: min(100%, 676px); }
+.tt-card { width: var(--side); padding: 6px; border-radius: 14px; background: var(--paper); box-shadow: 0 6px 0 rgba(0, 0, 0, .22); }
+.tt-grid { display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr)); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.tt-grid:focus-visible { outline: 4px solid var(--mustard); outline-offset: 8px; border-radius: 8px; }
+.tt-row { display: contents; }
+.tt-head, .tt-cell {
+  display: grid; place-items: center; min-width: 0; aspect-ratio: 1; color: var(--ink);
+  font: 700 clamp(13px, calc(min(100vw - 44px, 664px) / var(--size) * .44), 30px)/1 var(--display);
+  border: 1px solid var(--paper); -webkit-touch-callout: none;
+}
+/* the numbers along the edges, each its own colour; the one he is on goes dark */
+.tt-head { background: var(--n, var(--ink)); border-radius: 6px; font-weight: 800; }
+.tt-row:first-child .tt-head:first-child { color: var(--paper); }
+.tt-head[data-on] { background: var(--ink); color: var(--paper); }
+.tt-cell { position: relative; border-radius: 4px; background: #FBEBD0; }
+/* the square numbers run down the middle of the whole table */
+.tt-look .tt-cell[data-square]:not([data-lit]):not([data-block]) { background: #F1D9A8; }
+.tt-grid[data-busy] .tt-cell { color: #5A6B66; }
+.tt-grid[data-busy] .tt-cell[data-lit], .tt-grid[data-busy] .tt-cell[data-block] { color: var(--ink); }
+/* the block from the corner: a wash behind the numbers, or built */
+.tt-cell[data-block="pale"] { background: #F7D98E; }
+.tt-cell[data-block="built"], .tt-cell[data-block="more"] { background-color: var(--n); border-radius: 7px; box-shadow: inset 0 -4px 0 rgba(20, 49, 47, .2), inset 0 3px 0 rgba(255, 255, 255, .45); }
+/* the rows added on, 2 more after 5: striped, so they are not told apart by colour */
+.tt-cell[data-block="more"] { background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .55) 0 5px, transparent 5px 11px); }
+.tt-cell[data-lit] { background: var(--n); }
+.tt-grid[data-busy] .tt-cell[data-at] { z-index: 2; background: var(--ink); color: var(--paper); font-weight: 800; transform: scale(1.14); border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.tt-cell[data-ring] { z-index: 1; color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); border-radius: 50%; }
+.tt-grid[data-busy] .tt-cell[data-ring] { color: var(--ink); }
+.tt-cell[data-wrong] { z-index: 1; box-shadow: inset 0 0 0 4px #B93A12; }
+
+/* looking round: the sum, the table, and the blocks it makes */
+.mx-lobby { display: grid; justify-items: center; gap: 12px; }
+.mx-lobby[hidden] { display: none; }
+.mx-lobby .tray { margin-top: 0; }
+.tt-look { display: contents; }
+.tt-top { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 62px; }
+.tt-sum { margin: 0; font: 800 clamp(30px, 8vw, 44px)/1.1 var(--display); color: var(--on-deep); }
+.tt-sum-line { display: inline-flex; align-items: center; gap: .28em; white-space: pre; }
+.tt-sum b { color: var(--mustard); font-size: 1.15em; }
+.tt-n { display: inline-grid; place-items: center; min-width: 1.5em; padding: .02em .22em; border-radius: 12px; background: var(--n); color: var(--ink); }
+.tt-side { display: grid; align-content: start; justify-items: center; gap: 10px; width: 100%; }
+.tt-blocks { display: grid; place-items: center; min-height: 180px; width: 100%; }
+/* a cube is as big as the block lets it be: 12 rows of 12 still fit */
+.tt-pile { --cube: min(34px, calc(228px / var(--most))); display: grid; grid-template-columns: repeat(var(--c), var(--cube)) auto; gap: 1px; align-items: center; }
+.tt-cube { display: block; width: var(--cube); height: var(--cube); border-radius: 22%; background: var(--n); box-shadow: inset 0 calc(var(--cube) * -.14) 0 rgba(20, 49, 47, .28), inset 0 calc(var(--cube) * .1) 0 rgba(255, 255, 255, .5); }
+.tt-so-far { padding-left: 8px; font: 700 clamp(13px, calc(var(--cube) * .8), 20px)/1 var(--display); color: var(--on-deep); }
+.tt-told { margin: 0; min-height: 2.7em; text-align: center; font: 400 18px/1.35 var(--reading); color: var(--on-deep); }
+.tt-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tt-buttons .btn { min-height: 48px; }
+
+.tt-place { display: grid; justify-items: center; width: 100%; }
+.tt-done { min-height: 52px; }
+/* a small table need not fill an iPad */
+.tt-stage[data-task="find"] .tt-card, .tt-stage[data-task="build"] .tt-card { width: min(100%, 520px); }
+
+/* an iPad upright: the blocks and ▶ Start side by side under the table */
+@media (orientation: portrait) and (min-width: 700px) {
+  .mx-lobby { grid-template-columns: 1fr 1fr; align-items: start; gap: 8px 12px; }
+  .mx-lobby .tt-top, .mx-lobby .tt-card { grid-column: 1 / -1; }
+  .tt-pile { --cube: min(32px, calc(180px / var(--most))); }
+  /* a shorter iPad gets a smaller table, so the blocks still show under it */
+  .wrap[data-game="times-table-blocks"][data-screen="ready"] { --side: min(100%, 676px, calc(100svh - 500px)); }
+}
+
+/* and on its side: the table on the left, everything else beside it */
+@media (orientation: landscape) and (min-width: 1000px) {
+  .wrap[data-game="times-table-blocks"] { max-width: 1120px; --side: min(calc(100svh - 104px), calc(100vw - 390px), 700px); }
+  .mx-lobby { grid-template: 'table top' auto 'table side' auto 'table start' 1fr / auto minmax(0, 1fr); gap: 8px 24px; }
+  .mx-lobby .tt-card { grid-area: table; }
+  .mx-lobby .tt-top { grid-area: top; }
+  .mx-lobby .tt-side { grid-area: side; }
+  .tt-sum { font-size: min(44px, 3.5vw); }
+  .tt-pile { --cube: min(34px, calc(min(228px, 100svh - 600px) / var(--most))); }
+  .mx-lobby .mx-ready { grid-area: start; align-content: center; padding: 10px 16px; gap: 8px; }
+  .wrap[data-game="times-table-blocks"] .mx-board:not([hidden]) {
+    grid-template: 'table .' 1fr 'table ask' auto 'table done' auto 'table choices' auto 'table note' minmax(6em, auto) 'table .' 1fr / auto minmax(0, 1fr); gap: 14px 24px;
+  }
+  .wrap[data-game="times-table-blocks"][data-screen="playing"] { --side: min(calc(100svh - 150px), 680px); }
+  .tt-stage { display: contents; }
+  .tt-place { grid-area: table; width: auto; }
+  .tt-stage .mx-ask { grid-area: ask; }
+  .tt-done { grid-area: done; }
+  .wrap[data-game="times-table-blocks"] .mx-note { grid-area: note; align-self: start; }
+  .wrap[data-game="times-table-blocks"] .mx-choices { grid-area: choices; }
+  .tt-stage[data-task="find"] .tt-card, .tt-stage[data-task="build"] .tt-card { width: min(var(--side), 560px); }
+}
+
+/* a phone: squares a little taller than they are wide, easier to land on */
+@media (max-width: 560px) {
+  .tt-card { padding: 4px; }
+  .tt-stage .tt-head, .tt-stage .tt-cell, .tt-look .tt-head, .tt-look .tt-cell { aspect-ratio: 1 / 1.12; }
+  .tt-blocks { min-height: 150px; }
+  .tt-blocks:empty { min-height: 0; }
+  .tt-pile { --cube: min(28px, calc(190px / var(--most))); }
+}

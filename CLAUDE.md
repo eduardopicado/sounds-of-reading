@@ -133,6 +133,10 @@ src/content/maths.ts   the maths games' questions and levels (NSW K–Year 2; th
                        Year 2 steps sit at the top of each game's ladder; Times
                        Table Sprint goes on to 12 × 12, Years 3–4), and
                        timeWords(), the one way the app says a time
+src/content/times-blocks.ts Times Table Blocks: the table to 12 × 12 with each sum
+                       as a block from the corner (5 rows of 6), a colour for each
+                       number, the lines he can count along, and the questions
+                       (find, build, hidden, its twin, square numbers, build a number)
 src/content/patterns.ts Kit Patterns: repeating patterns of shirts (each its own
                        colour and look, for a child who can't tell red from
                        green), the part that repeats, the same pattern in balls
@@ -306,7 +310,9 @@ src/games/             one file per game, plus home.ts (tiles by section, each
                        asks one question. hearAnswers puts a 🔊 beside each
                        answer that is words (the science and health games;
                        never a reading game), and tools/answer-lines.ts lists
-                       what it says for the recordings. A new maths game that needs a team
+                       what it says for the recordings. `lobby` is something of the
+                       game's own to play with on the Start screen (Times Table
+                       Blocks' whole table). A new maths game that needs a team
                        picture uses a country with its flag; club kits are
                        fine where it is a shirt
                        chess-kit.ts draws the board and the pieces the chess

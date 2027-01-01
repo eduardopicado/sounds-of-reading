@@ -57,6 +57,7 @@ import { BELL_STEPS } from '../content/bells';
 import { SENTENCE_STEPS } from '../content/sentences';
 import { WOW_STEPS } from '../content/wow-words';
 import { MIRROR_STEPS } from '../content/mirror';
+import { BLOCKS_STEPS } from '../content/times-blocks';
 
 export type Section = 'reading' | 'writing' | 'maths' | 'geography' | 'space' | 'science' | 'history' | 'coding' | 'music' | 'art' | 'health' | 'bjj' | 'football' | 'chess';
 
@@ -178,6 +179,8 @@ export const GAMES: Game[] = [
     load: () => import('./training-drills') },
   { path: 'foosball-line-up', name: 'Foosball Line-Up', emoji: '🎛️', what: 'A goalie, 2, 5 and 3: how many?', tone: '#2E7D5B', section: 'maths', ladder: LINEUP_STEPS,
     load: () => import('./foosball-line-up') },
+  { path: 'times-table-blocks', name: 'Times Table Blocks', emoji: '🟦', what: 'Tap the table, see the blocks', tone: '#4C7FC4', section: 'maths', ladder: BLOCKS_STEPS,
+    load: () => import('./times-table-blocks') },
   { path: 'times-table-sprint', name: 'Times Table Sprint', emoji: '⏱️', what: 'Times tables to 12 × 12, by heart', tone: '#C2543A', section: 'maths', ladder: TIMES_STEPS,
     load: () => import('./times-table-sprint') },
   { path: 'half-time-oranges', name: 'Half-Time Oranges', emoji: '🍊', what: 'Halves, quarters, eighths', tone: '#F28C28', section: 'maths', ladder: FRACTION_STEPS,

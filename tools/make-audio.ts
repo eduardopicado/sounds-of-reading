@@ -89,6 +89,7 @@ import { patternLines } from '../src/content/patterns';
 import { sportLines } from '../src/content/feelings';
 import { paintLines } from '../src/content/paint';
 import { mirrorLines } from '../src/content/mirror';
+import { blocksLines } from '../src/content/times-blocks';
 import { formationLines } from '../src/content/formations';
 import { pixelLines } from '../src/content/pixels';
 import { dayLines } from '../src/content/celebrations';
@@ -118,7 +119,7 @@ const UI_LINES = [
   /* what each game says at the end of a round (its cheer, in src/games/);
      the content test checks every cheer is here */
   'Good counting!', 'Good map reading!', 'Good planning!', 'Good taking!', 'Good looking!', 'Good hunting!',
-  'Good moving!', 'Ready to play!', 'Good finding!', 'Good sprinting!', 'That is it!',
+  'Good moving!', 'Ready to play!', 'Good finding!', 'Good sprinting!', 'Good building!', 'That is it!',
   /* a medal won (src/lib/medals.ts), and in Bingo after "Bingo!" */
   'Bronze medal!', 'Silver medal!', 'Gold medal!', 'Bingo! Bronze medal!', 'Bingo! Silver medal!', 'Bingo! Gold medal!',
 ];
@@ -226,6 +227,7 @@ export function clips(): Clip[] {
   for (const line of sportLines()) add(line);
   for (const line of paintLines()) add(line);
   for (const line of mirrorLines()) add(line);
+  for (const line of blocksLines()) add(line);
   for (const line of formationLines()) add(line);
   for (const line of pixelLines()) add(line);
   for (const line of dayLines()) add(line);

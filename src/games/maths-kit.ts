@@ -66,6 +66,17 @@ export interface Question<S extends Step> {
       game decides rather than the grown-up (Map Jigsaw: a puzzle's pieces,
       seven continents in English and eight in Portuguese) */
   size?: (step: S) => number;
+  /** something of the game's own to play with on the Start screen, with no
+      questions: Times Table Blocks' whole table */
+  lobby?: Lobby;
+}
+
+export interface Lobby {
+  node: HTMLElement;
+  /** the button on the results that goes back to it */
+  back: string;
+  /** stop whatever it is doing: a round is starting, or the screen changed */
+  reset: () => void;
 }
 
 export interface MathsGame<S extends Step> {
@@ -221,8 +232,11 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
   const summary = el('p', {});
   const prize = el('span', { class: 'sticker fresh', hidden: 'hidden' });
   const medalEl = el('p', { class: 'medal-won', hidden: 'hidden' });
+  /* not in a warm-up, whose stops are short */
+  const lobby = warm ? undefined : question.lobby;
   const resultsRow = el('div', { class: 'row', style: { marginTop: '14px' } },
-    el('button', { class: warm ? 'btn ghost' : 'btn', type: 'button', text: 'Play again', on: { click: () => start() } }));
+    el('button', { class: warm ? 'btn ghost' : 'btn', type: 'button', text: 'Play again', on: { click: () => start() } }),
+    lobby && el('button', { class: 'btn ghost', type: 'button', text: lobby.back, on: { click: () => ready() } }));
   const results = el('div', { class: 'tray results', hidden: 'hidden' },
     el('h2', {}, 'Full time! ', prize), medalEl, summary, resultsRow);
 
@@ -234,6 +248,7 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
   const startBtn = el('button', { class: 'btn mx-go', type: 'button', text: '▶ Start', on: { click: () => start() } });
   const readyEl = el('div', { class: 'tray mx-ready' },
     readyStep, readyMedal, el('p', { class: 'mx-ready-how', text: game.tagline }), startBtn);
+  const readyScreen = lobby ? el('div', { class: 'mx-lobby' }, lobby.node, readyEl) : readyEl;
 
   const score = scoreLine(el('span', {}, pos.node, ' of ', totalEl), firsts.node, stepEl);
 
@@ -242,7 +257,7 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
     topbar({ title: game.title, swash: game.swash, tagline: game.tagline, onSetup: (open) => { panel.hidden = !open; } }),
     panel,
     score,
-    readyEl, board, results,
+    readyScreen, board, results,
   );
 
   /* each start bumps the round, so an old round's loop stops where it is */
@@ -262,9 +277,10 @@ export function mountMaths<S extends Step>(game: MathsGame<S>, root: HTMLElement
       cancelSpeech();
       hushSfx();
     }
+    lobby?.reset();
     screen = next;
     node.dataset.screen = next;
-    readyEl.hidden = next !== 'ready';
+    readyScreen.hidden = next !== 'ready';
     board.hidden = next !== 'playing';
     results.hidden = next !== 'results';
     score.hidden = next === 'ready';
