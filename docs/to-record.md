@@ -6,16 +6,12 @@ in the device voice until every phrase of it is recorded). A sentence several li
 on its own, and the app plays it in each of them. With credit, `npm run make:audio` records exactly
 these, with the voices in public/audio/README.md.
 
-**5168 clips, about 159768 characters.**
+**5042 clips, about 156871 characters.**
 
-## English (Stuart, Australian): 4323
+## English (Stuart, Australian): 4197
 
-- "And" adds one more thing.
-- "And" joins them, and the words that are the same are said once.
-- "Because" tells you why.
 - "Big" is the plain word.
 - "Boiling" means very, very hot.
-- "But" tells you something different is coming.
 - "Called" means said loudly to someone far away.
 - "Cheerful" means happy and smiling.
 - "Come and sit by me."
@@ -45,7 +41,6 @@ these, with the voices in public/audio/README.md.
 - "Said" is the plain word.
 - "Shouted" means said very loudly.
 - "Silent" means making no sound at all.
-- "So" tells you what happened next.
 - "Soaking" means wet all over.
 - "Splashed" means went in the water with a splash.
 - "Sweet" means tasting of sugar.
@@ -476,7 +471,6 @@ these, with the voices in public/audio/README.md.
 - A wheel came off your toy car. What can you try first?
 - A window is made of glass.
 - A wooden chair is made of wood.
-- A word is missing.
 - A worn-down crayon
 - A worn-down crayon goes in the red bin.
 - A worn-down crayon.
@@ -673,7 +667,6 @@ these, with the voices in public/audio/README.md.
 - Being left out can make you feel sad.
 - Being picked as captain can make you feel proud.
 - Being pushed on purpose can make you feel angry.
-- Ben and I play in the park.
 - bendy
 - bendy and stretchy
 - Between the red and yellow flags
@@ -726,13 +719,8 @@ these, with the voices in public/audio/README.md.
 - cam, el, camel
 - Camels live in the desert.
 - Camels live in the deserts of Africa and Asia, and can go for days without water.
-- Can I have a hot dog?
-- Can Max play?
 - can not get the duck.
 - Can we play
-- Can you kick the ball?
-- Can you the ball?
-- Can you the kick ball?
 - Care follows the rule: yesterday I cared.
 - Celebrate Aboriginal and Torres Strait Islander culture
 - Central America is here.
@@ -793,7 +781,6 @@ these, with the voices in public/audio/README.md.
 - Cut, cut: it does not change at all.
 - Cut, cut.
 - Dairy makes your bones and teeth strong.
-- Dan has a bike.
 - Dance round a bonfire and eat corn
 - Dark and light are opposites.
 - Day and night are opposites.
@@ -807,9 +794,6 @@ these, with the voices in public/audio/README.md.
 - December has 31 days.
 - den, tist, dentist
 - dentist
-- Did Ted get a goal?
-- Did we the match?
-- Did we win the match?
 - Dig is a rule-breaker: yesterday I dug.
 - Dig, dug: the i changes to u.
 - Dig, dug.
@@ -1026,7 +1010,6 @@ these, with the voices in public/audio/README.md.
 - Go with them to see the puppy
 - Go, went.
 - Goal and post make goalpost.
-- Goal!
 - Goalpost is goal and post.
 - Gold and fish make goldfish.
 - Gold medal!
@@ -1125,7 +1108,6 @@ these, with the voices in public/audio/README.md.
 - helmet
 - Help a friend go higher on the swing: It moves away from you: that is a push.
 - Help follows the rule: yesterday I helped.
-- Help!
 - Helping someone who is hurt matters more than the game.
 - Here is a lunch. Which food group is missing?
 - Here is a program that works. Watch!
@@ -1264,16 +1246,11 @@ these, with the voices in public/audio/README.md.
 - I am thinking of a planet. Ask me questions to find it!
 - I can catch at the match.
 - I can catch at the…
-- I can jump.
-- I can run and jump.
-- I can run fast but I did not win.
-- I can run.
 - I come home
 - I cut my leg.
 - I draw a bear
 - I draw my friend
 - I fell off my bike.
-- I fell over so Tom helped me up.
 - I get it
 - I go to the park.
 - I got a cup of water.
@@ -1281,21 +1258,12 @@ these, with the voices in public/audio/README.md.
 - I got my bag.
 - I had a shot like that.
 - I had a sip.
-- I have a bat and I have a ball.
-- I have a box big.
 - I have a dream
 - I have a red, a blue and a green kite.
 - I hit the bell
 - I is always a capital letter.
 - I kick the ball in the net.
-- I kick the ball Jack to.
-- I kick the ball Jack.
-- I kick the ball to Jack.
 - I like
-- I like fish but I do not like jam.
-- I like green.
-- I like red and green.
-- I like red.
 - I put on my boots.
 - I ride
 - I sat at my desk all day.
@@ -1411,7 +1379,6 @@ these, with the voices in public/audio/README.md.
 - Is it bigger than Earth?
 - Is it day or night at the house?
 - Is it fair play?
-- Is it hot?
 - Is it made of rock?
 - Is it nearer the Sun than Earth?
 - Is it red?
@@ -1423,13 +1390,11 @@ these, with the voices in public/audio/README.md.
 - Is milk an everyday drink or a sometimes drink?
 - is on the street.
 - Is pasta an everyday food or a sometimes food?
-- Is Pat at school?
 - Is porridge an everyday food or a sometimes food?
 - Is red likely or unlikely?
 - Is rice an everyday food or a sometimes food?
 - Is soft drink an everyday drink or a sometimes drink?
 - is the bike race.
-- Is the cake for me?
 - is the odd one out.
 - is top dog.
 - Is watermelon an everyday food or a sometimes food?
@@ -1472,7 +1437,6 @@ these, with the voices in public/audio/README.md.
 - It is a goal!
 - It is a heart, the same on both sides.
 - It is a heart!
-- It is a hot day.
 - It is a house, the same on both sides.
 - It is a house!
 - It is a plus sign!
@@ -1533,7 +1497,6 @@ these, with the voices in public/audio/README.md.
 - It is not Uranus.
 - It is not Venus.
 - It is raining at training.
-- It is raining so we play in the shed.
 - It is Saturn!
 - It is snowing. What do you need for your hands?
 - It is south.
@@ -1602,7 +1565,6 @@ these, with the voices in public/audio/README.md.
 - It turns to water
 - It was a boiling day, so we had a swim.
 - It was a hot day, so we had a swim.
-- It was hot so we had a swim.
 - It went
 - It went down: each note was lower than the one before.
 - It went over the goal line, and a defender touched it last: corner.
@@ -1716,7 +1678,6 @@ these, with the voices in public/audio/README.md.
 - lip, stick, lipstick
 - lipstick
 - Listen again and count them.
-- Listen again.
 - Listen for the drum and clap along with it.
 - Listen for the quick claps and the long ones.
 - Listen to the chant. Which one did the crowd clap?
@@ -1725,7 +1686,6 @@ these, with the voices in public/audio/README.md.
 - Listen to the two chants.
 - Listen to the two whistles.
 - Listen, and watch the bars.
-- Listen, then build the sentence.
 - Listen, then play it back.
 - Living
 - Llamas come from the Andes mountains, in South America.
@@ -1761,7 +1721,6 @@ these, with the voices in public/audio/README.md.
 - Long grass rubs on the ball and slows it down, so it rolls further on short grass.
 - Look at the answer again.
 - Look how much faster you got.
-- Look out!
 - Look, look, a book!
 - Look, look, a…
 - Losing a game can make you feel sad.
@@ -1811,9 +1770,6 @@ these, with the voices in public/audio/README.md.
 - Match day breakfast. Which one gives you energy all morning?
 - match, box, matchbox
 - matchbox
-- Max and Kim got the cake.
-- Max and Kim the cake.
-- Max kicked the ball but it hit the post.
 - May comes after April.
 - May comes before June.
 - May has 31 days.
@@ -1824,10 +1780,6 @@ these, with the voices in public/audio/README.md.
 - Meet is a rule-breaker: yesterday I met.
 - Meet, met: the ee changes to e.
 - Meet, met.
-- Meg a kite.
-- Meg got a cake.
-- Meg got a kite and a cake.
-- Meg got a kite.
 - Meg, Ben and I play in the park.
 - mel, on, melon
 - melon
@@ -1934,7 +1886,6 @@ these, with the voices in public/audio/README.md.
 - November comes after October.
 - November comes before December.
 - November has 30 days.
-- Now it makes sense.
 - Now read it again. Can you beat your time?
 - Numbers on shirts came much later, so people could tell the players apart.
 - oat, meal, oatmeal
@@ -1946,7 +1897,6 @@ these, with the voices in public/audio/README.md.
 - Octopuses live in the ocean, and have eight arms.
 - Octopuses live in the ocean.
 - of a boat
-- Oh no, the ball is in the pond!
 - Old and new are opposites.
 - Old boots were heavy leather, up over the ankle, with hard toes.
 - Old paint never goes in a bin, or down the drain.
@@ -2190,7 +2140,6 @@ these, with the voices in public/audio/README.md.
 - rain, bow, rainbow
 - Raincoat is rain and coat.
 - Rainy
-- Read it again. Which two are muddled?
 - Read the name. Where does this animal live?
 - Ready for the match!
 - Ready, set, go!
@@ -2268,13 +2217,7 @@ these, with the voices in public/audio/README.md.
 - Sad and happy are opposites.
 - sail, boat, sailboat
 - sailboat
-- Sam a has red hat.
-- Sam has a bag.
 - Sam has a dog, a cat and a pig.
-- Sam has a hat and a bag.
-- Sam has a hat.
-- Sam has a red hat.
-- Sam has red hat.
 - Sam misses a penalty in the shoot-out. How might Sam feel?
 - Sam was cheerful at his party, with a smile on his face.
 - Sam was good to the new boy.
@@ -2506,7 +2449,6 @@ these, with the voices in public/audio/README.md.
 - Stop, drop to the ground, cover your face and roll.
 - Stop, drop, cover your face and roll
 - Stop, look, listen and think before you step out.
-- Stop!
 - Stopping a goal with your hand is a red card, and a penalty.
 - Stopping an attack on purpose is a yellow card: a warning.
 - Stops it
@@ -2787,7 +2729,6 @@ these, with the voices in public/audio/README.md.
 - Tap the zebra that is not big.
 - Tap the zebra,
 - Tap the zebra.
-- Tap them.
 - Tap where the treasure is.
 - tea, pot, teapot
 - teapot
@@ -3004,9 +2945,6 @@ these, with the voices in public/audio/README.md.
 - The big pig can dig.
 - The big pig can…
 - The boat is here.
-- The bus is late.
-- The bus late.
-- The bus was late so we had to run.
 - The cake was good, with lots of jam and cream.
 - The cake was sweet, with lots of jam and cream.
 - The car crashed into the wall with a bang.
@@ -3028,14 +2966,6 @@ these, with the voices in public/audio/README.md.
 - The days of the week start with a capital letter.
 - The dog
 - The dog got wet.
-- The dog in is the mud.
-- The dog is big and black.
-- The dog is big and the dog is black.
-- The dog is big.
-- The dog is black.
-- The dog is in the mud.
-- The dog is the mud.
-- The dog is wet because it is raining.
 - The dog jumped in the pond.
 - The dog jumped up to catch the ball.
 - The dog sat
@@ -3061,21 +2991,13 @@ these, with the voices in public/audio/README.md.
 - The first chant was softer: the crowd clapped gently.
 - The first whistle was higher, like a little bird.
 - The first whistle was lower, like a big drum.
-- The fish swim in the pond.
-- The fish swim the pond.
 - The flag is here.
 - The football
 - The foul was outside the box: free kick.
 - The fox
 - The fox, the hen and the duck sat in the sun.
-- The frog can hop and swim.
-- The frog can hop.
 - The frog can jump
-- The frog can swim.
 - The frog hopped from rock to rock.
-- The frog sat a log.
-- The frog sat a on log.
-- The frog sat on a log.
 - The frog went from rock to rock.
 - The frog.
 - The further from the Sun, the slower a planet goes round.
@@ -3083,9 +3005,6 @@ these, with the voices in public/audio/README.md.
 - The goat is in the boat.
 - The goat is in the…
 - The green bin is made into compost, food for the soil in gardens and on farms.
-- The hen is in shed.
-- The hen is in the shed.
-- The hen red is in the shed.
 - The hill is here.
 - The house next door is on fire.
 - The hut is here.
@@ -3102,16 +3021,6 @@ these, with the voices in public/audio/README.md.
 - The match started.
 - The middle of the day
 - The mirror is lying down. Paint the bottom half to match the top.
-- The missing word was "a".
-- The missing word was "got".
-- The missing word was "in".
-- The missing word was "is".
-- The missing word was "kick".
-- The missing word was "on".
-- The missing word was "run".
-- The missing word was "the".
-- The missing word was "to".
-- The missing word was "win".
 - The Moon goes round the Earth about once a month.
 - The Moon goes round the Earth, and the Earth goes round the Sun.
 - The Moon is between the Earth and the Sun. Its lit half faces away from us, so we cannot see it: a new moon.
@@ -3136,7 +3045,6 @@ these, with the voices in public/audio/README.md.
 - The rain
 - The rain fell all day.
 - The red hen is in the den.
-- The red hen is in the shed.
 - The red hen is in the…
 - The ref checks the sentences. Which one is right?
 - The referee is doing their best.
@@ -3168,10 +3076,7 @@ these, with the voices in public/audio/README.md.
 - The spoon is on the moon.
 - The spoon is on the…
 - The squares that are wrong are marked: fix them, then tap Done.
-- The sun hot.
 - The Sun is a star. It gives us light and keeps us warm.
-- The sun is hot.
-- The sun is out but it is cold.
 - The sun is strongest in the middle of the day.
 - the sun was out.
 - The swing is here.
@@ -3434,16 +3339,8 @@ these, with the voices in public/audio/README.md.
 - together got 7 votes.
 - together got 8 votes.
 - together got 9 votes.
-- Tom can fast.
 - Tom can kick, run and jump.
-- Tom can run and Tom can jump.
-- Tom can run fast.
-- Tom got a goal.
-- Tom helped me up because I fell over.
-- Tom kicked the ball and got a goal.
-- Tom kicked the ball.
 - Tom raced to the goal as fast as he could.
-- Tom run can fast.
 - Tom went to the goal as fast as he could.
 - Tomorrow, Kai is going to a real World Cup match!
 - Too many cards! Use repeat to make them shorter.
@@ -3470,7 +3367,6 @@ these, with the voices in public/audio/README.md.
 - Two teams measured the hurdle in boots.
 - Two teams measured the mat in boots.
 - Two teams measured the skipping rope in boots.
-- Two words are the wrong way round.
 - Two yellow cards make a red card.
 - Under a tree
 - Under and over are opposites.
@@ -3542,14 +3438,11 @@ these, with the voices in public/audio/README.md.
 - We got jam, cake and milk.
 - We got some milk.
 - We got to the match.
-- We had a swim because it was hot.
 - We had a swim in the sea.
 - We had fun in the snow.
 - We had to look
-- We had to run because the bus was late.
 - we have a big match.
 - We have a hat, a cup and a bag.
-- We kick the ball and we run fast.
 - We need brown.
 - We need dark blue.
 - We need dark red.
@@ -3563,12 +3456,6 @@ these, with the voices in public/audio/README.md.
 - We never stop after "my": it goes with the word after it.
 - We never stop after "the": it goes with the word after it.
 - We play
-- We play at school.
-- We play in the park and at school.
-- We play in the park.
-- We play Monday on.
-- We play on Monday.
-- We play the park.
 - We read a book.
 - We sat
 - We sit
@@ -3597,13 +3484,10 @@ these, with the voices in public/audio/README.md.
 - Wet sand for building
 - Whales live in every ocean, and the blue whale is the biggest animal there has ever been.
 - Whales live in the ocean.
-- What a big cake!
-- What a good goal!
 - What a good sport!
 - What a lot of rhymes!
 - What a match report!
 - What a painter!
-- What a writer!
 - What an echo!
 - What angle did the ball go at?
 - What can it be made into?
@@ -3902,7 +3786,6 @@ these, with the voices in public/audio/README.md.
 - When your grandparents were six, how did they take photos?
 - When your grandparents were six, how did they watch cartoons?
 - Where did the ants sit?
-- Where did the ball go?
 - Where did the duck sit?
 - Where did the kite end up?
 - Where did we go for lunch?
@@ -3942,16 +3825,12 @@ these, with the voices in public/audio/README.md.
 - Where is Jupiter?
 - Where is Mars?
 - Where is Mercury?
-- Where is my hat?
 - Where is Neptune?
 - Where is Saturn?
-- Where is the bus?
 - Where is the spinner least likely to stop?
 - Where is the spinner most likely to stop?
 - Where is Uranus?
 - Where is Venus?
-- Where my hat?
-- Where my is hat?
 - Where nobody else is swimming
 - Where was the hare?
 - Where you are
@@ -4010,7 +3889,6 @@ these, with the voices in public/audio/README.md.
 - Which is best for shin pads?
 - Which is longer?
 - Which is shorter?
-- Which joining word fits?
 - Which kick makes the ball go just a little way?
 - Which kick sends the ball further?
 - Which number is missing?
@@ -4037,7 +3915,6 @@ these, with the voices in public/audio/README.md.
 - Which one was lower?
 - Which one was slower?
 - Which one was softer?
-- Which one?
 - Which part repeats?
 - Which picture does the code make?
 - Which planet comes after Earth?
@@ -4063,7 +3940,6 @@ these, with the voices in public/audio/README.md.
 - Which row has the same pattern?
 - Which season is the coldest?
 - Which season is the hottest?
-- Which sentence makes them one?
 - Which shirt is missing?
 - Which slide is faster?
 - Which snack does the team share?
@@ -4198,7 +4074,6 @@ these, with the voices in public/audio/README.md.
 - Will it be green?
 - Will it be red?
 - Will it be yellow?
-- Will you come with me?
 - Win is a rule-breaker: yesterday I won.
 - win, ter, winter
 - Win, won.
@@ -4327,7 +4202,6 @@ these, with the voices in public/audio/README.md.
 - Your team won!
 - Your turn!
 - Your turn.
-- Yum!
 - Zara's team loses 5 to 0.
 - Zebras live in Africa, and every zebra has its own pattern of stripes.
 - Zebras live on the grassland.
