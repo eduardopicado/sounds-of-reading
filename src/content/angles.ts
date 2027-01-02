@@ -167,8 +167,9 @@ const thisIs = (angle: number): string => `This is ${angle}°: ${beside90(angle)
 const sumSaid = (first: number, by: number): string =>
   (by > 0 ? `${first}° and ${by}° more is ${first + by}°.` : `${first}° take away ${-by}° is ${first + by}°.`);
 
-/** what he is told after a shot, or after reading one: a few short
-    sentences, each of which can be a recording */
+const answerIs = (angle: number): string => `The answer is ${angle}°.`;
+
+/** what is written after a shot, or after reading one */
 export function afterShot(q: AngleQuestion, angle: number): string[] {
   const ok = rightAngle(q, angle);
   if (q.kind) return ok ? [kindSaid(angle)] : [kindSaid(angle), KIND_IS[q.kind]];
@@ -176,6 +177,14 @@ export function afterShot(q: AngleQuestion, angle: number): string[] {
   if (q.first !== undefined && q.by !== undefined) return ok ? [sumSaid(q.first, q.by)] : [youHit(angle), sumSaid(q.first, q.by)];
   /* near enough, with no dial: what it really was, and what it was to be */
   return angle === q.target ? [thisIs(angle)] : [youHit(angle), thisIs(q.target)];
+}
+
+/** what is said after it: the same, but for the sum, which he can read.
+    There are over a hundred of those and only 17 answers, so the voice says
+    the answer, and each line can be a recording */
+export function saidAfter(q: AngleQuestion, angle: number): string[] {
+  if (q.first === undefined) return afterShot(q, angle);
+  return rightAngle(q, angle) ? [youHit(angle)] : [youHit(angle), answerIs(q.target)];
 }
 
 /** the way it is said: "45 degrees" */
@@ -194,8 +203,8 @@ export function angleLines(): string[] {
           if (first <= 0 || first >= 180) continue;
           out.add(wentAt(first));
           out.add(yours(by));
-          out.add(sumSaid(first, by));
         }
+        out.add(answerIs(target));
         continue;
       }
       if (step.task !== 'read') out.add(`Hit the ball at ${target}°.`);

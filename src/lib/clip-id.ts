@@ -18,6 +18,12 @@ export const speakable = (text: string): string => text.toLowerCase().trim();
     ("😄 Happy" says "Happy") */
 export const spokenLabel = (label: string): string => label.replace(/^[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}\s]+/u, '').trim();
 
+/** a line cut into its sentences, each with the mark that ends it: a new one
+    begins with a capital or a number after a full stop, ? or !, so "1.5 m"
+    and "Yesterday I…" stay in one piece */
+export const sentencesOf = (text: string): string[] =>
+  text.trim().replace(/([.!?]["”’]?)\s+(?=["“‘¿]?[\p{Lu}\d])/gu, '$1\n').split('\n');
+
 export function clipId(text: string): string {
   const s = speakable(text);
   let h = 0x811c9dc5;

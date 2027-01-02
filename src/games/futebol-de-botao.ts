@@ -24,7 +24,7 @@ import { sfx } from '../lib/sfx';
 import { sayInTurn } from '../lib/speech';
 import { read, write } from '../lib/storage';
 import { svg } from '../ui/writing';
-import { ANGLE_STEPS, afterShot, angleQuestion, rightAngle, spokenAngle, type AngleQuestion, type AngleStep } from '../content/angles';
+import { ANGLE_STEPS, afterShot, angleQuestion, rightAngle, saidAfter, spokenAngle, type AngleQuestion, type AngleStep } from '../content/angles';
 import { mountMaths, type Kit } from './maths-kit';
 import { narrate } from './narration';
 import type { Team } from './teams';
@@ -336,9 +336,8 @@ function build(kit: Kit) {
       /* its degrees over the goal, which reaches them near the line */
       over.replaceChildren(goal(shown), tag(shown, at(shown, RIM + 11), 'answer'));
 
-      const says = afterShot(q, made);
-      kit.note(`${ok ? 'GOL! ' : ''}${says.join(' ')}`, ok);
-      const tell = () => sayInTurn(says.map(spokenAngle));
+      kit.note(`${ok ? 'GOL! ' : ''}${afterShot(q, made).join(' ')}`, ok);
+      const tell = () => sayInTurn(saidAfter(q, made).map(spokenAngle));
       if (ok) {
         sfx.goal();
         await kit.heard(narrate('goal', kit.us(), tell, kit.life.later), 3000);

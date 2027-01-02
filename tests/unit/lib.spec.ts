@@ -5,7 +5,7 @@
  *   npm run test:unit */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clipId } from '../../src/lib/clip-id';
+import { clipId, sentencesOf } from '../../src/lib/clip-id';
 import { REAL_WORDS, type Word } from '../../src/content/index';
 
 /* ── a pretend browser: just enough for audio.ts ──────────────────────── */
@@ -25,6 +25,21 @@ class FakeAudio {
   /** the clip reaching its end, as the browser would report it */
   finish(): void { this.paused = true; this.onended?.(); }
 }
+
+describe('a line cut into its sentences', () => {
+  it.each([
+    ['Yes! The bus is late.', ['Yes!', 'The bus is late.']],
+    ['"Went" is the plain word. Which is better?', ['"Went" is the plain word.', 'Which is better?']],
+    ['Yes! "Big" is the plain word.', ['Yes!', '"Big" is the plain word.']],
+    ['Isso! É a Terra!', ['Isso!', 'É a Terra!']],
+    ['February has 28 days. 29 in a leap year.', ['February has 28 days.', '29 in a leap year.']],
+    /* and these stay in one piece */
+    ['It is 1.5 metres.', ['It is 1.5 metres.']],
+    ['Today I hit. Yesterday I…', ['Today I hit.', 'Yesterday I…']],
+    ['"Goal!" said Tom.', ['"Goal!" said Tom.']],
+    ['rain', ['rain']],
+  ])('%s', (line, each) => { expect(sentencesOf(line)).toEqual(each); });
+});
 
 describe('recorded clips', () => {
   beforeEach(() => {
@@ -119,6 +134,22 @@ describe('recorded clips', () => {
     /* recorded, but never heard here: nothing to play with no signal */
     expect(await audio.playClip('dog')).toBe(false);
     expect(FakeAudio.made[0].src).toContain(clipId('cat'));
+  });
+
+  it('offline, a line in sentences plays only when every one is saved, never half in each voice', async () => {
+    const each = ['Yes!', 'The bus is late.'];
+    const saved = each.map((s) => ({ url: `http://x/audio/${clipId(s)}.mp3` }));
+    let kept = saved.slice(0, 1);
+    vi.stubGlobal('caches', { open: async () => ({ keys: async () => kept }) });
+    vi.stubGlobal('navigator', { onLine: false });
+    vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => each.map(clipId) }));
+    const audio = await import('../../src/lib/audio');
+    await audio.loadClips('./audio/clips.json');
+    await audio.loadKept();
+    expect(audio.recordingsOf(each.join(' '))).toEqual([]);
+    kept = saved;
+    await audio.loadKept();
+    expect(audio.recordingsOf(each.join(' '))).toEqual(each);
   });
 
   it('online, plays any word recorded, and remembers it as saved for offline', async () => {

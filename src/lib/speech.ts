@@ -18,7 +18,8 @@
  * even reaching for the object is inside a try. On iOS nothing is spoken until
  * a user gesture has happened, so the first tap in the app unlocks it. */
 
-import { clipsPending, hasClip, hasSound, playClip, playSound, stopClips } from './audio';
+import { clipsPending, fetchClip, hasSound, playClip, playSound, playable, recordingsOf, stopClips } from './audio';
+import { sentencesOf } from './clip-id';
 import { duckSfx } from './sfx';
 
 export { hasSound };
@@ -414,6 +415,11 @@ function playAloud(play: () => void): void {
     most when a voice never says it has finished. An iPad's voices always do */
 export const speakingMs = (text: string): number => 600 + 80 * text.length;
 
+/** and a recording: the slowest so far takes 1.8 times as long as that, and
+    one cut off here was talked over by the next question. A recording always
+    reports its end, so this is only for one that stalls */
+const recordingMs = (text: string): number => sentencesOf(text).reduce((ms, s) => ms + 2 * speakingMs(s), 0);
+
 export interface SayOptions {
   /** slower, for "sound it out for me" */
   slow?: boolean;
@@ -498,52 +504,9 @@ let asked = 0;
 const LIST_WAIT_MS = 1500;
 
 export function say(text: string, options: SayOptions = {}): Utterance {
-  if (!enabled || !text) { options.onEnd?.(); return silence(); }
-  /* A game opened straight from the home-screen icon says its first word at
-     once, often before the list of recordings has loaded, and that word went
-     to the device voice. It waits for the list (briefly) instead; anything
-     said or stopped meanwhile takes its place. */
-  const mine = (asked += 1);
-  const pending = options.deviceVoiceOnly || options.voiceURI ? null : clipsPending();
-  /* as long as saying it could take (twice that slowed down), and the waits
-     for the list and for the sound to come back up */
-  const recorded = !options.deviceVoiceOnly && !options.voiceURI && (!!pending || hasClip(text));
-  const line = begin(speakingMs(text) * (options.slow ? 2 : 1) + (pending ? LIST_WAIT_MS : 0) + (recorded ? soundBackIn() : 0));
-  const said: SayOptions = { ...options, onEnd: () => { line.settle('said'); options.onEnd?.(); } };
-  if (pending) {
-    const late = new Promise<void>((done) => { window.setTimeout(done, LIST_WAIT_MS); });
-    void Promise.race([pending, late]).then(() => {
-      if (mine === asked) sayNow(text, said);
-    });
-    return line;
-  }
-  sayNow(text, said);
-  return line;
+  return sayInTurn(text ? [text] : [], options);
 }
 
-function sayNow(text: string, options: SayOptions): void {
-  /* a recording where we shipped one (in either language), the device voice
-     everywhere else. The diagnostics screen asks for a named voice, so it
-     always gets the real thing rather than a clip that would sound the same
-     in every row. */
-  if (!options.deviceVoiceOnly && !options.voiceURI && hasClip(text)) {
-    playAloud(() => {
-      void playClip(text, { slow: options.slow, onEnd: options.onEnd })
-        .then((played) => { if (!played) speakAloud(text, options); });
-    });
-    return;
-  }
-  duckSfx();
-  speakAloud(text, options);
-}
-
-/**
- * Says a sound on its own ("sss", "sh", the ai in rain), a key of PHONEMES
- * in src/content/words.ts. Only ever its recording: the device voice reads
- * "sh" or "a" as letter names, which in a phonics game is worse than
- * nothing, so with no recording nothing is said, and a game that needs bare
- * sounds checks hasSound() before it offers itself.
- */
 /**
  * Several lines, one after another: a sentence too long to record in every
  * form is said in recorded phrases. Anything said next, or leaving the game,
@@ -553,15 +516,83 @@ function sayNow(text: string, options: SayOptions): void {
  * whole sentence, rather than two voices taking turns inside it.
  */
 export function sayInTurn(lines: readonly string[], options: SayOptions = {}): Utterance {
-  if (!lines.length) { options.onEnd?.(); return silence(); }
-  if (lines.length > 1 && !lines.every((l) => hasClip(l))) return say(lines.join(' '), options);
-  const { onEnd, ...each } = options;
-  return inOrder(...lines.map((l, i) => () => say(l, i === lines.length - 1 ? { ...each, onEnd } : each)));
+  if (!enabled || !lines.length) { options.onEnd?.(); return silence(); }
+  /* A game opened straight from the home-screen icon says its first word at
+     once, often before the list of recordings has loaded, and that word went
+     to the device voice. It waits for the list (briefly) instead; anything
+     said or stopped meanwhile takes its place. */
+  const mine = (asked += 1);
+  const pending = options.deviceVoiceOnly || options.voiceURI ? null : clipsPending();
+  /* as long as saying it could take (twice that slowed down), and the waits
+     for the list and for the sound to come back up */
+  const recorded = !!pending || recordingsFor(lines, options).length > 0;
+  const ms = recorded ? lines.reduce((n, l) => n + recordingMs(l), 0) : speakingMs(lines.join(' '));
+  const line = begin(ms * (options.slow ? 2 : 1) + (pending ? LIST_WAIT_MS : 0) + (recorded ? soundBackIn() : 0));
+  const said: SayOptions = { ...options, onEnd: () => { line.settle('said'); options.onEnd?.(); } };
+  if (pending) {
+    const late = new Promise<void>((done) => { window.setTimeout(done, LIST_WAIT_MS); });
+    void Promise.race([pending, late]).then(() => {
+      if (mine === asked) sayNow(lines, said);
+    });
+    return line;
+  }
+  sayNow(lines, said);
+  return line;
+}
+
+/** the recordings that say these lines, in order; none unless every line has
+    its own, and, with no signal, unless all of them are saved. A recording where we shipped one (in either language), the device
+    voice everywhere else. The diagnostics screen asks for a named voice, so
+    it always gets the real thing rather than a clip that would sound the
+    same in every row. */
+function recordingsFor(lines: readonly string[], options: SayOptions): string[] {
+  if (options.deviceVoiceOnly || options.voiceURI) return [];
+  const each = lines.map(recordingsOf);
+  const clips = each.flat();
+  return each.every((c) => c.length) && (clips.length === 1 || clips.every(playable)) ? clips : [];
+}
+
+function sayNow(lines: readonly string[], options: SayOptions): void {
+  const clips = recordingsFor(lines, options);
+  if (clips.length) {
+    clips.slice(1).forEach(fetchClip);
+    playAloud(() => playInTurn(clips, options));
+    return;
+  }
+  duckSfx();
+  speakAloud(lines.join(' '), options);
+}
+
+/** between two sentences recorded apart, on top of the quarter of a second of
+    quiet at the end of each: half a second in all, as the voice leaves when
+    it says both in one go. Compared by ear; a shorter one sounded rushed */
+const BREATH_MS = 250;
+const endsSentence = (text: string): boolean => /[.!?]["”’]?$/.test(text);
+
+/** these recordings one after another, with a breath after a sentence and
+    none inside one, unless he has left or something else is said; from one
+    that will not play, the device voice says the rest */
+function playInTurn(clips: readonly string[], options: SayOptions): void {
+  const rest = clips.slice(1);
+  const mine = asked;
+  const next = (): void => {
+    if (!endsSentence(clips[0])) { playInTurn(rest, options); return; }
+    window.setTimeout(() => { if (mine === asked) playInTurn(rest, options); }, BREATH_MS);
+  };
+  void playClip(clips[0], { slow: options.slow, onEnd: rest.length ? next : options.onEnd })
+    .then((played) => { if (!played) speakAloud(clips.join(' '), options); });
 }
 
 /** a sound on its own is short: this long, at most */
 const SOUND_MS = 1500;
 
+/**
+ * Says a sound on its own ("sss", "sh", the ai in rain), a key of PHONEMES
+ * in src/content/words.ts. Only ever its recording: the device voice reads
+ * "sh" or "a" as letter names, which in a phonics game is worse than
+ * nothing, so with no recording nothing is said, and a game that needs bare
+ * sounds checks hasSound() before it offers itself.
+ */
 export function saySound(phoneme: string, options: { onEnd?: () => void } = {}): Utterance {
   if (!enabled || !hasSound(phoneme)) { options.onEnd?.(); return silence(); }
   const line = begin(SOUND_MS + soundBackIn());
