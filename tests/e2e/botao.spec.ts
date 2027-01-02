@@ -2,11 +2,12 @@
 
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { expectTapTargets, noProblems, openGame, said, seed, standInVoice, watchPage } from './helpers';
+import { expectTapTargets, noProblems, openGame, recordSpeech, said, seed, watchPage } from './helpers';
 import { ANGLE_STEPS, targetsFor } from '../../src/content/angles';
 
-/* a voice that says when it has finished, as an iPad's does: each game waits for the end of what it says */
-test.beforeEach(async ({ page }) => { await standInVoice(page); });
+/* a voice that says when it has finished, as an iPad's does (the game waits for the end of what it
+   says), and no recordings, so a test hears every line from it */
+test.beforeEach(async ({ page }) => { await recordSpeech(page); });
 
 const stage = (page: Page) => page.locator('.bo-stage');
 const hitIt = (page: Page) => page.getByRole('button', { name: 'Hit it' });
