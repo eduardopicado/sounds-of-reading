@@ -4,21 +4,20 @@
  * games teach the working out (Training Drills' equal groups, Flash Count's
  * rows of dots); this one is for the knowing, which is what Years 3 and 4
  * ask for. So he types the answer on a number pad rather than picking it from
- * four, and only a quick answer counts: a bar runs down while he thinks. A
- * slow right answer is still right and is praised, but the fact comes back.
- * There is no ✓ to find: the answer counts as soon as it is typed. A number
- * that can no longer become the answer is not a miss until the bar has run
- * out, so he has all of his time to see it and put it right; the start of the
- * answer ("4" for 42) waits for the rest as long as he likes.
+ * four, against a bar that runs down while he thinks. There is no ✓ to find:
+ * the answer counts as soon as it is typed. Any other number is his to put
+ * right until the bar runs out. Then the game gives the answer, whatever he
+ * has typed, and goes on to the next.
  *
  * Every fact is remembered on its own, in boxes (see timesQuestion in
- * src/content/maths.ts): a quick right answer moves it up a box, a wrong one
- * sends it back to the start, and the facts in the low boxes come up most.
+ * src/content/maths.ts): a right answer moves it up a box, a wrong one sends
+ * it back to the start, running out of time moves it down one, and the facts
+ * in the low boxes come up most.
  * A fact he misses also comes back a few questions later in the same round.
  * He moves up to the next table only when he knows every fact in this one,
  * not after three lucky ones in a row.
  *
- * A wrong answer is never just a buzz: it shows the fact built from ones he
+ * A miss is never just a buzz: it shows the fact built from ones he
  * knows — 7 lots of 6 is 5 lots and 2 more — on rows of dots, split in two.
  *
  * The flags switch the sums and what is said about them between English and
@@ -30,7 +29,7 @@ import type { Utterance } from '../lib/speech';
 import { read, write } from '../lib/storage';
 import {
   SPRINT_MS, TIMES_STEPS, askAgain, knowsStep, nextBox, spokenSum, spokenSumPt, sprintSays, timesHelp, timesQuestion,
-  type Climb, type SprintPace, type TimesQuestion, type TimesStep,
+  type Climb, type SprintEnd, type SprintPace, type TimesQuestion, type TimesStep,
 } from '../content/maths';
 import type { Both } from '../content/pt';
 import { langSwitch, speak } from './lang-kit';
@@ -41,13 +40,10 @@ const FACTS_KEY = 'times-facts';
 const PACE_KEY = 'sprint-pace';
 /** the language of the sums, its own choice, apart from the other games' */
 const LANG_KEY = 'times-lang';
-/** a fact he got wrong or slow comes back this many questions later */
+/** a fact he missed comes back this many questions later */
 const AGAIN_AFTER = 3;
 /** none of the last few facts comes straight back */
 const RECENT = 4;
-/** with the bar run out, how long after his last key a number that cannot be
-    the answer still waits to be put right */
-const SLIP_MS = 1500;
 /** the longest answer: 12 × 12 is 144 */
 const DIGITS = 3;
 
@@ -125,13 +121,15 @@ function build(kit: Kit) {
   paceSel.value = savedPace === 'relaxed' || savedPace === 'steady' || savedPace === 'quick' ? savedPace : 'steady';
   paceSel.addEventListener('change', () => write(PACE_KEY, paceSel.value));
 
-  /* what he has typed, the answer, and who is waiting for it */
+  /* what he has typed, the answer, and who is waiting to hear how it ended */
   let typed = '';
   let wanted = 0;
-  let waiting: ((n: number) => void) | null = null;
-  /* when the bar runs out, and the wait of a number that is not the answer */
-  let barOut = 0;
-  let notSlip: () => void = () => undefined;
+  let waiting: ((end: SprintEnd) => void) | null = null;
+  const finish = (end: SprintEnd): void => {
+    const done = waiting;
+    waiting = null;
+    done?.(end);
+  };
   const showTyped = (): void => { entry.textContent = typed || '?'; };
   const press = (key: string): void => {
     if (!waiting) return;
@@ -139,14 +137,7 @@ function build(kit: Kit) {
     typed = key === 'del' ? typed.slice(0, -1) : typed === '0' ? key : typed + key;
     sfx.tap();
     showTyped();
-    const answerIt = (): void => {
-      const done = waiting;
-      waiting = null;
-      done?.(Number(typed));
-    };
-    notSlip();
-    if (Number(typed) === wanted) answerIt();
-    else if (!String(wanted).startsWith(typed)) notSlip = kit.life.later(answerIt, Math.max(SLIP_MS, barOut - performance.now()));
+    if (Number(typed) === wanted) finish('right');
   };
   const key = (k: string, text: string, label: string, cls = ''): HTMLElement => el('button', {
     class: `ts-key ${cls}`.trim(), type: 'button', text, 'aria-label': label, on: { click: () => press(k) },
@@ -180,13 +171,13 @@ function build(kit: Kit) {
     return timesQuestion(step, boxes, recent);
   }
 
-  function remember(q: TimesQuestion, right: boolean, quick: boolean): void {
+  function remember(q: TimesQuestion, end: SprintEnd): void {
     boxes = savedBoxes();
-    boxes[q.fact] = nextBox(boxes[q.fact] ?? 0, right, quick);
+    boxes[q.fact] = nextBox(boxes[q.fact] ?? 0, end);
     write(FACTS_KEY, boxes);
     recent.push(q.fact);
     if (recent.length > RECENT) recent.shift();
-    if (!right || !quick) again.push({ q, in: AGAIN_AFTER });
+    if (end !== 'right') again.push({ q, in: AGAIN_AFTER });
   }
 
   return {
@@ -198,47 +189,45 @@ function build(kit: Kit) {
       typed = '';
       wanted = q.answer;
       showTyped();
-      entry.classList.remove('right', 'wrong');
+      entry.classList.remove('right', 'wrong', 'late');
       help.replaceChildren();
+      pad.hidden = false;
       sum.replaceChildren(`${q.a} ${q.op} ${q.b} = `, entry);
       sum.dataset.answer = String(q.answer);
       bar.style.setProperty('--ms', `${ms}ms`);
-      bar.classList.remove('late');
       fill.classList.remove('stopped');
       replay(fill, 'run');
-      const late = kit.life.later(() => bar.classList.add('late'), ms);
       const asking = `${q.a} ${q.op} ${q.b}`;
       retell = () => { saySum({ en: asking, pt: asking }); };
       retell();
 
-      const started = performance.now();
-      barOut = started + ms;
-      const answer = await new Promise<number>((resolve) => { waiting = resolve; });
-      const quick = performance.now() - started <= ms;
-      late();
+      let stopClock: () => void = () => undefined;
+      const end = await new Promise<SprintEnd>((resolve) => {
+        waiting = resolve;
+        /* the time is up: a number that is not the answer is wrong; nothing,
+           or only the start of the answer, is out of time */
+        stopClock = kit.life.later(() => finish(String(q.answer).startsWith(typed) ? 'late' : 'wrong'), ms);
+      });
+      stopClock();
       /* the bar stops where it got to, so he can see how quick he was */
       fill.classList.add('stopped');
-      const right = answer === q.answer;
-      remember(q, right, quick);
-      const says = sprintSays(q, right, quick);
-      retell = () => kit.note(says[langs.lang()], right);
+      remember(q, end);
+      const says = sprintSays(q, end);
+      retell = () => kit.note(says[langs.lang()], end === 'right');
       retell();
+      entry.classList.add(end);
 
-      if (right) {
+      if (end === 'right') {
         sfx.right();
-        entry.classList.add('right');
         const fact = `${q.a} ${q.op} ${q.b} = ${q.answer}`;
-        if (quick) {
-          await kit.heard(saySum({ en: fact, pt: fact }), 900);
-          return true;
-        }
-        await kit.heard(saySum({ en: `Right! ${fact}.`, pt: `Certo! ${fact}.` }), 1800);
-        return false;
+        await kit.heard(saySum({ en: fact, pt: fact }), 900);
+        return true;
       }
 
       sfx.wrong();
-      entry.classList.add('wrong');
       entry.textContent = String(q.answer);
+      /* in the number pad's place, so all of it is on the screen */
+      pad.hidden = true;
       help.replaceChildren(rows(q, timesHelp(q).parts));
       await kit.heard(saySum(says), 5200);
       return false;

@@ -1257,11 +1257,12 @@ describe('Times Table Sprint', () => {
     for (let i = 0; i < MANY; i += 1) expect(recent).not.toContain(timesQuestion(step, none, recent).fact);
   });
 
-  it('moves a fact up a box when quick, keeps it when slow, and starts it again when wrong', () => {
-    expect(nextBox(1, true, true)).toBe(2);
-    expect(nextBox(4, true, true)).toBe(4);
-    expect(nextBox(2, true, false)).toBe(2);
-    expect(nextBox(3, false, true)).toBe(0);
+  it('moves a fact up a box when right, down one out of time, and starts it again when wrong', () => {
+    expect(nextBox(1, 'right')).toBe(2);
+    expect(nextBox(4, 'right')).toBe(4);
+    expect(nextBox(2, 'late')).toBe(1);
+    expect(nextBox(0, 'late')).toBe(0);
+    expect(nextBox(3, 'wrong')).toBe(0);
   });
 
   it('knows a step only when every one of its facts is known', () => {
@@ -1299,8 +1300,8 @@ describe('Times Table Sprint', () => {
     for (const step of TIMES_STEPS) {
       for (let i = 0; i < 200; i += 1) {
         const q = timesQuestion(step, none);
-        for (const [right, quick] of [[true, true], [true, false], [false, false]]) {
-          const { en, pt } = sprintSays(q, right, quick);
+        for (const end of ['right', 'wrong', 'late'] as const) {
+          const { en, pt } = sprintSays(q, end);
           expect(pt).not.toMatch(/\b(lots?|rows?|because|count|make|and|is|of)\b/i);
           /* "Count in 6s" has the 6 twice in Portuguese, "de 6 em 6", and a
              lot of 10 is a ten in both */
@@ -1309,8 +1310,12 @@ describe('Times Table Sprint', () => {
       }
     }
     const seven = { a: 7, b: 6, op: '×', answer: 42, table: 6, lots: 7, fact: factKey(6, 7) } as const;
-    expect(sprintSays(seven, false, false).pt).toBe('7 × 6 = 42. 7 grupos de 6 são 5 grupos e mais 2: 30 e 12 somam 42.');
-    expect(sprintSays(seven, true, true).pt).toBe('Isso! 7 × 6 = 42');
+    expect(sprintSays(seven, 'wrong').pt).toBe('7 × 6 = 42. 7 grupos de 6 são 5 grupos e mais 2: 30 e 12 somam 42.');
+    expect(sprintSays(seven, 'right').pt).toBe('Isso! 7 × 6 = 42');
+    expect(sprintSays(seven, 'late')).toEqual({
+      en: "Time's up! 7 × 6 = 42. 7 lots of 6 is 5 lots and 2 more: 30 and 12 make 42.",
+      pt: 'Acabou o tempo! 7 × 6 = 42. 7 grupos de 6 são 5 grupos e mais 2: 30 e 12 somam 42.',
+    });
   });
 
   it('a sum is said the way a Brazilian teacher says it: duas vezes, never "dois vezes"', () => {
