@@ -2095,23 +2095,25 @@
 }
 .ts-entry.right { background: var(--mint); }
 .ts-entry.wrong { background: #F3C3B4; }
+.ts-entry.late { background: var(--mustard); }
 
-/* the time to answer, running down; it never stops him answering */
+/* the time to answer, running down; when it is gone the game gives the answer */
 .ts-bar { width: min(100%, 420px); height: 14px; border-radius: 99px; background: rgba(255, 246, 231, .18); overflow: hidden; }
 .ts-fill { width: 100%; height: 100%; border-radius: inherit; background: var(--mustard); transform-origin: left; }
 .ts-fill.run { animation: ts-run var(--ms, 8000ms) linear forwards; }
-.ts-bar.late .ts-fill { background: rgba(255, 246, 231, .35); }
 .ts-fill.stopped { animation-play-state: paused; }
 @keyframes ts-run { to { transform: scaleX(0); } }
 
 /* the number pad: big keys, a phone's layout */
 .ts-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 330px); }
+.ts-pad[hidden] { display: none; }
 .ts-key {
   min-height: 64px; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink);
   font-family: var(--display); font-weight: 800; font-size: 32px; box-shadow: 0 5px 0 rgba(0, 0, 0, .3); cursor: pointer;
 }
 .ts-key:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
-.ts-key.ts-go { background: var(--mustard); box-shadow: 0 5px 0 var(--mustard-dark); }
+/* 0 under the 8, as on a phone */
+.ts-key.ts-zero { grid-column: 2; }
 .ts-key.ts-del { font-size: 28px; }
 
 /* a wrong answer: the fact as rows of dots, its two easier parts in two colours */
@@ -2120,8 +2122,9 @@
 .ts-array { width: min(76vw, 320px, calc(260px * var(--aspect, 1))); }
 .ts-more { fill: var(--mint); }
 
+/* his time still has to show: it goes down in eight steps, not a slide */
 @media (prefers-reduced-motion: reduce) {
-  .ts-fill.run { animation: none; }
+  .ts-fill.run { animation-timing-function: steps(8, end); }
 }
 
 /* ── Word Search ──────────────────────────────────────────────────────── */
@@ -2339,7 +2342,7 @@
 
 .wm-stage { gap: 8px; }
 .wm-wrap {
-  position: relative;
+  position: relative; user-select: none; -webkit-user-select: none;
   width: min(100%, 1000px, calc((100vh - 300px) * 1.92));
   width: min(100%, 1000px, calc((100svh - 300px) * 1.92));
 }

@@ -50,6 +50,35 @@ async function inside(page: Page, id: string): Promise<{ x: number; y: number }>
   return at!;
 }
 
+/** a point on a country's land wherever the map is, on the screen or off it,
+    and whether a tap there would land on it */
+async function land(page: Page, id: string): Promise<{ x: number; y: number; hit: boolean }> {
+  const at = await page.evaluate((id) => {
+    let best: { x: number; y: number }[] = [];
+    for (const path of document.querySelectorAll<SVGPathElement>(`.wm-map path[data-country="${id}"]`)) {
+      const box = path.getBBox();
+      const m = path.getScreenCTM()!;
+      const found: { x: number; y: number }[] = [];
+      for (let i = 1; i < 40; i += 1) {
+        for (let j = 1; j < 40; j += 1) {
+          const p = path.ownerSVGElement!.createSVGPoint();
+          p.x = box.x + (box.width * i) / 40;
+          p.y = box.y + (box.height * j) / 40;
+          if (path.isPointInFill(p)) found.push(p.matrixTransform(m));
+        }
+      }
+      if (found.length > best.length) best = found;
+    }
+    if (!best.length) return null;
+    const mx = best.reduce((a, p) => a + p.x, 0) / best.length;
+    const my = best.reduce((a, p) => a + p.y, 0) / best.length;
+    const { x, y } = best.reduce((a, p) => (Math.hypot(p.x - mx, p.y - my) < Math.hypot(a.x - mx, a.y - my) ? p : a));
+    return { x, y, hit: document.elementFromPoint(x, y)?.getAttribute('data-country') === id };
+  }, id);
+  expect(at, id).not.toBeNull();
+  return at!;
+}
+
 test.describe('Flags of the World', () => {
   /* a voice that says at once when it has finished, as an iPad's does: the
      game waits for the end of what is said before the next question */
@@ -188,32 +217,34 @@ test.describe('Flags of the World', () => {
     }
     await expect(closer).toBeDisabled();
     expect((await belgium.boundingBox())!.width).toBeGreaterThan(before.width * 7.5);
-    /* a drag moves the map under the finger and answers nothing */
+    /* a drag moves the map under the finger and answers nothing; so does the
+       next, and the next; and let go, the map stays where it was left */
     const box = (await page.locator('.wm-map').boundingBox())!;
     const mid = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-    const was = (await belgium.boundingBox())!;
-    await page.mouse.move(mid.x, mid.y);
-    await page.mouse.down();
-    await page.mouse.move(mid.x + 30, mid.y + 10);
-    await page.mouse.move(mid.x + 60, mid.y + 40);
-    await page.mouse.up();
-    const is = (await belgium.boundingBox())!;
-    expect(is.x - was.x).toBeCloseTo(60, 0);
-    expect(is.y - was.y).toBeCloseTo(40, 0);
-    await expect(page.locator('.mx-note')).toHaveText('');
-    /* bring the country asked for to the middle, a screen at a time, and tap it */
-    for (let i = 0; i < 40; i += 1) {
-      const c = await page.locator(`.wm-map path[data-country="${want}"]`).first().boundingBox();
-      const dx = mid.x - (c!.x + c!.width / 2);
-      const dy = mid.y - (c!.y + c!.height / 2);
-      if (Math.abs(dx) < box.width * 0.3 && Math.abs(dy) < box.height * 0.3) break;
-      const step = (d: number, most: number): number => Math.max(-most, Math.min(most, d));
+    const drag = async (x: number, y: number): Promise<void> => {
       await page.mouse.move(mid.x, mid.y);
       await page.mouse.down();
-      await page.mouse.move(mid.x + step(dx, box.width * 0.45), mid.y + step(dy, box.height * 0.45), { steps: 2 });
+      await page.mouse.move(mid.x + x / 2, mid.y + y / 2);
+      await page.mouse.move(mid.x + x, mid.y + y);
       await page.mouse.up();
+      await page.mouse.move(mid.x, mid.y);
+    };
+    for (const [x, y] of [[60, 40], [90, -30], [-70, 20], [90, 30], [-120, -40]]) {
+      const was = (await belgium.boundingBox())!;
+      await drag(x, y);
+      const is = (await belgium.boundingBox())!;
+      expect(is.x - was.x).toBeCloseTo(x, 0);
+      expect(is.y - was.y).toBeCloseTo(y, 0);
     }
-    const at = await inside(page, want);
+    await expect(page.locator('.mx-note')).toHaveText('');
+    /* bring the country asked for onto the screen, and tap it */
+    let at = await land(page, want);
+    for (let i = 0; i < 20 && !at.hit; i += 1) {
+      const step = (d: number, most: number): number => Math.max(-most, Math.min(most, d));
+      await drag(step(mid.x - at.x, box.width * 0.45), step(mid.y - at.y, box.height * 0.45));
+      at = await land(page, want);
+    }
+    expect(at.hit, `${want} on the screen`).toBe(true);
     await page.mouse.click(at.x, at.y);
     await expect(page.locator('.mx-note')).toHaveText(`Yes! That is ${country(want).name}.`);
     noProblems(watch);
