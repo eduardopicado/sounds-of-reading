@@ -4,6 +4,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { noProblems, openGame, recordSpeech, seed, watchPage } from './helpers';
 import { COUNTRIES, HOME, middle, toScreen, wrapLon, type View } from '../../src/content/globe';
+import { centreOf } from '../../src/content/map-view';
 import { place, type PlaceId } from '../../src/content/world';
 
 async function startAt(page: Page, step: number, globe = true): Promise<void> {
@@ -159,5 +160,55 @@ test.describe('the globe', () => {
     await tapAt(page, lon, lat);
     await expect(page.locator('.mx-note')).toContainText('Yes!');
     noProblems(watch);
+  });
+
+  test('Flags on the globe, closer in: a tap on the sea costs nothing, and a small country can be tapped', async ({ page }) => {
+    const watch = watchPage(page);
+    await seed(page, { 'world-globe': true, 'maths-step:flags': 7 });
+    await openGame(page, 'flags');
+    await page.getByRole('button', { name: '▶ Start' }).click();
+    await expect(page.locator('.score')).toContainText('Question 1', { timeout: 8000 });
+    const wrap = page.locator('.wm-wrap');
+    /* the middle of the Pacific */
+    await turnTo(page, -140, -20);
+    await tapAt(page, -140, -20);
+    await expect(page.locator('.mx-note')).toHaveText('That is the Pacific Ocean.');
+
+    /* turned to the country, then closer about it: still in the middle */
+    const code = (await page.locator('.fl-stage').getAttribute('data-answer'))!;
+    const [lon, lat] = middle(COUNTRIES.find((c) => c.id === code)!);
+    await turnTo(page, lon, lat);
+    for (const zoom of ['2.00', '4.00', '6.00']) {
+      await page.getByRole('button', { name: 'Zoom in' }).click();
+      await expect(wrap).toHaveAttribute('data-zoom', zoom);
+    }
+    await expect(page.getByRole('button', { name: 'Zoom in' })).toBeDisabled();
+    /* a drag turns it as far as the finger goes, so not as far as on the whole ball */
+    const before = await viewOf(page);
+    const b = await ball(page);
+    await drag(page, b.r / 2, 0);
+    const after = await viewOf(page);
+    expect(wrapLon(before.lon - after.lon)).toBeCloseTo(180 / Math.PI / 2 / 6, 0);
+    await drag(page, -b.r / 2, 0);
+    await page.mouse.click(b.x, b.y);
+    await expect(page.locator('.mx-note')).toContainText('Yes!');
+    await expect(page.locator('.score')).toContainText('Right first time 1');
+    noProblems(watch);
+  });
+
+  test('Flags on the globe: after a wrong country it turns to the right one, ringed or named, and closer', async ({ page }) => {
+    await seed(page, { 'world-globe': true, 'maths-step:flags': 6 });
+    await openGame(page, 'flags');
+    await page.getByRole('button', { name: '▶ Start' }).click();
+    await expect(page.locator('.score')).toContainText('Question 1', { timeout: 8000 });
+    const code = (await page.locator('.fl-stage').getAttribute('data-answer'))!;
+    const other = code === 'AUS' ? 'IDN' : 'AUS';
+    const [x, y] = other === 'AUS' ? [134, -25] : [114, -1];
+    await tapAt(page, x, y);
+    await expect(page.locator('.mx-note')).toContainText(' is here.');
+    await expect(page.locator('.wm-tag')).toBeVisible();
+    const [lon, lat] = centreOf(COUNTRIES.find((c) => c.id === code)!);
+    await expect.poll(async () => toScreen(lon, lat, await viewOf(page)).facing).toBeGreaterThan(0.999);
+    if (['NZL', 'PNG'].includes(code)) await expect.poll(async () => Number(await page.locator('.wm-wrap').getAttribute('data-zoom'))).toBeGreaterThan(1.5);
   });
 });
