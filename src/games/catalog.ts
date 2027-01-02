@@ -24,7 +24,7 @@ import { PHRASE_STEPS } from '../content/flash-phrases';
 import { PART_STEPS } from '../content/word-parts';
 import { VERB_STEPS } from '../content/verbs';
 import { RHYME_STEPS } from '../content/rhyme';
-import { BOTAO_STEPS } from '../content/botao';
+import { ANGLE_STEPS } from '../content/angles';
 import { BALL_STEPS, CAPTURE_STEPS, CHECK_STEPS, MATE_STEPS, PAWN_STEPS, PIECE_STEPS, SETUP_STEPS, SQUARE_STEPS } from '../content/chess';
 import { MAP_STEPS } from '../content/world';
 import { FLAG_STEPS } from '../content/flags';
@@ -207,7 +207,7 @@ export const GAMES: Game[] = [
     load: () => import('./kit-patterns') },
   { path: 'coach-whiteboard', name: "Coach's Whiteboard", emoji: '📋', what: 'Left, right, and turns', tone: '#6E7D8C', section: 'maths', ladder: BOARD_STEPS,
     load: () => import('./coach-whiteboard') },
-  { path: 'futebol-de-botao', name: 'Futebol de Botão', emoji: '🔘', art: 'icons/futebol-de-botao.svg', what: 'Flick the button, aim through the ball', tone: '#3B8D4A', section: 'maths', ladder: BOTAO_STEPS,
+  { path: 'futebol-de-botao', name: 'Futebol de Botão', emoji: '🔘', art: 'icons/futebol-de-botao.svg', what: 'Hit the ball at 45°: learn angles', tone: '#3B8D4A', section: 'maths', ladder: ANGLE_STEPS,
     load: () => import('./futebol-de-botao') },
   { path: 'ice-cream-van', name: 'Ice Cream Van', emoji: '🍦', what: 'Pay with Aussie coins', tone: '#E58FB3', section: 'maths', ladder: KIOSK_STEPS,
     load: () => import('./ice-cream-van') },
