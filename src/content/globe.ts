@@ -163,15 +163,29 @@ export function placeAt(lon: number, lat: number, o: { byCountry?: boolean; want
   return null;
 }
 
+/** round the biggest of a shape's outlines: the United States without Alaska */
+export function mainBox(s: Shape): Box {
+  const area = (b: Box): number => (b.x1 - b.x0) * (b.y1 - b.y0);
+  return s.rings.map((r) => boxOf([r])).reduce((best, b) => (area(b) > area(best) ? b : best));
+}
+
+/** round a country as he would point to it: its biggest part and the islands
+    near it, each within NEARBY map units of the rest. All of Indonesia and
+    both of New Zealand, but not Alaska. */
+const NEARBY = 6;
+export function homeBox(s: Shape): Box {
+  let box = mainBox(s);
+  let left = s.rings.map((r) => boxOf([r]));
+  for (;;) {
+    const near = left.filter((b) => b.x0 - box.x1 < NEARBY && box.x0 - b.x1 < NEARBY && b.y0 - box.y1 < NEARBY && box.y0 - b.y1 < NEARBY);
+    if (!near.length) return box;
+    left = left.filter((b) => !near.includes(b));
+    box = [box, ...near].reduce((a, b) => ({ x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) }));
+  }
+}
+
 /** somewhere in the middle of a shape, to turn the ball to: the middle of its biggest outline */
 export function middle(s: Shape): [number, number] {
-  let best = s.rings[0];
-  let size = -1;
-  for (const r of s.rings) {
-    const b = boxOf([r]);
-    const a = (b.x1 - b.x0) * (b.y1 - b.y0);
-    if (a > size) { size = a; best = r; }
-  }
-  const b = boxOf([best]);
+  const b = mainBox(s);
   return unproject((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2);
 }

@@ -133,6 +133,10 @@ src/content/maths.ts   the maths games' questions and levels (NSW K–Year 2; th
                        Year 2 steps sit at the top of each game's ladder; Times
                        Table Sprint goes on to 12 × 12, Years 3–4), and
                        timeWords(), the one way the app says a time
+src/content/times-blocks.ts Times Table Blocks: the table to 12 × 12 with each sum
+                       as a block from the corner (5 rows of 6), a colour for each
+                       number, the lines he can count along, and the questions
+                       (find, build, hidden, its twin, square numbers, build a number)
 src/content/patterns.ts Kit Patterns: repeating patterns of shirts (each its own
                        colour and look, for a child who can't tell red from
                        green), the part that repeats, the same pattern in balls
@@ -156,16 +160,18 @@ src/content/world.ts   World Map: the continents and oceans, a fact for each,
                        seas.ts says which ocean a point of water is in
 src/content/globe.ts   the globe's sums: the map's shapes taken back to longitude
                        and latitude, the ball turned, and what is under a tap
+src/content/map-view.ts zooming the map and the globe: what shows, never off the
+                       edge, and how close to go to show him a country
 src/content/flags.ts   Flags: the countries, their flags, what is on each one,
                        the look-alikes, and the questions
 src/content/capitals.ts Capital Cities: Australia's states and their capitals,
                        and the world's; australia-shapes.ts is the map of the
                        states (tools/make-australia.ts), australia-projection.ts
                        puts a city on it
-src/content/botao.ts   Futebol de Botão: the table, the physics of a flick (only
-                       + − × ÷ and square roots, so a flick does the same thing
-                       everywhere), the three-touch rule, and set pieces that
-                       come with a way to score, checked to work a little off
+src/content/angles.ts  Futebol de Botão: hitting the ball at an angle, the steps (a
+                       right angle, degrees, a dial, no dial), which angles each
+                       asks for (only ones its arrow can stop at), and what is
+                       said about a shot, always against the right angle
 src/content/bjj.ts     jiu-jitsu: the moves, their IBJJF points, and what the BJJ
                        games ask and say (Weigh-In's things and weight classes
                        too), every word in English and Portuguese
@@ -239,7 +245,9 @@ src/content/pt.ts      Portuguese names in sentences: each name's article, joine
                        Unidos"); the geography games speak Portuguese through it
 src/lib/               speech.ts (voices, and saying things: every line, and
                        every run of lines, settles once as said, stopped or
-                       timeout; wait on its `done`, never a timer of your own),
+                       timeout; wait on its `done`, never a timer of your
+                       own; on an iPad, whose own voice turns every other
+                       sound down, a recording waits for it to come back up),
                        sfx.ts (sound
                        effects, made from tones or recorded, and the music
                        game's claps, drum and whistle on the audio clock), audio.ts and
@@ -269,7 +277,9 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        its sound marked), router.ts, life.ts (a game's timers),
                        strokes.ts (judging a traced stroke), drag.ts (one finger
                        at a time on something dragged: a second finger is
-                       ignored), answers.ts (the older word games' turn: asking,
+                       ignored), pinch.ts (one finger or two on a map: tap,
+                       drag, pinch), fly.ts (a view moving smoothly to
+                       another, in legs), answers.ts (the older word games' turn: asking,
                        then the answer shown until what is said has finished
                        and what is written has been read), recorder.ts (the
                        microphone, for Be the Commentator), dom.ts, random.ts,
@@ -306,7 +316,9 @@ src/games/             one file per game, plus home.ts (tiles by section, each
                        asks one question. hearAnswers puts a 🔊 beside each
                        answer that is words (the science and health games;
                        never a reading game), and tools/answer-lines.ts lists
-                       what it says for the recordings. A new maths game that needs a team
+                       what it says for the recordings. `lobby` is something of the
+                       game's own to play with on the Start screen (Times Table
+                       Blocks' whole table). A new maths game that needs a team
                        picture uses a country with its flag; club kits are
                        fine where it is a shirt
                        chess-kit.ts draws the board and the pieces the chess
@@ -319,8 +331,10 @@ src/games/             one file per game, plus home.ts (tiles by section, each
                        the belt
                        world-kit.ts is the world map the geography games
                        share, with its taps (a little off a coast counts),
-                       and the 🌍 button that makes it a globe (globe.ts:
-                       the ball, painted from the flat map's own colours)
+                       its zoom (two fingers, or − and +), `show`, which goes
+                       in to a country to show him where it is, and the 🌍
+                       button that makes it a globe (globe.ts: the ball,
+                       painted from the flat map's own colours)
                        teams.ts: the football teams, their flags and kits,
                        and the side he plays and the opponent, the same in
                        every football game (rivalFor; never his own made-up

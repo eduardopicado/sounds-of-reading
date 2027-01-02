@@ -6,30 +6,43 @@
  * A tap just off a coast counts for what is asked for there, if it is that
  * near: on a phone, Europe is about a finger wide, and New Zealand less.
  * Small islands let a tap through to the ocean round them when an ocean is
- * asked for, so tapping Fiji still finds the Pacific. */
+ * asked for, so tapping Fiji still finds the Pacific.
+ *
+ * Belgium is smaller than a finger on any screen, so both the map and the
+ * globe zoom: two fingers, or the − and + in the corner, and a finger moves
+ * it about (src/content/map-view.ts has the sums). `show` is the other way
+ * round: the game zooming in to a country, to show him where it is. */
 
 import { el } from '../lib/dom';
 import { read, write } from '../lib/storage';
 import { svg } from '../ui/writing';
-import { MAP_H, MAP_W, project } from '../content/projection';
+import { MAP_W, project } from '../content/projection';
 import { COUNTRY_SHAPES, OCEAN_SHAPES, OUTLINE, SEA_SHAPES } from '../content/world-shapes';
 import { CENTRAL_AMERICA, PLACES, SEAS, nameIn, place, type Continents, type MapStep, type PlaceId, type SeaId } from '../content/world';
 import type { Lang } from '../content/pt';
 import { dirName, type Dir } from '../content/treasure';
-import { COUNTRIES, SEA_PARTS, isIsland, middle, middleOf, placeAt } from '../content/globe';
-import { globe as makeGlobe, type Globe } from './globe';
+import { COUNTRIES, SEA_PARTS, homeBox, isIsland, middle, middleOf, placeAt, type Shape } from '../content/globe';
+import {
+  BALL_MAX, FLAT_MAX, WHOLE, ZOOM_STEP, betweenFlat, centreOf, closeFlat, keepOn, spanOf, windowOf, zoomFlat, type FlatView,
+} from '../content/map-view';
+import { flight } from '../lib/fly';
+import { pinch, type Point } from '../lib/pinch';
+import { CLOSER_MS, SPIN_MS, WORLD_MS, ZOOM_MS, globe as makeGlobe, type Globe } from './globe';
 
 export const isPlace = (id: string): id is PlaceId => PLACES.some((p) => p.id === id);
 export const isSea = (id: string): id is SeaId => SEAS.some((s) => s.id === id);
 const kindOf = (id: string): 'continent' | 'ocean' | 'sea' | 'country' =>
   (isPlace(id) ? place(id).kind : isSea(id) ? 'sea' : 'country');
 
+/** a shown country this many pixels across is plain to see without a ring */
+const RING_TO = 80;
+
 export type WorldMap = ReturnType<typeof worldMap>;
 
 /** the map, with a name for each continent and ocean that can be shown or hidden */
 export function worldMap() {
   const map = svg('svg', {
-    class: 'wm-map', viewBox: `0 0 ${MAP_W} ${MAP_H}`, role: 'img', 'aria-label': 'A map of the world',
+    class: 'wm-map', role: 'img', 'aria-label': 'A map of the world',
   });
   map.append(svg('path', { class: 'wm-edge', d: OUTLINE }));
   for (const o of OCEAN_SHAPES) map.append(svg('path', { class: 'wm-ocean', d: o.d, 'data-place': o.id }));
@@ -52,13 +65,13 @@ export function worldMap() {
   map.append(svg('path', { class: 'wm-rim', d: OUTLINE }));
 
   const labels = el('div', { class: 'wm-labels', 'aria-hidden': 'true' });
+  const spots: { label: HTMLElement; x: number; y: number }[] = [];
   for (const p of PLACES) {
     for (const [lon, lat] of p.labels) {
       const [x, y] = project(lon, lat);
-      labels.append(el('span', {
-        class: `wm-label ${p.kind}`, text: p.name, dataset: { place: p.id },
-        style: `left: ${(100 * x) / MAP_W}%; top: clamp(16px, ${(100 * y) / MAP_H}%, calc(100% - 16px))`,
-      }));
+      const label = el('span', { class: `wm-label ${p.kind}`, text: p.name, dataset: { place: p.id } });
+      spots.push({ label, x, y });
+      labels.append(label);
     }
   }
   /* north, south, east and west, in the corner of the map, in his language */
@@ -72,7 +85,10 @@ export function worldMap() {
     );
   };
   drawRose('en');
-  const node = el('div', { class: 'wm-wrap', dataset: { continents: '7' } }, map, labels, rose);
+  /* the country being shown: a ring round it while it is small on the screen, and its name */
+  const tag = el('span', { class: 'wm-tag' });
+  const here = el('div', { class: 'wm-here', hidden: 'hidden', 'aria-hidden': 'true' }, el('i', { class: 'wm-ring' }), tag);
+  const node = el('div', { class: 'wm-wrap', dataset: { continents: '7' } }, map, labels, here, rose);
   let continents: Continents = 7;
 
   /* a country smaller than this, in map units, is an island a tap goes
@@ -86,6 +102,112 @@ export function worldMap() {
     for (const path of map.querySelectorAll<SVGPathElement>('[data-country]')) {
       if (small.has(path.dataset.country ?? '')) path.classList.add('wm-island');
     }
+  };
+
+  /* ── the part of the map that shows ── */
+
+  let flat: FlatView = WHOLE;
+  function setFlat(v: FlatView): void {
+    flat = v;
+    const w = windowOf(v);
+    map.setAttribute('viewBox', `${w.x} ${w.y} ${w.w} ${w.h}`);
+    /* borders as thin as on the whole map: the lines are divided by this */
+    map.style.setProperty('--zoom', String(v.zoom));
+    for (const s of spots) {
+      const x = (s.x - w.x) / w.w;
+      const y = (s.y - w.y) / w.h;
+      s.label.classList.toggle('away', x < 0 || x > 1 || y < 0 || y > 1);
+      s.label.style.left = `${100 * x}%`;
+      s.label.style.top = `clamp(16px, ${100 * y}%, calc(100% - 16px))`;
+    }
+    drawn();
+  }
+  const fly = flight<FlatView>({ get: () => flat, set: setFlat, between: betweenFlat, alive: () => map.isConnected });
+  /** map units in a pixel, as it is now */
+  const perPixel = (): number => MAP_W / flat.zoom / Math.max(1, map.getBoundingClientRect().width);
+  const onMap = (p: Point): Point => {
+    const box = map.getBoundingClientRect();
+    const w = windowOf(flat);
+    return { x: w.x + (p.x - box.left) * perPixel(), y: w.y + (p.y - box.top) * perPixel() };
+  };
+  pinch(map, {
+    tap: (p) => tapAt(p.x, p.y),
+    drag: (dx, dy) => {
+      fly.stop();
+      setFlat(keepOn({ ...flat, x: flat.x - dx * perPixel(), y: flat.y - dy * perPixel() }));
+    },
+    pinch: (by, from, to) => {
+      fly.stop();
+      const held = onMap(from);
+      setFlat(zoomFlat(flat, by, held.x, held.y));
+      setFlat(keepOn({ ...flat, x: flat.x - (to.x - from.x) * perPixel(), y: flat.y - (to.y - from.y) * perPixel() }));
+    },
+  });
+
+  const zoomNow = (): number => (onGlobe && ball ? ball.zoom() : flat.zoom);
+  const zoomBy = (by: number): void => {
+    if (onGlobe && ball) ball.zoomBy(by);
+    else fly.go([{ to: zoomFlat(fly.goal(), by), ms: ZOOM_MS }]);
+  };
+  const zoomBtn = (text: string, label: string, by: number): HTMLButtonElement => el('button', {
+    type: 'button', text, 'aria-label': label, on: { click: () => zoomBy(by) },
+  }) as HTMLButtonElement;
+  const further = zoomBtn('−', 'Zoom out', 1 / ZOOM_STEP);
+  const closer = zoomBtn('+', 'Zoom in', ZOOM_STEP);
+  node.append(el('div', { class: 'wm-zoom' }, further, closer));
+
+  /** the country being shown, if one is */
+  let shown: Shape | null = null;
+  /** the map or the globe has been drawn again: what sits on top follows it */
+  function drawn(): void {
+    const zoom = zoomNow();
+    node.dataset.zoom = zoom.toFixed(2);
+    further.disabled = zoom < 1.01;
+    closer.disabled = zoom > (onGlobe ? BALL_MAX : FLAT_MAX) - 0.01;
+    here.hidden = !shown;
+    if (!shown) return;
+    /* where its middle is, as parts of the way across and down, and how big it looks */
+    const b = homeBox(shown);
+    let at: Point | null;
+    let size: number;
+    if (onGlobe && ball) {
+      at = ball.where(...centreOf(shown));
+      size = spanOf(shown) * ball.radius() * zoom;
+    } else {
+      const w = windowOf(flat);
+      at = { x: ((b.x0 + b.x1) / 2 - w.x) / w.w, y: ((b.y0 + b.y1) / 2 - w.y) / w.h };
+      if (at.x < 0 || at.x > 1 || at.y < 0 || at.y > 1) at = null;
+      size = Math.max(b.x1 - b.x0, b.y1 - b.y0) / perPixel();
+    }
+    here.hidden = !at;
+    if (!at) return;
+    here.style.left = `${100 * at.x}%`;
+    here.style.top = `${100 * at.y}%`;
+    /* its name goes under it, or on it when it is big enough on the whole
+       world that there was no need to go closer */
+    const ringed = size <= RING_TO;
+    const ring = Math.max(44, size * 1.3 + 12);
+    here.classList.toggle('plain', !ringed);
+    here.classList.toggle('big', !ringed && closeFlat(shown).zoom === 1);
+    here.style.setProperty('--ring', `${ring}px`);
+    here.style.setProperty('--under', `${ringed ? ring / 2 + 8 : (size * (b.y1 - b.y0)) / Math.max(b.x1 - b.x0, b.y1 - b.y0) / 2 + 10}px`);
+  }
+
+  /** show him the country: on the whole world first, then closer if it is small */
+  const showing = (): void => {
+    if (!shown) return;
+    if (onGlobe && ball) { ball.show(shown); return; }
+    const close = closeFlat(shown);
+    fly.go([
+      { to: WHOLE, ms: flat.zoom > 1 ? SPIN_MS : 0 },
+      ...(close.zoom > 1 ? [{ ms: WORLD_MS }, { to: close, ms: CLOSER_MS }] : []),
+    ]);
+  };
+  /** the whole world again, at once: a new question, or the other view */
+  const wholeWorld = (): void => {
+    fly.stop();
+    setFlat(WHOLE);
+    ball?.whole();
   };
 
   /* the globe: made the first time it is asked for, and remembered */
@@ -103,11 +225,13 @@ export function worldMap() {
     globeBtn.textContent = on ? '🗺️' : '🌍';
     node.classList.toggle('globe', on);
     if (on && !ball) {
-      ball = makeGlobe(map, (x, y) => tapAt(x, y));
+      ball = makeGlobe(map, { onTap: (x, y) => tapAt(x, y), drawn });
       ball.language(lang);
       node.insertBefore(ball.node, rose);
     }
-    if (on) { repaint(); focus(); }
+    wholeWorld();
+    if (on) repaint();
+    if (shown) showing(); else focus();
   }
   let lang: Lang = 'en';
   /* the globe painted again from the map's colours, once for a run of changes */
@@ -123,12 +247,19 @@ export function worldMap() {
     const shape = COUNTRIES.find((c) => c.id === id) ?? SEA_PARTS.find((x) => x.id === id);
     return shape ? middle(shape) : null;
   };
-  /* the places the question is about, to turn the globe to them */
+  /* the places the question is about, to turn the globe to them. A continent
+     or an ocean is seen on the whole world, zoomed in or not; a country he
+     has found stays as close as he had it */
   let about: string[] = [];
   const focus = (): void => {
-    if (!ball || !onGlobe || !about.length) return;
+    if (!about.length) return;
+    const whole = about.some((id) => kindOf(id) !== 'country');
+    if (!onGlobe) {
+      if (whole && flat.zoom > 1) fly.go([{ to: WHOLE, ms: SPIN_MS }]);
+      return;
+    }
     const at = about.map(whereIs).filter((p): p is [number, number] => !!p);
-    if (at.length) ball.spinTo(...middleOf(at));
+    if (ball && at.length) ball.spinTo(...middleOf(at), whole);
   };
 
   const region = (id: string): Element[] => [
@@ -154,11 +285,14 @@ export function worldMap() {
 
   let waiting: ((id: string) => void) | null = null;
   let want: string | null = null;
+  let missed: ((id: string) => void) | null = null;
   /** a tap on the map or the globe, at a point on the screen */
   function tapAt(clientX: number, clientY: number): void {
     if (!waiting || !want) return;
     let id = idAt(clientX, clientY);
     if (!id) return;
+    /* Antarctica has a country's code on the map, but is no country */
+    if (id === 'ATA') id = 'antarctica';
     const looking = kindOf(want);
     if ((looking === 'continent' || looking === 'country') && id !== want && kindOf(id) !== looking) {
       /* just off a coast: what was asked for if it is that near, and
@@ -171,16 +305,19 @@ export function worldMap() {
           if (n && kindOf(n) === looking) near.push(n);
         }
       }
-      if (near.length) id = near.includes(want) ? want : near[0];
+      /* water is water when a tap on it costs nothing (`miss`), rather than
+         the nearest country he did not mean */
+      if (near.includes(want)) id = want;
+      else if (near.length && !missed) id = near[0];
     }
+    if (missed && kindOf(id) !== looking) { missed(id); return; }
     const done = waiting;
     waiting = null;
     map.classList.remove('wants-ocean', 'wants-land');
     done(id);
   }
-  map.addEventListener('click', (e) => tapAt(e.clientX, e.clientY));
 
-  if (read<boolean>('world-globe', false) === true) setGlobe(true);
+  if (read<boolean>('world-globe', false) === true) setGlobe(true); else setFlat(WHOLE);
 
   return {
     node,
@@ -213,13 +350,18 @@ export function worldMap() {
     reset: () => {
       for (const n of node.querySelectorAll('.right, .wrong, .glow, .shown, .given')) n.classList.remove('right', 'wrong', 'glow', 'shown', 'given');
       about = [];
+      shown = null;
+      wholeWorld();
       repaint();
     },
     /** wait for a tap on the map, looking for a continent, an ocean, or a
-        country by its code; it resolves with what was tapped */
-    tap: (looking: string): Promise<string> => {
+        country by its code; it resolves with what was tapped. With `miss`, a
+        tap on something of another kind (the sea, when it is a country) is
+        handed to that, and it goes on waiting */
+    tap: (looking: string, miss?: (id: string) => void): Promise<string> => {
       markIslands();
       want = looking;
+      missed = miss ?? null;
       byCountry = kindOf(looking) === 'country';
       map.classList.toggle('wants-ocean', kindOf(looking) === 'ocean');
       map.classList.toggle('wants-land', kindOf(looking) !== 'ocean');
@@ -241,6 +383,15 @@ export function worldMap() {
       /* the globe turns to show the answer, or the place to name */
       if (how !== 'wrong') { about = [id]; focus(); }
     },
+    /** show him where a country is: ringed and named on the whole world, then closer */
+    show: (id: string, name: string) => {
+      shown = COUNTRIES.find((c) => c.id === id) ?? null;
+      tag.textContent = name;
+      drawn();
+      showing();
+    },
+    /** the shown country's name, in the other language */
+    rename: (name: string) => { tag.textContent = name; },
     /** whether the globe is showing */
     globe: () => onGlobe,
   };

@@ -29,6 +29,7 @@
  * functions with no screen, so the unit tests can check every step. */
 
 import { pick, shuffle } from '../lib/random';
+import type { Both } from './pt';
 
 export interface Step { name: string }
 
@@ -36,6 +37,16 @@ export interface Step { name: string }
 export const signed = (n: number): string => (n < 0 ? `−${-n}` : String(n));
 /** and as it is said: negative 3 */
 export const spokenNumber = (n: number): string => (n < 0 ? `negative ${-n}` : String(n));
+/** a times or sharing sum the way it is said: "7 times 6 is 42" */
+export const spokenSum = (text: string): string =>
+  text.replace(/×/g, 'times').replace(/÷/g, 'divided by').replace(/=/g, 'is');
+/** the same in Portuguese: "7 vezes 6 é igual a 42". A vez and a dezena are
+    feminine, so 1 and 2 of them are "uma vez" and "duas vezes", which a voice
+    reading the figure would say as "um" and "dois" */
+export const spokenSumPt = (text: string): string =>
+  text.replace(/\b1 ×/g, 'uma vez').replace(/\b2 ×/g, 'duas vezes')
+    .replace(/\b1 dezena\b/g, 'uma dezena').replace(/\b2 dezenas\b/g, 'duas dezenas')
+    .replace(/×/g, 'vezes').replace(/÷/g, 'dividido por').replace(/=/g, 'é igual a');
 
 /* ── climbing the ladder ─────────────────────────────────────────────── */
 
@@ -2720,11 +2731,15 @@ export function timesFacts(tables: number[], divide = false): string[] {
   return [...out];
 }
 
-/** where a fact moves after an answer: up a box when quick and right, back
-    to the start when wrong, and where it was when right but slow */
-export function nextBox(box: number, right: boolean, quick: boolean): number {
-  if (!right) return 0;
-  return quick ? Math.min(TOP_BOX, box + 1) : box;
+/** how a question ended: the answer, in time; a number that is not it; or
+    the time gone with nothing typed, or only the start of the answer */
+export type SprintEnd = 'right' | 'wrong' | 'late';
+
+/** where a fact moves after a question: up a box when right, back to the
+    start when wrong, and down one when he ran out of time */
+export function nextBox(box: number, end: SprintEnd): number {
+  if (end === 'wrong') return 0;
+  return end === 'right' ? Math.min(TOP_BOX, box + 1) : Math.max(0, box - 1);
 }
 
 /** has he got every fact of this step by heart? */
@@ -2776,31 +2791,46 @@ export function askAgain(q: TimesQuestion, random: () => number = Math.random): 
  * How to get there from facts he knows, for a wrong answer: 7 lots of 6 is
  * 5 lots and 2 more lots; 12 lots is 10 lots and 2 more; up to 5 lots, or
  * any lots of 10, he counts on in the table. `parts` are the two blocks of
- * rows drawn on the array (the second is 0 when there is no split).
+ * rows drawn on the array (the second is 0 when there is no split). `pt` is
+ * the same in Portuguese, for Times Table Sprint.
  */
-export function timesHelp(q: TimesQuestion, unit: 'lots' | 'rows' = 'lots'): { text: string; parts: [number, number] } {
+export function timesHelp(q: TimesQuestion, unit: 'lots' | 'rows' = 'lots'): { text: string; pt: string; parts: [number, number] } {
   const { table: t, lots: k } = q;
   const one = unit === 'rows' ? 'row' : 'lot';
   const fact = q.op === '÷'
     ? `${q.a} ÷ ${t} = ${k}, because ${k} × ${t} = ${q.a}.`
     : `${q.a} × ${q.b} = ${q.answer}.`;
+  const grupos = (n: number): string => (n === 1 ? '1 grupo' : `${n} grupos`);
   let how: string;
+  let pt: string;
   let parts: [number, number] = [k, 0];
   if (t === 10) {
     how = `${k} ${k === 1 ? one : unit} of 10 is ${k} tens: ${k * 10}.`;
+    pt = k === 1 ? '1 grupo de 10 é 1 dezena: 10.' : `${grupos(k)} de 10 são ${k} dezenas: ${k * 10}.`;
   } else if (k <= 5 || k === 10) {
     const counted = Array.from({ length: k }, (_, i) => (i + 1) * t);
     how = k === 1 ? `1 ${one} of ${t} is just ${t}.` : `Count in ${t}s: ${counted.join(', ')}.`;
+    pt = k === 1 ? `1 grupo de ${t} é só ${t}.` : `Conte de ${t} em ${t}: ${counted.join(', ')}.`;
   } else {
     const first = k < 10 ? 5 : 10;
     const rest = k - first;
     parts = [first, rest];
     how = `${k} ${unit} of ${t} is ${first} ${unit} and ${rest} more: ${first * t} and ${rest * t} make ${k * t}.`;
+    pt = `${grupos(k)} de ${t} são ${grupos(first)} e mais ${rest}: ${first * t} e ${rest * t} somam ${k * t}.`;
   }
-  return { text: `${fact} ${how}`, parts };
+  return { text: `${fact} ${how}`, pt: `${fact.replace('because', 'porque')} ${pt}`, parts };
 }
 
-/** how long an answer may take and still count as quick, by the grown-up's pace */
+/** what Times Table Sprint says after a question, as written; it is said
+    through spokenSum and spokenSumPt */
+export function sprintSays(q: TimesQuestion, end: SprintEnd): Both {
+  const fact = `${q.a} ${q.op} ${q.b} = ${q.answer}`;
+  if (end === 'right') return { en: `Yes! ${fact}`, pt: `Isso! ${fact}` };
+  const how = timesHelp(q);
+  return end === 'late' ? { en: `Time's up! ${how.text}`, pt: `Acabou o tempo! ${how.pt}` } : { en: how.text, pt: how.pt };
+}
+
+/** how long he has to answer, by the grown-up's pace */
 export type SprintPace = 'relaxed' | 'steady' | 'quick';
 export const SPRINT_MS: Record<SprintPace, number> = { relaxed: 12000, steady: 8000, quick: 5000 };
 

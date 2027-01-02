@@ -5,9 +5,9 @@ Until a line is recorded the app says it in the device voice (and Coach Says say
 in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
 exactly these, with the voices in public/audio/README.md.
 
-**5488 clips, about 206383 characters.**
+**5893 clips, about 219597 characters.**
 
-## English (Stuart, Australian): 4641
+## English (Stuart, Australian): 5046
 
 - "Big" is the plain word. The whale was so huge it was as long as a bus.
 - "Come and sit by me."
@@ -58,7 +58,267 @@ exactly these, with the voices in public/audio/README.md.
 - "You're useless!"
 - "Your team is bad."
 - 000
+- 1 times 1 is 1. A square number!
+- 1 times 10 is 10.
+- 1 times 11 is 11.
+- 1 times 12 is 12.
+- 1 times 2 is 2.
+- 1 times 3 is 3.
+- 1 times 4 is 4.
+- 1 times 5 is 5.
+- 1 times 6 is 6.
+- 1 times 7 is 7.
+- 1 times 8 is 8.
+- 1 times 9 is 9.
+- 10 degrees and 10 degrees more is 20 degrees.
+- 10 degrees and 20 degrees more is 30 degrees.
+- 10 degrees and 30 degrees more is 40 degrees.
+- 10 degrees and 40 degrees more is 50 degrees.
+- 10 times 1 is 10.
+- 10 times 10 is 100. A square number!
+- 10 times 11 is 110.
+- 10 times 12 is 120.
+- 10 times 2 is 20.
+- 10 times 3 is 30.
+- 10 times 4 is 40.
+- 10 times 5 is 50.
+- 10 times 6 is 60.
+- 10 times 7 is 70.
+- 10 times 8 is 80.
+- 10 times 9 is 90.
+- 100 degrees and 10 degrees more is 110 degrees.
+- 100 degrees and 20 degrees more is 120 degrees.
+- 100 degrees and 30 degrees more is 130 degrees.
+- 100 degrees and 40 degrees more is 140 degrees.
+- 100 degrees take away 10 degrees is 90 degrees.
+- 100 degrees take away 20 degrees is 80 degrees.
+- 100 degrees take away 30 degrees is 70 degrees.
+- 100 degrees take away 40 degrees is 60 degrees.
+- 11 times 1 is 11.
+- 11 times 10 is 110.
+- 11 times 11 is 121. A square number!
+- 11 times 12 is 132.
+- 11 times 2 is 22.
+- 11 times 3 is 33.
+- 11 times 4 is 44.
+- 11 times 5 is 55.
+- 11 times 6 is 66.
+- 11 times 7 is 77.
+- 11 times 8 is 88.
+- 11 times 9 is 99.
+- 110 degrees and 10 degrees more is 120 degrees.
+- 110 degrees and 20 degrees more is 130 degrees.
+- 110 degrees and 30 degrees more is 140 degrees.
+- 110 degrees and 40 degrees more is 150 degrees.
+- 110 degrees take away 10 degrees is 100 degrees.
+- 110 degrees take away 20 degrees is 90 degrees.
+- 110 degrees take away 30 degrees is 80 degrees.
+- 110 degrees take away 40 degrees is 70 degrees.
+- 12 times 1 is 12.
+- 12 times 10 is 120.
+- 12 times 11 is 132.
+- 12 times 12 is 144. A square number!
+- 12 times 2 is 24.
+- 12 times 3 is 36.
+- 12 times 4 is 48.
+- 12 times 5 is 60.
+- 12 times 6 is 72.
+- 12 times 7 is 84.
+- 12 times 8 is 96.
+- 12 times 9 is 108.
+- 120 degrees and 10 degrees more is 130 degrees.
+- 120 degrees and 20 degrees more is 140 degrees.
+- 120 degrees and 30 degrees more is 150 degrees.
+- 120 degrees and 40 degrees more is 160 degrees.
+- 120 degrees take away 10 degrees is 110 degrees.
+- 120 degrees take away 20 degrees is 100 degrees.
+- 120 degrees take away 30 degrees is 90 degrees.
+- 120 degrees take away 40 degrees is 80 degrees.
 - 123
+- 130 degrees and 10 degrees more is 140 degrees.
+- 130 degrees and 20 degrees more is 150 degrees.
+- 130 degrees and 30 degrees more is 160 degrees.
+- 130 degrees and 40 degrees more is 170 degrees.
+- 130 degrees take away 10 degrees is 120 degrees.
+- 130 degrees take away 20 degrees is 110 degrees.
+- 130 degrees take away 30 degrees is 100 degrees.
+- 130 degrees take away 40 degrees is 90 degrees.
+- 140 degrees and 10 degrees more is 150 degrees.
+- 140 degrees and 20 degrees more is 160 degrees.
+- 140 degrees and 30 degrees more is 170 degrees.
+- 140 degrees take away 10 degrees is 130 degrees.
+- 140 degrees take away 20 degrees is 120 degrees.
+- 140 degrees take away 30 degrees is 110 degrees.
+- 140 degrees take away 40 degrees is 100 degrees.
+- 150 degrees and 10 degrees more is 160 degrees.
+- 150 degrees and 20 degrees more is 170 degrees.
+- 150 degrees take away 10 degrees is 140 degrees.
+- 150 degrees take away 20 degrees is 130 degrees.
+- 150 degrees take away 30 degrees is 120 degrees.
+- 150 degrees take away 40 degrees is 110 degrees.
+- 160 degrees and 10 degrees more is 170 degrees.
+- 160 degrees take away 10 degrees is 150 degrees.
+- 160 degrees take away 20 degrees is 140 degrees.
+- 160 degrees take away 30 degrees is 130 degrees.
+- 160 degrees take away 40 degrees is 120 degrees.
+- 170 degrees take away 10 degrees is 160 degrees.
+- 170 degrees take away 20 degrees is 150 degrees.
+- 170 degrees take away 30 degrees is 140 degrees.
+- 170 degrees take away 40 degrees is 130 degrees.
+- 2 times 1 is 2.
+- 2 times 10 is 20.
+- 2 times 11 is 22.
+- 2 times 12 is 24.
+- 2 times 2 is 4. A square number!
+- 2 times 3 is 6.
+- 2 times 4 is 8.
+- 2 times 5 is 10.
+- 2 times 6 is 12.
+- 2 times 7 is 14.
+- 2 times 8 is 16.
+- 2 times 9 is 18.
+- 20 degrees and 10 degrees more is 30 degrees.
+- 20 degrees and 20 degrees more is 40 degrees.
+- 20 degrees and 30 degrees more is 50 degrees.
+- 20 degrees and 40 degrees more is 60 degrees.
+- 20 degrees take away 10 degrees is 10 degrees.
+- 3 times 1 is 3.
+- 3 times 10 is 30.
+- 3 times 11 is 33.
+- 3 times 12 is 36.
+- 3 times 2 is 6.
+- 3 times 3 is 9. A square number!
+- 3 times 4 is 12.
+- 3 times 5 is 15.
+- 3 times 6 is 18.
+- 3 times 7 is 21.
+- 3 times 8 is 24.
+- 3 times 9 is 27.
+- 30 degrees and 10 degrees more is 40 degrees.
+- 30 degrees and 20 degrees more is 50 degrees.
+- 30 degrees and 30 degrees more is 60 degrees.
+- 30 degrees and 40 degrees more is 70 degrees.
+- 30 degrees take away 10 degrees is 20 degrees.
+- 30 degrees take away 20 degrees is 10 degrees.
+- 4 times 1 is 4.
+- 4 times 10 is 40.
+- 4 times 11 is 44.
+- 4 times 12 is 48.
+- 4 times 2 is 8.
+- 4 times 3 is 12.
+- 4 times 4 is 16. A square number!
+- 4 times 5 is 20.
+- 4 times 6 is 24.
+- 4 times 7 is 28.
+- 4 times 8 is 32.
+- 4 times 9 is 36.
+- 40 degrees and 10 degrees more is 50 degrees.
+- 40 degrees and 20 degrees more is 60 degrees.
+- 40 degrees and 30 degrees more is 70 degrees.
+- 40 degrees and 40 degrees more is 80 degrees.
+- 40 degrees take away 10 degrees is 30 degrees.
+- 40 degrees take away 20 degrees is 20 degrees.
+- 40 degrees take away 30 degrees is 10 degrees.
+- 5 times 1 is 5.
+- 5 times 10 is 50.
+- 5 times 11 is 55.
+- 5 times 12 is 60.
+- 5 times 2 is 10.
+- 5 times 3 is 15.
+- 5 times 4 is 20.
+- 5 times 5 is 25. A square number!
+- 5 times 6 is 30.
+- 5 times 7 is 35.
+- 5 times 8 is 40.
+- 5 times 9 is 45.
+- 50 degrees and 10 degrees more is 60 degrees.
+- 50 degrees and 20 degrees more is 70 degrees.
+- 50 degrees and 30 degrees more is 80 degrees.
+- 50 degrees and 40 degrees more is 90 degrees.
+- 50 degrees take away 10 degrees is 40 degrees.
+- 50 degrees take away 20 degrees is 30 degrees.
+- 50 degrees take away 30 degrees is 20 degrees.
+- 50 degrees take away 40 degrees is 10 degrees.
+- 6 times 1 is 6.
+- 6 times 10 is 60.
+- 6 times 11 is 66.
+- 6 times 12 is 72.
+- 6 times 2 is 12.
+- 6 times 3 is 18.
+- 6 times 4 is 24.
+- 6 times 5 is 30.
+- 6 times 6 is 36. A square number!
+- 6 times 7 is 42.
+- 6 times 8 is 48.
+- 6 times 9 is 54.
+- 60 degrees and 10 degrees more is 70 degrees.
+- 60 degrees and 20 degrees more is 80 degrees.
+- 60 degrees and 30 degrees more is 90 degrees.
+- 60 degrees and 40 degrees more is 100 degrees.
+- 60 degrees take away 10 degrees is 50 degrees.
+- 60 degrees take away 20 degrees is 40 degrees.
+- 60 degrees take away 30 degrees is 30 degrees.
+- 60 degrees take away 40 degrees is 20 degrees.
+- 7 times 1 is 7.
+- 7 times 10 is 70.
+- 7 times 11 is 77.
+- 7 times 12 is 84.
+- 7 times 2 is 14.
+- 7 times 3 is 21.
+- 7 times 4 is 28.
+- 7 times 5 is 35.
+- 7 times 6 is 42.
+- 7 times 7 is 49. A square number!
+- 7 times 8 is 56.
+- 7 times 9 is 63.
+- 70 degrees and 10 degrees more is 80 degrees.
+- 70 degrees and 20 degrees more is 90 degrees.
+- 70 degrees and 30 degrees more is 100 degrees.
+- 70 degrees and 40 degrees more is 110 degrees.
+- 70 degrees take away 10 degrees is 60 degrees.
+- 70 degrees take away 20 degrees is 50 degrees.
+- 70 degrees take away 30 degrees is 40 degrees.
+- 70 degrees take away 40 degrees is 30 degrees.
+- 8 times 1 is 8.
+- 8 times 10 is 80.
+- 8 times 11 is 88.
+- 8 times 12 is 96.
+- 8 times 2 is 16.
+- 8 times 3 is 24.
+- 8 times 4 is 32.
+- 8 times 5 is 40.
+- 8 times 6 is 48.
+- 8 times 7 is 56.
+- 8 times 8 is 64. A square number!
+- 8 times 9 is 72.
+- 80 degrees and 10 degrees more is 90 degrees.
+- 80 degrees and 20 degrees more is 100 degrees.
+- 80 degrees and 30 degrees more is 110 degrees.
+- 80 degrees and 40 degrees more is 120 degrees.
+- 80 degrees take away 10 degrees is 70 degrees.
+- 80 degrees take away 20 degrees is 60 degrees.
+- 80 degrees take away 30 degrees is 50 degrees.
+- 80 degrees take away 40 degrees is 40 degrees.
+- 9 times 1 is 9.
+- 9 times 10 is 90.
+- 9 times 11 is 99.
+- 9 times 12 is 108.
+- 9 times 2 is 18.
+- 9 times 3 is 27.
+- 9 times 4 is 36.
+- 9 times 5 is 45.
+- 9 times 6 is 54.
+- 9 times 7 is 63.
+- 9 times 8 is 72.
+- 9 times 9 is 81. A square number!
+- 90 degrees and 10 degrees more is 100 degrees.
+- 90 degrees and 20 degrees more is 110 degrees.
+- 90 degrees and 30 degrees more is 120 degrees.
+- 90 degrees and 40 degrees more is 130 degrees.
+- 90 degrees take away 10 degrees is 80 degrees.
+- 90 degrees take away 20 degrees is 70 degrees.
+- 90 degrees take away 30 degrees is 60 degrees.
+- 90 degrees take away 40 degrees is 50 degrees.
 - 911
 - A baby grows into a grown-up.
 - A bag
@@ -270,6 +530,7 @@ exactly these, with the voices in public/audio/README.md.
 - A rectangular prism has 6 flat faces: 3 we can see, and 3 hidden at the back and underneath.
 - A rectangular prism has 8 corners: 4 on top and 4 underneath.
 - A rectangular prism has only flat faces, so it slides, and has no curved side to roll on.
+- A right angle is 90 degrees: a square corner.
 - A river came before a bucket and a washboard.
 - A river came before a washing machine.
 - A river, then a bucket and a washboard, then a washing machine.
@@ -354,6 +615,7 @@ exactly these, with the voices in public/audio/README.md.
 - All sorted for bin night!
 - Ambulance
 - An accident is a free kick, with no card.
+- An acute angle is smaller than a right angle.
 - An apple
 - An apple is an everyday food: it helps you grow, run and play.
 - An apple is in the fruit group. Fruit is sweet and full of goodness.
@@ -381,6 +643,7 @@ exactly these, with the voices in public/audio/README.md.
 - An empty shampoo bottle. Where does it go?
 - An empty shampoo bottle. Which bin does it go in?
 - An ice chest came before a fridge.
+- An obtuse angle is wider than a right angle.
 - An old battery
 - An old battery. Where does it go?
 - An old laptop
@@ -639,6 +902,7 @@ exactly these, with the voices in public/audio/README.md.
 - Corn is an everyday food: it helps you grow, run and play.
 - Corn is in the vegetable group. Vegetables keep you well and help you grow.
 - Count follows the rule: yesterday I counted.
+- Count from the 0.
 - cow, boy, cowboy
 - Crash follows the rule: yesterday I crashed.
 - Crocodiles live in rivers and swamps in Africa, Asia, Australia and the Americas.
@@ -895,6 +1159,7 @@ exactly these, with the voices in public/audio/README.md.
 - Gold and fish make goldfish.
 - Gold medal!
 - Goldfish is gold and fish.
+- Good building!
 - Good calendar reading!
 - Good choosing!
 - Good coding!
@@ -1003,7 +1268,41 @@ exactly these, with the voices in public/audio/README.md.
 - Hippos live in rivers.
 - Hit a ball with a bat: It moves away from you: that is a push.
 - Hit is a rule-breaker: it does not change. Yesterday I hit.
+- Hit it at a right angle: a square corner.
+- Hit it at an acute angle: smaller than a right angle.
+- Hit it at an obtuse angle: wider than a right angle.
+- Hit the ball at 10 degrees.
+- Hit the ball at 100 degrees.
+- Hit the ball at 105 degrees.
+- Hit the ball at 110 degrees.
+- Hit the ball at 120 degrees.
+- Hit the ball at 130 degrees.
+- Hit the ball at 135 degrees.
+- Hit the ball at 140 degrees.
+- Hit the ball at 15 degrees.
+- Hit the ball at 150 degrees.
+- Hit the ball at 160 degrees.
+- Hit the ball at 165 degrees.
+- Hit the ball at 170 degrees.
+- Hit the ball at 20 degrees.
+- Hit the ball at 30 degrees.
+- Hit the ball at 40 degrees.
+- Hit the ball at 45 degrees.
+- Hit the ball at 50 degrees.
+- Hit the ball at 60 degrees.
+- Hit the ball at 70 degrees.
+- Hit the ball at 75 degrees.
+- Hit the ball at 80 degrees.
+- Hit the ball at 90 degrees.
 - Hit them
+- Hit yours 10 degrees narrower.
+- Hit yours 10 degrees wider.
+- Hit yours 20 degrees narrower.
+- Hit yours 20 degrees wider.
+- Hit yours 30 degrees narrower.
+- Hit yours 30 degrees wider.
+- Hit yours 40 degrees narrower.
+- Hit yours 40 degrees wider.
 - Hit, hit: it does not change at all.
 - Hit, hit.
 - Hold a grown-up's hand every time you cross. Stop, look, listen and think before you step out.
@@ -2362,6 +2661,7 @@ exactly these, with the voices in public/audio/README.md.
 - Square E3 is here.
 - Square E4 is here.
 - Square E5 is here.
+- Square numbers.
 - Squashing changes its shape; it is still play-dough.
 - Squeeze the toothpaste: It moves away from you: that is a push.
 - Star and fish make starfish.
@@ -2692,6 +2992,8 @@ exactly these, with the voices in public/audio/README.md.
 - That is 4-5-1, with the goalkeeper in goal: 11 players.
 - That is 5-3-2, with the goalkeeper in goal: 11 players.
 - That is a made-up word. A real one is
+- That is a straight line.
+- That is along the line: no angle yet.
 - That is an emergency. Tell a grown-up, who calls Triple Zero, 000. If there is no grown-up, you can call 000 yourself.
 - That is Central America.
 - That is Earth.
@@ -2833,6 +3135,23 @@ exactly these, with the voices in public/audio/README.md.
 - That makes yellow. We need pink. Try again.
 - That makes yellow. We need purple. Try again.
 - That one is the same on both sides of the mirror.
+- That one went at 10 degrees.
+- That one went at 100 degrees.
+- That one went at 110 degrees.
+- That one went at 120 degrees.
+- That one went at 130 degrees.
+- That one went at 140 degrees.
+- That one went at 150 degrees.
+- That one went at 160 degrees.
+- That one went at 170 degrees.
+- That one went at 20 degrees.
+- That one went at 30 degrees.
+- That one went at 40 degrees.
+- That one went at 50 degrees.
+- That one went at 60 degrees.
+- That one went at 70 degrees.
+- That one went at 80 degrees.
+- That one went at 90 degrees.
 - That square does not match the one across the mirror.
 - That tune went up and down like this.
 - That was 1 clap. The chant needed 3.
@@ -2843,6 +3162,7 @@ exactly these, with the voices in public/audio/README.md.
 - That was 10 claps. The chant needed 4.
 - That was 10 claps. The chant needed 5.
 - That was 10 claps. The chant needed 6.
+- That was 105 degrees, more than 90 degrees: an obtuse angle.
 - That was 11 claps. The chant needed 3.
 - That was 11 claps. The chant needed 4.
 - That was 11 claps. The chant needed 5.
@@ -2851,6 +3171,11 @@ exactly these, with the voices in public/audio/README.md.
 - That was 12 claps. The chant needed 4.
 - That was 12 claps. The chant needed 5.
 - That was 12 claps. The chant needed 6.
+- That was 120 degrees, more than 90 degrees: an obtuse angle.
+- That was 135 degrees, more than 90 degrees: an obtuse angle.
+- That was 15 degrees, less than 90 degrees: an acute angle.
+- That was 150 degrees, more than 90 degrees: an obtuse angle.
+- That was 165 degrees, more than 90 degrees: an obtuse angle.
 - That was 2 claps. The chant needed 3.
 - That was 2 claps. The chant needed 4.
 - That was 2 claps. The chant needed 5.
@@ -2858,19 +3183,23 @@ exactly these, with the voices in public/audio/README.md.
 - That was 3 claps. The chant needed 4.
 - That was 3 claps. The chant needed 5.
 - That was 3 claps. The chant needed 6.
+- That was 30 degrees, less than 90 degrees: an acute angle.
 - That was 4 claps. The chant needed 3.
 - That was 4 claps. The chant needed 5.
 - That was 4 claps. The chant needed 6.
+- That was 45 degrees, less than 90 degrees: an acute angle.
 - That was 5 claps. The chant needed 3.
 - That was 5 claps. The chant needed 4.
 - That was 5 claps. The chant needed 6.
 - That was 6 claps. The chant needed 3.
 - That was 6 claps. The chant needed 4.
 - That was 6 claps. The chant needed 5.
+- That was 60 degrees, less than 90 degrees: an acute angle.
 - That was 7 claps. The chant needed 3.
 - That was 7 claps. The chant needed 4.
 - That was 7 claps. The chant needed 5.
 - That was 7 claps. The chant needed 6.
+- That was 75 degrees, less than 90 degrees: an acute angle.
 - That was 8 claps. The chant needed 3.
 - That was 8 claps. The chant needed 4.
 - That was 8 claps. The chant needed 5.
@@ -2879,8 +3208,21 @@ exactly these, with the voices in public/audio/README.md.
 - That was 9 claps. The chant needed 4.
 - That was 9 claps. The chant needed 5.
 - That was 9 claps. The chant needed 6.
+- That was 90 degrees: a right angle.
 - That was quick! Slow claps take their time.
 - That was the chant. Watch the notes as the crowd claps it.
+- The 1 times table.
+- The 10 times table.
+- The 11 times table.
+- The 12 times table.
+- The 2 times table.
+- The 3 times table.
+- The 4 times table.
+- The 5 times table.
+- The 6 times table.
+- The 7 times table.
+- The 8 times table.
+- The 9 times table.
 - The ants had
 - The ants nip
 - The ants sat
@@ -3213,6 +3555,29 @@ exactly these, with the voices in public/audio/README.md.
 - This face looks scared: wide eyes and a worried mouth.
 - This face looks surprised: eyes wide open and a mouth like an O.
 - This face looks tired: a big yawn.
+- This is 10 degrees: 80 degrees less than a right angle.
+- This is 100 degrees: 10 degrees more than a right angle.
+- This is 105 degrees: 15 degrees more than a right angle.
+- This is 110 degrees: 20 degrees more than a right angle.
+- This is 120 degrees: 30 degrees more than a right angle.
+- This is 130 degrees: 40 degrees more than a right angle.
+- This is 135 degrees: 45 degrees more than a right angle.
+- This is 140 degrees: 50 degrees more than a right angle.
+- This is 15 degrees: 75 degrees less than a right angle.
+- This is 150 degrees: 60 degrees more than a right angle.
+- This is 160 degrees: 70 degrees more than a right angle.
+- This is 165 degrees: 75 degrees more than a right angle.
+- This is 170 degrees: 80 degrees more than a right angle.
+- This is 20 degrees: 70 degrees less than a right angle.
+- This is 30 degrees: 60 degrees less than a right angle.
+- This is 40 degrees: 50 degrees less than a right angle.
+- This is 45 degrees: half of a right angle.
+- This is 50 degrees: 40 degrees less than a right angle.
+- This is 60 degrees: 30 degrees less than a right angle.
+- This is 70 degrees: 20 degrees less than a right angle.
+- This is 75 degrees: 15 degrees less than a right angle.
+- This is 80 degrees: 10 degrees less than a right angle.
+- This is 90 degrees: a right angle, a square corner.
 - This is Central America.
 - This program has a bug. Fix it, then press Go!
 - Thongs
@@ -3479,6 +3844,7 @@ exactly these, with the voices in public/audio/README.md.
 - What a painter!
 - What a writer!
 - What an echo!
+- What angle did the ball go at?
 - What can it be made into?
 - What can they be made into?
 - What comes next?
@@ -3731,6 +4097,7 @@ exactly these, with the voices in public/audio/README.md.
 - What month comes before October?
 - What month comes before September?
 - What number comes next?
+- What number is hidden?
 - What season is April in?
 - What season is August in?
 - What season is December in?
@@ -3885,6 +4252,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which one changes the same way?
 - Which one does not rhyme?
 - Which one goes in the green bin?
+- Which one is a square number?
 - Which one is in a different food group?
 - Which one is the same on both sides of the mirror?
 - Which one never goes in any bin?
@@ -4597,6 +4965,43 @@ exactly these, with the voices in public/audio/README.md.
 - You found the treasure!
 - You get lost at the beach. Who can help?
 - You have a big empty jar. What could you do with it?
+- You hit it at 0 degrees.
+- You hit it at 10 degrees.
+- You hit it at 100 degrees.
+- You hit it at 105 degrees.
+- You hit it at 110 degrees.
+- You hit it at 115 degrees.
+- You hit it at 120 degrees.
+- You hit it at 125 degrees.
+- You hit it at 130 degrees.
+- You hit it at 135 degrees.
+- You hit it at 140 degrees.
+- You hit it at 145 degrees.
+- You hit it at 15 degrees.
+- You hit it at 150 degrees.
+- You hit it at 155 degrees.
+- You hit it at 160 degrees.
+- You hit it at 165 degrees.
+- You hit it at 170 degrees.
+- You hit it at 175 degrees.
+- You hit it at 180 degrees.
+- You hit it at 20 degrees.
+- You hit it at 25 degrees.
+- You hit it at 30 degrees.
+- You hit it at 35 degrees.
+- You hit it at 40 degrees.
+- You hit it at 45 degrees.
+- You hit it at 5 degrees.
+- You hit it at 50 degrees.
+- You hit it at 55 degrees.
+- You hit it at 60 degrees.
+- You hit it at 65 degrees.
+- You hit it at 70 degrees.
+- You hit it at 75 degrees.
+- You hit it at 80 degrees.
+- You hit it at 85 degrees.
+- You hit it at 90 degrees.
+- You hit it at 95 degrees.
 - You let the younger kids have a kick too. Is it fair play?
 - You lose a game of chess to a friend. What does a good sport do?
 - You mix flour and water. What do you get?

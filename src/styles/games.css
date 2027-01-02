@@ -2095,23 +2095,25 @@
 }
 .ts-entry.right { background: var(--mint); }
 .ts-entry.wrong { background: #F3C3B4; }
+.ts-entry.late { background: var(--mustard); }
 
-/* the time to answer, running down; it never stops him answering */
+/* the time to answer, running down; when it is gone the game gives the answer */
 .ts-bar { width: min(100%, 420px); height: 14px; border-radius: 99px; background: rgba(255, 246, 231, .18); overflow: hidden; }
 .ts-fill { width: 100%; height: 100%; border-radius: inherit; background: var(--mustard); transform-origin: left; }
 .ts-fill.run { animation: ts-run var(--ms, 8000ms) linear forwards; }
-.ts-bar.late .ts-fill { background: rgba(255, 246, 231, .35); }
 .ts-fill.stopped { animation-play-state: paused; }
 @keyframes ts-run { to { transform: scaleX(0); } }
 
 /* the number pad: big keys, a phone's layout */
 .ts-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 330px); }
+.ts-pad[hidden] { display: none; }
 .ts-key {
   min-height: 64px; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink);
   font-family: var(--display); font-weight: 800; font-size: 32px; box-shadow: 0 5px 0 rgba(0, 0, 0, .3); cursor: pointer;
 }
 .ts-key:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
-.ts-key.ts-go { background: var(--mustard); box-shadow: 0 5px 0 var(--mustard-dark); }
+/* 0 under the 8, as on a phone */
+.ts-key.ts-zero { grid-column: 2; }
 .ts-key.ts-del { font-size: 28px; }
 
 /* a wrong answer: the fact as rows of dots, its two easier parts in two colours */
@@ -2120,8 +2122,9 @@
 .ts-array { width: min(76vw, 320px, calc(260px * var(--aspect, 1))); }
 .ts-more { fill: var(--mint); }
 
+/* his time still has to show: it goes down in eight steps, not a slide */
 @media (prefers-reduced-motion: reduce) {
-  .ts-fill.run { animation: none; }
+  .ts-fill.run { animation-timing-function: steps(8, end); }
 }
 
 /* ── Word Search ──────────────────────────────────────────────────────── */
@@ -2281,135 +2284,84 @@
 .ht-fig .ht-shape { width: min(40vw, 220px); height: auto; aspect-ratio: 220 / 160; }
 .ht-fig figcaption { color: var(--paper); font: 700 20px var(--display); }
 
-/* Futebol de Botão: the table is an SVG in table units, sized to fit the screen's height */
-/* the attack, the goals and the step on one bar, a part each */
-.wrap[data-game="futebol-de-botao"] .score {
-  display: grid; grid-template-columns: auto auto minmax(0, auto); align-items: center;
-  width: fit-content; max-width: 100%; margin: 4px auto 10px; padding: 3px 0;
-  border: 1px solid rgba(255, 246, 231, .22); border-radius: 16px; background: rgba(255, 246, 231, .07);
+/* Futebol de Botão: a table with half a dial on it, an SVG in table units,
+   sized to fit the screen's height with the question above it and the Hit it
+   button, or what is said after the shot, below */
+.bo-wrap {
+  width: min(100%, 760px, calc((100vh - 330px) * var(--bo-shape))); width: min(100%, 760px, calc((100svh - 330px) * var(--bo-shape)));
 }
-.wrap[data-game="futebol-de-botao"] .score > * { padding: 0 14px; text-align: center; }
-.wrap[data-game="futebol-de-botao"] .score > * + * { border-left: 1px solid rgba(255, 246, 231, .22); }
-.wrap[data-game="futebol-de-botao"] .score[hidden] { display: none; }
-@media (max-width: 400px) {
-  .wrap[data-game="futebol-de-botao"] .score > * { padding: 0 9px; }
+/* and four answers as well, when he says what angle it was */
+.bo-stage[data-task="read"] .bo-wrap {
+  width: min(100%, 760px, calc((100vh - 400px) * var(--bo-shape))); width: min(100%, 760px, calc((100svh - 400px) * var(--bo-shape)));
 }
-/* the note (what happened, and the angles in words) goes above the table,
-   in the instruction's place, once there is something to say, so it is on
-   the screen with the table; the instruction comes back with the next attack */
-.wrap[data-game="futebol-de-botao"] .mx-note { order: -1; font-family: var(--reading); font-size: clamp(18px, 4.4vw, 24px); line-height: 1.3; }
+.bo-table { display: block; width: 100%; height: auto; aspect-ratio: var(--bo-shape); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+.bo-hit { min-width: 200px; font-size: 24px; }
+/* the note takes the button's place, so the table does not jump */
+.wrap[data-game="futebol-de-botao"] .mx-note { min-height: 56px; font-family: var(--reading); font-size: clamp(18px, 4.4vw, 24px); line-height: 1.3; }
 .wrap[data-game="futebol-de-botao"] .mx-note:empty { display: none; }
-.wrap[data-game="futebol-de-botao"] .mx-board:has(.mx-note:not(:empty)) .bt-tell { display: none; }
-/* Pro, as the handoff has it: a gold pill under the title */
-.wrap[data-game="futebol-de-botao"] .pro-badge {
-  display: block; width: fit-content; margin: 4px auto 0; padding: 2px 15px; border-radius: 30px;
-  font-size: 12px; font-weight: 800; letter-spacing: 2px;
-}
-.bt-stage { gap: 8px; }
-.bt-tell { margin: 0; }
-.bt-touches { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--paper); font: 700 18px var(--display); }
-.bt-pips { display: inline-flex; gap: 6px; }
-.bt-pip { width: 18px; height: 18px; border: 3px solid var(--paper); border-radius: 50%; }
-.bt-pip.used { border-color: var(--mustard); background: var(--mustard); }
-/* svh where there is one, so an iPhone's toolbar is counted */
-/* the table's shape (--bt-shape, width over height) is VIEW in
-   src/content/botao.ts, set on .bt-wrap where it is made */
-.bt-wrap {
-  width: min(100%, 600px, calc((100vh - 260px) * var(--bt-shape))); width: min(100%, 600px, calc((100svh - 260px) * var(--bt-shape)));
-  /* the tray's own corners, from its picture (38 of 699 across, of 987 down), and its shadow on the page */
-  border-radius: 5.4% / 3.9%;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, .35);
-}
-.bt-table { display: block; width: 100%; height: auto; aspect-ratio: var(--bt-shape); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-/* a picture, so a long press on it must not offer to save it */
-.bt-tray { pointer-events: none; }
-/* the table: the tray (the handoff's picture of it), the felt mown in
-   squares, lit in the middle, the rim's shadow along the top and the left
-   (the gradients are in shading(), futebol-de-botao.ts), and the lines;
-   the colours are the handoff's pitch.svg */
-.bt-felt { fill: #369658; }
-.bt-stripe { fill: rgba(0, 0, 0, .12); }
-.bt-stripe.down { fill: rgba(0, 0, 0, .08); }
-.bt-line { fill: none; stroke: #E8EEE2; stroke-width: .43; }
-.bt-spot { fill: #E8EEE2; }
-/* the goal: the inside of the net darker towards the back, the frame
-   standing up from the line, its shadow on the felt; the net shakes on a goal */
-.bt-net-turf { fill: #2A7F48; }
-.bt-net-floor { fill: url(#bt-netdepth); }
-.bt-net-side { fill: rgba(255, 255, 255, .28); }
-.bt-net-edge { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: .3; stroke-linejoin: round; }
-.bt-net line { stroke: rgba(255, 255, 255, .55); stroke-width: .18; }
-.bt-net .bt-backbar { stroke: #BDBDBD; stroke-width: .6; stroke-linecap: round; }
-.bt-net { transform-box: fill-box; transform-origin: 50% 100%; }
-.bt-net.bulge { animation: bt-bulge .8s ease-out; }
-@keyframes bt-bulge {
-  0% { transform: scale(1, 1); }
-  20% { transform: scale(1.08, 1.4); }
-  45% { transform: scale(.98, .88); }
-  70% { transform: scale(1.02, 1.1); }
-  100% { transform: scale(1, 1); }
-}
-.bt-goal { pointer-events: none; }
-.bt-goal-shadow { stroke: rgba(0, 0, 0, .3); stroke-width: 1; stroke-linecap: round; }
-/* the uprights' width is the posts' (POST), set where they are drawn */
-.bt-upright { stroke: #E2E2E2; stroke-linecap: round; }
-.bt-crossbar { stroke: #CFCFCF; stroke-width: 1.15; stroke-linecap: round; }
-.bt-crossbar-shine { stroke: #fff; stroke-width: .45; stroke-linecap: round; }
-/* raised things: a shadow under each, a bevelled rim, a shine on the face */
-.bt-shadow { fill: rgba(0, 0, 0, .32); }
-.bt-keeper-block { stroke: #111; stroke-width: .4; }
-.bt-keeper-shine { fill: url(#bt-blockshade); }
-.bt-keeper.moving { transition: transform .4s ease; }
-.bt-btn .bt-rim { stroke: rgba(0, 0, 0, .55); stroke-width: .5; }
-/* a button's side, in its rim's colour in shade */
-.bt-side { stroke: rgba(0, 0, 0, .6); stroke-width: .4; }
-.bt-side-shade { fill: rgba(0, 0, 0, .45); }
-.bt-bevel { fill: url(#bt-bevel); }
-.bt-face { stroke: rgba(0, 0, 0, .35); stroke-width: .3; }
-.bt-shine { fill: url(#bt-shine); }
-.bt-btn.us { cursor: grab; }
-.bt-btn.tired { opacity: .4; }
-.bt-flag { pointer-events: none; }
-.bt-ball-face { fill: url(#bt-ballshade); stroke: #222; stroke-width: .3; }
+.bo-wood { fill: #8A5A32; stroke: #5E3A1C; stroke-width: 1.5; }
+.bo-felt { fill: #2C8449; }
+.bo-half { fill: #369658; stroke: #E8EEE2; stroke-width: 1; }
+.bo-line { stroke: #E8EEE2; stroke-width: 1.6; stroke-linecap: round; }
+.bo-mark { stroke: #E8EEE2; stroke-width: 1; }
+.bo-mark.big { stroke-width: 2; }
+.bo-number { fill: #fff; font-family: var(--reading); font-weight: 700; paint-order: stroke; stroke: var(--deep-3); stroke-width: 2.4; stroke-linejoin: round; }
+.bo-beside { stroke: #fff; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.bo-corner { fill: none; stroke: #fff; stroke-width: 1.2; }
+/* the arrow he turns */
+.bo-aim { outline: none; }
+.bo-aim[hidden] { display: none; }
+.bo-shaft { stroke: #fff; stroke-width: 3.4; stroke-linecap: round; }
+.bo-grip { fill: rgba(255, 255, 255, .22); stroke: #fff; stroke-width: 1.4; }
+.bo-aim:focus-visible .bo-grip { stroke: var(--mustard); stroke-width: 3; }
+.bo-head { fill: #fff; stroke: var(--deep-3); stroke-width: .8; stroke-linejoin: round; }
+.bo-aim.hint .bo-grip { animation: bo-hint 1.4s ease-in-out infinite; }
+@keyframes bo-hint { 50% { fill: rgba(255, 255, 255, .6); } }
+/* the turn from the line: gold for the right one, white for his own */
+.bo-wedge { fill: rgba(243, 178, 41, .6); stroke: #fff; stroke-width: 1; stroke-linejoin: round; }
+.bo-wedge.his, .bo-wedge.first { fill: rgba(255, 255, 255, .3); }
+.bo-way { stroke: #fff; stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; }
+.bo-way.answer { stroke: var(--mustard); stroke-width: 3.4; stroke-dasharray: none; }
+.bo-tag rect { fill: var(--deep-3); stroke: #fff; stroke-width: 1; }
+.bo-tag.answer rect { fill: var(--mustard); stroke: var(--deep-3); }
+.bo-tag text { fill: #fff; font-family: var(--reading); font-weight: 700; }
+.bo-tag.answer text { fill: var(--deep-3); }
+.bo-net { fill: rgba(7, 34, 32, .55); }
+.bo-mesh { stroke: rgba(255, 255, 255, .6); stroke-width: .6; }
+.bo-posts { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+.bo-goal { pointer-events: none; }
+.bo-shadow { fill: rgba(0, 0, 0, .3); }
+.bo-rim { stroke: rgba(0, 0, 0, .55); stroke-width: 1; }
+.bo-shine { fill: url(#bo-shine); }
+.bo-ball { fill: #fff; stroke: #222; stroke-width: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .bt-net.bulge { animation: none; }
+  .bo-aim.hint .bo-grip { animation: none; }
 }
-.bt-path { fill: none; stroke: #fff; stroke-width: .7; stroke-dasharray: 1.6 1.2; stroke-linecap: round; }
-.bt-trail { fill: none; stroke: rgba(255, 255, 255, .4); stroke-width: .5; stroke-dasharray: .6 1; }
-.bt-band { stroke: rgba(255, 255, 255, .55); stroke-width: .5; stroke-dasharray: 1 1; }
-.bt-arrow { fill: var(--mustard); stroke: var(--deep); stroke-width: .35; stroke-linejoin: round; }
-.bt-ghost { fill: rgba(255, 255, 255, .18); stroke: #fff; stroke-width: .5; stroke-dasharray: 1.2 .8; }
-.bt-ghost[hidden], .bt-keeper[hidden] { display: none; }
-/* the angles off the rim: the wall, each angle's wedge and degrees (the
-   numbers on a dark halo), and the right-angle mark for a ball sent
-   straight at the wall */
-.bt-marks { pointer-events: none; }
-.bt-wall-mark { stroke: var(--paper); stroke-width: .6; stroke-linecap: round; }
-.bt-right { fill: var(--deep-3); stroke: var(--paper); stroke-width: .5; stroke-linejoin: miter; }
-.bt-arc { fill: rgba(243, 178, 41, .55); stroke: var(--paper); stroke-width: .35; }
-.bt-deg { fill: var(--paper); font-family: var(--reading); font-weight: 700; paint-order: stroke; stroke: var(--deep-3); stroke-width: .9; stroke-linejoin: round; }
 
 /* ── World Map ─────────────────────────────────────────────────────────── */
 
 .wm-stage { gap: 8px; }
 .wm-wrap {
-  position: relative;
+  position: relative; user-select: none; -webkit-user-select: none;
   width: min(100%, 1000px, calc((100vh - 300px) * 1.92));
   width: min(100%, 1000px, calc((100svh - 300px) * 1.92));
 }
 .wm-map {
   display: block; width: 100%; height: auto; aspect-ratio: 1000 / 520;
   user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer;
+  /* fingers on the map move and zoom the map, not the page; closer in it fills its corners */
+  touch-action: none; overflow: hidden; border-radius: 16px;
 }
+/* closer in, the lines stay as thin as on the whole map: --zoom is set by world-kit.ts */
 .wm-edge { fill: #A9D6F2; }
-.wm-rim { fill: none; stroke: #2B5F7F; stroke-width: 1.2; pointer-events: none; }
+.wm-rim { fill: none; stroke: #2B5F7F; stroke-width: calc(1.2px / var(--zoom, 1)); pointer-events: none; }
 .wm-ocean[data-place="pacific"] { fill: #8EC9EC; }
 .wm-ocean[data-place="atlantic"] { fill: #A9D6F2; }
 .wm-ocean[data-place="indian"] { fill: #7DBCE6; }
 .wm-ocean[data-place="southern"] { fill: #BCDFF4; }
 .wm-ocean[data-place="arctic"] { fill: #CFE9F8; }
 .wm-sea { fill: #A9D6F2; }
-.wm-land path { stroke: rgba(255, 255, 255, .75); stroke-width: .5; stroke-linejoin: round; }
+.wm-land path { stroke: rgba(255, 255, 255, .75); stroke-width: calc(.5px / var(--zoom, 1)); stroke-linejoin: round; }
 .wm-land[data-place="africa"] { fill: #F2BC48; }
 .wm-land[data-place="antarctica"] { fill: #F4F7FA; }
 .wm-land[data-place="antarctica"] path { stroke: #9FB3C2; }
@@ -2429,14 +2381,14 @@
 
 /* the answer, a wrong tap, and the place to name */
 .wm-ocean.right { fill: #3D97D6; }
-.wm-land.right path { stroke: #14312F; stroke-width: 1.6; }
+.wm-land.right path { stroke: #14312F; stroke-width: calc(1.6px / var(--zoom, 1)); }
 .wm-land.wrong { fill: #B4BAC0; }
 .wm-ocean.wrong, .wm-sea.wrong { fill: #C9CED3; }
 /* everything else faded while one place glows; opaque, since the oceans run on under the land */
 .wm-map:has(.glow) .wm-land:not(.glow) { fill: #DADFE3; }
 .wm-map:has(.glow) .wm-ocean:not(.glow), .wm-map:has(.glow) .wm-sea { fill: #D7E8F2; }
 .wm-ocean.glow { fill: #2F86C8; animation: wm-glow 1.4s ease-in-out infinite; }
-.wm-land.glow path { stroke: #14312F; stroke-width: 1.8; animation: wm-glow 1.4s ease-in-out infinite; }
+.wm-land.glow path { stroke: #14312F; stroke-width: calc(1.8px / var(--zoom, 1)); animation: wm-glow 1.4s ease-in-out infinite; }
 @keyframes wm-glow { 50% { opacity: .7; } }
 
 .wm-labels { position: absolute; inset: 0; pointer-events: none; }
@@ -2462,7 +2414,7 @@
   user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
 .wm-globe-ball:active { cursor: grabbing; }
-.wm-globe-labels .wm-label.far { visibility: hidden; }
+.wm-globe-labels .wm-label.far, .wm-label.away { visibility: hidden; }
 .wm-globe-btn {
   position: absolute; right: 0; top: 0; z-index: 2; width: 48px; height: 48px; padding: 0;
   border: 0; border-radius: 50%; cursor: pointer; font-size: 26px; line-height: 48px;
@@ -2470,6 +2422,33 @@
 }
 .wm-globe-btn[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--mustard), 0 3px 0 rgba(0, 0, 0, .25); }
 @media (max-width: 560px) { .wm-globe-btn { right: -8px; top: -14px; width: 44px; height: 44px; font-size: 22px; line-height: 44px; } }
+/* closer and further: in the other empty corner, both views alike */
+.wm-zoom { position: absolute; right: 0; bottom: 0; z-index: 2; display: flex; gap: 8px; }
+.wm-zoom button {
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  font: 700 30px / 46px var(--reading); color: var(--ink);
+  background: var(--paper); box-shadow: 0 3px 0 rgba(0, 0, 0, .25);
+}
+.wm-zoom button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 560px) {
+  .wm-zoom { right: -8px; bottom: -14px; }
+  .wm-zoom button { width: 44px; height: 44px; line-height: 42px; }
+}
+/* the country he is being shown: ringed while it is small, and named */
+.wm-here { position: absolute; width: 0; height: 0; z-index: 1; pointer-events: none; }
+.wm-here[hidden], .wm-here.plain .wm-ring { display: none; }
+.wm-ring {
+  position: absolute; left: calc(var(--ring) / -2); top: calc(var(--ring) / -2); width: var(--ring); height: var(--ring);
+  border: 4px solid #14312F; border-radius: 50%; box-shadow: 0 0 0 3px var(--paper), inset 0 0 0 2px var(--paper);
+  animation: wm-ring 1.2s ease-in-out infinite;
+}
+@keyframes wm-ring { 50% { transform: scale(1.14); } }
+.wm-tag {
+  position: absolute; left: 0; top: var(--under); transform: translateX(-50%); white-space: nowrap;
+  font: 700 clamp(14px, 2vw, 20px) / 1.2 var(--reading); color: var(--ink);
+  background: var(--paper); padding: 3px 10px; border-radius: 9px; box-shadow: 0 0 0 2px var(--ink);
+}
+.wm-here.big .wm-tag { top: 0; transform: translate(-50%, -50%); }
 .wm-label {
   position: absolute; transform: translate(-50%, -50%); display: none;
   width: min-content; text-align: center; white-space: normal;
@@ -2481,7 +2460,7 @@
 .wm-label.shown { box-shadow: 0 0 0 2px var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
-  .wm-ocean.glow, .wm-land.glow path { animation: none; }
+  .wm-ocean.glow, .wm-land.glow path, .wm-ring { animation: none; }
 }
 
 /* ── Flags ─────────────────────────────────────────────────────────────── */
@@ -2491,7 +2470,7 @@
 .fl-stage.on-map .fl-flag { font-size: clamp(40px, 8vw, 60px); }
 .mx-choices.fl-flags .mx-choice { font-size: clamp(44px, 11vw, 72px); line-height: 1.1; padding: 6px 16px; min-width: 96px; }
 /* a country found, or tapped by mistake */
-.wm-land path.right { fill: #FFD84D; stroke: #14312F; stroke-width: 1.4; }
+.wm-land path.right { fill: #FFD84D; stroke: #14312F; stroke-width: calc(1.4px / var(--zoom, 1)); }
 .wm-land path.wrong { fill: #B4BAC0; }
 
 /* ── Capital Cities ────────────────────────────────────────────────────── */
@@ -3914,4 +3893,105 @@
 .mir-dot { width: var(--dot); height: var(--dot); border-radius: 2px; background: #FFFFFF; }
 @media (max-width: 560px) {
   .mir-grid { grid-template-columns: repeat(var(--w), clamp(38px, 11vw, 46px)); gap: 5px; padding: 8px; }
+}
+
+/* ── Times Table Blocks ───────────────────────────────────────────────── */
+
+/* A square is as big as the screen lets it be: the table fills a phone's
+   width, and on an iPad on its side it fits under the topbar with the blocks
+   beside it. --side is the table's width, edge numbers and all. */
+.wrap[data-game="times-table-blocks"] { --side: min(100%, 676px); }
+.tt-card { width: var(--side); padding: 6px; border-radius: 14px; background: var(--paper); box-shadow: 0 6px 0 rgba(0, 0, 0, .22); }
+.tt-grid { display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr)); touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.tt-grid:focus-visible { outline: 4px solid var(--mustard); outline-offset: 8px; border-radius: 8px; }
+.tt-row { display: contents; }
+.tt-head, .tt-cell {
+  display: grid; place-items: center; min-width: 0; aspect-ratio: 1; color: var(--ink);
+  font: 700 clamp(13px, calc(min(100vw - 44px, 664px) / var(--size) * .44), 30px)/1 var(--display);
+  border: 1px solid var(--paper); -webkit-touch-callout: none;
+}
+/* the numbers along the edges, each its own colour; the one he is on goes dark */
+.tt-head { background: var(--n, var(--ink)); border-radius: 6px; font-weight: 800; }
+.tt-row:first-child .tt-head:first-child { color: var(--paper); }
+.tt-head[data-on] { background: var(--ink); color: var(--paper); }
+.tt-cell { position: relative; border-radius: 4px; background: #FBEBD0; }
+/* the square numbers run down the middle of the whole table */
+.tt-look .tt-cell[data-square]:not([data-lit]):not([data-block]) { background: #F1D9A8; }
+.tt-grid[data-busy] .tt-cell { color: #5A6B66; }
+.tt-grid[data-busy] .tt-cell[data-lit], .tt-grid[data-busy] .tt-cell[data-block] { color: var(--ink); }
+/* the block from the corner: a wash behind the numbers, or built */
+.tt-cell[data-block="pale"] { background: #F7D98E; }
+.tt-cell[data-block="built"], .tt-cell[data-block="more"] { background-color: var(--n); border-radius: 7px; box-shadow: inset 0 -4px 0 rgba(20, 49, 47, .2), inset 0 3px 0 rgba(255, 255, 255, .45); }
+/* the rows added on, 2 more after 5: striped, so they are not told apart by colour */
+.tt-cell[data-block="more"] { background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .55) 0 5px, transparent 5px 11px); }
+.tt-cell[data-lit] { background: var(--n); }
+.tt-grid[data-busy] .tt-cell[data-at] { z-index: 2; background: var(--ink); color: var(--paper); font-weight: 800; transform: scale(1.14); border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.tt-cell[data-ring] { z-index: 1; color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); border-radius: 50%; }
+.tt-grid[data-busy] .tt-cell[data-ring] { color: var(--ink); }
+.tt-cell[data-wrong] { z-index: 1; box-shadow: inset 0 0 0 4px #B93A12; }
+
+/* looking round: the sum, the table, and the blocks it makes */
+.mx-lobby { display: grid; justify-items: center; gap: 12px; }
+.mx-lobby[hidden] { display: none; }
+.mx-lobby .tray { margin-top: 0; }
+.tt-look { display: contents; }
+.tt-top { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 62px; }
+.tt-sum { margin: 0; font: 800 clamp(30px, 8vw, 44px)/1.1 var(--display); color: var(--on-deep); }
+.tt-sum-line { display: inline-flex; align-items: center; gap: .28em; white-space: pre; }
+.tt-sum b { color: var(--mustard); font-size: 1.15em; }
+.tt-n { display: inline-grid; place-items: center; min-width: 1.5em; padding: .02em .22em; border-radius: 12px; background: var(--n); color: var(--ink); }
+.tt-side { display: grid; align-content: start; justify-items: center; gap: 10px; width: 100%; }
+.tt-blocks { display: grid; place-items: center; min-height: 180px; width: 100%; }
+/* a cube is as big as the block lets it be: 12 rows of 12 still fit */
+.tt-pile { --cube: min(34px, calc(228px / var(--most))); display: grid; grid-template-columns: repeat(var(--c), var(--cube)) auto; gap: 1px; align-items: center; }
+.tt-cube { display: block; width: var(--cube); height: var(--cube); border-radius: 22%; background: var(--n); box-shadow: inset 0 calc(var(--cube) * -.14) 0 rgba(20, 49, 47, .28), inset 0 calc(var(--cube) * .1) 0 rgba(255, 255, 255, .5); }
+.tt-so-far { padding-left: 8px; font: 700 clamp(13px, calc(var(--cube) * .8), 20px)/1 var(--display); color: var(--on-deep); }
+.tt-told { margin: 0; min-height: 2.7em; text-align: center; font: 400 18px/1.35 var(--reading); color: var(--on-deep); }
+.tt-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tt-buttons .btn { min-height: 48px; }
+
+.tt-place { display: grid; justify-items: center; width: 100%; }
+.tt-done { min-height: 52px; }
+/* a small table need not fill an iPad */
+.tt-stage[data-task="find"] .tt-card, .tt-stage[data-task="build"] .tt-card { width: min(100%, 520px); }
+
+/* an iPad upright: the blocks and ▶ Start side by side under the table */
+@media (orientation: portrait) and (min-width: 700px) {
+  .mx-lobby { grid-template-columns: 1fr 1fr; align-items: start; gap: 8px 12px; }
+  .mx-lobby .tt-top, .mx-lobby .tt-card { grid-column: 1 / -1; }
+  .tt-pile { --cube: min(32px, calc(180px / var(--most))); }
+  /* a shorter iPad gets a smaller table, so the blocks still show under it */
+  .wrap[data-game="times-table-blocks"][data-screen="ready"] { --side: min(100%, 676px, calc(100svh - 500px)); }
+}
+
+/* and on its side: the table on the left, everything else beside it */
+@media (orientation: landscape) and (min-width: 1000px) {
+  .wrap[data-game="times-table-blocks"] { max-width: 1120px; --side: min(calc(100svh - 104px), calc(100vw - 390px), 700px); }
+  .mx-lobby { grid-template: 'table top' auto 'table side' auto 'table start' 1fr / auto minmax(0, 1fr); gap: 8px 24px; }
+  .mx-lobby .tt-card { grid-area: table; }
+  .mx-lobby .tt-top { grid-area: top; }
+  .mx-lobby .tt-side { grid-area: side; }
+  .tt-sum { font-size: min(44px, 3.5vw); }
+  .tt-pile { --cube: min(34px, calc(min(228px, 100svh - 600px) / var(--most))); }
+  .mx-lobby .mx-ready { grid-area: start; align-content: center; padding: 10px 16px; gap: 8px; }
+  .wrap[data-game="times-table-blocks"] .mx-board:not([hidden]) {
+    grid-template: 'table .' 1fr 'table ask' auto 'table done' auto 'table choices' auto 'table note' minmax(6em, auto) 'table .' 1fr / auto minmax(0, 1fr); gap: 14px 24px;
+  }
+  .wrap[data-game="times-table-blocks"][data-screen="playing"] { --side: min(calc(100svh - 150px), 680px); }
+  .tt-stage { display: contents; }
+  .tt-place { grid-area: table; width: auto; }
+  .tt-stage .mx-ask { grid-area: ask; }
+  .tt-done { grid-area: done; }
+  .wrap[data-game="times-table-blocks"] .mx-note { grid-area: note; align-self: start; }
+  .wrap[data-game="times-table-blocks"] .mx-choices { grid-area: choices; }
+  .tt-stage[data-task="find"] .tt-card, .tt-stage[data-task="build"] .tt-card { width: min(var(--side), 560px); }
+}
+
+/* a phone: squares a little taller than they are wide, easier to land on */
+@media (max-width: 560px) {
+  .tt-card { padding: 4px; }
+  .tt-stage .tt-head, .tt-stage .tt-cell, .tt-look .tt-head, .tt-look .tt-cell { aspect-ratio: 1 / 1.12; }
+  .tt-blocks { min-height: 150px; }
+  .tt-blocks:empty { min-height: 0; }
+  .tt-pile { --cube: min(28px, calc(190px / var(--most))); }
 }

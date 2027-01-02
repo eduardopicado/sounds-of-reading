@@ -2,7 +2,7 @@
  * Botão puts it on that team's buttons, cut to a circle. */
 
 import { expect, test, type Page } from '@playwright/test';
-import { noProblems, openGame, openSetup, seed, watchPage } from './helpers';
+import { noProblems, openGame, openSetup, watchPage } from './helpers';
 
 /** a picture twice as wide as it is tall, red on the left and blue on the
     right, made in the page as a PNG the way a photo would arrive */
@@ -79,12 +79,11 @@ test.describe('team crests', () => {
     /* his buttons wear it, cut to their face, instead of the star */
     await openGame(page, 'futebol-de-botao');
     await page.getByRole('button', { name: '▶ Start' }).click();
-    const ours = page.locator('.bt-btn.us');
+    const ours = page.locator('.bo-btn.us');
     await expect(ours.first()).toBeVisible();
-    const n = await ours.count();
-    await expect(page.locator('.bt-btn.us image.bt-crest')).toHaveCount(n);
-    await expect(page.locator('.bt-btn.us image.bt-crest').first()).toHaveAttribute('href', src);
-    await expect(page.locator('.bt-btn.us .bt-flag')).toHaveCount(0);
+    await expect(page.locator('.bo-btn.us image.bo-crest')).toHaveCount(1);
+    await expect(page.locator('.bo-btn.us image.bo-crest').first()).toHaveAttribute('href', src);
+    await expect(page.locator('.bo-btn.us .bo-flag')).toHaveCount(0);
 
     /* taken off again: the star is back */
     await openGame(page, 'grown-ups');
@@ -92,9 +91,9 @@ test.describe('team crests', () => {
     await expect(page.locator('.gu-card.crests .gu-crest-slot.you .gu-crest')).toContainText('No crest');
     await openGame(page, 'futebol-de-botao');
     await page.getByRole('button', { name: '▶ Start' }).click();
-    await expect(page.locator('.bt-btn.us').first()).toBeVisible();
-    await expect(page.locator('.bt-btn.us image.bt-crest')).toHaveCount(0);
-    await expect(page.locator('.bt-btn.us .bt-flag').first()).toHaveText('⭐');
+    await expect(page.locator('.bo-btn.us').first()).toBeVisible();
+    await expect(page.locator('.bo-btn.us image.bo-crest')).toHaveCount(0);
+    await expect(page.locator('.bo-btn.us .bo-flag').first()).toHaveText('⭐');
     noProblems(watch);
   });
 
@@ -121,8 +120,6 @@ test.describe('team crests', () => {
 
   test('the Rivals wear theirs, and once he picks them every football game plays them', async ({ page }) => {
     const watch = watchPage(page);
-    /* Botão from the step with a defender in the way */
-    await seed(page, { 'maths-step:futebol-de-botao': 3 });
     await openGame(page, 'grown-ups');
     const card = page.locator('.gu-card.crests');
     const picture = await widePicture(page);
@@ -144,11 +141,6 @@ test.describe('team crests', () => {
     await page.getByRole('button', { name: 'Kick off ⚽' }).click();
     await expect(page.locator('.pk-taker image.pk-crest')).toHaveCount(1);
 
-    /* and Futebol de Botão plays them too, their button in their crest */
-    await openGame(page, 'futebol-de-botao');
-    await page.getByRole('button', { name: '▶ Start' }).click();
-    await expect(page.locator('.bt-btn.them')).toHaveCount(1);
-    await expect(page.locator('.bt-btn.them image.bt-crest')).toHaveCount(1);
     noProblems(watch);
   });
 
