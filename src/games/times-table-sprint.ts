@@ -22,7 +22,7 @@ import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import { read, write } from '../lib/storage';
 import {
-  SPRINT_MS, TIMES_STEPS, askAgain, knowsStep, nextBox, timesHelp, timesQuestion,
+  SPRINT_MS, TIMES_STEPS, askAgain, knowsStep, nextBox, spokenSum, timesHelp, timesQuestion,
   type Climb, type SprintPace, type TimesQuestion, type TimesStep,
 } from '../content/maths';
 import { mountMaths, type Kit } from './maths-kit';
@@ -46,10 +46,6 @@ function savedBoxes(): Record<string, number> {
   }
   return out;
 }
-
-/** a sum the way it is said: "7 times 6 is 42" */
-const spoken = (text: string): string =>
-  text.replace(/×/g, 'times').replace(/÷/g, 'divided by').replace(/=/g, 'is');
 
 /** the fact on rows of dots, the rows of its two easier parts in two colours */
 function rows(q: TimesQuestion, parts: [number, number]): SVGSVGElement {
@@ -186,7 +182,7 @@ function build(kit: Kit) {
       fill.classList.remove('stopped');
       replay(fill, 'run');
       const late = kit.life.later(() => bar.classList.add('late'), ms);
-      say(spoken(`${q.a} ${q.op} ${q.b}`));
+      say(spokenSum(`${q.a} ${q.op} ${q.b}`));
 
       const started = performance.now();
       const answer = await new Promise<number>((resolve) => { waiting = resolve; });
@@ -203,11 +199,11 @@ function build(kit: Kit) {
         entry.classList.add('right');
         if (quick) {
           kit.note(`Yes! ${fact}`, true);
-          await kit.say(spoken(fact), 900);
+          await kit.say(spokenSum(fact), 900);
           return true;
         }
         kit.note(`Right! ${fact}. It will come back, to get quicker.`, true);
-        await kit.say(`Right! ${spoken(fact)}.`, 1800);
+        await kit.say(`Right! ${spokenSum(fact)}.`, 1800);
         return false;
       }
 
@@ -217,7 +213,7 @@ function build(kit: Kit) {
       const how = timesHelp(q);
       help.replaceChildren(rows(q, how.parts));
       kit.note(how.text);
-      await kit.say(spoken(how.text), 5200);
+      await kit.say(spokenSum(how.text), 5200);
       return false;
     },
   };

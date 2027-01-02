@@ -36,6 +36,9 @@ export interface Step { name: string }
 export const signed = (n: number): string => (n < 0 ? `−${-n}` : String(n));
 /** and as it is said: negative 3 */
 export const spokenNumber = (n: number): string => (n < 0 ? `negative ${-n}` : String(n));
+/** a times or sharing sum the way it is said: "7 times 6 is 42" */
+export const spokenSum = (text: string): string =>
+  text.replace(/×/g, 'times').replace(/÷/g, 'divided by').replace(/=/g, 'is');
 
 /* ── climbing the ladder ─────────────────────────────────────────────── */
 

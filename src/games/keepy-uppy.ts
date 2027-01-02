@@ -17,7 +17,7 @@
 import { el, prefersReducedMotion } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
-import { SKIP_STEPS, belowZero, signed, skipChoices, skipFact, skipQuestion, spokenNumber, type SkipQuestion, type SkipStep } from '../content/maths';
+import { SKIP_STEPS, belowZero, signed, skipChoices, skipFact, skipQuestion, spokenNumber, spokenSum, type SkipQuestion, type SkipStep } from '../content/maths';
 import { mountMaths, type Kit } from './maths-kit';
 import { player } from './teams';
 
@@ -43,8 +43,6 @@ function build(kit: Kit) {
   /** the gap, or the number, as said aloud ("negative 4") or, with `signed`, as written (−4) */
   const spoken = (q: SkipQuestion, fill: boolean, write: (n: number) => string = spokenNumber): string =>
     q.seq.map((n, i) => (i === q.gap && !fill ? 'what?' : write(n))).join(', ');
-  /** a sum the way it is said: "4 times 7 is 28" */
-  const said = (text: string): string => text.replace(/×/g, 'times').replace(/=/g, 'is');
 
   function steps(q: SkipQuestion, step: SkipStep): void {
     /* past zero, "−1" beside a ball that says −1 reads as the number, so
@@ -103,14 +101,14 @@ function build(kit: Kit) {
         sfx.goal();
         juggler.classList.add('trick');
         kit.note(`Keepy-uppy! ${signed(answer)}!${fact ? ` ${fact}.` : ''}`, true);
-        await kit.say(`Yes! ${spoken(q, true)}${fact ? `. ${said(fact)}.` : ''}`, 2400);
+        await kit.say(`Yes! ${spoken(q, true)}${fact ? `. ${spokenSum(fact)}.` : ''}`, 2400);
         juggler.classList.remove('trick');
         return true;
       }
       sfx.groan();
       steps(q, step);
       kit.note(`${how(signed)}${below}`);
-      await kit.say(said(`${how(spokenNumber)}${below.replace(/−(\d+)/, 'negative $1')}`), 3600);
+      await kit.say(spokenSum(`${how(spokenNumber)}${below.replace(/−(\d+)/, 'negative $1')}`), 3600);
       return false;
     },
   };
