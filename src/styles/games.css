@@ -2281,113 +2281,59 @@
 .ht-fig .ht-shape { width: min(40vw, 220px); height: auto; aspect-ratio: 220 / 160; }
 .ht-fig figcaption { color: var(--paper); font: 700 20px var(--display); }
 
-/* Futebol de Botão: the table is an SVG in table units, sized to fit the screen's height */
-/* the attack, the goals and the step on one bar, a part each */
-.wrap[data-game="futebol-de-botao"] .score {
-  display: grid; grid-template-columns: auto auto minmax(0, auto); align-items: center;
-  width: fit-content; max-width: 100%; margin: 4px auto 10px; padding: 3px 0;
-  border: 1px solid rgba(255, 246, 231, .22); border-radius: 16px; background: rgba(255, 246, 231, .07);
+/* Futebol de Botão: a table with half a dial on it, an SVG in table units,
+   sized to fit the screen's height with the question above it and the Hit it
+   button, or what is said after the shot, below */
+.bo-wrap {
+  width: min(100%, 760px, calc((100vh - 330px) * var(--bo-shape))); width: min(100%, 760px, calc((100svh - 330px) * var(--bo-shape)));
 }
-.wrap[data-game="futebol-de-botao"] .score > * { padding: 0 14px; text-align: center; }
-.wrap[data-game="futebol-de-botao"] .score > * + * { border-left: 1px solid rgba(255, 246, 231, .22); }
-.wrap[data-game="futebol-de-botao"] .score[hidden] { display: none; }
-@media (max-width: 400px) {
-  .wrap[data-game="futebol-de-botao"] .score > * { padding: 0 9px; }
+/* and four answers as well, when he says what angle it was */
+.bo-stage[data-task="read"] .bo-wrap {
+  width: min(100%, 760px, calc((100vh - 400px) * var(--bo-shape))); width: min(100%, 760px, calc((100svh - 400px) * var(--bo-shape)));
 }
-/* the note (what happened, and the angles in words) goes above the table,
-   in the instruction's place, once there is something to say, so it is on
-   the screen with the table; the instruction comes back with the next attack */
-.wrap[data-game="futebol-de-botao"] .mx-note { order: -1; font-family: var(--reading); font-size: clamp(18px, 4.4vw, 24px); line-height: 1.3; }
+.bo-table { display: block; width: 100%; height: auto; aspect-ratio: var(--bo-shape); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+.bo-hit { min-width: 200px; font-size: 24px; }
+/* the note takes the button's place, so the table does not jump */
+.wrap[data-game="futebol-de-botao"] .mx-note { min-height: 56px; font-family: var(--reading); font-size: clamp(18px, 4.4vw, 24px); line-height: 1.3; }
 .wrap[data-game="futebol-de-botao"] .mx-note:empty { display: none; }
-.wrap[data-game="futebol-de-botao"] .mx-board:has(.mx-note:not(:empty)) .bt-tell { display: none; }
-/* Pro, as the handoff has it: a gold pill under the title */
-.wrap[data-game="futebol-de-botao"] .pro-badge {
-  display: block; width: fit-content; margin: 4px auto 0; padding: 2px 15px; border-radius: 30px;
-  font-size: 12px; font-weight: 800; letter-spacing: 2px;
-}
-.bt-stage { gap: 8px; }
-.bt-tell { margin: 0; }
-.bt-touches { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--paper); font: 700 18px var(--display); }
-.bt-pips { display: inline-flex; gap: 6px; }
-.bt-pip { width: 18px; height: 18px; border: 3px solid var(--paper); border-radius: 50%; }
-.bt-pip.used { border-color: var(--mustard); background: var(--mustard); }
-/* svh where there is one, so an iPhone's toolbar is counted */
-/* the table's shape (--bt-shape, width over height) is VIEW in
-   src/content/botao.ts, set on .bt-wrap where it is made */
-.bt-wrap {
-  width: min(100%, 600px, calc((100vh - 260px) * var(--bt-shape))); width: min(100%, 600px, calc((100svh - 260px) * var(--bt-shape)));
-  /* the tray's own corners, from its picture (38 of 699 across, of 987 down), and its shadow on the page */
-  border-radius: 5.4% / 3.9%;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, .35);
-}
-.bt-table { display: block; width: 100%; height: auto; aspect-ratio: var(--bt-shape); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-/* a picture, so a long press on it must not offer to save it */
-.bt-tray { pointer-events: none; }
-/* the table: the tray (the handoff's picture of it), the felt mown in
-   squares, lit in the middle, the rim's shadow along the top and the left
-   (the gradients are in shading(), futebol-de-botao.ts), and the lines;
-   the colours are the handoff's pitch.svg */
-.bt-felt { fill: #369658; }
-.bt-stripe { fill: rgba(0, 0, 0, .12); }
-.bt-stripe.down { fill: rgba(0, 0, 0, .08); }
-.bt-line { fill: none; stroke: #E8EEE2; stroke-width: .43; }
-.bt-spot { fill: #E8EEE2; }
-/* the goal: the inside of the net darker towards the back, the frame
-   standing up from the line, its shadow on the felt; the net shakes on a goal */
-.bt-net-turf { fill: #2A7F48; }
-.bt-net-floor { fill: url(#bt-netdepth); }
-.bt-net-side { fill: rgba(255, 255, 255, .28); }
-.bt-net-edge { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: .3; stroke-linejoin: round; }
-.bt-net line { stroke: rgba(255, 255, 255, .55); stroke-width: .18; }
-.bt-net .bt-backbar { stroke: #BDBDBD; stroke-width: .6; stroke-linecap: round; }
-.bt-net { transform-box: fill-box; transform-origin: 50% 100%; }
-.bt-net.bulge { animation: bt-bulge .8s ease-out; }
-@keyframes bt-bulge {
-  0% { transform: scale(1, 1); }
-  20% { transform: scale(1.08, 1.4); }
-  45% { transform: scale(.98, .88); }
-  70% { transform: scale(1.02, 1.1); }
-  100% { transform: scale(1, 1); }
-}
-.bt-goal { pointer-events: none; }
-.bt-goal-shadow { stroke: rgba(0, 0, 0, .3); stroke-width: 1; stroke-linecap: round; }
-/* the uprights' width is the posts' (POST), set where they are drawn */
-.bt-upright { stroke: #E2E2E2; stroke-linecap: round; }
-.bt-crossbar { stroke: #CFCFCF; stroke-width: 1.15; stroke-linecap: round; }
-.bt-crossbar-shine { stroke: #fff; stroke-width: .45; stroke-linecap: round; }
-/* raised things: a shadow under each, a bevelled rim, a shine on the face */
-.bt-shadow { fill: rgba(0, 0, 0, .32); }
-.bt-keeper-block { stroke: #111; stroke-width: .4; }
-.bt-keeper-shine { fill: url(#bt-blockshade); }
-.bt-keeper.moving { transition: transform .4s ease; }
-.bt-btn .bt-rim { stroke: rgba(0, 0, 0, .55); stroke-width: .5; }
-/* a button's side, in its rim's colour in shade */
-.bt-side { stroke: rgba(0, 0, 0, .6); stroke-width: .4; }
-.bt-side-shade { fill: rgba(0, 0, 0, .45); }
-.bt-bevel { fill: url(#bt-bevel); }
-.bt-face { stroke: rgba(0, 0, 0, .35); stroke-width: .3; }
-.bt-shine { fill: url(#bt-shine); }
-.bt-btn.us { cursor: grab; }
-.bt-btn.tired { opacity: .4; }
-.bt-flag { pointer-events: none; }
-.bt-ball-face { fill: url(#bt-ballshade); stroke: #222; stroke-width: .3; }
+.bo-wood { fill: #8A5A32; stroke: #5E3A1C; stroke-width: 1.5; }
+.bo-felt { fill: #2C8449; }
+.bo-half { fill: #369658; stroke: #E8EEE2; stroke-width: 1; }
+.bo-line { stroke: #E8EEE2; stroke-width: 1.6; stroke-linecap: round; }
+.bo-mark { stroke: #E8EEE2; stroke-width: 1; }
+.bo-mark.big { stroke-width: 2; }
+.bo-number { fill: #fff; font-family: var(--reading); font-weight: 700; paint-order: stroke; stroke: var(--deep-3); stroke-width: 2.4; stroke-linejoin: round; }
+.bo-beside { stroke: #fff; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.bo-corner { fill: none; stroke: #fff; stroke-width: 1.2; }
+/* the arrow he turns */
+.bo-aim { outline: none; }
+.bo-aim[hidden] { display: none; }
+.bo-shaft { stroke: #fff; stroke-width: 3.4; stroke-linecap: round; }
+.bo-grip { fill: rgba(255, 255, 255, .22); stroke: #fff; stroke-width: 1.4; }
+.bo-aim:focus-visible .bo-grip { stroke: var(--mustard); stroke-width: 3; }
+.bo-head { fill: #fff; stroke: var(--deep-3); stroke-width: .8; stroke-linejoin: round; }
+.bo-aim.hint .bo-grip { animation: bo-hint 1.4s ease-in-out infinite; }
+@keyframes bo-hint { 50% { fill: rgba(255, 255, 255, .6); } }
+/* the turn from the line: gold for the right one, white for his own */
+.bo-wedge { fill: rgba(243, 178, 41, .6); stroke: #fff; stroke-width: 1; stroke-linejoin: round; }
+.bo-wedge.his, .bo-wedge.first { fill: rgba(255, 255, 255, .3); }
+.bo-way { stroke: #fff; stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; }
+.bo-way.answer { stroke: var(--mustard); stroke-width: 3.4; stroke-dasharray: none; }
+.bo-tag rect { fill: var(--deep-3); stroke: #fff; stroke-width: 1; }
+.bo-tag.answer rect { fill: var(--mustard); stroke: var(--deep-3); }
+.bo-tag text { fill: #fff; font-family: var(--reading); font-weight: 700; }
+.bo-tag.answer text { fill: var(--deep-3); }
+.bo-net { fill: rgba(7, 34, 32, .55); }
+.bo-mesh { stroke: rgba(255, 255, 255, .6); stroke-width: .6; }
+.bo-posts { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+.bo-goal { pointer-events: none; }
+.bo-shadow { fill: rgba(0, 0, 0, .3); }
+.bo-rim { stroke: rgba(0, 0, 0, .55); stroke-width: 1; }
+.bo-shine { fill: url(#bo-shine); }
+.bo-ball { fill: #fff; stroke: #222; stroke-width: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .bt-net.bulge { animation: none; }
+  .bo-aim.hint .bo-grip { animation: none; }
 }
-.bt-path { fill: none; stroke: #fff; stroke-width: .7; stroke-dasharray: 1.6 1.2; stroke-linecap: round; }
-.bt-trail { fill: none; stroke: rgba(255, 255, 255, .4); stroke-width: .5; stroke-dasharray: .6 1; }
-.bt-band { stroke: rgba(255, 255, 255, .55); stroke-width: .5; stroke-dasharray: 1 1; }
-.bt-arrow { fill: var(--mustard); stroke: var(--deep); stroke-width: .35; stroke-linejoin: round; }
-.bt-ghost { fill: rgba(255, 255, 255, .18); stroke: #fff; stroke-width: .5; stroke-dasharray: 1.2 .8; }
-.bt-ghost[hidden], .bt-keeper[hidden] { display: none; }
-/* the angles off the rim: the wall, each angle's wedge and degrees (the
-   numbers on a dark halo), and the right-angle mark for a ball sent
-   straight at the wall */
-.bt-marks { pointer-events: none; }
-.bt-wall-mark { stroke: var(--paper); stroke-width: .6; stroke-linecap: round; }
-.bt-right { fill: var(--deep-3); stroke: var(--paper); stroke-width: .5; stroke-linejoin: miter; }
-.bt-arc { fill: rgba(243, 178, 41, .55); stroke: var(--paper); stroke-width: .35; }
-.bt-deg { fill: var(--paper); font-family: var(--reading); font-weight: 700; paint-order: stroke; stroke: var(--deep-3); stroke-width: .9; stroke-linejoin: round; }
 
 /* ── World Map ─────────────────────────────────────────────────────────── */
 
