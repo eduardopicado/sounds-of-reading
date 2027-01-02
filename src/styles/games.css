@@ -2346,16 +2346,19 @@
 .wm-map {
   display: block; width: 100%; height: auto; aspect-ratio: 1000 / 520;
   user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer;
+  /* fingers on the map move and zoom the map, not the page; closer in it fills its corners */
+  touch-action: none; overflow: hidden; border-radius: 16px;
 }
+/* closer in, the lines stay as thin as on the whole map: --zoom is set by world-kit.ts */
 .wm-edge { fill: #A9D6F2; }
-.wm-rim { fill: none; stroke: #2B5F7F; stroke-width: 1.2; pointer-events: none; }
+.wm-rim { fill: none; stroke: #2B5F7F; stroke-width: calc(1.2px / var(--zoom, 1)); pointer-events: none; }
 .wm-ocean[data-place="pacific"] { fill: #8EC9EC; }
 .wm-ocean[data-place="atlantic"] { fill: #A9D6F2; }
 .wm-ocean[data-place="indian"] { fill: #7DBCE6; }
 .wm-ocean[data-place="southern"] { fill: #BCDFF4; }
 .wm-ocean[data-place="arctic"] { fill: #CFE9F8; }
 .wm-sea { fill: #A9D6F2; }
-.wm-land path { stroke: rgba(255, 255, 255, .75); stroke-width: .5; stroke-linejoin: round; }
+.wm-land path { stroke: rgba(255, 255, 255, .75); stroke-width: calc(.5px / var(--zoom, 1)); stroke-linejoin: round; }
 .wm-land[data-place="africa"] { fill: #F2BC48; }
 .wm-land[data-place="antarctica"] { fill: #F4F7FA; }
 .wm-land[data-place="antarctica"] path { stroke: #9FB3C2; }
@@ -2375,14 +2378,14 @@
 
 /* the answer, a wrong tap, and the place to name */
 .wm-ocean.right { fill: #3D97D6; }
-.wm-land.right path { stroke: #14312F; stroke-width: 1.6; }
+.wm-land.right path { stroke: #14312F; stroke-width: calc(1.6px / var(--zoom, 1)); }
 .wm-land.wrong { fill: #B4BAC0; }
 .wm-ocean.wrong, .wm-sea.wrong { fill: #C9CED3; }
 /* everything else faded while one place glows; opaque, since the oceans run on under the land */
 .wm-map:has(.glow) .wm-land:not(.glow) { fill: #DADFE3; }
 .wm-map:has(.glow) .wm-ocean:not(.glow), .wm-map:has(.glow) .wm-sea { fill: #D7E8F2; }
 .wm-ocean.glow { fill: #2F86C8; animation: wm-glow 1.4s ease-in-out infinite; }
-.wm-land.glow path { stroke: #14312F; stroke-width: 1.8; animation: wm-glow 1.4s ease-in-out infinite; }
+.wm-land.glow path { stroke: #14312F; stroke-width: calc(1.8px / var(--zoom, 1)); animation: wm-glow 1.4s ease-in-out infinite; }
 @keyframes wm-glow { 50% { opacity: .7; } }
 
 .wm-labels { position: absolute; inset: 0; pointer-events: none; }
@@ -2408,7 +2411,7 @@
   user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
 .wm-globe-ball:active { cursor: grabbing; }
-.wm-globe-labels .wm-label.far { visibility: hidden; }
+.wm-globe-labels .wm-label.far, .wm-label.away { visibility: hidden; }
 .wm-globe-btn {
   position: absolute; right: 0; top: 0; z-index: 2; width: 48px; height: 48px; padding: 0;
   border: 0; border-radius: 50%; cursor: pointer; font-size: 26px; line-height: 48px;
@@ -2416,6 +2419,33 @@
 }
 .wm-globe-btn[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--mustard), 0 3px 0 rgba(0, 0, 0, .25); }
 @media (max-width: 560px) { .wm-globe-btn { right: -8px; top: -14px; width: 44px; height: 44px; font-size: 22px; line-height: 44px; } }
+/* closer and further: in the other empty corner, both views alike */
+.wm-zoom { position: absolute; right: 0; bottom: 0; z-index: 2; display: flex; gap: 8px; }
+.wm-zoom button {
+  width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  font: 700 30px / 46px var(--reading); color: var(--ink);
+  background: var(--paper); box-shadow: 0 3px 0 rgba(0, 0, 0, .25);
+}
+.wm-zoom button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 560px) {
+  .wm-zoom { right: -8px; bottom: -14px; }
+  .wm-zoom button { width: 44px; height: 44px; line-height: 42px; }
+}
+/* the country he is being shown: ringed while it is small, and named */
+.wm-here { position: absolute; width: 0; height: 0; z-index: 1; pointer-events: none; }
+.wm-here[hidden], .wm-here.plain .wm-ring { display: none; }
+.wm-ring {
+  position: absolute; left: calc(var(--ring) / -2); top: calc(var(--ring) / -2); width: var(--ring); height: var(--ring);
+  border: 4px solid #14312F; border-radius: 50%; box-shadow: 0 0 0 3px var(--paper), inset 0 0 0 2px var(--paper);
+  animation: wm-ring 1.2s ease-in-out infinite;
+}
+@keyframes wm-ring { 50% { transform: scale(1.14); } }
+.wm-tag {
+  position: absolute; left: 0; top: var(--under); transform: translateX(-50%); white-space: nowrap;
+  font: 700 clamp(14px, 2vw, 20px) / 1.2 var(--reading); color: var(--ink);
+  background: var(--paper); padding: 3px 10px; border-radius: 9px; box-shadow: 0 0 0 2px var(--ink);
+}
+.wm-here.big .wm-tag { top: 0; transform: translate(-50%, -50%); }
 .wm-label {
   position: absolute; transform: translate(-50%, -50%); display: none;
   width: min-content; text-align: center; white-space: normal;
@@ -2427,7 +2457,7 @@
 .wm-label.shown { box-shadow: 0 0 0 2px var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
-  .wm-ocean.glow, .wm-land.glow path { animation: none; }
+  .wm-ocean.glow, .wm-land.glow path, .wm-ring { animation: none; }
 }
 
 /* ── Flags ─────────────────────────────────────────────────────────────── */
@@ -2437,7 +2467,7 @@
 .fl-stage.on-map .fl-flag { font-size: clamp(40px, 8vw, 60px); }
 .mx-choices.fl-flags .mx-choice { font-size: clamp(44px, 11vw, 72px); line-height: 1.1; padding: 6px 16px; min-width: 96px; }
 /* a country found, or tapped by mistake */
-.wm-land path.right { fill: #FFD84D; stroke: #14312F; stroke-width: 1.4; }
+.wm-land path.right { fill: #FFD84D; stroke: #14312F; stroke-width: calc(1.4px / var(--zoom, 1)); }
 .wm-land path.wrong { fill: #B4BAC0; }
 
 /* ── Capital Cities ────────────────────────────────────────────────────── */

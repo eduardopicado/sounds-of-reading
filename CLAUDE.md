@@ -160,6 +160,8 @@ src/content/world.ts   World Map: the continents and oceans, a fact for each,
                        seas.ts says which ocean a point of water is in
 src/content/globe.ts   the globe's sums: the map's shapes taken back to longitude
                        and latitude, the ball turned, and what is under a tap
+src/content/map-view.ts zooming the map and the globe: what shows, never off the
+                       edge, and how close to go to show him a country
 src/content/flags.ts   Flags: the countries, their flags, what is on each one,
                        the look-alikes, and the questions
 src/content/capitals.ts Capital Cities: Australia's states and their capitals,
@@ -273,7 +275,9 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        its sound marked), router.ts, life.ts (a game's timers),
                        strokes.ts (judging a traced stroke), drag.ts (one finger
                        at a time on something dragged: a second finger is
-                       ignored), answers.ts (the older word games' turn: asking,
+                       ignored), pinch.ts (one finger or two on a map: tap,
+                       drag, pinch), fly.ts (a view moving smoothly to
+                       another, in legs), answers.ts (the older word games' turn: asking,
                        then the answer shown until what is said has finished
                        and what is written has been read), recorder.ts (the
                        microphone, for Be the Commentator), dom.ts, random.ts,
@@ -325,8 +329,10 @@ src/games/             one file per game, plus home.ts (tiles by section, each
                        the belt
                        world-kit.ts is the world map the geography games
                        share, with its taps (a little off a coast counts),
-                       and the 🌍 button that makes it a globe (globe.ts:
-                       the ball, painted from the flat map's own colours)
+                       its zoom (two fingers, or − and +), `show`, which goes
+                       in to a country to show him where it is, and the 🌍
+                       button that makes it a globe (globe.ts: the ball,
+                       painted from the flat map's own colours)
                        teams.ts: the football teams, their flags and kits,
                        and the side he plays and the opponent, the same in
                        every football game (rivalFor; never his own made-up

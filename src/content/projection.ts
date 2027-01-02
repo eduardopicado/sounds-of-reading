@@ -20,6 +20,8 @@ function raw(lambda: number, phi: number): [number, number] {
 }
 
 const SCALE = MAP_W / (2 * Math.PI * 0.8707);
+/** how long a radian of the Earth is on the map, about the middle of it */
+export const MAP_UNITS_PER_RADIAN = SCALE;
 export const MAP_H = Math.ceil(2 * raw(0, Math.PI / 2)[1] * SCALE);
 
 /** where a place is on the map */

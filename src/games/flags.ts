@@ -9,6 +9,11 @@
  * map. A miss always says what the right flag looks like, in words he can
  * check against the picture (src/content/flags.ts).
  *
+ * On the map, a tap in the sea is a slip, not an answer: he hears which
+ * ocean it is and the question again, and it costs nothing. A wrong country
+ * does, and then the right one is ringed and named on the map, which zooms
+ * in to it and stays there after the last word, for him to look.
+ *
  * In English or Portuguese, switched with the flags at the top, mid-question
  * too, like World Map. */
 
@@ -24,6 +29,9 @@ import { mountMaths, type Kit } from './maths-kit';
 import { isPlace, isSea, worldMap } from './world-kit';
 import { GEO_LANG, langSwitch, speak } from './lang-kit';
 import { inOrder } from '../lib/speech';
+
+/** how long the right country stays to look at once its name has been said */
+const LOOK_MS = 3500;
 
 export function mount(root: HTMLElement): () => void {
   return mountMaths<FlagStep>({
@@ -66,6 +74,9 @@ function build(kit: Kit) {
     return says(answer, 'not');
   };
 
+  /** a country's flag and name, for beside it on the map */
+  const tagOf = (id: string): string => `${country(id).flag} ${namedIn(country(id), lang())}`;
+
   async function finish(ok: boolean, q: FlagQuestion, picked: string): Promise<boolean> {
     if (q.task === 'map') map.mark(q.answer, 'right');
     const why: Both = { en: q.why, pt: q.pt.why };
@@ -84,15 +95,20 @@ function build(kit: Kit) {
       if (!isPlace(picked) && !isSea(picked)) map.mark(picked, 'wrong');
       first = that(picked, q.answer);
       then = says(q.answer, 'here');
+      map.show(q.answer, tagOf(q.answer));
     } else if (q.task === 'whose') {
       first = says(q.answer, 'this');
     } else {
       first = says(picked, 'that');
     }
-    retext = () => kit.note(`${first[lang()]} ${then[lang()]}`);
+    retext = () => {
+      kit.note(`${first[lang()]} ${then[lang()]}`);
+      map.rename(tagOf(q.answer));
+    };
     retext();
     const now = lang();
-    await kit.heard(inOrder(() => speak(first, now), () => speak(then, now)), q.task === 'map' ? 4200 : 5200);
+    await kit.heard(inOrder(() => speak(first, now), () => speak(then, now)), q.task === 'map' ? 3000 : 5200);
+    if (q.task === 'map') await kit.wait(LOOK_MS);
     return false;
   }
 
@@ -127,7 +143,14 @@ function build(kit: Kit) {
       words();
       speak(question, lang());
       if (q.task === 'map') {
-        const picked = await map.tap(q.answer);
+        const picked = await map.tap(q.answer, (id) => {
+          sfx.tap();
+          const slip = that(id, q.answer);
+          const now = lang();
+          retext = () => { words(); kit.note(slip[lang()]); };
+          retext();
+          inOrder(() => speak(slip, now), () => speak(question, now));
+        });
         return finish(picked === q.answer, q, picked);
       }
       kit.choices.node.classList.toggle('fl-flags', flags);
