@@ -466,6 +466,26 @@ export async function fetchRetrying(
   }
 }
 
+/** how many clips are made at a time: fewer than any paid plan allows */
+const AT_ONCE = 4;
+
+/** does this for each of them, so many at a time. When one fails (out of
+    credits, say) no more are started, and it is thrown once those under way
+    have finished, since they are paid for */
+export async function eachOf<T>(list: readonly T[], atOnce: number, work: (item: T) => Promise<void>): Promise<void> {
+  let next = 0;
+  const failed: unknown[] = [];
+  const worker = async (): Promise<void> => {
+    while (next < list.length && !failed.length) {
+      const item = list[next];
+      next += 1;
+      try { await work(item); } catch (err) { failed.push(err); }
+    }
+  };
+  await Promise.all(Array.from({ length: atOnce }, worker));
+  if (failed.length) throw failed[0];
+}
+
 async function speak(clip: Clip, voiceId?: string): Promise<Uint8Array> {
   const { url, init } = ttsRequest(clip, process.env, voiceId);
   const res = await fetchRetrying(url, init);
@@ -604,11 +624,11 @@ async function main(): Promise<void> {
 
   let made = 0;
   try {
-    for (const c of todo) {
+    await eachOf(todo, AT_ONCE, async (c) => {
       writeFileSync(join(OUT, `${clipId(c.text)}.mp3`), await speak(c));
       made += 1;
       if (made % 50 === 0) console.log(`  ${made} of ${todo.length}`);
-    }
+    });
   } finally {
     /* the manifest is what the app reads: it plays a clip only for a string
        listed here, and speaks everything else. Written even when a run

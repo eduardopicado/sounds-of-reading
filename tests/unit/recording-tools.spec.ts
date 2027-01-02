@@ -6,7 +6,7 @@
  *   npm run test:unit */
 
 import { describe, expect, it } from 'vitest';
-import { LANGUAGE_CODE_MODELS, voiceSettings, brazilianProblem, clips, commentatorAudition, fetchRetrying, forGames, ptAudition, recordings, ttsRequest, wanted, type Clip } from '../../tools/make-audio';
+import { LANGUAGE_CODE_MODELS, voiceSettings, brazilianProblem, clips, commentatorAudition, eachOf, fetchRetrying, forGames, ptAudition, recordings, ttsRequest, wanted, type Clip } from '../../tools/make-audio';
 import { EFFECTS, sfxRequest } from '../../tools/make-sfx';
 import { WAYS, soundRequest, textFor } from '../../tools/make-sounds';
 import { PHONEMES } from '../../src/content/words';
@@ -139,6 +139,35 @@ describe('when the service is busy', () => {
     expect((await fetchRetrying('https://example.test', {}, s.fetcher, s.wait)).status).toBe(500);
     expect(s.calls()).toBe(5);
     expect(s.waits).toEqual([2000, 4000, 8000, 16000]);
+  });
+});
+
+describe('several at a time', () => {
+  const soon = (ms: number): Promise<void> => new Promise((r) => { setTimeout(r, ms); });
+
+  it('does each one once, never more at a time than asked', async () => {
+    const done: number[] = [];
+    let now = 0;
+    let most = 0;
+    await eachOf([1, 2, 3, 4, 5, 6, 7], 3, async (n) => {
+      now += 1;
+      most = Math.max(most, now);
+      await soon(n % 3);
+      now -= 1;
+      done.push(n);
+    });
+    expect(done.sort()).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(most).toBe(3);
+  });
+
+  it('when one fails, starts no more, keeps what was under way, and says why', async () => {
+    const kept: number[] = [];
+    await expect(eachOf([1, 2, 3, 4, 5, 6], 3, async (n) => {
+      await soon(n === 2 ? 1 : 8);
+      if (n === 2) throw new Error('out of credits');
+      kept.push(n);
+    })).rejects.toThrow('out of credits');
+    expect(kept.sort()).toEqual([1, 3]);
   });
 });
 
