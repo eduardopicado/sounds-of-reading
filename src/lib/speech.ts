@@ -354,6 +354,7 @@ export function cancelSpeech(): void {
 /** stop whatever is coming out, the device voice or a recording, without
     ending the line that is about to take over */
 function quiet(): void {
+  if (speaking) deviceQuietAt = Date.now();
   speaking = null;
   asked += 1;
   stopClips();
@@ -362,6 +363,50 @@ function quiet(): void {
   } catch {
     /* ignore */
   }
+}
+
+/* ── the iPad turning its sound down ─────────────────────────────────── */
+
+/**
+ * While its own voice speaks, an iPad turns every other sound down, and
+ * leaves it down for about a second afterwards (WebKit bug 278598: no
+ * setting stops it). A recording started in that second began too quiet to
+ * hear: in Mate in One the device voice says which move was the checkmate,
+ * and the next question is a recording. So a recording waits until the sound
+ * is back up. Only an iPad or an iPhone does this; an iPad says it is a Mac,
+ * but no Mac has a touch screen.
+ */
+const SOUND_BACK_MS = 1200;
+/** when the device voice last stopped; 0 before it has said anything */
+let deviceQuietAt = 0;
+const turnsSoundDown = (): boolean => {
+  try {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  } catch {
+    return false;
+  }
+};
+
+/** how long until a recording would be heard at its full volume */
+function soundBackIn(): number {
+  if (!turnsSoundDown()) return 0;
+  if (speaking) return SOUND_BACK_MS;
+  return Math.min(SOUND_BACK_MS, Math.max(0, deviceQuietAt + SOUND_BACK_MS - Date.now()));
+}
+
+/** stops what is being said and plays a recording, once it would be heard;
+    not at all if something else is said, or he leaves the game, first */
+function playAloud(play: () => void): void {
+  quiet();
+  const wait = soundBackIn();
+  const mine = asked;
+  const start = (): void => {
+    /* a cheer that has just started goes quiet under the word */
+    duckSfx();
+    play();
+  };
+  if (!wait) { start(); return; }
+  window.setTimeout(() => { if (mine === asked) start(); }, wait);
 }
 
 /** about as long as a voice takes to say this, at the app's rate (a little
@@ -460,9 +505,10 @@ export function say(text: string, options: SayOptions = {}): Utterance {
      said or stopped meanwhile takes its place. */
   const mine = (asked += 1);
   const pending = options.deviceVoiceOnly || options.voiceURI ? null : clipsPending();
-  /* as long as saying it could take (twice that slowed down), and the wait
-     for the list */
-  const line = begin(speakingMs(text) * (options.slow ? 2 : 1) + (pending ? LIST_WAIT_MS : 0));
+  /* as long as saying it could take (twice that slowed down), and the waits
+     for the list and for the sound to come back up */
+  const recorded = !options.deviceVoiceOnly && !options.voiceURI && (!!pending || hasClip(text));
+  const line = begin(speakingMs(text) * (options.slow ? 2 : 1) + (pending ? LIST_WAIT_MS : 0) + (recorded ? soundBackIn() : 0));
   const said: SayOptions = { ...options, onEnd: () => { line.settle('said'); options.onEnd?.(); } };
   if (pending) {
     const late = new Promise<void>((done) => { window.setTimeout(done, LIST_WAIT_MS); });
@@ -476,18 +522,18 @@ export function say(text: string, options: SayOptions = {}): Utterance {
 }
 
 function sayNow(text: string, options: SayOptions): void {
-  /* a cheer that has just started goes quiet under the word */
-  duckSfx();
   /* a recording where we shipped one (in either language), the device voice
      everywhere else. The diagnostics screen asks for a named voice, so it
      always gets the real thing rather than a clip that would sound the same
      in every row. */
   if (!options.deviceVoiceOnly && !options.voiceURI && hasClip(text)) {
-    quiet();
-    void playClip(text, { slow: options.slow, onEnd: options.onEnd })
-      .then((played) => { if (!played) speakAloud(text, options); });
+    playAloud(() => {
+      void playClip(text, { slow: options.slow, onEnd: options.onEnd })
+        .then((played) => { if (!played) speakAloud(text, options); });
+    });
     return;
   }
+  duckSfx();
   speakAloud(text, options);
 }
 
@@ -518,11 +564,9 @@ const SOUND_MS = 1500;
 
 export function saySound(phoneme: string, options: { onEnd?: () => void } = {}): Utterance {
   if (!enabled || !hasSound(phoneme)) { options.onEnd?.(); return silence(); }
-  const line = begin(SOUND_MS);
+  const line = begin(SOUND_MS + soundBackIn());
   const end = (): void => { line.settle('said'); options.onEnd?.(); };
-  duckSfx();
-  quiet();
-  void playSound(phoneme, { onEnd: end }).then((played) => { if (!played) end(); });
+  playAloud(() => { void playSound(phoneme, { onEnd: end }).then((played) => { if (!played) end(); }); });
   return line;
 }
 
@@ -590,6 +634,7 @@ function speakAloud(text: string, options: SayOptions): void {
     const finished = (): void => {
       if (speaking !== u) return;
       speaking = null;
+      deviceQuietAt = Date.now();
       options.onEnd?.();
     };
     u.onend = finished;

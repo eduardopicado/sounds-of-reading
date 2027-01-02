@@ -646,3 +646,98 @@ describe('lines one after another', () => {
     expect(whole.outcome()).toBeNull();
   });
 });
+
+describe('a recording after the iPad\'s own voice, which leaves the sound turned down for a second', () => {
+  const IPAD = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
+  const QUESTION = 'White to move. Find the move that checkmates the black king.';
+  const WHY = 'That is not check. The checkmate is the queen to e7.';
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  /** the app on a device, with these lines recorded; what has been played */
+  async function on(device: { userAgent: string; maxTouchPoints: number }, lines: string[] = [QUESTION]) {
+    vi.useFakeTimers();
+    vi.stubGlobal('navigator', { ...device, onLine: true });
+    const speech = await load();
+    const { clipId } = await import('../../src/lib/clip-id');
+    const played: string[] = [];
+    vi.stubGlobal('Audio', class {
+      src = ''; paused = true; currentTime = 0; playbackRate = 1; defaultPlaybackRate = 1; onended: (() => void) | null = null;
+      play(): Promise<void> { this.paused = false; played.push(lines.find((l) => this.src.includes(clipId(l))) ?? this.src); return Promise.resolve(); }
+      pause(): void { this.paused = true; }
+    });
+    vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => lines.map((l) => clipId(l)) }));
+    await (await import('../../src/lib/audio')).loadClips('./audio/clips.json');
+    return { speech, played };
+  }
+  const iPad = { userAgent: IPAD, maxTouchPoints: 5 };
+
+  it('waits until the sound is back up, as in Mate in One: the move in the device voice, then the next question', async () => {
+    const { speech, played } = await on(iPad);
+    speech.say(WHY);
+    expect(engine.said.map((u) => u.text)).toEqual([WHY]);
+    engine.finish();
+    /* the frame's own breath between the two */
+    await vi.advanceTimersByTimeAsync(400);
+    const line = speech.say(QUESTION);
+    await vi.advanceTimersByTimeAsync(700);
+    expect(played).toEqual([]);
+    await vi.advanceTimersByTimeAsync(200);
+    expect(played).toEqual([QUESTION]);
+    /* and it still has as long to be said as it would have had */
+    await vi.advanceTimersByTimeAsync(speech.speakingMs(QUESTION) - 200);
+    expect(line.outcome()).toBeNull();
+  });
+
+  it('starts at once when the device voice has been quiet a while, or never spoke, and for the next recording', async () => {
+    const { speech, played } = await on(iPad, [QUESTION, 'Checkmate!']);
+    speech.say(QUESTION);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(played).toEqual([QUESTION]);
+    speech.say(WHY);
+    engine.finish();
+    await vi.advanceTimersByTimeAsync(3000);
+    speech.say(QUESTION);
+    speech.say('Checkmate!');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(played).toEqual([QUESTION, QUESTION, 'Checkmate!']);
+  });
+
+  it('waits from when the device voice was cut short, too', async () => {
+    const { speech, played } = await on(iPad);
+    speech.say(WHY);
+    await vi.advanceTimersByTimeAsync(500);
+    speech.say(QUESTION);
+    await vi.advanceTimersByTimeAsync(1100);
+    expect(played).toEqual([]);
+    await vi.advanceTimersByTimeAsync(200);
+    expect(played).toEqual([QUESTION]);
+  });
+
+  it('is never said once he has left the game, or something else has been said instead', async () => {
+    const { speech, played } = await on(iPad, [QUESTION, 'Checkmate!']);
+    speech.say(WHY);
+    engine.finish();
+    speech.say(QUESTION);
+    speech.say('Checkmate!');
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(played).toEqual(['Checkmate!']);
+    speech.say(WHY);
+    engine.finish();
+    speech.say(QUESTION);
+    speech.cancelSpeech();
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(played).toEqual(['Checkmate!']);
+  });
+
+  it('does not wait on a device that leaves the sound alone: a Mac, an Android tablet', async () => {
+    for (const device of [{ userAgent: IPAD, maxTouchPoints: 0 }, { userAgent: 'Mozilla/5.0 (Linux; Android 15) Chrome/140', maxTouchPoints: 5 }]) {
+      const { speech, played } = await on(device);
+      speech.say(WHY);
+      engine.finish();
+      speech.say(QUESTION);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(played, device.userAgent).toEqual([QUESTION]);
+      vi.useRealTimers();
+    }
+  });
+});

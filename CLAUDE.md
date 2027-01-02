@@ -245,7 +245,9 @@ src/content/pt.ts      Portuguese names in sentences: each name's article, joine
                        Unidos"); the geography games speak Portuguese through it
 src/lib/               speech.ts (voices, and saying things: every line, and
                        every run of lines, settles once as said, stopped or
-                       timeout; wait on its `done`, never a timer of your own),
+                       timeout; wait on its `done`, never a timer of your
+                       own; on an iPad, whose own voice turns every other
+                       sound down, a recording waits for it to come back up),
                        sfx.ts (sound
                        effects, made from tones or recorded, and the music
                        game's claps, drum and whistle on the audio clock), audio.ts and
