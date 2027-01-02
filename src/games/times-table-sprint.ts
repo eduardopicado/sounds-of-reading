@@ -6,8 +6,10 @@
  * ask for. So he types the answer on a number pad rather than picking it from
  * four, and only a quick answer counts: a bar runs down while he thinks. A
  * slow right answer is still right and is praised, but the fact comes back.
- * The answer counts as soon as it is typed, with no ✓ to find; the ✓ is for
- * any other number, so typing one by mistake can be put right first.
+ * There is no ✓ to find: the answer counts as soon as it is typed. A number
+ * that can no longer become the answer waits a moment, so a slip can be
+ * deleted, and then it is a miss; the start of the answer ("4" for 42) waits
+ * for the rest as long as he likes.
  *
  * Every fact is remembered on its own, in boxes (see timesQuestion in
  * src/content/maths.ts): a quick right answer moves it up a box, a wrong one
@@ -43,6 +45,8 @@ const LANG_KEY = 'times-lang';
 const AGAIN_AFTER = 3;
 /** none of the last few facts comes straight back */
 const RECENT = 4;
+/** how long a number that cannot be the answer waits to be put right */
+const SLIP_MS = 1500;
 /** the longest answer: 12 × 12 is 144 */
 const DIGITS = 3;
 
@@ -124,24 +128,30 @@ function build(kit: Kit) {
   let typed = '';
   let wanted = 0;
   let waiting: ((n: number) => void) | null = null;
+  let notSlip: () => void = () => undefined;
   const showTyped = (): void => { entry.textContent = typed || '?'; };
   const press = (key: string): void => {
     if (!waiting) return;
-    const answerIt = (done: (n: number) => void): void => { waiting = null; done(Number(typed)); };
-    if (key === 'del') { typed = typed.slice(0, -1); showTyped(); sfx.tap(); return; }
-    if (key === 'go') { if (typed) answerIt(waiting); return; }
-    if (typed.length >= DIGITS) return;
-    typed = typed === '0' ? key : typed + key;
+    if (key !== 'del' && typed.length >= DIGITS) return;
+    typed = key === 'del' ? typed.slice(0, -1) : typed === '0' ? key : typed + key;
     sfx.tap();
     showTyped();
-    if (Number(typed) === wanted) answerIt(waiting);
+    const answerIt = (): void => {
+      const done = waiting;
+      waiting = null;
+      done?.(Number(typed));
+    };
+    /* each key gives him the whole moment again */
+    notSlip();
+    if (Number(typed) === wanted) answerIt();
+    else if (!String(wanted).startsWith(typed)) notSlip = kit.life.later(answerIt, SLIP_MS);
   };
   const key = (k: string, text: string, label: string, cls = ''): HTMLElement => el('button', {
     class: `ts-key ${cls}`.trim(), type: 'button', text, 'aria-label': label, on: { click: () => press(k) },
   });
   pad.append(
     ...['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => key(d, d, d)),
-    key('del', '⌫', 'Delete', 'ts-del'), key('0', '0', '0'), key('go', '✓', 'Check', 'ts-go'),
+    key('0', '0', '0', 'ts-zero'), key('del', '⌫', 'Delete', 'ts-del'),
   );
   /* a keyboard works too, for a grown-up or a tablet with one; it listens only
      while this game is on screen and a question is waiting */
@@ -150,7 +160,6 @@ function build(kit: Kit) {
     if (!waiting || e.metaKey || e.ctrlKey || e.altKey) return;
     if (/^[0-9]$/.test(e.key)) press(e.key);
     else if (e.key === 'Backspace') press('del');
-    else if (e.key === 'Enter') press('go');
     else return;
     e.preventDefault();
   };

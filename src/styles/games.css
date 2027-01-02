@@ -2111,7 +2111,8 @@
   font-family: var(--display); font-weight: 800; font-size: 32px; box-shadow: 0 5px 0 rgba(0, 0, 0, .3); cursor: pointer;
 }
 .ts-key:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
-.ts-key.ts-go { background: var(--mustard); box-shadow: 0 5px 0 var(--mustard-dark); }
+/* 0 under the 8, as on a phone */
+.ts-key.ts-zero { grid-column: 2; }
 .ts-key.ts-del { font-size: 28px; }
 
 /* a wrong answer: the fact as rows of dots, its two easier parts in two colours */
