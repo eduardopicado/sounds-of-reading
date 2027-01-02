@@ -57,6 +57,10 @@ export function pinch(el: Element, options: PinchOptions): { state: () => PinchS
     state = next;
   };
 
+  /* with a mouse, Safari can take a press here as the start of dragging
+     whatever text is selected, and then never says the button was let go */
+  el.addEventListener('mousedown', (e) => e.preventDefault());
+
   el.addEventListener('pointerdown', (event) => {
     const e = event as PointerEvent;
     if (state.kind === 'pinching' || mine(e)) return;
@@ -67,6 +71,8 @@ export function pinch(el: Element, options: PinchOptions): { state: () => PinchS
   el.addEventListener('pointermove', (event) => {
     const e = event as PointerEvent;
     if (!mine(e) || state.kind === 'idle') return;
+    /* a mouse moving with no button held was let go somewhere unheard */
+    if (e.pointerType === 'mouse' && e.buttons === 0) { lift(e); return; }
     const now = finger(e);
     if (state.kind === 'pinching') {
       const was = state.fingers;

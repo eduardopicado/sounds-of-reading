@@ -168,6 +168,21 @@ describe('one finger or two', () => {
     finger('pointercancel', 4, 10, 10);
     expect(calls).toEqual(['settled']);
   });
+
+  it('a mouse let go without a word, as Safari can, has let go: it does not take the map with it', () => {
+    const mouse = (type: string, x: number, buttons: number): void => {
+      el.send(type, { type, pointerId: 1, pointerType: 'mouse', buttons, clientX: x, clientY: 0 });
+    };
+    mouse('pointerdown', 100, 1);
+    mouse('pointermove', 150, 1);
+    mouse('pointermove', 300, 0);
+    mouse('pointermove', 400, 0);
+    expect(calls).toEqual(['drag 50,0', 'settled']);
+    /* and the next press is a new one */
+    mouse('pointerdown', 10, 1);
+    mouse('pointermove', 30, 1);
+    expect(calls.slice(2)).toEqual(['drag 20,0']);
+  });
 });
 
 /* ── the flight ──────────────────────────────────────────────────────────── */
