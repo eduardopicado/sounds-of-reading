@@ -58,11 +58,17 @@ test.describe('Times Table Sprint', () => {
   });
 
   test('a wrong answer shows the right one built from easier facts, and the fact comes back', async ({ page }) => {
+    await seed(page, { 'sprint-pace': 'steady' });
     await start(page);
     const answer = await asked(page);
     const sum = ((await page.locator('.ts-sum').textContent()) ?? '').replace(' = ?', '');
     await type(page, wrongFor(answer));
-    await expect(page.locator('.ts-entry.wrong')).toHaveText(String(answer));
+    /* not a miss until the bar runs out: 8 seconds at this pace */
+    await expect(page.locator('.ts-bar.late')).toHaveCount(0);
+    await expect(page.locator('.mx-note')).toBeEmpty();
+    await page.waitForTimeout(2500);
+    await expect(page.locator('.mx-note')).toBeEmpty();
+    await expect(page.locator('.ts-entry.wrong')).toHaveText(String(answer), { timeout: 12000 });
     await expect(page.locator('.mx-note')).toContainText(`= ${answer}`);
     await expect(page.locator('.ts-help svg[role="img"]')).toBeVisible();
     /* it is asked again within the next few questions, either way round */
@@ -88,21 +94,37 @@ test.describe('Times Table Sprint', () => {
     await expect(page.locator('.score')).toContainText('Quick and right 0');
   });
 
-  test('the answer counts as soon as it is typed, with no ✓; a slip can be deleted first', async ({ page }) => {
+  test('the answer counts as soon as it is typed, with no ✓; a slip can be deleted while the bar runs', async ({ page }) => {
+    await seed(page, { 'sprint-pace': 'relaxed' });
     await start(page);
     const answer = await asked(page);
     const wrong = wrongFor(answer);
     await type(page, wrong);
     await expect(page.locator('.ts-entry')).toHaveText(String(wrong));
+    /* seconds to see it, and it is still his to put right */
+    await page.waitForTimeout(3000);
     await expect(page.locator('.mx-note')).toBeEmpty();
     for (const _ of String(wrong)) await page.getByRole('button', { name: 'Delete' }).click();
-    /* past the moment a slip has: nothing typed is not an answer */
-    await page.waitForTimeout(1800);
-    await expect(page.locator('.mx-note')).toBeEmpty();
     await type(page, answer);
     await expect(page.locator('.mx-note.good')).toContainText('Yes!');
     await expect(page.locator('.score')).toContainText('Quick and right 1');
     await expect(page.getByRole('button', { name: 'Check' })).toHaveCount(0);
+  });
+
+  test('once the bar has run out, a wrong number still has a moment after his last key', async ({ page }) => {
+    await seed(page, { 'sprint-pace': 'quick' });
+    await start(page);
+    const answer = await asked(page);
+    const wrong = wrongFor(answer);
+    await expect(page.locator('.ts-bar.late')).toBeAttached({ timeout: 8000 });
+    /* nothing typed is not a miss, however late */
+    await expect(page.locator('.mx-note')).toBeEmpty();
+    await type(page, wrong);
+    for (const _ of String(wrong)) await page.getByRole('button', { name: 'Delete' }).click();
+    await page.waitForTimeout(1800);
+    await expect(page.locator('.mx-note')).toBeEmpty();
+    await type(page, wrong);
+    await expect(page.locator('.ts-entry.wrong')).toHaveText(String(answer), { timeout: 4000 });
   });
 
   test('the start of the answer waits for the rest of it, however long he takes', async ({ page }) => {
@@ -119,6 +141,7 @@ test.describe('Times Table Sprint', () => {
   });
 
   test('a keyboard types the answer too', async ({ page }) => {
+    await seed(page, { 'sprint-pace': 'quick' });
     await start(page);
     const answer = await asked(page);
     const wrong = wrongFor(answer);
@@ -128,7 +151,7 @@ test.describe('Times Table Sprint', () => {
     await page.keyboard.type(String(answer));
     await expect(page.locator('.mx-note.good')).toContainText('Yes!');
     await page.keyboard.type(String(wrongFor(await asked(page))));
-    await expect(page.locator('.ts-entry.wrong')).toBeVisible();
+    await expect(page.locator('.ts-entry.wrong')).toBeVisible({ timeout: 8000 });
   });
 
   test('in Portuguese, switched in the middle of a question: the sum is said again, and so is what comes after', async ({ page }) => {
@@ -140,12 +163,13 @@ test.describe('Times Table Sprint', () => {
       ];
       Object.assign(window.speechSynthesis, { getVoices: () => voices });
     });
+    await seed(page, { 'sprint-pace': 'quick' });
     await start(page);
     const answer = await asked(page);
     await page.getByRole('button', { name: 'Português' }).click();
     await expect.poll(async () => (await said(page)).at(-1)).toMatch(/^(uma vez|duas vezes|\d+ vezes) \d+$/);
     await type(page, wrongFor(answer));
-    await expect(page.locator('.mx-note')).toContainText(/grupo|Conte de/);
+    await expect(page.locator('.mx-note')).toContainText(/grupo|Conte de/, { timeout: 8000 });
     await expect.poll(async () => (await said(page)).at(-1)).toMatch(/é igual a/);
     /* and back again, in place */
     await page.getByRole('button', { name: 'English' }).click();
@@ -185,14 +209,14 @@ test.describe('Times Table Sprint', () => {
   });
 
   test('at the top, the same facts the other way round: division', async ({ page }) => {
-    await seed(page, { 'maths-step:times-table-sprint': TIMES_STEPS.length - 1 });
+    await seed(page, { 'maths-step:times-table-sprint': TIMES_STEPS.length - 1, 'sprint-pace': 'quick' });
     await start(page);
     const answer = await asked(page);
     const [a, op, b] = ((await page.locator('.ts-sum').textContent()) ?? '').split(' ');
     expect(op).toBe('÷');
     expect(Number(a) / Number(b)).toBe(answer);
     await type(page, wrongFor(answer));
-    await expect(page.locator('.mx-note')).toContainText(`because ${answer} × ${b} = ${a}`);
+    await expect(page.locator('.mx-note')).toContainText(`because ${answer} × ${b} = ${a}`, { timeout: 8000 });
   });
 
   test('the number pad keys are big enough to tap', async ({ page }) => {

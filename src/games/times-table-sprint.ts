@@ -7,9 +7,9 @@
  * four, and only a quick answer counts: a bar runs down while he thinks. A
  * slow right answer is still right and is praised, but the fact comes back.
  * There is no ✓ to find: the answer counts as soon as it is typed. A number
- * that can no longer become the answer waits a moment, so a slip can be
- * deleted, and then it is a miss; the start of the answer ("4" for 42) waits
- * for the rest as long as he likes.
+ * that can no longer become the answer is not a miss until the bar has run
+ * out, so he has all of his time to see it and put it right; the start of the
+ * answer ("4" for 42) waits for the rest as long as he likes.
  *
  * Every fact is remembered on its own, in boxes (see timesQuestion in
  * src/content/maths.ts): a quick right answer moves it up a box, a wrong one
@@ -45,7 +45,8 @@ const LANG_KEY = 'times-lang';
 const AGAIN_AFTER = 3;
 /** none of the last few facts comes straight back */
 const RECENT = 4;
-/** how long a number that cannot be the answer waits to be put right */
+/** with the bar run out, how long after his last key a number that cannot be
+    the answer still waits to be put right */
 const SLIP_MS = 1500;
 /** the longest answer: 12 × 12 is 144 */
 const DIGITS = 3;
@@ -128,6 +129,8 @@ function build(kit: Kit) {
   let typed = '';
   let wanted = 0;
   let waiting: ((n: number) => void) | null = null;
+  /* when the bar runs out, and the wait of a number that is not the answer */
+  let barOut = 0;
   let notSlip: () => void = () => undefined;
   const showTyped = (): void => { entry.textContent = typed || '?'; };
   const press = (key: string): void => {
@@ -141,10 +144,9 @@ function build(kit: Kit) {
       waiting = null;
       done?.(Number(typed));
     };
-    /* each key gives him the whole moment again */
     notSlip();
     if (Number(typed) === wanted) answerIt();
-    else if (!String(wanted).startsWith(typed)) notSlip = kit.life.later(answerIt, SLIP_MS);
+    else if (!String(wanted).startsWith(typed)) notSlip = kit.life.later(answerIt, Math.max(SLIP_MS, barOut - performance.now()));
   };
   const key = (k: string, text: string, label: string, cls = ''): HTMLElement => el('button', {
     class: `ts-key ${cls}`.trim(), type: 'button', text, 'aria-label': label, on: { click: () => press(k) },
@@ -210,6 +212,7 @@ function build(kit: Kit) {
       retell();
 
       const started = performance.now();
+      barOut = started + ms;
       const answer = await new Promise<number>((resolve) => { waiting = resolve; });
       const quick = performance.now() - started <= ms;
       late();
