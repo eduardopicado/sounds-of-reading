@@ -6,6 +6,8 @@
  * ask for. So he types the answer on a number pad rather than picking it from
  * four, and only a quick answer counts: a bar runs down while he thinks. A
  * slow right answer is still right and is praised, but the fact comes back.
+ * The answer counts as soon as it is typed, with no ✓ to find; the ✓ is for
+ * any other number, so typing one by mistake can be put right first.
  *
  * Every fact is remembered on its own, in boxes (see timesQuestion in
  * src/content/maths.ts): a quick right answer moves it up a box, a wrong one
@@ -15,21 +17,28 @@
  * not after three lucky ones in a row.
  *
  * A wrong answer is never just a buzz: it shows the fact built from ones he
- * knows — 7 lots of 6 is 5 lots and 2 more — on rows of dots, split in two. */
+ * knows — 7 lots of 6 is 5 lots and 2 more — on rows of dots, split in two.
+ *
+ * The flags switch the sums and what is said about them between English and
+ * Portuguese ("7 vezes 6"), in the middle of a question too. */
 
 import { el, replay } from '../lib/dom';
 import { sfx } from '../lib/sfx';
-import { say } from '../lib/speech';
+import type { Utterance } from '../lib/speech';
 import { read, write } from '../lib/storage';
 import {
-  SPRINT_MS, TIMES_STEPS, askAgain, knowsStep, nextBox, spokenSum, timesHelp, timesQuestion,
+  SPRINT_MS, TIMES_STEPS, askAgain, knowsStep, nextBox, spokenSum, spokenSumPt, sprintSays, timesHelp, timesQuestion,
   type Climb, type SprintPace, type TimesQuestion, type TimesStep,
 } from '../content/maths';
+import type { Both } from '../content/pt';
+import { langSwitch, speak } from './lang-kit';
 import { mountMaths, type Kit } from './maths-kit';
 import { svg } from '../ui/writing';
 
 const FACTS_KEY = 'times-facts';
 const PACE_KEY = 'sprint-pace';
+/** the language of the sums, its own choice, apart from the other games' */
+const LANG_KEY = 'times-lang';
 /** a fact he got wrong or slow comes back this many questions later */
 const AGAIN_AFTER = 3;
 /** none of the last few facts comes straight back */
@@ -92,7 +101,14 @@ function build(kit: Kit) {
   const bar = el('div', { class: 'ts-bar', role: 'presentation' }, fill);
   const help = el('div', { class: 'ts-help' });
   const pad = el('div', { class: 'ts-pad' });
-  const node = el('div', { class: 'mx-stage' }, sum, bar, pad, help);
+  const langs = langSwitch(LANG_KEY);
+  const node = el('div', { class: 'mx-stage ts-stage' }, langs.node, sum, bar, pad, help);
+  /** say something with a sum in it, in his language */
+  const saySum = (text: Both): Utterance => speak({ en: spokenSum(text.en), pt: spokenSumPt(text.pt) }, langs.lang());
+  /* switched in the middle: the sum is said again, or, once answered, the
+     note under it is written in the other language */
+  let retell: () => void = () => undefined;
+  langs.onChange(() => retell());
 
   /* the grown-up's pace, remembered */
   const paceSel = el('select', { 'aria-label': 'Time to answer' },
@@ -104,24 +120,21 @@ function build(kit: Kit) {
   paceSel.value = savedPace === 'relaxed' || savedPace === 'steady' || savedPace === 'quick' ? savedPace : 'steady';
   paceSel.addEventListener('change', () => write(PACE_KEY, paceSel.value));
 
-  /* what he has typed, and who is waiting for it */
+  /* what he has typed, the answer, and who is waiting for it */
   let typed = '';
+  let wanted = 0;
   let waiting: ((n: number) => void) | null = null;
   const showTyped = (): void => { entry.textContent = typed || '?'; };
   const press = (key: string): void => {
     if (!waiting) return;
+    const answerIt = (done: (n: number) => void): void => { waiting = null; done(Number(typed)); };
     if (key === 'del') { typed = typed.slice(0, -1); showTyped(); sfx.tap(); return; }
-    if (key === 'go') {
-      if (!typed) return;
-      const done = waiting;
-      waiting = null;
-      done(Number(typed));
-      return;
-    }
+    if (key === 'go') { if (typed) answerIt(waiting); return; }
     if (typed.length >= DIGITS) return;
     typed = typed === '0' ? key : typed + key;
     sfx.tap();
     showTyped();
+    if (Number(typed) === wanted) answerIt(waiting);
   };
   const key = (k: string, text: string, label: string, cls = ''): HTMLElement => el('button', {
     class: `ts-key ${cls}`.trim(), type: 'button', text, 'aria-label': label, on: { click: () => press(k) },
@@ -172,6 +185,7 @@ function build(kit: Kit) {
       const q = next(step);
       const ms = SPRINT_MS[paceSel.value as SprintPace] ?? SPRINT_MS.steady;
       typed = '';
+      wanted = q.answer;
       showTyped();
       entry.classList.remove('right', 'wrong');
       help.replaceChildren();
@@ -182,7 +196,9 @@ function build(kit: Kit) {
       fill.classList.remove('stopped');
       replay(fill, 'run');
       const late = kit.life.later(() => bar.classList.add('late'), ms);
-      say(spokenSum(`${q.a} ${q.op} ${q.b}`));
+      const asking = `${q.a} ${q.op} ${q.b}`;
+      retell = () => { saySum({ en: asking, pt: asking }); };
+      retell();
 
       const started = performance.now();
       const answer = await new Promise<number>((resolve) => { waiting = resolve; });
@@ -190,30 +206,29 @@ function build(kit: Kit) {
       late();
       /* the bar stops where it got to, so he can see how quick he was */
       fill.classList.add('stopped');
-      const fact = `${q.a} ${q.op} ${q.b} = ${q.answer}`;
       const right = answer === q.answer;
       remember(q, right, quick);
+      const says = sprintSays(q, right, quick);
+      retell = () => kit.note(says[langs.lang()], right);
+      retell();
 
       if (right) {
         sfx.right();
         entry.classList.add('right');
+        const fact = `${q.a} ${q.op} ${q.b} = ${q.answer}`;
         if (quick) {
-          kit.note(`Yes! ${fact}`, true);
-          await kit.say(spokenSum(fact), 900);
+          await kit.heard(saySum({ en: fact, pt: fact }), 900);
           return true;
         }
-        kit.note(`Right! ${fact}. It will come back, to get quicker.`, true);
-        await kit.say(`Right! ${spokenSum(fact)}.`, 1800);
+        await kit.heard(saySum({ en: `Right! ${fact}.`, pt: `Certo! ${fact}.` }), 1800);
         return false;
       }
 
       sfx.wrong();
       entry.classList.add('wrong');
       entry.textContent = String(q.answer);
-      const how = timesHelp(q);
-      help.replaceChildren(rows(q, how.parts));
-      kit.note(how.text);
-      await kit.say(spokenSum(how.text), 5200);
+      help.replaceChildren(rows(q, timesHelp(q).parts));
+      await kit.heard(saySum(says), 5200);
       return false;
     },
   };

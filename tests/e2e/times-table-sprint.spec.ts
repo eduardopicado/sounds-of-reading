@@ -2,7 +2,7 @@
  * quick or not, with each fact remembered. */
 
 import { expect, test, type Page } from '@playwright/test';
-import { expectTapTargets, noProblems, openGame, openSetup, seed, standInVoice, watchPage } from './helpers';
+import { expectTapTargets, noProblems, openGame, openSetup, said, seed, standInVoice, watchPage } from './helpers';
 import { KNOWN_BOX, TIMES_STEPS, timesFacts } from '../../src/content/maths';
 
 /* a voice that says when it has finished, as an iPad's does: each game waits for the end of what it says */
@@ -20,11 +20,19 @@ async function asked(page: Page): Promise<number> {
   return Number(await sum.getAttribute('data-answer'));
 }
 
-/** tap the digits of a number, then ✓ */
+/** tap the digits of a number: the answer counts once it is all there */
 async function type(page: Page, n: number): Promise<void> {
   for (const d of String(n)) await page.locator('.ts-pad').getByRole('button', { name: d, exact: true }).click();
+}
+
+/** tap the digits of a number that is not the answer, then ✓ */
+async function typeWrong(page: Page, n: number): Promise<void> {
+  await type(page, n);
   await page.getByRole('button', { name: 'Check' }).click();
 }
+
+/** a number that is not the answer, nor becomes it on the way to being typed */
+const wrongFor = (answer: number): number => (answer === 1 ? 2 : Number(`${String(answer).slice(0, -1)}${(answer + 1) % 10}`) || 9);
 
 test.describe('Times Table Sprint', () => {
   test('a whole round, typed quickly and right, to the sticker', async ({ page }) => {
@@ -59,7 +67,7 @@ test.describe('Times Table Sprint', () => {
     await start(page);
     const answer = await asked(page);
     const sum = ((await page.locator('.ts-sum').textContent()) ?? '').replace(' = ?', '');
-    await type(page, answer + 1);
+    await typeWrong(page, wrongFor(answer));
     await expect(page.locator('.ts-entry.wrong')).toHaveText(String(answer));
     await expect(page.locator('.mx-note')).toContainText(`= ${answer}`);
     await expect(page.locator('.ts-help svg[role="img"]')).toBeVisible();
@@ -86,15 +94,65 @@ test.describe('Times Table Sprint', () => {
     await expect(page.locator('.score')).toContainText('Quick and right 0');
   });
 
-  test('a keyboard types the answer too', async ({ page }) => {
+  test('the answer counts as soon as it is typed; any other number waits for the ✓, and can be put right', async ({ page }) => {
     await start(page);
     const answer = await asked(page);
-    await page.keyboard.type(String(answer));
-    await expect(page.locator('.ts-entry')).toHaveText(String(answer));
-    await page.keyboard.press('Backspace');
-    await page.keyboard.type(String(answer).slice(-1));
-    await page.keyboard.press('Enter');
+    const wrong = wrongFor(answer);
+    await type(page, wrong);
+    await expect(page.locator('.ts-entry')).toHaveText(String(wrong));
+    await expect(page.locator('.mx-note')).toBeEmpty();
+    for (const _ of String(wrong)) await page.getByRole('button', { name: 'Delete' }).click();
+    await type(page, answer);
     await expect(page.locator('.mx-note.good')).toContainText('Yes!');
+    await expect(page.locator('.score')).toContainText('Quick and right 1');
+    /* a ✓ tapped out of habit does nothing to the next question */
+    await page.getByRole('button', { name: 'Check' }).click();
+    await asked(page);
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.locator('.ts-entry')).toHaveText('?');
+  });
+
+  test('a keyboard types the answer too, and Enter checks any other number', async ({ page }) => {
+    await start(page);
+    const answer = await asked(page);
+    const wrong = wrongFor(answer);
+    await page.keyboard.type(String(wrong));
+    await expect(page.locator('.ts-entry')).toHaveText(String(wrong));
+    for (const _ of String(wrong)) await page.keyboard.press('Backspace');
+    await page.keyboard.type(String(answer));
+    await expect(page.locator('.mx-note.good')).toContainText('Yes!');
+    await page.keyboard.type(String(wrongFor(await asked(page))));
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.ts-entry.wrong')).toBeVisible();
+  });
+
+  test('in Portuguese, switched in the middle of a question: the sum is said again, and so is what comes after', async ({ page }) => {
+    const watch = watchPage(page);
+    await page.addInitScript(() => {
+      const voices = [
+        { name: 'Karen', lang: 'en-AU', localService: true, default: true, voiceURI: 'karen' },
+        { name: 'Luciana', lang: 'pt-BR', localService: true, default: false, voiceURI: 'luciana' },
+      ];
+      Object.assign(window.speechSynthesis, { getVoices: () => voices });
+    });
+    await start(page);
+    const answer = await asked(page);
+    await page.getByRole('button', { name: 'Português' }).click();
+    await expect.poll(async () => (await said(page)).at(-1)).toMatch(/^(uma vez|duas vezes|\d+ vezes) \d+$/);
+    await typeWrong(page, wrongFor(answer));
+    await expect(page.locator('.mx-note')).toContainText(/grupo|Conte de/);
+    await expect.poll(async () => (await said(page)).at(-1)).toMatch(/é igual a/);
+    /* and back again, in place */
+    await page.getByRole('button', { name: 'English' }).click();
+    await expect(page.locator('.mx-note')).toContainText(/lots? of|Count in/);
+    /* it is remembered */
+    await page.getByRole('button', { name: 'Português' }).click();
+    await type(page, await asked(page));
+    await expect(page.locator('.mx-note.good')).toContainText('Isso!');
+    await page.reload();
+    await page.getByRole('button', { name: '▶ Start' }).click();
+    await expect(page.getByRole('button', { name: 'Português' })).toHaveAttribute('aria-pressed', 'true');
+    noProblems(watch);
   });
 
   test('moves up a table only once every fact in this one is known', async ({ page }) => {
@@ -128,7 +186,7 @@ test.describe('Times Table Sprint', () => {
     const [a, op, b] = ((await page.locator('.ts-sum').textContent()) ?? '').split(' ');
     expect(op).toBe('÷');
     expect(Number(a) / Number(b)).toBe(answer);
-    await type(page, answer + 1);
+    await typeWrong(page, wrongFor(answer));
     await expect(page.locator('.mx-note')).toContainText(`because ${answer} × ${b} = ${a}`);
   });
 
