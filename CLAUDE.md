@@ -168,10 +168,10 @@ src/content/capitals.ts Capital Cities: Australia's states and their capitals,
                        and the world's; australia-shapes.ts is the map of the
                        states (tools/make-australia.ts), australia-projection.ts
                        puts a city on it
-src/content/botao.ts   Futebol de Botão: the table, the physics of a flick (only
-                       + − × ÷ and square roots, so a flick does the same thing
-                       everywhere), the three-touch rule, and set pieces that
-                       come with a way to score, checked to work a little off
+src/content/angles.ts  Futebol de Botão: hitting the ball at an angle, the steps (a
+                       right angle, degrees, a dial, no dial), which angles each
+                       asks for (only ones its arrow can stop at), and what is
+                       said about a shot, always against the right angle
 src/content/bjj.ts     jiu-jitsu: the moves, their IBJJF points, and what the BJJ
                        games ask and say (Weigh-In's things and weight classes
                        too), every word in English and Portuguese

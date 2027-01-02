@@ -56,7 +56,7 @@ import {
 } from '../src/content/index';
 import { clipId, speakable } from '../src/lib/clip-id';
 import { THEMES } from '../src/content/word-search';
-import { BOTAO_STEPS, HOW, watchLines } from '../src/content/botao';
+import { angleLines } from '../src/content/angles';
 import { partLines } from '../src/content/word-parts';
 import { storyLines } from '../src/content/stories';
 import { beatLines } from '../src/content/beat-time';
@@ -184,7 +184,6 @@ export function clips(): Clip[] {
      one he cannot read yet */
   for (const t of THEMES) for (const w of t.words) add(w.shown);
   for (const line of [...UI_LINES, ...GAME_LINES]) add(line);
-  for (const step of BOTAO_STEPS) add(step.tell);
   /* World Map: where each place is, what it is called, and the directions */
   for (const line of mapLines()) add(line);
   /* Flags: what each flag looks like, and the questions */
@@ -238,7 +237,8 @@ export function clips(): Clip[] {
   for (const line of heardAnswers()) add(line);
   /* and the three in Portuguese, said by the teacher */
   for (const line of [...mapLines('pt'), ...flagLines('pt'), ...capitalLines((code) => country(code).name, (code) => country(code).pt)]) add(line, 'pt');
-  for (const line of [...Object.values(HOW), ...watchLines()]) add(line);
+  /* Futebol de Botão: the angle to hit, and what it was */
+  for (const line of angleLines()) add(line);
   /* Word Parts: every word with its ending, and what is said after each answer */
   for (const line of partLines()) add(line);
   /* his name, as it is said at home: in the Brazilian voice */
