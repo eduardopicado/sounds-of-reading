@@ -9,7 +9,8 @@
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
-import { HOME_RULE, SETUP_STEPS, setupQuestion, squareName, type SetupQuestion, type SetupStep } from '../content/chess';
+import { SETUP_STEPS, setupQuestion, squareName, type SetupQuestion, type SetupStep } from '../content/chess';
+import { SETUP_SAYS } from '../content/chess-says';
 import { mountMaths, type Kit } from './maths-kit';
 import { boardView, pieceName, pieceSvg } from './chess-kit';
 
@@ -44,7 +45,7 @@ function build(kit: Kit) {
       holding.replaceChildren(pieceSvg(q.man));
       node.dataset.answer = squareName(q.answer);
       const name = pieceName(q.man);
-      ask.textContent = `Where does the ${name} go? Tap its square.`;
+      ask.textContent = SETUP_SAYS.ask(name);
       say(ask.textContent);
       board.onTap(async (sq) => {
         if (q.board.has(sq)) return;
@@ -56,7 +57,7 @@ function build(kit: Kit) {
         holding.replaceChildren();
         board.mark('hit', [q.answer]);
         if (!ok) board.mark('miss', [sq]);
-        const how = `${HOME_RULE[q.man.kind]} The ${name} goes on ${squareName(q.answer)}.`;
+        const how = SETUP_SAYS.why(q.man.kind, name, squareName(q.answer));
         if (ok) sfx.cheer(); else sfx.wrong();
         kit.note(`${ok ? 'Yes! ' : ''}${how}`, ok);
         await kit.say(`${ok ? 'Yes! ' : ''}${how}`, ok ? 2000 : 4000);

@@ -1311,7 +1311,7 @@ describe('Times Table Sprint', () => {
     }
     const seven = { a: 7, b: 6, op: '×', answer: 42, table: 6, lots: 7, fact: factKey(6, 7) } as const;
     expect(sprintSays(seven, 'wrong').pt).toBe('7 × 6 = 42. 7 grupos de 6 são 5 grupos e mais 2: 30 e 12 somam 42.');
-    expect(sprintSays(seven, 'right').pt).toBe('Isso! 7 × 6 = 42');
+    expect(sprintSays(seven, 'right').pt).toBe('Isso! 7 × 6 = 42.');
     expect(sprintSays(seven, 'late')).toEqual({
       en: "Time's up! 7 × 6 = 42. 7 lots of 6 is 5 lots and 2 more: 30 and 12 make 42.",
       pt: 'Acabou o tempo! 7 × 6 = 42. 7 grupos de 6 são 5 grupos e mais 2: 30 e 12 somam 42.',

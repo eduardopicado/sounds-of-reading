@@ -6,7 +6,2495 @@ in the device voice until every phrase of it is recorded). A sentence several li
 on its own, and the app plays it in each of them. With credit, `npm run make:audio` records exactly
 these, with the voices in public/audio/README.md.
 
-**Nothing: every line is recorded.**
+**2485 clips, about 73879 characters.**
+
+## English (Stuart, Australian): 2485
+
+- "ball" is a naming word.
+- "bed" is a naming word.
+- "bell" is a naming word.
+- "bell" is the naming word.
+- "best" is a describing word.
+- "best" is the describing word.
+- "big" and "large": are they opposites, or do they mean the same?
+- "big" is a describing word.
+- "big" is the describing word.
+- "black" is a describing word.
+- "black" is the describing word.
+- "blows" is a doing word.
+- "blows" is the doing word.
+- "boat" is a naming word.
+- "book" is a naming word.
+- "boy" and "girl": are they opposites, or do they mean the same?
+- "bright" is a describing word.
+- "bright" is the describing word.
+- "brown" is a describing word.
+- "brown" is the describing word.
+- "bus" is a naming word.
+- "bus" is the naming word.
+- "cat" is a naming word.
+- "cat" is the naming word.
+- "cold" is a describing word.
+- "cold" is the describing word.
+- "come" and "go": are they opposites, or do they mean the same?
+- "cow" is a naming word.
+- "dark" is a describing word.
+- "dark" is the describing word.
+- "day" and "night": are they opposites, or do they mean the same?
+- "digs" is a doing word.
+- "digs" is the doing word.
+- "dog" is a naming word.
+- "dog" is the naming word.
+- "duck" is a naming word.
+- "duck" is the naming word.
+- "eggs" is a naming word.
+- "fast" and "quick": are they opposites, or do they mean the same?
+- "fast" and "slow": are they opposites, or do they mean the same?
+- "fast" is a describing word.
+- "fast" is the describing word.
+- "fell" is a doing word.
+- "fell" is the doing word.
+- "first" and "last": are they opposites, or do they mean the same?
+- "fish" is a naming word.
+- "fish" is the naming word.
+- "fox" is a naming word.
+- "fox" is the naming word.
+- "friend" is a naming word.
+- "frog" is a naming word.
+- "front" and "back": are they opposites, or do they mean the same?
+- "grass" is a naming word.
+- "green" is a describing word.
+- "green" is the describing word.
+- "happy" and "sad": are they opposites, or do they mean the same?
+- "happy" is a describing word.
+- "happy" is the describing word.
+- "hat" is a naming word.
+- "hat" is the naming word.
+- "hen" is a naming word.
+- "high" and "low": are they opposites, or do they mean the same?
+- "hit" is a doing word.
+- "hit" is the doing word.
+- "hops" is a doing word.
+- "hops" is the doing word.
+- "hot" and "cold": are they opposites, or do they mean the same?
+- "hot" is a describing word.
+- "hot" is the describing word.
+- "in" and "out": are they opposites, or do they mean the same?
+- "jumped" is a doing word.
+- "jumped" is the doing word.
+- "jumps" is a doing word.
+- "jumps" is the doing word.
+- "kicked" is a doing word.
+- "kicked" is the doing word.
+- "kicks" is a doing word.
+- "kicks" is the doing word.
+- "kid" and "child": are they opposites, or do they mean the same?
+- "kid" is a naming word.
+- "king" and "queen": are they opposites, or do they mean the same?
+- "left" and "right": are they opposites, or do they mean the same?
+- "light" and "dark": are they opposites, or do they mean the same?
+- "log" is a naming word.
+- "long" and "short": are they opposites, or do they mean the same?
+- "long" is a describing word.
+- "long" is the describing word.
+- "loud" and "quiet": are they opposites, or do they mean the same?
+- "loud" is a describing word.
+- "loud" is the describing word.
+- "mat" is a naming word.
+- "mud" is a naming word.
+- "net" is a naming word.
+- "new" is a describing word.
+- "new" is the describing word.
+- "old" and "new": are they opposites, or do they mean the same?
+- "old" is a describing word.
+- "old" is the describing word.
+- "open" and "shut": are they opposites, or do they mean the same?
+- "pig" is a naming word.
+- "push" and "pull": are they opposites, or do they mean the same?
+- "quick" is a describing word.
+- "quick" is the describing word.
+- "quiet" is a describing word.
+- "quiet" is the describing word.
+- "red" is a describing word.
+- "red" is the describing word.
+- "rings" is a doing word.
+- "rings" is the doing word.
+- "rock" and "stone": are they opposites, or do they mean the same?
+- "rock" is a naming word.
+- "rocks" is a doing word.
+- "rocks" is the doing word.
+- "sad" is a describing word.
+- "sad" is the describing word.
+- "sat" is a doing word.
+- "sat" is the doing word.
+- "sea" is a naming word.
+- "shines" is a doing word.
+- "shines" is the doing word.
+- "shop" and "store": are they opposites, or do they mean the same?
+- "shout" and "yell": are they opposites, or do they mean the same?
+- "shut" and "close": are they opposites, or do they mean the same?
+- "sleep" and "nap": are they opposites, or do they mean the same?
+- "smile" and "grin": are they opposites, or do they mean the same?
+- "star" is a naming word.
+- "star" is the naming word.
+- "start" and "begin": are they opposites, or do they mean the same?
+- "start" and "end": are they opposites, or do they mean the same?
+- "stops" is a doing word.
+- "stops" is the doing word.
+- "storm" is a naming word.
+- "sun" is a naming word.
+- "sun" is the naming word.
+- "swims" is a doing word.
+- "swims" is the doing word.
+- "thick" and "thin": are they opposites, or do they mean the same?
+- "thick" is a describing word.
+- "thick" is the describing word.
+- "thin" is a describing word.
+- "thin" is the describing word.
+- "town" is a naming word.
+- "train" is a naming word.
+- "train" is the naming word.
+- "under" and "over": are they opposites, or do they mean the same?
+- "up" and "down": are they opposites, or do they mean the same?
+- "went" is a doing word.
+- "went" is the doing word.
+- "wet" and "dry": are they opposites, or do they mean the same?
+- "wet" is a describing word.
+- "wet" is the describing word.
+- "white" is a describing word.
+- "white" is the describing word.
+- "wind" is a naming word.
+- "wind" is the naming word.
+- "yes" and "no": are they opposites, or do they mean the same?
+- 1 lot of 10 is 1 tens: 10.
+- 1 lot of 11 is just 11.
+- 1 lot of 12 is just 12.
+- 1 lot of 2 is just 2.
+- 1 lot of 3 is just 3.
+- 1 lot of 4 is just 4.
+- 1 lot of 5 is just 5.
+- 1 lot of 6 is just 6.
+- 1 lot of 7 is just 7.
+- 1 lot of 8 is just 8.
+- 1 lot of 9 is just 9.
+- 1 o'clock
+- 1 row of 1 is 1.
+- 1 row of 10 is 10.
+- 1 row of 11 is 11.
+- 1 row of 12 is 12.
+- 1 row of 2 is 2.
+- 1 row of 3 is 3.
+- 1 row of 4 is 4.
+- 1 row of 5 is 5.
+- 1 row of 6 is 6.
+- 1 row of 7 is 7.
+- 1 row of 8 is 8.
+- 1 row of 9 is 9.
+- 1 times 10
+- 1 times 11
+- 1 times 12
+- 1 times 2
+- 1 times 3
+- 1 times 4
+- 1 times 5
+- 1 times 6
+- 1 times 7
+- 1 times 8
+- 1 times 9
+- 10 divided by 10
+- 10 divided by 10 is 1, because 1 times 10 is 10.
+- 10 divided by 10 is 1.
+- 10 divided by 2
+- 10 divided by 2 is 5, because 5 times 2 is 10.
+- 10 divided by 2 is 5.
+- 10 divided by 5
+- 10 divided by 5 is 2, because 2 times 5 is 10.
+- 10 divided by 5 is 2.
+- 10 is 1 row of 10 or 2 rows of 5.
+- 10 lots of 10 is 10 tens: 100.
+- 10 o'clock
+- 10 past 1
+- 10 past 10
+- 10 past 11
+- 10 past 12
+- 10 past 2
+- 10 past 3
+- 10 past 4
+- 10 past 5
+- 10 past 6
+- 10 past 7
+- 10 past 8
+- 10 past 9
+- 10 rows of 1 is 10.
+- 10 rows of 10 is 10 tens: 100.
+- 10 rows of 10 is 100.
+- 10 rows of 10 make a square.
+- 10 rows of 11 is 110.
+- 10 rows of 12 is 120.
+- 10 rows of 2 is 20.
+- 10 rows of 3 is 30.
+- 10 rows of 4 is 40.
+- 10 rows of 5 is 50.
+- 10 rows of 6 is 60.
+- 10 rows of 7 is 70.
+- 10 rows of 8 is 80.
+- 10 rows of 9 is 90.
+- 10 times 1
+- 10 times 10
+- 10 times 11
+- 10 times 12
+- 10 times 2
+- 10 times 2 is 20 too.
+- 10 times 3
+- 10 times 3 is 30 too.
+- 10 times 4
+- 10 times 4 is 40 too.
+- 10 times 5
+- 10 times 5 is 50 too.
+- 10 times 6
+- 10 times 6 is 60 too.
+- 10 times 7
+- 10 times 7 is 70 too.
+- 10 times 8
+- 10 times 8 is 80 too.
+- 10 times 9
+- 10 times 9 is 90 too.
+- 10 to 1
+- 10 to 10
+- 10 to 11
+- 10 to 12
+- 10 to 2
+- 10 to 3
+- 10 to 4
+- 10 to 5
+- 10 to 6
+- 10 to 7
+- 10 to 8
+- 10 to 9
+- 100 divided by 10
+- 100 divided by 10 is 10, because 10 times 10 is 100.
+- 100 divided by 10 is 10.
+- 100 is a square number.
+- 108 divided by 12
+- 108 divided by 12 is 9, because 9 times 12 is 108.
+- 108 divided by 12 is 9.
+- 108 divided by 9
+- 108 divided by 9 is 12, because 12 times 9 is 108.
+- 108 divided by 9 is 12.
+- 11 divided by 11
+- 11 divided by 11 is 1, because 1 times 11 is 11.
+- 11 divided by 11 is 1.
+- 11 lots of 10 is 11 tens: 110.
+- 11 lots of 11 is 10 lots and 1 more: 110 and 11 make 121.
+- 11 lots of 12 is 10 lots and 1 more: 120 and 12 make 132.
+- 11 lots of 2 is 10 lots and 1 more: 20 and 2 make 22.
+- 11 lots of 3 is 10 lots and 1 more: 30 and 3 make 33.
+- 11 lots of 4 is 10 lots and 1 more: 40 and 4 make 44.
+- 11 lots of 5 is 10 lots and 1 more: 50 and 5 make 55.
+- 11 lots of 6 is 10 lots and 1 more: 60 and 6 make 66.
+- 11 lots of 7 is 10 lots and 1 more: 70 and 7 make 77.
+- 11 lots of 8 is 10 lots and 1 more: 80 and 8 make 88.
+- 11 lots of 9 is 10 lots and 1 more: 90 and 9 make 99.
+- 11 o'clock
+- 11 rows of 1 is 11.
+- 11 rows of 10 is 110.
+- 11 rows of 11 is 10 rows and 1 more: 110 and 11 make 121.
+- 11 rows of 11 is 121.
+- 11 rows of 11 make a square.
+- 11 rows of 12 is 10 rows and 1 more: 120 and 12 make 132.
+- 11 rows of 12 is 132.
+- 11 rows of 2 is 22.
+- 11 rows of 3 is 10 rows and 1 more: 30 and 3 make 33.
+- 11 rows of 3 is 33.
+- 11 rows of 4 is 10 rows and 1 more: 40 and 4 make 44.
+- 11 rows of 4 is 44.
+- 11 rows of 5 is 55.
+- 11 rows of 6 is 10 rows and 1 more: 60 and 6 make 66.
+- 11 rows of 6 is 66.
+- 11 rows of 7 is 10 rows and 1 more: 70 and 7 make 77.
+- 11 rows of 7 is 77.
+- 11 rows of 8 is 10 rows and 1 more: 80 and 8 make 88.
+- 11 rows of 8 is 88.
+- 11 rows of 9 is 10 rows and 1 more: 90 and 9 make 99.
+- 11 rows of 9 is 99.
+- 11 times 1
+- 11 times 10
+- 11 times 11
+- 11 times 12
+- 11 times 2
+- 11 times 3
+- 11 times 4
+- 11 times 5
+- 11 times 6
+- 11 times 7
+- 11 times 8
+- 11 times 9
+- 110 divided by 10
+- 110 divided by 10 is 11, because 11 times 10 is 110.
+- 110 divided by 10 is 11.
+- 110 divided by 11
+- 110 divided by 11 is 10, because 10 times 11 is 110.
+- 110 divided by 11 is 10.
+- 12 divided by 12
+- 12 divided by 12 is 1, because 1 times 12 is 12.
+- 12 divided by 12 is 1.
+- 12 divided by 2
+- 12 divided by 2 is 6, because 6 times 2 is 12.
+- 12 divided by 2 is 6.
+- 12 divided by 3
+- 12 divided by 3 is 4, because 4 times 3 is 12.
+- 12 divided by 3 is 4.
+- 12 divided by 4
+- 12 divided by 4 is 3, because 3 times 4 is 12.
+- 12 divided by 4 is 3.
+- 12 divided by 6
+- 12 divided by 6 is 2, because 2 times 6 is 12.
+- 12 divided by 6 is 2.
+- 12 is 1 row of 12, 2 rows of 6 or 3 rows of 4.
+- 12 lots of 10 is 12 tens: 120.
+- 12 lots of 11 is 10 lots and 2 more: 110 and 22 make 132.
+- 12 lots of 12 is 10 lots and 2 more: 120 and 24 make 144.
+- 12 lots of 2 is 10 lots and 2 more: 20 and 4 make 24.
+- 12 lots of 3 is 10 lots and 2 more: 30 and 6 make 36.
+- 12 lots of 4 is 10 lots and 2 more: 40 and 8 make 48.
+- 12 lots of 5 is 10 lots and 2 more: 50 and 10 make 60.
+- 12 lots of 6 is 10 lots and 2 more: 60 and 12 make 72.
+- 12 lots of 7 is 10 lots and 2 more: 70 and 14 make 84.
+- 12 lots of 8 is 10 lots and 2 more: 80 and 16 make 96.
+- 12 lots of 9 is 10 lots and 2 more: 90 and 18 make 108.
+- 12 o'clock
+- 12 rows of 1 is 12.
+- 12 rows of 10 is 120.
+- 12 rows of 11 is 10 rows and 2 more: 110 and 22 make 132.
+- 12 rows of 11 is 132.
+- 12 rows of 12 is 10 rows and 2 more: 120 and 24 make 144.
+- 12 rows of 12 is 144.
+- 12 rows of 12 make a square.
+- 12 rows of 2 is 24.
+- 12 rows of 3 is 10 rows and 2 more: 30 and 6 make 36.
+- 12 rows of 3 is 36.
+- 12 rows of 4 is 10 rows and 2 more: 40 and 8 make 48.
+- 12 rows of 4 is 48.
+- 12 rows of 5 is 60.
+- 12 rows of 6 is 10 rows and 2 more: 60 and 12 make 72.
+- 12 rows of 6 is 72.
+- 12 rows of 7 is 10 rows and 2 more: 70 and 14 make 84.
+- 12 rows of 7 is 84.
+- 12 rows of 8 is 10 rows and 2 more: 80 and 16 make 96.
+- 12 rows of 8 is 96.
+- 12 rows of 9 is 10 rows and 2 more: 90 and 18 make 108.
+- 12 rows of 9 is 108.
+- 12 times 1
+- 12 times 10
+- 12 times 11
+- 12 times 12
+- 12 times 2
+- 12 times 3
+- 12 times 4
+- 12 times 5
+- 12 times 6
+- 12 times 7
+- 12 times 8
+- 12 times 9
+- 120 divided by 10
+- 120 divided by 10 is 12, because 12 times 10 is 120.
+- 120 divided by 10 is 12.
+- 120 divided by 12
+- 120 divided by 12 is 10, because 10 times 12 is 120.
+- 120 divided by 12 is 10.
+- 121 divided by 11
+- 121 divided by 11 is 11, because 11 times 11 is 121.
+- 121 divided by 11 is 11.
+- 121 is a square number.
+- 132 divided by 11
+- 132 divided by 11 is 12, because 12 times 11 is 132.
+- 132 divided by 11 is 12.
+- 132 divided by 12
+- 132 divided by 12 is 11, because 11 times 12 is 132.
+- 132 divided by 12 is 11.
+- 14 divided by 2
+- 14 divided by 2 is 7, because 7 times 2 is 14.
+- 14 divided by 2 is 7.
+- 14 divided by 7
+- 14 divided by 7 is 2, because 2 times 7 is 14.
+- 14 divided by 7 is 2.
+- 144 divided by 12
+- 144 divided by 12 is 12, because 12 times 12 is 144.
+- 144 divided by 12 is 12.
+- 144 is a square number.
+- 15 divided by 3
+- 15 divided by 3 is 5, because 5 times 3 is 15.
+- 15 divided by 3 is 5.
+- 15 divided by 5
+- 15 divided by 5 is 3, because 3 times 5 is 15.
+- 15 divided by 5 is 3.
+- 16 divided by 2
+- 16 divided by 2 is 8, because 8 times 2 is 16.
+- 16 divided by 2 is 8.
+- 16 divided by 4
+- 16 divided by 4 is 4, because 4 times 4 is 16.
+- 16 divided by 4 is 4.
+- 16 divided by 8
+- 16 divided by 8 is 2, because 2 times 8 is 16.
+- 16 divided by 8 is 2.
+- 16 is a square number.
+- 18 divided by 2
+- 18 divided by 2 is 9, because 9 times 2 is 18.
+- 18 divided by 2 is 9.
+- 18 divided by 3
+- 18 divided by 3 is 6, because 6 times 3 is 18.
+- 18 divided by 3 is 6.
+- 18 divided by 6
+- 18 divided by 6 is 3, because 3 times 6 is 18.
+- 18 divided by 6 is 3.
+- 18 divided by 9
+- 18 divided by 9 is 2, because 2 times 9 is 18.
+- 18 divided by 9 is 2.
+- 18 is 2 rows of 9 or 3 rows of 6.
+- 2 divided by 2
+- 2 divided by 2 is 1, because 1 times 2 is 2.
+- 2 divided by 2 is 1.
+- 2 lots of 10 is 2 tens: 20.
+- 2 o'clock
+- 2 plus 4 is 6, and 4 more makes 10.
+- 2 rows of 1 is 2.
+- 2 rows of 10 is 2 tens: 20.
+- 2 rows of 10 is 20.
+- 2 rows of 11 is 22.
+- 2 rows of 12 is 24.
+- 2 rows of 2 is 4.
+- 2 rows of 2 make a square.
+- 2 rows of 2: 2, 4.
+- 2 rows of 3 is 6.
+- 2 rows of 3: 3, 6.
+- 2 rows of 4 is 8.
+- 2 rows of 4: 4, 8.
+- 2 rows of 5 is 10.
+- 2 rows of 5: 5, 10.
+- 2 rows of 6 is 12.
+- 2 rows of 6: 6, 12.
+- 2 rows of 7 is 14.
+- 2 rows of 7: 7, 14.
+- 2 rows of 8 is 16.
+- 2 rows of 8: 8, 16.
+- 2 rows of 9 is 18.
+- 2 times 1
+- 2 times 10
+- 2 times 10 is 20 too.
+- 2 times 11
+- 2 times 12
+- 2 times 2
+- 2 times 3
+- 2 times 3 is 6 too.
+- 2 times 3 is 6, and 3 times 2 is the same.
+- 2 times 4
+- 2 times 4 is 8 too.
+- 2 times 4 is 8, and 4 times 2 is the same.
+- 2 times 5
+- 2 times 5 is 10 too.
+- 2 times 5 is 10, and 5 times 2 is the same.
+- 2 times 6
+- 2 times 6 is 12 too.
+- 2 times 6 is 12, and 6 times 2 is the same.
+- 2 times 7
+- 2 times 7 is 14 too.
+- 2 times 8
+- 2 times 8 is 16 too.
+- 2 times 9
+- 2 times 9 is 18 too.
+- 20 divided by 10
+- 20 divided by 10 is 2, because 2 times 10 is 20.
+- 20 divided by 10 is 2.
+- 20 divided by 2
+- 20 divided by 2 is 10, because 10 times 2 is 20.
+- 20 divided by 2 is 10.
+- 20 divided by 4
+- 20 divided by 4 is 5, because 5 times 4 is 20.
+- 20 divided by 4 is 5.
+- 20 divided by 5
+- 20 divided by 5 is 4, because 4 times 5 is 20.
+- 20 divided by 5 is 4.
+- 20 is 2 rows of 10 or 4 rows of 5.
+- 20 past 1
+- 20 past 10
+- 20 past 11
+- 20 past 12
+- 20 past 2
+- 20 past 3
+- 20 past 4
+- 20 past 5
+- 20 past 6
+- 20 past 7
+- 20 past 8
+- 20 past 9
+- 20 to 1
+- 20 to 10
+- 20 to 11
+- 20 to 12
+- 20 to 2
+- 20 to 3
+- 20 to 4
+- 20 to 5
+- 20 to 6
+- 20 to 7
+- 20 to 8
+- 20 to 9
+- 21 divided by 3
+- 21 divided by 3 is 7, because 7 times 3 is 21.
+- 21 divided by 3 is 7.
+- 21 divided by 7
+- 21 divided by 7 is 3, because 3 times 7 is 21.
+- 21 divided by 7 is 3.
+- 22 divided by 11
+- 22 divided by 11 is 2, because 2 times 11 is 22.
+- 22 divided by 11 is 2.
+- 22 divided by 2
+- 22 divided by 2 is 11, because 11 times 2 is 22.
+- 22 divided by 2 is 11.
+- 24 divided by 12
+- 24 divided by 12 is 2, because 2 times 12 is 24.
+- 24 divided by 12 is 2.
+- 24 divided by 2
+- 24 divided by 2 is 12, because 12 times 2 is 24.
+- 24 divided by 2 is 12.
+- 24 divided by 3
+- 24 divided by 3 is 8, because 8 times 3 is 24.
+- 24 divided by 3 is 8.
+- 24 divided by 4
+- 24 divided by 4 is 6, because 6 times 4 is 24.
+- 24 divided by 4 is 6.
+- 24 divided by 6
+- 24 divided by 6 is 4, because 4 times 6 is 24.
+- 24 divided by 6 is 4.
+- 24 divided by 8
+- 24 divided by 8 is 3, because 3 times 8 is 24.
+- 24 divided by 8 is 3.
+- 24 is 2 rows of 12, 3 rows of 8 or 4 rows of 6.
+- 25 divided by 5
+- 25 divided by 5 is 5, because 5 times 5 is 25.
+- 25 divided by 5 is 5.
+- 25 is a square number.
+- 25 past 1
+- 25 past 10
+- 25 past 11
+- 25 past 12
+- 25 past 2
+- 25 past 3
+- 25 past 4
+- 25 past 5
+- 25 past 6
+- 25 past 7
+- 25 past 8
+- 25 past 9
+- 25 to 1
+- 25 to 10
+- 25 to 11
+- 25 to 12
+- 25 to 2
+- 25 to 3
+- 25 to 4
+- 25 to 5
+- 25 to 6
+- 25 to 7
+- 25 to 8
+- 25 to 9
+- 27 divided by 3
+- 27 divided by 3 is 9, because 9 times 3 is 27.
+- 27 divided by 3 is 9.
+- 27 divided by 9
+- 27 divided by 9 is 3, because 3 times 9 is 27.
+- 27 divided by 9 is 3.
+- 28 divided by 4
+- 28 divided by 4 is 7, because 7 times 4 is 28.
+- 28 divided by 4 is 7.
+- 28 divided by 7
+- 28 divided by 7 is 4, because 4 times 7 is 28.
+- 28 divided by 7 is 4.
+- 3 divided by 3
+- 3 divided by 3 is 1, because 1 times 3 is 3.
+- 3 divided by 3 is 1.
+- 3 lots of 10 is 3 tens: 30.
+- 3 o'clock
+- 3 plus 2 is 5, and 5 more makes 10.
+- 3 plus 3 is 6, and 4 more makes 10.
+- 3 plus 4 is 7, and 3 more makes 10.
+- 3 plus 4 plus 3 is 10, and the goalkeeper makes 11.
+- 3 plus 4 plus 3 is 10.
+- 3 plus 5 is 8, and 2 more makes 10.
+- 3 plus 5 plus 2 is 10, and the goalkeeper makes 11.
+- 3 plus 5 plus 2 is 10.
+- 3 rows of 1 is 3.
+- 3 rows of 10 is 3 tens: 30.
+- 3 rows of 10 is 30.
+- 3 rows of 11 is 33.
+- 3 rows of 12 is 36.
+- 3 rows of 2 is 6.
+- 3 rows of 2: 2, 4, 6.
+- 3 rows of 3 is 9.
+- 3 rows of 3 make a square.
+- 3 rows of 3: 3, 6, 9.
+- 3 rows of 4 is 12.
+- 3 rows of 4: 4, 8, 12.
+- 3 rows of 5 is 15.
+- 3 rows of 5: 5, 10, 15.
+- 3 rows of 6 is 18.
+- 3 rows of 6: 6, 12, 18.
+- 3 rows of 7 is 21.
+- 3 rows of 7: 7, 14, 21.
+- 3 rows of 8 is 24.
+- 3 rows of 8: 8, 16, 24.
+- 3 rows of 9 is 27.
+- 3 times 1
+- 3 times 10
+- 3 times 10 is 30 too.
+- 3 times 11
+- 3 times 12
+- 3 times 2
+- 3 times 2 is 6 too.
+- 3 times 2 is 6, and 2 times 3 is the same.
+- 3 times 3
+- 3 times 4
+- 3 times 4 is 12 too.
+- 3 times 4 is 12, and 4 times 3 is the same.
+- 3 times 5
+- 3 times 5 is 15 too.
+- 3 times 5 is 15, and 5 times 3 is the same.
+- 3 times 6
+- 3 times 6 is 18 too.
+- 3 times 6 is 18, and 6 times 3 is the same.
+- 3 times 7
+- 3 times 7 is 21 too.
+- 3 times 8
+- 3 times 8 is 24 too.
+- 3 times 9
+- 3 times 9 is 27 too.
+- 3-4-3 is 3 defenders, 4 midfielders and 3 forwards.
+- 3-5-2 is 3 defenders, 5 midfielders and 2 forwards.
+- 30 divided by 10
+- 30 divided by 10 is 3, because 3 times 10 is 30.
+- 30 divided by 10 is 3.
+- 30 divided by 3
+- 30 divided by 3 is 10, because 10 times 3 is 30.
+- 30 divided by 3 is 10.
+- 30 divided by 5
+- 30 divided by 5 is 6, because 6 times 5 is 30.
+- 30 divided by 5 is 6.
+- 30 divided by 6
+- 30 divided by 6 is 5, because 5 times 6 is 30.
+- 30 divided by 6 is 5.
+- 30 is 3 rows of 10 or 5 rows of 6.
+- 32 divided by 4
+- 32 divided by 4 is 8, because 8 times 4 is 32.
+- 32 divided by 4 is 8.
+- 32 divided by 8
+- 32 divided by 8 is 4, because 4 times 8 is 32.
+- 32 divided by 8 is 4.
+- 33 divided by 11
+- 33 divided by 11 is 3, because 3 times 11 is 33.
+- 33 divided by 11 is 3.
+- 33 divided by 3
+- 33 divided by 3 is 11, because 11 times 3 is 33.
+- 33 divided by 3 is 11.
+- 35 divided by 5
+- 35 divided by 5 is 7, because 7 times 5 is 35.
+- 35 divided by 5 is 7.
+- 35 divided by 7
+- 35 divided by 7 is 5, because 5 times 7 is 35.
+- 35 divided by 7 is 5.
+- 36 divided by 12
+- 36 divided by 12 is 3, because 3 times 12 is 36.
+- 36 divided by 12 is 3.
+- 36 divided by 3
+- 36 divided by 3 is 12, because 12 times 3 is 36.
+- 36 divided by 3 is 12.
+- 36 divided by 4
+- 36 divided by 4 is 9, because 9 times 4 is 36.
+- 36 divided by 4 is 9.
+- 36 divided by 6
+- 36 divided by 6 is 6, because 6 times 6 is 36.
+- 36 divided by 6 is 6.
+- 36 divided by 9
+- 36 divided by 9 is 4, because 4 times 9 is 36.
+- 36 divided by 9 is 4.
+- 36 is 3 rows of 12, 4 rows of 9 or 6 rows of 6.
+- 36 is a square number.
+- 4 divided by 2
+- 4 divided by 2 is 2, because 2 times 2 is 4.
+- 4 divided by 2 is 2.
+- 4 divided by 4
+- 4 divided by 4 is 1, because 1 times 4 is 4.
+- 4 divided by 4 is 1.
+- 4 is a square number.
+- 4 lots of 10 is 4 tens: 40.
+- 4 o'clock
+- 4 plus 1 is 5, and 5 more makes 10.
+- 4 plus 2 is 6, and 4 more makes 10.
+- 4 plus 2 plus 4 is 10, and the goalkeeper makes 11.
+- 4 plus 2 plus 4 is 10.
+- 4 plus 3 is 7, and 3 more makes 10.
+- 4 plus 3 plus 3 is 10, and the goalkeeper makes 11.
+- 4 plus 3 plus 3 is 10.
+- 4 plus 4 is 8, and 2 more makes 10.
+- 4 plus 4 plus 2 is 10, and the goalkeeper makes 11.
+- 4 plus 4 plus 2 is 10.
+- 4 plus 5 is 9, and 1 more makes 10.
+- 4 plus 5 plus 1 is 10, and the goalkeeper makes 11.
+- 4 plus 5 plus 1 is 10.
+- 4 rows of 1 is 4.
+- 4 rows of 10 is 4 tens: 40.
+- 4 rows of 10 is 40.
+- 4 rows of 11 is 44.
+- 4 rows of 12 is 48.
+- 4 rows of 2 is 8.
+- 4 rows of 2: 2, 4, 6, 8.
+- 4 rows of 3 is 12.
+- 4 rows of 3: 3, 6, 9, 12.
+- 4 rows of 4 is 16.
+- 4 rows of 4 make a square.
+- 4 rows of 4: 4, 8, 12, 16.
+- 4 rows of 5 is 20.
+- 4 rows of 5: 5, 10, 15, 20.
+- 4 rows of 6 is 24.
+- 4 rows of 6: 6, 12, 18, 24.
+- 4 rows of 7 is 28.
+- 4 rows of 7: 7, 14, 21, 28.
+- 4 rows of 8 is 32.
+- 4 rows of 8: 8, 16, 24, 32.
+- 4 rows of 9 is 36.
+- 4 times 1
+- 4 times 10
+- 4 times 10 is 40 too.
+- 4 times 11
+- 4 times 12
+- 4 times 2
+- 4 times 2 is 8 too.
+- 4 times 2 is 8, and 2 times 4 is the same.
+- 4 times 3
+- 4 times 3 is 12 too.
+- 4 times 3 is 12, and 3 times 4 is the same.
+- 4 times 4
+- 4 times 5
+- 4 times 5 is 20 too.
+- 4 times 5 is 20, and 5 times 4 is the same.
+- 4 times 6
+- 4 times 6 is 24 too.
+- 4 times 6 is 24, and 6 times 4 is the same.
+- 4 times 7
+- 4 times 7 is 28 too.
+- 4 times 8
+- 4 times 8 is 32 too.
+- 4 times 9
+- 4 times 9 is 36 too.
+- 4-2-4 is 4 defenders, 2 midfielders and 4 forwards.
+- 4-3-3 is 4 defenders, 3 midfielders and 3 forwards.
+- 4-4-2 is 4 defenders, 4 midfielders and 2 forwards.
+- 4-5-1 is 4 defenders, 5 midfielders and 1 forwards.
+- 40 divided by 10
+- 40 divided by 10 is 4, because 4 times 10 is 40.
+- 40 divided by 10 is 4.
+- 40 divided by 4
+- 40 divided by 4 is 10, because 10 times 4 is 40.
+- 40 divided by 4 is 10.
+- 40 divided by 5
+- 40 divided by 5 is 8, because 8 times 5 is 40.
+- 40 divided by 5 is 8.
+- 40 divided by 8
+- 40 divided by 8 is 5, because 5 times 8 is 40.
+- 40 divided by 8 is 5.
+- 40 is 4 rows of 10 or 5 rows of 8.
+- 42 divided by 6
+- 42 divided by 6 is 7, because 7 times 6 is 42.
+- 42 divided by 6 is 7.
+- 42 divided by 7
+- 42 divided by 7 is 6, because 6 times 7 is 42.
+- 42 divided by 7 is 6.
+- 44 divided by 11
+- 44 divided by 11 is 4, because 4 times 11 is 44.
+- 44 divided by 11 is 4.
+- 44 divided by 4
+- 44 divided by 4 is 11, because 11 times 4 is 44.
+- 44 divided by 4 is 11.
+- 45 divided by 5
+- 45 divided by 5 is 9, because 9 times 5 is 45.
+- 45 divided by 5 is 9.
+- 45 divided by 9
+- 45 divided by 9 is 5, because 5 times 9 is 45.
+- 45 divided by 9 is 5.
+- 48 divided by 12
+- 48 divided by 12 is 4, because 4 times 12 is 48.
+- 48 divided by 12 is 4.
+- 48 divided by 4
+- 48 divided by 4 is 12, because 12 times 4 is 48.
+- 48 divided by 4 is 12.
+- 48 divided by 6
+- 48 divided by 6 is 8, because 8 times 6 is 48.
+- 48 divided by 6 is 8.
+- 48 divided by 8
+- 48 divided by 8 is 6, because 6 times 8 is 48.
+- 48 divided by 8 is 6.
+- 48 is 4 rows of 12 or 6 rows of 8.
+- 49 divided by 7
+- 49 divided by 7 is 7, because 7 times 7 is 49.
+- 49 divided by 7 is 7.
+- 49 is a square number.
+- 5 divided by 5
+- 5 divided by 5 is 1, because 1 times 5 is 5.
+- 5 divided by 5 is 1.
+- 5 lots of 10 is 5 tens: 50.
+- 5 o'clock
+- 5 past 1
+- 5 past 10
+- 5 past 11
+- 5 past 12
+- 5 past 2
+- 5 past 3
+- 5 past 4
+- 5 past 5
+- 5 past 6
+- 5 past 7
+- 5 past 8
+- 5 past 9
+- 5 plus 1 is 6, and 4 more makes 10.
+- 5 plus 2 is 7, and 3 more makes 10.
+- 5 plus 3 is 8, and 2 more makes 10.
+- 5 plus 3 plus 2 is 10, and the goalkeeper makes 11.
+- 5 plus 3 plus 2 is 10.
+- 5 rows of 1 is 5.
+- 5 rows of 10 is 5 tens: 50.
+- 5 rows of 10 is 50.
+- 5 rows of 11 is 55.
+- 5 rows of 12 is 60.
+- 5 rows of 2 is 10.
+- 5 rows of 2: 2, 4, 6, 8, 10.
+- 5 rows of 3 is 15.
+- 5 rows of 3: 3, 6, 9, 12, 15.
+- 5 rows of 4 is 20.
+- 5 rows of 4: 4, 8, 12, 16, 20.
+- 5 rows of 5 is 25.
+- 5 rows of 5 make a square.
+- 5 rows of 5: 5, 10, 15, 20, 25.
+- 5 rows of 6 is 30.
+- 5 rows of 6: 6, 12, 18, 24, 30.
+- 5 rows of 7 is 35.
+- 5 rows of 7: 7, 14, 21, 28, 35.
+- 5 rows of 8 is 40.
+- 5 rows of 8: 8, 16, 24, 32, 40.
+- 5 rows of 9 is 45.
+- 5 times 1
+- 5 times 10
+- 5 times 10 is 50 too.
+- 5 times 11
+- 5 times 12
+- 5 times 2
+- 5 times 2 is 10 too.
+- 5 times 2 is 10, and 2 times 5 is the same.
+- 5 times 3
+- 5 times 3 is 15 too.
+- 5 times 3 is 15, and 3 times 5 is the same.
+- 5 times 4
+- 5 times 4 is 20 too.
+- 5 times 4 is 20, and 4 times 5 is the same.
+- 5 times 5
+- 5 times 6
+- 5 times 6 is 30 too.
+- 5 times 6 is 30, and 6 times 5 is the same.
+- 5 times 7
+- 5 times 7 is 35 too.
+- 5 times 8
+- 5 times 8 is 40 too.
+- 5 times 9
+- 5 times 9 is 45 too.
+- 5 to 1
+- 5 to 10
+- 5 to 11
+- 5 to 12
+- 5 to 2
+- 5 to 3
+- 5 to 4
+- 5 to 5
+- 5 to 6
+- 5 to 7
+- 5 to 8
+- 5 to 9
+- 5-3-2 is 5 defenders, 3 midfielders and 2 forwards.
+- 50 divided by 10
+- 50 divided by 10 is 5, because 5 times 10 is 50.
+- 50 divided by 10 is 5.
+- 50 divided by 5
+- 50 divided by 5 is 10, because 10 times 5 is 50.
+- 50 divided by 5 is 10.
+- 54 divided by 6
+- 54 divided by 6 is 9, because 9 times 6 is 54.
+- 54 divided by 6 is 9.
+- 54 divided by 9
+- 54 divided by 9 is 6, because 6 times 9 is 54.
+- 54 divided by 9 is 6.
+- 55 divided by 11
+- 55 divided by 11 is 5, because 5 times 11 is 55.
+- 55 divided by 11 is 5.
+- 55 divided by 5
+- 55 divided by 5 is 11, because 11 times 5 is 55.
+- 55 divided by 5 is 11.
+- 56 divided by 7
+- 56 divided by 7 is 8, because 8 times 7 is 56.
+- 56 divided by 7 is 8.
+- 56 divided by 8
+- 56 divided by 8 is 7, because 7 times 8 is 56.
+- 56 divided by 8 is 7.
+- 6 divided by 2
+- 6 divided by 2 is 3, because 3 times 2 is 6.
+- 6 divided by 2 is 3.
+- 6 divided by 3
+- 6 divided by 3 is 2, because 2 times 3 is 6.
+- 6 divided by 3 is 2.
+- 6 divided by 6
+- 6 divided by 6 is 1, because 1 times 6 is 6.
+- 6 divided by 6 is 1.
+- 6 is 1 row of 6 or 2 rows of 3.
+- 6 lots of 10 is 6 tens: 60.
+- 6 lots of 11 is 5 lots and 1 more: 55 and 11 make 66.
+- 6 lots of 12 is 5 lots and 1 more: 60 and 12 make 72.
+- 6 lots of 2 is 5 lots and 1 more: 10 and 2 make 12.
+- 6 lots of 3 is 5 lots and 1 more: 15 and 3 make 18.
+- 6 lots of 4 is 5 lots and 1 more: 20 and 4 make 24.
+- 6 lots of 5 is 5 lots and 1 more: 25 and 5 make 30.
+- 6 lots of 6 is 5 lots and 1 more: 30 and 6 make 36.
+- 6 lots of 7 is 5 lots and 1 more: 35 and 7 make 42.
+- 6 lots of 8 is 5 lots and 1 more: 40 and 8 make 48.
+- 6 lots of 9 is 5 lots and 1 more: 45 and 9 make 54.
+- 6 o'clock
+- 6 rows of 1 is 6.
+- 6 rows of 10 is 6 tens: 60.
+- 6 rows of 10 is 60.
+- 6 rows of 11 is 5 rows and 1 more: 55 and 11 make 66.
+- 6 rows of 11 is 66.
+- 6 rows of 12 is 5 rows and 1 more: 60 and 12 make 72.
+- 6 rows of 12 is 72.
+- 6 rows of 2 is 12.
+- 6 rows of 2 is 5 rows and 1 more: 10 and 2 make 12.
+- 6 rows of 2: 2, 4, 6, 8, 10, 12.
+- 6 rows of 3 is 18.
+- 6 rows of 3 is 5 rows and 1 more: 15 and 3 make 18.
+- 6 rows of 3: 3, 6, 9, 12, 15, 18.
+- 6 rows of 4 is 24.
+- 6 rows of 4 is 5 rows and 1 more: 20 and 4 make 24.
+- 6 rows of 4: 4, 8, 12, 16, 20, 24.
+- 6 rows of 5 is 30.
+- 6 rows of 5 is 5 rows and 1 more: 25 and 5 make 30.
+- 6 rows of 5: 5, 10, 15, 20, 25, 30.
+- 6 rows of 6 is 36.
+- 6 rows of 6 is 5 rows and 1 more: 30 and 6 make 36.
+- 6 rows of 6 make a square.
+- 6 rows of 6: 6, 12, 18, 24, 30, 36.
+- 6 rows of 7 is 42.
+- 6 rows of 7 is 5 rows and 1 more: 35 and 7 make 42.
+- 6 rows of 7: 7, 14, 21, 28, 35, 42.
+- 6 rows of 8 is 48.
+- 6 rows of 8 is 5 rows and 1 more: 40 and 8 make 48.
+- 6 rows of 8: 8, 16, 24, 32, 40, 48.
+- 6 rows of 9 is 5 rows and 1 more: 45 and 9 make 54.
+- 6 rows of 9 is 54.
+- 6 times 1
+- 6 times 10
+- 6 times 10 is 60 too.
+- 6 times 11
+- 6 times 12
+- 6 times 2
+- 6 times 2 is 12 too.
+- 6 times 2 is 12, and 2 times 6 is the same.
+- 6 times 3
+- 6 times 3 is 18 too.
+- 6 times 3 is 18, and 3 times 6 is the same.
+- 6 times 4
+- 6 times 4 is 24 too.
+- 6 times 4 is 24, and 4 times 6 is the same.
+- 6 times 5
+- 6 times 5 is 30 too.
+- 6 times 5 is 30, and 5 times 6 is the same.
+- 6 times 6
+- 6 times 7
+- 6 times 7 is 42 too.
+- 6 times 8
+- 6 times 8 is 48 too.
+- 6 times 9
+- 6 times 9 is 54 too.
+- 60 divided by 10
+- 60 divided by 10 is 6, because 6 times 10 is 60.
+- 60 divided by 10 is 6.
+- 60 divided by 12
+- 60 divided by 12 is 5, because 5 times 12 is 60.
+- 60 divided by 12 is 5.
+- 60 divided by 5
+- 60 divided by 5 is 12, because 12 times 5 is 60.
+- 60 divided by 5 is 12.
+- 60 divided by 6
+- 60 divided by 6 is 10, because 10 times 6 is 60.
+- 60 divided by 6 is 10.
+- 60 is 5 rows of 12 or 6 rows of 10.
+- 63 divided by 7
+- 63 divided by 7 is 9, because 9 times 7 is 63.
+- 63 divided by 7 is 9.
+- 63 divided by 9
+- 63 divided by 9 is 7, because 7 times 9 is 63.
+- 63 divided by 9 is 7.
+- 64 divided by 8
+- 64 divided by 8 is 8, because 8 times 8 is 64.
+- 64 divided by 8 is 8.
+- 64 is a square number.
+- 66 divided by 11
+- 66 divided by 11 is 6, because 6 times 11 is 66.
+- 66 divided by 11 is 6.
+- 66 divided by 6
+- 66 divided by 6 is 11, because 11 times 6 is 66.
+- 66 divided by 6 is 11.
+- 7 divided by 7
+- 7 divided by 7 is 1, because 1 times 7 is 7.
+- 7 divided by 7 is 1.
+- 7 lots of 10 is 7 tens: 70.
+- 7 lots of 11 is 5 lots and 2 more: 55 and 22 make 77.
+- 7 lots of 12 is 5 lots and 2 more: 60 and 24 make 84.
+- 7 lots of 2 is 5 lots and 2 more: 10 and 4 make 14.
+- 7 lots of 3 is 5 lots and 2 more: 15 and 6 make 21.
+- 7 lots of 4 is 5 lots and 2 more: 20 and 8 make 28.
+- 7 lots of 5 is 5 lots and 2 more: 25 and 10 make 35.
+- 7 lots of 6 is 5 lots and 2 more: 30 and 12 make 42.
+- 7 lots of 7 is 5 lots and 2 more: 35 and 14 make 49.
+- 7 lots of 8 is 5 lots and 2 more: 40 and 16 make 56.
+- 7 lots of 9 is 5 lots and 2 more: 45 and 18 make 63.
+- 7 o'clock
+- 7 rows of 1 is 7.
+- 7 rows of 10 is 7 tens: 70.
+- 7 rows of 10 is 70.
+- 7 rows of 11 is 5 rows and 2 more: 55 and 22 make 77.
+- 7 rows of 11 is 77.
+- 7 rows of 12 is 5 rows and 2 more: 60 and 24 make 84.
+- 7 rows of 12 is 84.
+- 7 rows of 2 is 14.
+- 7 rows of 2 is 5 rows and 2 more: 10 and 4 make 14.
+- 7 rows of 2: 2, 4, 6, 8, 10, 12, 14.
+- 7 rows of 3 is 21.
+- 7 rows of 3 is 5 rows and 2 more: 15 and 6 make 21.
+- 7 rows of 3: 3, 6, 9, 12, 15, 18, 21.
+- 7 rows of 4 is 28.
+- 7 rows of 4 is 5 rows and 2 more: 20 and 8 make 28.
+- 7 rows of 4: 4, 8, 12, 16, 20, 24, 28.
+- 7 rows of 5 is 35.
+- 7 rows of 5 is 5 rows and 2 more: 25 and 10 make 35.
+- 7 rows of 5: 5, 10, 15, 20, 25, 30, 35.
+- 7 rows of 6 is 42.
+- 7 rows of 6 is 5 rows and 2 more: 30 and 12 make 42.
+- 7 rows of 6: 6, 12, 18, 24, 30, 36, 42.
+- 7 rows of 7 is 49.
+- 7 rows of 7 is 5 rows and 2 more: 35 and 14 make 49.
+- 7 rows of 7 make a square.
+- 7 rows of 7: 7, 14, 21, 28, 35, 42, 49.
+- 7 rows of 8 is 5 rows and 2 more: 40 and 16 make 56.
+- 7 rows of 8 is 56.
+- 7 rows of 8: 8, 16, 24, 32, 40, 48, 56.
+- 7 rows of 9 is 5 rows and 2 more: 45 and 18 make 63.
+- 7 rows of 9 is 63.
+- 7 times 1
+- 7 times 10
+- 7 times 10 is 70 too.
+- 7 times 11
+- 7 times 12
+- 7 times 2
+- 7 times 2 is 14 too.
+- 7 times 3
+- 7 times 3 is 21 too.
+- 7 times 4
+- 7 times 4 is 28 too.
+- 7 times 5
+- 7 times 5 is 35 too.
+- 7 times 6
+- 7 times 6 is 42 too.
+- 7 times 7
+- 7 times 8
+- 7 times 8 is 56 too.
+- 7 times 9
+- 7 times 9 is 63 too.
+- 70 divided by 10
+- 70 divided by 10 is 7, because 7 times 10 is 70.
+- 70 divided by 10 is 7.
+- 70 divided by 7
+- 70 divided by 7 is 10, because 10 times 7 is 70.
+- 70 divided by 7 is 10.
+- 72 divided by 12
+- 72 divided by 12 is 6, because 6 times 12 is 72.
+- 72 divided by 12 is 6.
+- 72 divided by 6
+- 72 divided by 6 is 12, because 12 times 6 is 72.
+- 72 divided by 6 is 12.
+- 72 divided by 8
+- 72 divided by 8 is 9, because 9 times 8 is 72.
+- 72 divided by 8 is 9.
+- 72 divided by 9
+- 72 divided by 9 is 8, because 8 times 9 is 72.
+- 72 divided by 9 is 8.
+- 72 is 6 rows of 12 or 8 rows of 9.
+- 77 divided by 11
+- 77 divided by 11 is 7, because 7 times 11 is 77.
+- 77 divided by 11 is 7.
+- 77 divided by 7
+- 77 divided by 7 is 11, because 11 times 7 is 77.
+- 77 divided by 7 is 11.
+- 8 divided by 2
+- 8 divided by 2 is 4, because 4 times 2 is 8.
+- 8 divided by 2 is 4.
+- 8 divided by 4
+- 8 divided by 4 is 2, because 2 times 4 is 8.
+- 8 divided by 4 is 2.
+- 8 divided by 8
+- 8 divided by 8 is 1, because 1 times 8 is 8.
+- 8 divided by 8 is 1.
+- 8 is 1 row of 8 or 2 rows of 4.
+- 8 lots of 10 is 8 tens: 80.
+- 8 lots of 11 is 5 lots and 3 more: 55 and 33 make 88.
+- 8 lots of 12 is 5 lots and 3 more: 60 and 36 make 96.
+- 8 lots of 2 is 5 lots and 3 more: 10 and 6 make 16.
+- 8 lots of 3 is 5 lots and 3 more: 15 and 9 make 24.
+- 8 lots of 4 is 5 lots and 3 more: 20 and 12 make 32.
+- 8 lots of 5 is 5 lots and 3 more: 25 and 15 make 40.
+- 8 lots of 6 is 5 lots and 3 more: 30 and 18 make 48.
+- 8 lots of 7 is 5 lots and 3 more: 35 and 21 make 56.
+- 8 lots of 8 is 5 lots and 3 more: 40 and 24 make 64.
+- 8 lots of 9 is 5 lots and 3 more: 45 and 27 make 72.
+- 8 o'clock
+- 8 rows of 1 is 8.
+- 8 rows of 10 is 8 tens: 80.
+- 8 rows of 10 is 80.
+- 8 rows of 11 is 5 rows and 3 more: 55 and 33 make 88.
+- 8 rows of 11 is 88.
+- 8 rows of 12 is 5 rows and 3 more: 60 and 36 make 96.
+- 8 rows of 12 is 96.
+- 8 rows of 2 is 16.
+- 8 rows of 2 is 5 rows and 3 more: 10 and 6 make 16.
+- 8 rows of 2: 2, 4, 6, 8, 10, 12, 14, 16.
+- 8 rows of 3 is 24.
+- 8 rows of 3 is 5 rows and 3 more: 15 and 9 make 24.
+- 8 rows of 3: 3, 6, 9, 12, 15, 18, 21, 24.
+- 8 rows of 4 is 32.
+- 8 rows of 4 is 5 rows and 3 more: 20 and 12 make 32.
+- 8 rows of 4: 4, 8, 12, 16, 20, 24, 28, 32.
+- 8 rows of 5 is 40.
+- 8 rows of 5 is 5 rows and 3 more: 25 and 15 make 40.
+- 8 rows of 5: 5, 10, 15, 20, 25, 30, 35, 40.
+- 8 rows of 6 is 48.
+- 8 rows of 6 is 5 rows and 3 more: 30 and 18 make 48.
+- 8 rows of 6: 6, 12, 18, 24, 30, 36, 42, 48.
+- 8 rows of 7 is 5 rows and 3 more: 35 and 21 make 56.
+- 8 rows of 7 is 56.
+- 8 rows of 7: 7, 14, 21, 28, 35, 42, 49, 56.
+- 8 rows of 8 is 5 rows and 3 more: 40 and 24 make 64.
+- 8 rows of 8 is 64.
+- 8 rows of 8 make a square.
+- 8 rows of 8: 8, 16, 24, 32, 40, 48, 56, 64.
+- 8 rows of 9 is 5 rows and 3 more: 45 and 27 make 72.
+- 8 rows of 9 is 72.
+- 8 times 1
+- 8 times 10
+- 8 times 10 is 80 too.
+- 8 times 11
+- 8 times 12
+- 8 times 2
+- 8 times 2 is 16 too.
+- 8 times 3
+- 8 times 3 is 24 too.
+- 8 times 4
+- 8 times 4 is 32 too.
+- 8 times 5
+- 8 times 5 is 40 too.
+- 8 times 6
+- 8 times 6 is 48 too.
+- 8 times 7
+- 8 times 7 is 56 too.
+- 8 times 8
+- 8 times 9
+- 8 times 9 is 72 too.
+- 80 divided by 10
+- 80 divided by 10 is 8, because 8 times 10 is 80.
+- 80 divided by 10 is 8.
+- 80 divided by 8
+- 80 divided by 8 is 10, because 10 times 8 is 80.
+- 80 divided by 8 is 10.
+- 81 divided by 9
+- 81 divided by 9 is 9, because 9 times 9 is 81.
+- 81 divided by 9 is 9.
+- 81 is a square number.
+- 84 divided by 12
+- 84 divided by 12 is 7, because 7 times 12 is 84.
+- 84 divided by 12 is 7.
+- 84 divided by 7
+- 84 divided by 7 is 12, because 12 times 7 is 84.
+- 84 divided by 7 is 12.
+- 88 divided by 11
+- 88 divided by 11 is 8, because 8 times 11 is 88.
+- 88 divided by 11 is 8.
+- 88 divided by 8
+- 88 divided by 8 is 11, because 11 times 8 is 88.
+- 88 divided by 8 is 11.
+- 9 divided by 3
+- 9 divided by 3 is 3, because 3 times 3 is 9.
+- 9 divided by 3 is 3.
+- 9 divided by 9
+- 9 divided by 9 is 1, because 1 times 9 is 9.
+- 9 divided by 9 is 1.
+- 9 is a square number.
+- 9 lots of 10 is 9 tens: 90.
+- 9 lots of 11 is 5 lots and 4 more: 55 and 44 make 99.
+- 9 lots of 12 is 5 lots and 4 more: 60 and 48 make 108.
+- 9 lots of 2 is 5 lots and 4 more: 10 and 8 make 18.
+- 9 lots of 3 is 5 lots and 4 more: 15 and 12 make 27.
+- 9 lots of 4 is 5 lots and 4 more: 20 and 16 make 36.
+- 9 lots of 5 is 5 lots and 4 more: 25 and 20 make 45.
+- 9 lots of 6 is 5 lots and 4 more: 30 and 24 make 54.
+- 9 lots of 7 is 5 lots and 4 more: 35 and 28 make 63.
+- 9 lots of 8 is 5 lots and 4 more: 40 and 32 make 72.
+- 9 lots of 9 is 5 lots and 4 more: 45 and 36 make 81.
+- 9 o'clock
+- 9 rows of 1 is 9.
+- 9 rows of 10 is 9 tens: 90.
+- 9 rows of 10 is 90.
+- 9 rows of 11 is 5 rows and 4 more: 55 and 44 make 99.
+- 9 rows of 11 is 99.
+- 9 rows of 12 is 108.
+- 9 rows of 12 is 5 rows and 4 more: 60 and 48 make 108.
+- 9 rows of 2 is 18.
+- 9 rows of 2 is 5 rows and 4 more: 10 and 8 make 18.
+- 9 rows of 3 is 27.
+- 9 rows of 3 is 5 rows and 4 more: 15 and 12 make 27.
+- 9 rows of 4 is 36.
+- 9 rows of 4 is 5 rows and 4 more: 20 and 16 make 36.
+- 9 rows of 5 is 45.
+- 9 rows of 5 is 5 rows and 4 more: 25 and 20 make 45.
+- 9 rows of 6 is 5 rows and 4 more: 30 and 24 make 54.
+- 9 rows of 6 is 54.
+- 9 rows of 7 is 5 rows and 4 more: 35 and 28 make 63.
+- 9 rows of 7 is 63.
+- 9 rows of 8 is 5 rows and 4 more: 40 and 32 make 72.
+- 9 rows of 8 is 72.
+- 9 rows of 9 is 5 rows and 4 more: 45 and 36 make 81.
+- 9 rows of 9 is 81.
+- 9 rows of 9 make a square.
+- 9 times 1
+- 9 times 10
+- 9 times 10 is 90 too.
+- 9 times 11
+- 9 times 12
+- 9 times 2
+- 9 times 2 is 18 too.
+- 9 times 3
+- 9 times 3 is 27 too.
+- 9 times 4
+- 9 times 4 is 36 too.
+- 9 times 5
+- 9 times 5 is 45 too.
+- 9 times 6
+- 9 times 6 is 54 too.
+- 9 times 7
+- 9 times 7 is 63 too.
+- 9 times 8
+- 9 times 8 is 72 too.
+- 9 times 9
+- 90 divided by 10
+- 90 divided by 10 is 9, because 9 times 10 is 90.
+- 90 divided by 10 is 9.
+- 90 divided by 9
+- 90 divided by 9 is 10, because 10 times 9 is 90.
+- 90 divided by 9 is 10.
+- 96 divided by 12
+- 96 divided by 12 is 8, because 8 times 12 is 96.
+- 96 divided by 12 is 8.
+- 96 divided by 8
+- 96 divided by 8 is 12, because 12 times 8 is 96.
+- 96 divided by 8 is 12.
+- 99 divided by 11
+- 99 divided by 11 is 9, because 9 times 11 is 99.
+- 99 divided by 11 is 9.
+- 99 divided by 9
+- 99 divided by 9 is 11, because 11 times 9 is 99.
+- 99 divided by 9 is 11.
+- A bird is living: it grows, needs food and water, and has young.
+- A bishop is worth 3, a pawn 1: take the bishop.
+- A cactus is living: it grows, needs food and water, and has young.
+- A dog is living: it grows, needs food and water, and has young.
+- A fish is living: it grows, needs food and water, and has young.
+- A flip: it is the other way round, like in a mirror.
+- A header sends the ball off the other way.
+- A hexagon has 6 sides and 6 corners.
+- A hexagon has 6 sides.
+- A knight is worth 3, a pawn 1: take the knight.
+- A mushroom is living: it grows, needs food and water, and has young.
+- A pentagon has 5 sides and 5 corners.
+- A pentagon has 5 sides.
+- A pull brings it towards the hand: to the left.
+- A pull brings it towards the hand: to the right.
+- A push or a pull can start something, stop it, turn it, or change its shape.
+- A push sends it away from the hand: to the left.
+- A push sends it away from the hand: to the right.
+- A queen is worth 9, a bishop 3: take the queen.
+- A queen is worth 9, a knight 3: take the queen.
+- A queen is worth 9, a pawn 1: take the queen.
+- A queen is worth 9, a rook 5: take the queen.
+- A rectangle has 4 sides and 4 corners.
+- A right angle: a square corner, like the corner of a page.
+- A rook is worth 5, a bishop 3: take the rook.
+- A rook is worth 5, a knight 3: take the rook.
+- A rook is worth 5, a pawn 1: take the rook.
+- A slide: it moved along but still faces the same way.
+- A square has 4 sides and 4 corners.
+- A square has 4 sides.
+- A sunflower is living: it grows, needs food and water, and has young.
+- A team plays 3-4-3.
+- A team plays 3-5-2.
+- A team plays 4-2-4.
+- A team plays 4-3-3.
+- A team plays 4-4-2.
+- A team plays 4-5-1.
+- A team plays 5-3-2.
+- A tree is living: it grows, needs food and water, and has young.
+- A triangle has 3 sides and 3 corners.
+- A triangle has 3 sides.
+- A turn: it spun round, like the hands of a clock.
+- A worm is living: it grows, needs food and water, and has young.
+- An ant is living: it grows, needs food and water, and has young.
+- April is in Autumn.
+- April, then May.
+- Attack!
+- August is in Winter.
+- August, then September.
+- Autumn is March, April, May.
+- Baby, then child, then grandad.
+- Baby, then child, then grown-up, then older person.
+- Bigger than a right angle: it opens wider than the square corner of a page.
+- Bounce a basketball.
+- Build 2 rows of 2.
+- Build 2 rows of 3.
+- Build 2 rows of 4.
+- Build 2 rows of 5.
+- Build 2 rows of 6.
+- Build 2 rows of 7.
+- Build 2 rows of 8.
+- Build 3 rows of 2.
+- Build 3 rows of 3.
+- Build 3 rows of 4.
+- Build 3 rows of 5.
+- Build 3 rows of 6.
+- Build 3 rows of 7.
+- Build 3 rows of 8.
+- Build 4 rows of 2.
+- Build 4 rows of 3.
+- Build 4 rows of 4.
+- Build 4 rows of 5.
+- Build 4 rows of 6.
+- Build 4 rows of 7.
+- Build 4 rows of 8.
+- Build 5 rows of 2.
+- Build 5 rows of 3.
+- Build 5 rows of 4.
+- Build 5 rows of 5.
+- Build 5 rows of 6.
+- Build 5 rows of 7.
+- Build 5 rows of 8.
+- Build 6 rows of 2.
+- Build 6 rows of 3.
+- Build 6 rows of 4.
+- Build 6 rows of 5.
+- Build 6 rows of 6.
+- Build 6 rows of 7.
+- Build 6 rows of 8.
+- Build 7 rows of 2.
+- Build 7 rows of 3.
+- Build 7 rows of 4.
+- Build 7 rows of 5.
+- Build 7 rows of 6.
+- Build 7 rows of 7.
+- Build 7 rows of 8.
+- Build 8 rows of 2.
+- Build 8 rows of 3.
+- Build 8 rows of 4.
+- Build 8 rows of 5.
+- Build 8 rows of 6.
+- Build 8 rows of 7.
+- Build 8 rows of 8.
+- Build a block of 10.
+- Build a block of 12.
+- Build a block of 18.
+- Build a block of 20.
+- Build a block of 24.
+- Build a block of 30.
+- Build a block of 36.
+- Build a block of 40.
+- Build a block of 48.
+- Build a block of 6.
+- Build a block of 60.
+- Build a block of 72.
+- Build a block of 8.
+- Check: the black bishop can take the king.
+- Check: the black knight can take the king.
+- Check: the black pawn can take the king.
+- Check: the black queen can take the king.
+- Check: the black rook can take the king.
+- Checkmate!
+- Clouds, then rain, then rainbow.
+- Collect every ball with the bishop.
+- Collect every ball with the king.
+- Collect every ball with the knight.
+- Collect every ball with the queen.
+- Collect every ball with the rook.
+- Count in 11s: 11, 22, 33, 44, 55, 66, 77, 88, 99, 110.
+- Count in 11s: 11, 22, 33, 44, 55.
+- Count in 11s: 11, 22, 33, 44.
+- Count in 11s: 11, 22, 33.
+- Count in 11s: 11, 22.
+- Count in 12s: 12, 24, 36, 48, 60, 72, 84, 96, 108, 120.
+- Count in 12s: 12, 24, 36, 48, 60.
+- Count in 12s: 12, 24, 36, 48.
+- Count in 12s: 12, 24, 36.
+- Count in 12s: 12, 24.
+- Count in 2s: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.
+- Count in 2s: 2, 4, 6, 8, 10.
+- Count in 2s: 2, 4, 6, 8.
+- Count in 2s: 2, 4, 6.
+- Count in 2s: 2, 4.
+- Count in 3s: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30.
+- Count in 3s: 3, 6, 9, 12, 15.
+- Count in 3s: 3, 6, 9, 12.
+- Count in 3s: 3, 6, 9.
+- Count in 3s: 3, 6.
+- Count in 4s: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40.
+- Count in 4s: 4, 8, 12, 16, 20.
+- Count in 4s: 4, 8, 12, 16.
+- Count in 4s: 4, 8, 12.
+- Count in 4s: 4, 8.
+- Count in 5s: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50.
+- Count in 5s: 5, 10, 15, 20, 25.
+- Count in 5s: 5, 10, 15, 20.
+- Count in 5s: 5, 10, 15.
+- Count in 5s: 5, 10.
+- Count in 6s: 6, 12, 18, 24, 30, 36, 42, 48, 54, 60.
+- Count in 6s: 6, 12, 18, 24, 30.
+- Count in 6s: 6, 12, 18, 24.
+- Count in 6s: 6, 12, 18.
+- Count in 6s: 6, 12.
+- Count in 7s: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70.
+- Count in 7s: 7, 14, 21, 28, 35.
+- Count in 7s: 7, 14, 21, 28.
+- Count in 7s: 7, 14, 21.
+- Count in 7s: 7, 14.
+- Count in 8s: 8, 16, 24, 32, 40, 48, 56, 64, 72, 80.
+- Count in 8s: 8, 16, 24, 32, 40.
+- Count in 8s: 8, 16, 24, 32.
+- Count in 8s: 8, 16, 24.
+- Count in 8s: 8, 16.
+- Count in 9s: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90.
+- Count in 9s: 9, 18, 27, 36, 45.
+- Count in 9s: 9, 18, 27, 36.
+- Count in 9s: 9, 18, 27.
+- Count in 9s: 9, 18.
+- Cow, then milk, then cheese.
+- December is in Summer.
+- December, then January.
+- Defence!
+- Drag a sled up a hill.
+- Egg, then caterpillar, then butterfly.
+- Egg, then caterpillar, then chrysalis, then butterfly.
+- Egg, then chick, then hen.
+- Every ball in 10 moves.
+- Every ball in 11 moves.
+- Every ball in 12 moves.
+- Every ball in 13 moves.
+- Every ball in 14 moves.
+- Every ball in 15 moves.
+- Every ball in 16 moves.
+- Every ball in 17 moves.
+- Every ball in 18 moves.
+- Every ball in 19 moves.
+- Every ball in 2 moves: the fewest there are!
+- Every ball in 20 moves.
+- Every ball in 3 moves: the fewest there are!
+- Every ball in 3 moves.
+- Every ball in 4 moves: the fewest there are!
+- Every ball in 4 moves.
+- Every ball in 5 moves: the fewest there are!
+- Every ball in 5 moves.
+- Every ball in 6 moves: the fewest there are!
+- Every ball in 6 moves.
+- Every ball in 7 moves: the fewest there are!
+- Every ball in 7 moves.
+- Every ball in 8 moves: the fewest there are!
+- Every ball in 8 moves.
+- Every ball in 9 moves: the fewest there are!
+- Every ball in 9 moves.
+- Every dot is a square it attacks.
+- February is in Summer.
+- February, then March.
+- Find 2 times 2 on the table.
+- Find 2 times 3 on the table.
+- Find 2 times 4 on the table.
+- Find 2 times 5 on the table.
+- Find 2 times 6 on the table.
+- Find 3 times 2 on the table.
+- Find 3 times 3 on the table.
+- Find 3 times 4 on the table.
+- Find 3 times 5 on the table.
+- Find 3 times 6 on the table.
+- Find 4 times 2 on the table.
+- Find 4 times 3 on the table.
+- Find 4 times 4 on the table.
+- Find 4 times 5 on the table.
+- Find 4 times 6 on the table.
+- Find 5 times 2 on the table.
+- Find 5 times 3 on the table.
+- Find 5 times 4 on the table.
+- Find 5 times 5 on the table.
+- Find 5 times 6 on the table.
+- Find 6 times 2 on the table.
+- Find 6 times 3 on the table.
+- Find 6 times 4 on the table.
+- Find 6 times 5 on the table.
+- Find 6 times 6 on the table.
+- Friday, then Saturday.
+- Frogspawn, then tadpole, then froglet, then frog.
+- From down, a half turn leaves him facing up.
+- From down, a quarter turn anticlockwise leaves him facing right.
+- From down, a quarter turn clockwise leaves him facing left.
+- From east, a half turn is 2 quarter turns: south, west.
+- From east, a quarter turn anticlockwise goes to north.
+- From east, a quarter turn clockwise goes to south.
+- From east, a three-quarter turn anticlockwise is 3 quarter turns: north, west, south.
+- From east, a three-quarter turn clockwise is 3 quarter turns: south, west, north.
+- From left, a half turn leaves him facing right.
+- From left, a quarter turn anticlockwise leaves him facing down.
+- From left, a quarter turn clockwise leaves him facing up.
+- From north, a half turn is 2 quarter turns: east, south.
+- From north, a quarter turn anticlockwise goes to west.
+- From north, a quarter turn clockwise goes to east.
+- From north, a three-quarter turn anticlockwise is 3 quarter turns: west, south, east.
+- From north, a three-quarter turn clockwise is 3 quarter turns: east, south, west.
+- From right, a half turn leaves him facing left.
+- From right, a quarter turn anticlockwise leaves him facing up.
+- From right, a quarter turn clockwise leaves him facing down.
+- From south, a half turn is 2 quarter turns: west, north.
+- From south, a quarter turn anticlockwise goes to east.
+- From south, a quarter turn clockwise goes to west.
+- From south, a three-quarter turn anticlockwise is 3 quarter turns: east, north, west.
+- From south, a three-quarter turn clockwise is 3 quarter turns: west, north, east.
+- From up, a half turn leaves him facing down.
+- From up, a quarter turn anticlockwise leaves him facing left.
+- From up, a quarter turn clockwise leaves him facing right.
+- From west, a half turn is 2 quarter turns: north, east.
+- From west, a quarter turn anticlockwise goes to south.
+- From west, a quarter turn clockwise goes to north.
+- From west, a three-quarter turn anticlockwise is 3 quarter turns: south, east, north.
+- From west, a three-quarter turn clockwise is 3 quarter turns: north, east, south.
+- Grip the gi in jiu-jitsu.
+- half past 1
+- half past 10
+- half past 11
+- half past 12
+- half past 2
+- half past 3
+- half past 4
+- half past 5
+- half past 6
+- half past 7
+- half past 8
+- half past 9
+- He faces east.
+- He faces north.
+- He faces south.
+- He faces west.
+- He is facing down.
+- He is facing east.
+- He is facing left.
+- He is facing north.
+- He is facing right.
+- He is facing south.
+- He is facing up.
+- He is facing west.
+- He makes a half turn.
+- He makes a quarter turn anticlockwise, the other way.
+- He makes a quarter turn anticlockwise.
+- He makes a quarter turn clockwise, the way a clock goes.
+- He makes a quarter turn clockwise.
+- He makes a three-quarter turn anticlockwise.
+- He makes a three-quarter turn clockwise.
+- Help a friend go higher on the swing.
+- Hit a ball with a bat.
+- How many corners has this hexagon?
+- How many corners has this pentagon?
+- How many corners has this rectangle?
+- How many corners has this square?
+- How many corners has this triangle?
+- How many defenders?
+- How many forwards?
+- How many midfielders?
+- How many sides has this hexagon?
+- How many sides has this pentagon?
+- How many sides has this rectangle?
+- How many sides has this square?
+- How many sides has this triangle?
+- In 3-4-3, how many defenders are there?
+- In 3-4-3, how many forwards are there?
+- In 3-4-3, how many midfielders are there?
+- In 3-4-3, how many outfield players are there, not counting the goalkeeper?
+- In 3-5-2, how many defenders are there?
+- In 3-5-2, how many forwards are there?
+- In 3-5-2, how many midfielders are there?
+- In 3-5-2, how many outfield players are there, not counting the goalkeeper?
+- In 4-2-4, how many defenders are there?
+- In 4-2-4, how many forwards are there?
+- In 4-2-4, how many midfielders are there?
+- In 4-2-4, how many outfield players are there, not counting the goalkeeper?
+- In 4-3-3, how many defenders are there?
+- In 4-3-3, how many forwards are there?
+- In 4-3-3, how many midfielders are there?
+- In 4-3-3, how many outfield players are there, not counting the goalkeeper?
+- In 4-4-2, how many defenders are there?
+- In 4-4-2, how many forwards are there?
+- In 4-4-2, how many midfielders are there?
+- In 4-4-2, how many outfield players are there, not counting the goalkeeper?
+- In 4-5-1, how many defenders are there?
+- In 4-5-1, how many forwards are there?
+- In 4-5-1, how many midfielders are there?
+- In 4-5-1, how many outfield players are there, not counting the goalkeeper?
+- In 5-3-2, how many defenders are there?
+- In 5-3-2, how many forwards are there?
+- In 5-3-2, how many midfielders are there?
+- In 5-3-2, how many outfield players are there, not counting the goalkeeper?
+- Is a ball living or not living?
+- Is a bird living or not living?
+- Is a cactus living or not living?
+- Is a car living or not living?
+- Is a chair living or not living?
+- Is a cloud living or not living?
+- Is a dog living or not living?
+- Is a fire living or not living?
+- Is a fish living or not living?
+- Is a mushroom living or not living?
+- Is a robot living or not living?
+- Is a rock living or not living?
+- Is a shoe living or not living?
+- Is a sunflower living or not living?
+- Is a teddy living or not living?
+- Is a tree living or not living?
+- Is a worm living or not living?
+- Is an ant living or not living?
+- It can be done in 2.
+- It can be done in 3.
+- It can be done in 4.
+- It can be done in 5.
+- It can be done in 6.
+- It can be done in 7.
+- It can be done in 8.
+- It can be done in 9.
+- It can go to every square with a dot.
+- It can only land on the bishop.
+- It can only land on the knight.
+- It can only land on the pawn.
+- It can only land on the queen.
+- It can only land on the rook.
+- It can reach 2 of the balls.
+- It can reach 3 of the balls.
+- It cannot go through its own pawns.
+- It changes its shape.
+- It does not grow, eat or breathe: it is not living.
+- It has 10 too, turned on its side.
+- It has 12 too, turned on its side.
+- It has 14 too, turned on its side.
+- It has 15 too, turned on its side.
+- It has 16 too, turned on its side.
+- It has 18 too, turned on its side.
+- It has 20 too, turned on its side.
+- It has 21 too, turned on its side.
+- It has 24 too, turned on its side.
+- It has 28 too, turned on its side.
+- It has 30 too, turned on its side.
+- It has 32 too, turned on its side.
+- It has 35 too, turned on its side.
+- It has 40 too, turned on its side.
+- It has 42 too, turned on its side.
+- It has 48 too, turned on its side.
+- It has 56 too, turned on its side.
+- It has 6 too, turned on its side.
+- It has 8 too, turned on its side.
+- It is cloudy.
+- It is foggy.
+- It is rainy.
+- It is snowy.
+- It is stormy.
+- It is sunny.
+- It is windy.
+- It jumps over anything in the way.
+- It names a person, an animal, a place or a thing.
+- It says what someone or something does.
+- It starts here.
+- It starts it moving.
+- It stops it.
+- It takes on the slant.
+- It tells you more about a naming word: what it is like.
+- It turns it.
+- It's a circle: round, with no corners.
+- It's a cone, like a training cone.
+- It's a cube, like a dice.
+- It's a cylinder, like a drink can.
+- It's a hexagon: 6 sides.
+- It's a pentagon: 5 sides.
+- It's a rectangle: 4 sides.
+- It's a rectangular prism, like a boot box.
+- It's a sphere, like a ball.
+- It's a square: 4 sides.
+- It's a triangle: 3 sides.
+- It's April.
+- It's August.
+- It's December.
+- It's February.
+- It's January.
+- It's July.
+- It's June.
+- It's March.
+- It's May.
+- It's November.
+- It's October.
+- It's September.
+- January is in Summer.
+- January, then February.
+- July is in Winter.
+- July, then August.
+- June is in Winter.
+- June, then July.
+- Kick a ball.
+- Kick-off: the ball sits still, then it is kicked.
+- Listen:
+- Listen: is the sound at the end of the word, or inside it?
+- Look for…
+- March is in Autumn.
+- March, then April.
+- May is in Autumn.
+- May, then June.
+- Midfield!
+- Monday, then Tuesday.
+- Morning, then day, then night.
+- Move the bishop to the ball.
+- Move the king to the ball.
+- Move the knight to the ball.
+- Move the pawn to the ball.
+- Move the queen to the ball.
+- Move the rook to the ball.
+- No check: no black piece can reach the white king.
+- No moon, then half moon, then full moon.
+- No: one sleeve is a different colour.
+- No: the badge is only on one side.
+- No: the sash goes across one way.
+- No: the stripe is only on one side.
+- November is in Spring.
+- November, then December.
+- October is in Spring.
+- October, then November.
+- One is guarded.
+- Open a Christmas cracker with a friend.
+- Open a drawer by its handle.
+- Press a button.
+- quarter past 1
+- quarter past 10
+- quarter past 11
+- quarter past 12
+- quarter past 2
+- quarter past 3
+- quarter past 4
+- quarter past 5
+- quarter past 6
+- quarter past 7
+- quarter past 8
+- quarter past 9
+- quarter to 1
+- quarter to 10
+- quarter to 11
+- quarter to 12
+- quarter to 2
+- quarter to 3
+- quarter to 4
+- quarter to 5
+- quarter to 6
+- quarter to 7
+- quarter to 8
+- quarter to 9
+- Reel in a fish.
+- Ride a scooter, one foot on the ground.
+- Row 2 and column 2 meet at 4.
+- Row 2 and column 3 meet at 6.
+- Row 2 and column 4 meet at 8.
+- Row 2 and column 5 meet at 10.
+- Row 2 and column 6 meet at 12.
+- Row 3 and column 2 meet at 6.
+- Row 3 and column 3 meet at 9.
+- Row 3 and column 4 meet at 12.
+- Row 3 and column 5 meet at 15.
+- Row 3 and column 6 meet at 18.
+- Row 4 and column 2 meet at 8.
+- Row 4 and column 3 meet at 12.
+- Row 4 and column 4 meet at 16.
+- Row 4 and column 5 meet at 20.
+- Row 4 and column 6 meet at 24.
+- Row 5 and column 2 meet at 10.
+- Row 5 and column 3 meet at 15.
+- Row 5 and column 4 meet at 20.
+- Row 5 and column 5 meet at 25.
+- Row 5 and column 6 meet at 30.
+- Row 6 and column 2 meet at 12.
+- Row 6 and column 3 meet at 18.
+- Row 6 and column 4 meet at 24.
+- Row 6 and column 5 meet at 30.
+- Row 6 and column 6 meet at 36.
+- Saturday, then Sunday.
+- Seed, then plant, then tree.
+- Seed, then seedling, then plant, then flower.
+- September is in Spring.
+- September, then October.
+- Smaller than a right angle: it is sharper than the square corner of a page.
+- Snow, then snowman, then water.
+- Spring is September, October, November.
+- Squeeze the toothpaste.
+- Summer is December, January, February.
+- Sunday, then Monday.
+- Swap it round.
+- Take a carrot out of the ground.
+- Take off a sock.
+- Take the free one.
+- Take the one worth more.
+- Tap every ball the bishop can reach in one move.
+- Tap every ball the king can reach in one move.
+- Tap every ball the knight can reach in one move.
+- Tap every ball the queen can reach in one move.
+- Tap every ball the rook can reach in one move.
+- Tap its square.
+- That is 1 row of 1.
+- That is 1 row of 2.
+- That is 1 row of 3.
+- That is 1 row of 4.
+- That is 1 row of 5.
+- That is 1 row of 6.
+- That is 1 row of 7.
+- That is 1 row of 8.
+- That is 1 times 1.
+- That is 1 times 10.
+- That is 1 times 2.
+- That is 1 times 3.
+- That is 1 times 4.
+- That is 1 times 5.
+- That is 1 times 6.
+- That is 1 times 7.
+- That is 1 times 8.
+- That is 1 times 9.
+- That is 10 times 1.
+- That is 10 times 10.
+- That is 10 times 2.
+- That is 10 times 3.
+- That is 10 times 4.
+- That is 10 times 5.
+- That is 10 times 6.
+- That is 10 times 7.
+- That is 10 times 8.
+- That is 10 times 9.
+- That is 2 rows of 1.
+- That is 2 rows of 2.
+- That is 2 rows of 3.
+- That is 2 rows of 4.
+- That is 2 rows of 5.
+- That is 2 rows of 6.
+- That is 2 rows of 7.
+- That is 2 rows of 8.
+- That is 2 times 1.
+- That is 2 times 10.
+- That is 2 times 2.
+- That is 2 times 3.
+- That is 2 times 4.
+- That is 2 times 5.
+- That is 2 times 6.
+- That is 2 times 7.
+- That is 2 times 8.
+- That is 2 times 9.
+- That is 3 rows of 1.
+- That is 3 rows of 2.
+- That is 3 rows of 3.
+- That is 3 rows of 4.
+- That is 3 rows of 5.
+- That is 3 rows of 6.
+- That is 3 rows of 7.
+- That is 3 rows of 8.
+- That is 3 times 1.
+- That is 3 times 10.
+- That is 3 times 2.
+- That is 3 times 3.
+- That is 3 times 4.
+- That is 3 times 5.
+- That is 3 times 6.
+- That is 3 times 7.
+- That is 3 times 8.
+- That is 3 times 9.
+- That is 4 rows of 1.
+- That is 4 rows of 2.
+- That is 4 rows of 3.
+- That is 4 rows of 4.
+- That is 4 rows of 5.
+- That is 4 rows of 6.
+- That is 4 rows of 7.
+- That is 4 rows of 8.
+- That is 4 times 1.
+- That is 4 times 10.
+- That is 4 times 2.
+- That is 4 times 3.
+- That is 4 times 4.
+- That is 4 times 5.
+- That is 4 times 6.
+- That is 4 times 7.
+- That is 4 times 8.
+- That is 4 times 9.
+- That is 5 rows of 1.
+- That is 5 rows of 2.
+- That is 5 rows of 3.
+- That is 5 rows of 4.
+- That is 5 rows of 5.
+- That is 5 rows of 6.
+- That is 5 rows of 7.
+- That is 5 rows of 8.
+- That is 5 times 1.
+- That is 5 times 10.
+- That is 5 times 2.
+- That is 5 times 3.
+- That is 5 times 4.
+- That is 5 times 5.
+- That is 5 times 6.
+- That is 5 times 7.
+- That is 5 times 8.
+- That is 5 times 9.
+- That is 6 rows of 1.
+- That is 6 rows of 2.
+- That is 6 rows of 3.
+- That is 6 rows of 4.
+- That is 6 rows of 5.
+- That is 6 rows of 6.
+- That is 6 rows of 7.
+- That is 6 rows of 8.
+- That is 6 times 1.
+- That is 6 times 10.
+- That is 6 times 2.
+- That is 6 times 3.
+- That is 6 times 4.
+- That is 6 times 5.
+- That is 6 times 6.
+- That is 6 times 7.
+- That is 6 times 8.
+- That is 6 times 9.
+- That is 7 rows of 1.
+- That is 7 rows of 2.
+- That is 7 rows of 3.
+- That is 7 rows of 4.
+- That is 7 rows of 5.
+- That is 7 rows of 6.
+- That is 7 rows of 7.
+- That is 7 rows of 8.
+- That is 7 times 1.
+- That is 7 times 10.
+- That is 7 times 2.
+- That is 7 times 3.
+- That is 7 times 4.
+- That is 7 times 5.
+- That is 7 times 6.
+- That is 7 times 7.
+- That is 7 times 8.
+- That is 7 times 9.
+- That is 8 rows of 1.
+- That is 8 rows of 2.
+- That is 8 rows of 3.
+- That is 8 rows of 4.
+- That is 8 rows of 5.
+- That is 8 rows of 6.
+- That is 8 rows of 7.
+- That is 8 rows of 8.
+- That is 8 times 1.
+- That is 8 times 10.
+- That is 8 times 2.
+- That is 8 times 3.
+- That is 8 times 4.
+- That is 8 times 5.
+- That is 8 times 6.
+- That is 8 times 7.
+- That is 8 times 8.
+- That is 8 times 9.
+- That is 9 times 1.
+- That is 9 times 10.
+- That is 9 times 2.
+- That is 9 times 3.
+- That is 9 times 4.
+- That is 9 times 5.
+- That is 9 times 6.
+- That is 9 times 7.
+- That is 9 times 8.
+- That is 9 times 9.
+- That is check, but the king can get out of it, to a7.
+- That is check, but the king can get out of it, to a8.
+- That is check, but the king can get out of it, to b7.
+- That is check, but the king can get out of it, to b8.
+- That is check, but the king can get out of it, to c7.
+- That is check, but the king can get out of it, to c8.
+- That is check, but the king can get out of it, to d7.
+- That is check, but the king can get out of it, to d8.
+- That is check, but the king can get out of it, to e7.
+- That is check, but the king can get out of it, to e8.
+- That is check, but the king can get out of it, to f7.
+- That is check, but the king can get out of it, to f8.
+- That is check, but the king can get out of it, to g7.
+- That is check, but the king can get out of it, to g8.
+- That is check, but the king can get out of it, to h7.
+- That is check, but the king can get out of it, to h8.
+- That is not check.
+- That says…
+- That square is attacked too: the king would still be in check.
+- That was 13 claps.
+- That was 14 claps.
+- That was 15 claps.
+- That was 16 claps.
+- The ball is on the left of the keeper.
+- The ball is on the right of the keeper.
+- The ball is pulled from the left.
+- The ball is pulled from the right.
+- The ball is pushed from the left.
+- The ball is pushed from the right.
+- The batter hits the ball back the way it came.
+- The bishop gives check: it can reach the king.
+- The bishop goes on the slant, as far as it likes, and always stays on its own colour.
+- The bishop got there.
+- The bishop is guarded by the pawn: take it, and the pawn takes your bishop back.
+- The bishop is guarded by the pawn: take it, and the pawn takes your knight back.
+- The bishop is guarded by the pawn: take it, and the pawn takes your queen back.
+- The bishop is guarded by the pawn: take it, and the pawn takes your rook back.
+- The bishop was free.
+- The bishop was guarded by a pawn.
+- The bishops go next to the knights.
+- The black bishop goes on c8.
+- The black bishop goes on f8.
+- The black king goes on e8.
+- The black knight goes on b8.
+- The black knight goes on g8.
+- The black pawn goes on a7.
+- The black pawn goes on b7.
+- The black pawn goes on c7.
+- The black pawn goes on d7.
+- The black pawn goes on e7.
+- The black pawn goes on f7.
+- The black pawn goes on g7.
+- The black pawn goes on h7.
+- The black queen goes on d8.
+- The black rook goes on a8.
+- The black rook goes on h8.
+- The box is pulled from the left.
+- The box is pulled from the right.
+- The box is pushed from the left.
+- The box is pushed from the right.
+- The checkmate is the queen to a8.
+- The checkmate is the queen to b8.
+- The checkmate is the queen to c8.
+- The checkmate is the queen to d8.
+- The checkmate is the queen to e8.
+- The checkmate is the queen to f8.
+- The checkmate is the queen to g8.
+- The checkmate is the queen to h8.
+- The checkmate is the rook to a8.
+- The checkmate is the rook to b8.
+- The checkmate is the rook to c8.
+- The checkmate is the rook to d8.
+- The checkmate is the rook to e8.
+- The checkmate is the rook to f8.
+- The checkmate is the rook to g8.
+- The checkmate is the rook to h8.
+- The code is 1 green, 3 white, 1 green.
+- The code is 1 white, 1 green, 1 white, 1 green, 1 white.
+- The code is 1 white, 3 green, 1 white.
+- The code is 2 green, 1 white, 2 green.
+- The code is 2 white, 1 green, 2 white.
+- The computer has no pawns left to move.
+- The computer wins: you have no pawn that can move.
+- The computer's pawn got through. Watch for a pawn that nothing can stop.
+- The goalie catches the ball.
+- The king goes next to his queen, in the last square of the row left for him.
+- The king goes one square, any way.
+- The king got there.
+- The king is safe there.
+- The king moves one square.
+- The knight gives check: it can reach the king.
+- The knight got there.
+- The knight is guarded by the pawn: take it, and the pawn takes your bishop back.
+- The knight is guarded by the pawn: take it, and the pawn takes your knight back.
+- The knight is guarded by the pawn: take it, and the pawn takes your queen back.
+- The knight is guarded by the pawn: take it, and the pawn takes your rook back.
+- The knight jumps in an L: two squares one way, then one to the side.
+- The knight was free.
+- The knight was guarded by a pawn.
+- The knights go next to the rooks.
+- The match is in April.
+- The match is in August.
+- The match is in December.
+- The match is in February.
+- The match is in January.
+- The match is in July.
+- The match is in June.
+- The match is in March.
+- The match is in May.
+- The match is in November.
+- The match is in October.
+- The match is in September.
+- The match is the day after.
+- The match is the day before.
+- The naming words are "ball" and "net".
+- The naming words are "boat" and "sea".
+- The naming words are "book" and "bed".
+- The naming words are "cat" and "mat".
+- The naming words are "cow" and "grass".
+- The naming words are "friend" and "ball".
+- The naming words are "frog" and "log".
+- The naming words are "frog" and "rock".
+- The naming words are "hen" and "eggs".
+- The naming words are "kid" and "ball".
+- The naming words are "pig" and "mud".
+- The naming words are "storm" and "town".
+- The pawn gives check: it can reach the king.
+- The pawn goes forward one square, or two on its very first move.
+- The pawn got there.
+- The pawn is guarded by the pawn: take it, and the pawn takes your bishop back.
+- The pawn is guarded by the pawn: take it, and the pawn takes your knight back.
+- The pawn is guarded by the pawn: take it, and the pawn takes your queen back.
+- The pawn is guarded by the pawn: take it, and the pawn takes your rook back.
+- The pawn was free.
+- The pawn was guarded by a pawn.
+- The pawns stand in a row in front of the other pieces.
+- The queen gives check, and the black king has nowhere to go.
+- The queen gives check: it can reach the king.
+- The queen goes in straight lines or on the slant, as far as she likes.
+- The queen goes on her own colour: the white queen on the light square, the black queen on the dark one.
+- The queen got there.
+- The queen is guarded by the pawn: take it, and the pawn takes your bishop back.
+- The queen is guarded by the pawn: take it, and the pawn takes your knight back.
+- The queen is guarded by the pawn: take it, and the pawn takes your queen back.
+- The queen is guarded by the pawn: take it, and the pawn takes your rook back.
+- The queen was free.
+- The queen was guarded by a pawn.
+- The rook gives check, and the black king has nowhere to go.
+- The rook gives check: it can reach the king.
+- The rook goes in straight lines, up and down or across, as far as it likes.
+- The rook got there.
+- The rook is guarded by the pawn: take it, and the pawn takes your bishop back.
+- The rook is guarded by the pawn: take it, and the pawn takes your knight back.
+- The rook is guarded by the pawn: take it, and the pawn takes your queen back.
+- The rook is guarded by the pawn: take it, and the pawn takes your rook back.
+- The rook was free.
+- The rook was guarded by a pawn.
+- The rooks go in the corners.
+- The safe squares are ringed.
+- The trolley is pulled from the left.
+- The trolley is pulled from the right.
+- The trolley is pushed from the left.
+- The trolley is pushed from the right.
+- The white bishop goes on c1.
+- The white bishop goes on f1.
+- The white king goes on e1.
+- The white knight goes on b1.
+- The white knight goes on g1.
+- The white pawn goes on a2.
+- The white pawn goes on b2.
+- The white pawn goes on c2.
+- The white pawn goes on d2.
+- The white pawn goes on e2.
+- The white pawn goes on f2.
+- The white pawn goes on g2.
+- The white pawn goes on h2.
+- The white queen goes on d1.
+- The white rook goes on a1.
+- The white rook goes on h1.
+- Then tap Done.
+- There are 10 outfield players in 3, 4, blank.
+- There are 10 outfield players in 3, 5, blank.
+- There are 10 outfield players in 3, blank, 2.
+- There are 10 outfield players in 3, blank, 3.
+- There are 10 outfield players in 4, 2, blank.
+- There are 10 outfield players in 4, 3, blank.
+- There are 10 outfield players in 4, 4, blank.
+- There are 10 outfield players in 4, 5, blank.
+- There are 10 outfield players in 4, blank, 1.
+- There are 10 outfield players in 4, blank, 2.
+- There are 10 outfield players in 4, blank, 3.
+- There are 10 outfield players in 4, blank, 4.
+- There are 10 outfield players in 5, 3, blank.
+- There are 10 outfield players in 5, blank, 2.
+- There are 10 outfield players in blank, 2, 4.
+- There are 10 outfield players in blank, 3, 2.
+- There are 10 outfield players in blank, 3, 3.
+- There are 10 outfield players in blank, 4, 2.
+- There are 10 outfield players in blank, 4, 3.
+- There are 10 outfield players in blank, 5, 1.
+- There are 10 outfield players in blank, 5, 2.
+- Throw a ball.
+- Thursday, then Friday.
+- Time's up!
+- Training is on Friday.
+- Training is on Monday.
+- Training is on Saturday.
+- Training is on Sunday.
+- Training is on Thursday.
+- Training is on Tuesday.
+- Training is on Wednesday.
+- Tuesday, then Wednesday.
+- Tug of war.
+- Turn 10 rows of 2 on its side and it is 2 rows of 10.
+- Turn 10 rows of 3 on its side and it is 3 rows of 10.
+- Turn 10 rows of 4 on its side and it is 4 rows of 10.
+- Turn 10 rows of 5 on its side and it is 5 rows of 10.
+- Turn 10 rows of 6 on its side and it is 6 rows of 10.
+- Turn 10 rows of 7 on its side and it is 7 rows of 10.
+- Turn 10 rows of 8 on its side and it is 8 rows of 10.
+- Turn 10 rows of 9 on its side and it is 9 rows of 10.
+- Turn 2 rows of 10 on its side and it is 10 rows of 2.
+- Turn 2 rows of 3 on its side and it is 3 rows of 2.
+- Turn 2 rows of 4 on its side and it is 4 rows of 2.
+- Turn 2 rows of 5 on its side and it is 5 rows of 2.
+- Turn 2 rows of 6 on its side and it is 6 rows of 2.
+- Turn 2 rows of 7 on its side and it is 7 rows of 2.
+- Turn 2 rows of 8 on its side and it is 8 rows of 2.
+- Turn 2 rows of 9 on its side and it is 9 rows of 2.
+- Turn 3 rows of 10 on its side and it is 10 rows of 3.
+- Turn 3 rows of 2 on its side and it is 2 rows of 3.
+- Turn 3 rows of 4 on its side and it is 4 rows of 3.
+- Turn 3 rows of 5 on its side and it is 5 rows of 3.
+- Turn 3 rows of 6 on its side and it is 6 rows of 3.
+- Turn 3 rows of 7 on its side and it is 7 rows of 3.
+- Turn 3 rows of 8 on its side and it is 8 rows of 3.
+- Turn 3 rows of 9 on its side and it is 9 rows of 3.
+- Turn 4 rows of 10 on its side and it is 10 rows of 4.
+- Turn 4 rows of 2 on its side and it is 2 rows of 4.
+- Turn 4 rows of 3 on its side and it is 3 rows of 4.
+- Turn 4 rows of 5 on its side and it is 5 rows of 4.
+- Turn 4 rows of 6 on its side and it is 6 rows of 4.
+- Turn 4 rows of 7 on its side and it is 7 rows of 4.
+- Turn 4 rows of 8 on its side and it is 8 rows of 4.
+- Turn 4 rows of 9 on its side and it is 9 rows of 4.
+- Turn 5 rows of 10 on its side and it is 10 rows of 5.
+- Turn 5 rows of 2 on its side and it is 2 rows of 5.
+- Turn 5 rows of 3 on its side and it is 3 rows of 5.
+- Turn 5 rows of 4 on its side and it is 4 rows of 5.
+- Turn 5 rows of 6 on its side and it is 6 rows of 5.
+- Turn 5 rows of 7 on its side and it is 7 rows of 5.
+- Turn 5 rows of 8 on its side and it is 8 rows of 5.
+- Turn 5 rows of 9 on its side and it is 9 rows of 5.
+- Turn 6 rows of 10 on its side and it is 10 rows of 6.
+- Turn 6 rows of 2 on its side and it is 2 rows of 6.
+- Turn 6 rows of 3 on its side and it is 3 rows of 6.
+- Turn 6 rows of 4 on its side and it is 4 rows of 6.
+- Turn 6 rows of 5 on its side and it is 5 rows of 6.
+- Turn 6 rows of 7 on its side and it is 7 rows of 6.
+- Turn 6 rows of 8 on its side and it is 8 rows of 6.
+- Turn 6 rows of 9 on its side and it is 9 rows of 6.
+- Turn 7 rows of 10 on its side and it is 10 rows of 7.
+- Turn 7 rows of 2 on its side and it is 2 rows of 7.
+- Turn 7 rows of 3 on its side and it is 3 rows of 7.
+- Turn 7 rows of 4 on its side and it is 4 rows of 7.
+- Turn 7 rows of 5 on its side and it is 5 rows of 7.
+- Turn 7 rows of 6 on its side and it is 6 rows of 7.
+- Turn 7 rows of 8 on its side and it is 8 rows of 7.
+- Turn 7 rows of 9 on its side and it is 9 rows of 7.
+- Turn 8 rows of 10 on its side and it is 10 rows of 8.
+- Turn 8 rows of 2 on its side and it is 2 rows of 8.
+- Turn 8 rows of 3 on its side and it is 3 rows of 8.
+- Turn 8 rows of 4 on its side and it is 4 rows of 8.
+- Turn 8 rows of 5 on its side and it is 5 rows of 8.
+- Turn 8 rows of 6 on its side and it is 6 rows of 8.
+- Turn 8 rows of 7 on its side and it is 7 rows of 8.
+- Turn 8 rows of 9 on its side and it is 9 rows of 8.
+- Turn 9 rows of 10 on its side and it is 10 rows of 9.
+- Turn 9 rows of 2 on its side and it is 2 rows of 9.
+- Turn 9 rows of 3 on its side and it is 3 rows of 9.
+- Turn 9 rows of 4 on its side and it is 4 rows of 9.
+- Turn 9 rows of 5 on its side and it is 5 rows of 9.
+- Turn 9 rows of 6 on its side and it is 6 rows of 9.
+- Turn 9 rows of 7 on its side and it is 7 rows of 9.
+- Turn 9 rows of 8 on its side and it is 8 rows of 9.
+- Wednesday, then Thursday.
+- What day is the match?
+- What month comes before?
+- What month comes next?
+- Wheat, then bread, then sandwich.
+- Where does "ball" play?
+- Where does "bed" play?
+- Where does "bell" play?
+- Where does "best" play?
+- Where does "big" play?
+- Where does "black" play?
+- Where does "blows" play?
+- Where does "boat" play?
+- Where does "book" play?
+- Where does "bright" play?
+- Where does "brown" play?
+- Where does "bus" play?
+- Where does "cat" play?
+- Where does "cold" play?
+- Where does "cow" play?
+- Where does "dark" play?
+- Where does "digs" play?
+- Where does "dog" play?
+- Where does "duck" play?
+- Where does "eggs" play?
+- Where does "fast" play?
+- Where does "fell" play?
+- Where does "fish" play?
+- Where does "fox" play?
+- Where does "friend" play?
+- Where does "frog" play?
+- Where does "grass" play?
+- Where does "green" play?
+- Where does "happy" play?
+- Where does "hat" play?
+- Where does "hen" play?
+- Where does "hit" play?
+- Where does "hops" play?
+- Where does "hot" play?
+- Where does "jumped" play?
+- Where does "jumps" play?
+- Where does "kicked" play?
+- Where does "kicks" play?
+- Where does "kid" play?
+- Where does "log" play?
+- Where does "long" play?
+- Where does "loud" play?
+- Where does "mat" play?
+- Where does "mud" play?
+- Where does "net" play?
+- Where does "new" play?
+- Where does "old" play?
+- Where does "pig" play?
+- Where does "quick" play?
+- Where does "quiet" play?
+- Where does "red" play?
+- Where does "rings" play?
+- Where does "rock" play?
+- Where does "rocks" play?
+- Where does "sad" play?
+- Where does "sat" play?
+- Where does "sea" play?
+- Where does "shines" play?
+- Where does "star" play?
+- Where does "stops" play?
+- Where does "storm" play?
+- Where does "sun" play?
+- Where does "swims" play?
+- Where does "thick" play?
+- Where does "thin" play?
+- Where does "town" play?
+- Where does "train" play?
+- Where does "went" play?
+- Where does "wet" play?
+- Where does "white" play?
+- Where does "wind" play?
+- Where does the black bishop go?
+- Where does the black king go?
+- Where does the black knight go?
+- Where does the black pawn go?
+- Where does the black queen go?
+- Where does the black rook go?
+- Where does the white bishop go?
+- Where does the white king go?
+- Where does the white knight go?
+- Where does the white pawn go?
+- Where does the white queen go?
+- Where does the white rook go?
+- Where is its twin?
+- Which black piece can your bishop take?
+- Which black piece can your king take?
+- Which black piece can your knight take?
+- Which black piece can your pawn take?
+- Which black piece can your queen take?
+- Which black piece can your rook take?
+- Which season is it in Australia?
+- Which shape has 3 sides?
+- Which shape has 4 sides?
+- Which shape has 5 sides?
+- Which shape has 6 sides?
+- Which way is he facing now?
+- Which way will it move?
+- Winter is June, July, August.
+- With the goalkeeper, how many players is that?
+- Yes: a band across, so both halves match, like a mirror.
+- Yes: a star in the middle, so both halves match, like a mirror.
+- Yes: a stripe down the middle, so both halves match, like a mirror.
+- Yes: both sleeves the same, so both halves match, like a mirror.
+- You can also build 1 row of 10.
+- You can also build 1 row of 12 or 2 rows of 6.
+- You can also build 1 row of 12 or 3 rows of 4.
+- You can also build 1 row of 6.
+- You can also build 1 row of 8.
+- You can also build 2 rows of 10.
+- You can also build 2 rows of 12 or 3 rows of 8.
+- You can also build 2 rows of 12 or 4 rows of 6.
+- You can also build 2 rows of 3.
+- You can also build 2 rows of 4.
+- You can also build 2 rows of 5.
+- You can also build 2 rows of 6 or 3 rows of 4.
+- You can also build 2 rows of 9.
+- You can also build 3 rows of 10.
+- You can also build 3 rows of 12 or 4 rows of 9.
+- You can also build 3 rows of 12 or 6 rows of 6.
+- You can also build 3 rows of 6.
+- You can also build 3 rows of 8 or 4 rows of 6.
+- You can also build 4 rows of 10.
+- You can also build 4 rows of 12.
+- You can also build 4 rows of 5.
+- You can also build 4 rows of 9 or 6 rows of 6.
+- You can also build 5 rows of 12.
+- You can also build 5 rows of 6.
+- You can also build 5 rows of 8.
+- You can also build 6 rows of 10.
+- You can also build 6 rows of 12.
+- You can also build 6 rows of 8.
+- You can also build 8 rows of 9.
+- You catch a ball in your hands.
+- You push a swing that was still.
+- You squash a ball of play-dough flat.
+- You stand on an empty can and it goes flat.
+- You stretch a rubber band.
+- Your bishop can take two pieces.
+- Your bishop takes the bishop.
+- Your bishop takes the knight.
+- Your bishop takes the pawn.
+- Your bishop takes the queen.
+- Your bishop takes the rook.
+- Your king takes the bishop.
+- Your king takes the knight.
+- Your king takes the pawn.
+- Your king takes the queen.
+- Your king takes the rook.
+- Your knight can take two pieces.
+- Your knight takes the bishop.
+- Your knight takes the knight.
+- Your knight takes the pawn.
+- Your knight takes the queen.
+- Your knight takes the rook.
+- Your pawn got to the end.
+- Your pawn takes the bishop.
+- Your pawn takes the knight.
+- Your pawn takes the pawn.
+- Your pawn takes the queen.
+- Your pawn takes the rook.
+- Your queen can take two pieces.
+- Your queen takes the bishop.
+- Your queen takes the knight.
+- Your queen takes the pawn.
+- Your queen takes the queen.
+- Your queen takes the rook.
+- Your rook can take two pieces.
+- Your rook takes the bishop.
+- Your rook takes the knight.
+- Your rook takes the pawn.
+- Your rook takes the queen.
+- Your rook takes the rook.
 
 ## To improve: recorded, but worth doing again
 

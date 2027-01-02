@@ -111,6 +111,9 @@ export function pickWords(pool: readonly string[], count: number, size: number, 
 
 /* ── the grid ──────────────────────────────────────────────────────────── */
 
+/** the hint, in parts: between them goes the word, which has its own recording */
+export const HELP_SAYS = { look: 'Look for…', here: 'It starts here.' };
+
 export type Cell = [number, number];
 
 export interface Placed { text: string; from: Cell; to: Cell; way: Way }

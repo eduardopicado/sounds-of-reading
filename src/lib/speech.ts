@@ -436,6 +436,9 @@ export interface SayOptions {
    * used there and he gets the clear voice as the reward.
    */
   deviceVoiceOnly?: boolean;
+  /** for a line said in parts (sayInTurn): the same line as one piece, with
+   *  the full stops a part on its own does not have, for the device voice */
+  whole?: string;
   /** speak through this exact voice instead of the chosen one, for #/voices,
    *  where every row has to be audibly itself rather than the app's pick */
   voiceURI?: string;
@@ -526,7 +529,7 @@ export function sayInTurn(lines: readonly string[], options: SayOptions = {}): U
   /* as long as saying it could take (twice that slowed down), and the waits
      for the list and for the sound to come back up */
   const recorded = !!pending || recordingsFor(lines, options).length > 0;
-  const ms = recorded ? lines.reduce((n, l) => n + recordingMs(l), 0) : speakingMs(lines.join(' '));
+  const ms = recorded ? lines.reduce((n, l) => n + recordingMs(l), 0) : speakingMs(options.whole ?? lines.join(' '));
   const line = begin(ms * (options.slow ? 2 : 1) + (pending ? LIST_WAIT_MS : 0) + (recorded ? soundBackIn() : 0));
   const said: SayOptions = { ...options, onEnd: () => { line.settle('said'); options.onEnd?.(); } };
   if (pending) {
@@ -560,7 +563,7 @@ function sayNow(lines: readonly string[], options: SayOptions): void {
     return;
   }
   duckSfx();
-  speakAloud(lines.join(' '), options);
+  speakAloud(options.whole ?? lines.join(' '), options);
 }
 
 /** between two sentences recorded apart, on top of the quarter of a second of

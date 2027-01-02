@@ -10,9 +10,10 @@ import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import {
-  MATE_STEPS, PIECES, checkQuestion, inCheck, kingOf, legalAll, legalMoves, play, squareName,
+  MATE_STEPS, checkQuestion, inCheck, kingOf, legalAll, legalMoves, play, squareName,
   type CheckQuestion, type CheckStep,
 } from '../content/chess';
+import { MATE_SAYS } from '../content/chess-says';
 import { mountMaths, type Kit } from './maths-kit';
 import { boardView } from './chess-kit';
 
@@ -46,7 +47,7 @@ function build(kit: Kit) {
       board.draw(q.board);
       node.dataset.mates = q.mates.map((m) => `${squareName(m.from)}-${squareName(m.to)}`).join(' ');
       ask.textContent = 'White to move. Find the checkmate!';
-      say('White to move. Find the move that checkmates the black king.');
+      say(MATE_SAYS.ask);
 
       board.onTap(async (sq) => {
         const man = q.board.get(sq);
@@ -65,16 +66,15 @@ function build(kit: Kit) {
         board.mark('picked', []);
         board.draw(after);
         const ok = q.mates.some((m) => m.from === move.from && m.to === move.to);
-        const piece = PIECES[q.board.get(move.from)!.kind].name;
         let how: string;
-        if (ok) how = `Checkmate! The ${piece} gives check, and the black king has nowhere to go.`;
+        if (ok) how = MATE_SAYS.mate(q.board.get(move.from)!.kind);
         else {
           const escape = legalAll('b', after).find((m) => m.from === kingOf('b', after));
           const why = inCheck('b', after)
-            ? `That is check, but the king can get out of it${escape ? `, to ${squareName(escape.to)}` : ''}.`
-            : 'That is not check.';
+            ? MATE_SAYS.canLeave(escape && squareName(escape.to))
+            : MATE_SAYS.notCheck;
           const mate = q.mates[0];
-          how = `${why} The checkmate is the ${PIECES[q.board.get(mate.from)!.kind].name} to ${squareName(mate.to)}.`;
+          how = `${why} ${MATE_SAYS.was(q.board.get(mate.from)!.kind, squareName(mate.to))}`;
           board.mark('miss', [sq]);
           board.mark('hit', [mate.from, mate.to]);
         }

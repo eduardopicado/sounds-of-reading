@@ -15,7 +15,7 @@
  * 10 × 10, turning them round and building on known ones are Years 3–4. */
 
 import { pick, shuffle } from '../lib/random';
-import { TIMES_TOP, factChoices, factKey, timesHelp, type Step } from './maths';
+import { TIMES_TOP, factChoices, factKey, spokenSum, timesHelp, type Step } from './maths';
 
 /** a square of the table: how many rows, and how many in each */
 export interface Square { r: number; c: number }
@@ -139,38 +139,42 @@ function besideSquare(n: number): number[] {
   return [...all].filter((x) => !isSquareNumber(x)).sort((a, b) => Math.abs(a - n) - Math.abs(b - n)).slice(0, 6);
 }
 
+/** what each question asks, about one square */
+const ASKS: Record<Task, (at: Square) => string> = {
+  find: (at) => `Find ${at.r} × ${at.c} on the table.`,
+  build: (at) => `Build ${rowsOf(at)}.`,
+  gap: () => 'What number is hidden?',
+  twin: (at) => `${sumOf(at)}. Swap it round. Where is its twin?`,
+  square: () => 'Which one is a square number?',
+  make: (at) => `Build a block of ${at.r * at.c}.`,
+};
+
 function make(step: BlocksStep): BlocksQuestion {
   const { task, size } = step;
   const nums = range(2, size);
-  const done = (at: Square, ask: string, more: Partial<BlocksQuestion> = {}): BlocksQuestion =>
-    ({ task, size, at, n: at.r * at.c, ask, key: `${task}:${at.r}-${at.c}`, ...more });
+  const done = (at: Square, more: Partial<BlocksQuestion> = {}): BlocksQuestion =>
+    ({ task, size, at, n: at.r * at.c, ask: ASKS[task](at), key: `${task}:${at.r}-${at.c}`, ...more });
   switch (task) {
-    case 'find': {
-      const at = { r: pick(nums), c: pick(nums) };
-      return done(at, `Find ${at.r} × ${at.c} on the table.`);
-    }
-    case 'build': {
-      const at = { r: pick(nums), c: pick(nums) };
-      return done(at, `Build ${rowsOf(at)}.`);
-    }
+    case 'find':
+    case 'build': return done({ r: pick(nums), c: pick(nums) });
     case 'gap': {
       const a = pick(step.tables!);
       const b = pick(step.sparse ? step.tables! : nums);
       const at = Math.random() < 0.5 ? { r: a, c: b } : { r: b, c: a };
-      return done(at, 'What number is hidden?', { options: factChoices(at.r, at.c), sparse: step.sparse, key: `gap:${factKey(a, b)}` });
+      return done(at, { options: factChoices(at.r, at.c), sparse: step.sparse, key: `gap:${factKey(a, b)}` });
     }
     case 'twin': {
       const [r, c] = shuffle(nums);
-      return done({ r, c }, `${sumOf({ r, c })}. Swap it round. Where is its twin?`, { key: `twin:${factKey(r, c)}` });
+      return done({ r, c }, { key: `twin:${factKey(r, c)}` });
     }
     case 'square': {
       const k = pick(nums);
-      return done({ r: k, c: k }, 'Which one is a square number?',
+      return done({ r: k, c: k },
         { options: [k * k, ...shuffle(besideSquare(k * k)).slice(0, 3)].sort((a, b) => a - b) });
     }
     case 'make': {
       const n = pick(TO_MAKE);
-      return done(pick(waysToMake(n)), `Build a block of ${n}.`, { key: `make:${n}` });
+      return done(pick(waysToMake(n)), { key: `make:${n}` });
     }
   }
 }
@@ -245,7 +249,7 @@ export function blocksWhy(q: BlocksQuestion, chosen: Square | null = null): stri
     case 'twin': {
       const twin = twinOf(at);
       const why = `${sumOf(twin)} too. Turn ${rowsOf(at)} on its side and it is ${rowsOf(twin)}.`;
-      return ok || !chosen ? why : `That is ${sumOf(chosen)}. ${why}`;
+      return ok || !chosen ? why : `That is ${chosen.r} × ${chosen.c}. ${why}`;
     }
     case 'square': return `${n} is a square number. ${rowsOf(at)} make a square.`;
     case 'make': {
@@ -256,12 +260,46 @@ export function blocksWhy(q: BlocksQuestion, chosen: Square | null = null): stri
   }
 }
 
-/** what looking round the table says, for the recordings */
+/** the squares a step can ask about */
+function askedAbout(step: BlocksStep): Square[] {
+  const nums = range(2, step.size);
+  const all = nums.flatMap((r) => nums.map((c) => ({ r, c })));
+  const inTables = (n: number): boolean => !!step.tables?.includes(n);
+  switch (step.task) {
+    case 'gap': return all.filter((s) => (step.sparse ? inTables(s.r) && inTables(s.c) : inTables(s.r) || inTables(s.c)));
+    case 'twin': return all.filter((s) => s.r !== s.c);
+    case 'square': return all.filter((s) => s.r === s.c);
+    case 'make': return TO_MAKE.flatMap((n) => waysToMake(n));
+    default: return all;
+  }
+}
+
+/**
+ * Everything the game says, for the recordings: looking round the table, and
+ * every question with why it is so. A wrong square is said first ("That is 3
+ * times 7."), then the same why, so each of those is here with two questions
+ * (it is right for one of them) and not with all of them: it is recorded a
+ * sentence at a time.
+ */
 export function blocksLines(): string[] {
   const nums = range(1, TIMES_TOP);
-  return [
+  const out = new Set([
     ...nums.flatMap((r) => nums.map((c) => squareSaid({ r, c }))),
     ...nums.map((n) => lineSaid({ way: 'row', n })), lineSaid({ way: 'squares' }),
-    'What number is hidden?', 'Which one is a square number?',
-  ];
+  ]);
+  for (const step of BLOCKS_STEPS) {
+    const asked = askedAbout(step).map((at): BlocksQuestion =>
+      ({ task: step.task, size: step.size, at, n: at.r * at.c, ask: ASKS[step.task](at), key: '' }));
+    for (const q of asked) {
+      out.add(spokenSum(q.ask)).add(spokenSum(blocksWhy(q)));
+      if (step.task === 'gap' || step.task === 'square') { out.add(`Yes! ${spokenSum(blocksWhy(q))}`); continue; }
+      const squares = range(1, step.size).flatMap((r) => range(1, step.size).map((c) => ({ r, c })));
+      const every = q === asked[0] || q === asked[asked.length - 1];
+      for (const s of squares) {
+        const right = rightSquare(q, s);
+        if (right || every || sameSquare(s, twinOf(q.at))) out.add(spokenSum(`${right ? 'Yes! ' : ''}${blocksWhy(q, s)}`));
+      }
+    }
+  }
+  return [...out];
 }

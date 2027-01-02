@@ -24,12 +24,12 @@
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { drag } from '../lib/drag';
-import { say, soundOut } from '../lib/speech';
+import { say, sayInTurn, soundOut } from '../lib/speech';
 import { soundsOf } from '../content/graphemes';
 import { settings } from '../lib/settings';
 import { read, write } from '../lib/storage';
 import {
-  FOOS_STEPS, foosQuestion, foosWords, makeTable, sillyOf, wordOf, type Cut, type FoosQuestion, type FoosStep,
+  FOOS_STEPS, SPELL_SAYS, foosQuestion, foosWords, makeTable, sillyOf, wordOf, type Cut, type FoosQuestion, type FoosStep,
 } from '../content/foosball';
 import { mountMaths, type Kit } from './maths-kit';
 
@@ -208,7 +208,7 @@ function build(kit: Kit) {
       const why = made ? `That says ${made.word.text}. Listen: ${word}.` : `Not quite. Listen: ${word}.`;
       if (misses < 2) {
         kit.note(why);
-        say(why);
+        sayInTurn([...(made ? [SPELL_SAYS.says, made.word.text] : [SPELL_SAYS.no]), SPELL_SAYS.listen, word], { whole: why });
         locked = false;
         shoot.disabled = false;
         cols.forEach((_, i) => place(i));

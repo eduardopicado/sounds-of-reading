@@ -22,7 +22,8 @@ about a quarter fewer credits; a line that shares nothing is recorded whole.
 
 `tools/make-audio.ts` says what is recorded and what is deliberately left to
 the device voice: made-up words, the names of the sounds on their own, and
-sentences with a number or a name filled in.
+sentences with numbers filled in too many ways to record (most of the maths
+explanations; the times tables, days, months and chess are recorded).
 
 The words are not installed with the app: there are thousands, so the
 offline worker (`src/sw.ts`) saves each one the first time it plays, and a

@@ -171,7 +171,10 @@ export function pixelQuestion(task: Task, r: Rand = Math.random): PixelQuestion 
 /** the lines that are always the same, for the recordings */
 export function pixelLines(): string[] {
   const out: string[] = [CHEER, ...Object.values(ASK), SAYS.fix, SAYS.row, `Yes! ${SAYS.row}`];
-  for (const p of PICTURES) out.push(madeWhy(p), `Yes! ${madeWhy(p)}`);
+  for (const p of PICTURES) {
+    out.push(madeWhy(p), `Yes! ${madeWhy(p)}`);
+    for (const code of p.rows.map(codeOf).filter((c) => c.length > 1)) out.push(codeWhy(code), `Yes! ${codeWhy(code)}`);
+  }
   for (let rr = 0; rr < SIZE; rr += 1) for (let cc = 0; cc < SIZE; cc += 1) out.push(SAYS.bug(rr, cc), `Yes! ${SAYS.bug(rr, cc)}`);
   return [...new Set(out)];
 }

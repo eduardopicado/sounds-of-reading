@@ -8,7 +8,7 @@
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
-import { say } from '../lib/speech';
+import { say, sayInTurn } from '../lib/speech';
 import { KIND_NAME, POSITION, WORD_STEPS, wordQuestion, type Kind, type WordQuestion, type WordStep } from '../content/english';
 import { mountMaths, type Kit } from './maths-kit';
 
@@ -40,10 +40,10 @@ function build(kit: Kit) {
       const i = Number(b.dataset.at);
       b.classList.toggle('right', q.answer.includes(i));
     }
-    const said = ok ? `Yes! ${q.why}` : q.why;
     if (ok) sfx.cheer(); else sfx.wrong();
-    kit.note(said, ok);
-    await kit.say(said, ok ? 2400 : 3800);
+    kit.note(ok ? `Yes! ${q.why}` : q.why, ok);
+    /* apart, as a word in quotes after "Yes!" does not start a sentence the recordings can be cut at */
+    await kit.heard(sayInTurn(ok ? ['Yes!', q.why] : [q.why]), ok ? 2400 : 3800);
     return ok;
   }
 

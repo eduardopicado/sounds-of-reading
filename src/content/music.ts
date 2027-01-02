@@ -375,6 +375,8 @@ export const MAKE_SAYS = {
   speedUpNot: 'Start with slow claps, then make them quicker.',
 };
 
+/** the longest chant he can make */
+export const MAX_CLAPS = 16;
 export const clapsWord = (n: number): string => `${n} clap${n === 1 ? '' : 's'}`;
 
 /** whether the chant he made keeps the rule, and what to say */
@@ -426,7 +428,8 @@ export function musicLines(): string[] {
   for (let n = 3; n <= 6; n += 1) {
     for (const rule of [{ kind: 'count', n }, { kind: 'slow', n }, { kind: 'fast', n }] as MakeRule[]) out.push(MAKE_ASK(rule));
     out.push(`Yes! That was ${clapsWord(n)}.`);
-    for (let k = 1; k <= 12; k += 1) if (k !== n) out.push(`That was ${clapsWord(k)}. The chant needed ${n}.`);
+    /* he can make a chant of up to 16 claps */
+    for (let k = 1; k <= MAX_CLAPS; k += 1) if (k !== n) out.push(`That was ${clapsWord(k)}. The chant needed ${n}.`);
   }
   out.push(MAKE_ASK({ kind: 'speed-up' }));
   return [...new Set(out)];

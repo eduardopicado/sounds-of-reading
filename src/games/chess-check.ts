@@ -9,8 +9,9 @@ import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import {
-  CHECK_STEPS, PIECES, attacks, checkQuestion, kingOf, moves, squareName, type CheckQuestion, type CheckStep,
+  CHECK_STEPS, attacks, checkQuestion, kingOf, moves, squareName, type CheckQuestion, type CheckStep, type Kind,
 } from '../content/chess';
+import { CHECK_SAYS } from '../content/chess-says';
 import { mountMaths, type Kit } from './maths-kit';
 import { boardView } from './chess-kit';
 
@@ -40,7 +41,7 @@ function build(kit: Kit) {
     return ok;
   }
 
-  const nameAt = (q: CheckQuestion, sq: number): string => PIECES[q.board.get(sq)!.kind].name;
+  const kindAt = (q: CheckQuestion, sq: number): Kind => q.board.get(sq)!.kind;
 
   return {
     node,
@@ -55,7 +56,7 @@ function build(kit: Kit) {
       node.dataset.king = squareName(king);
 
       if (step.task === 'is') {
-        ask.textContent = 'Is the white king in check? Can a black piece take him?';
+        ask.textContent = CHECK_SAYS.is;
         say(ask.textContent);
         const answer = q.check ? 'Yes' : 'No';
         node.dataset.answer = answer;
@@ -67,12 +68,12 @@ function build(kit: Kit) {
           board.dots(attacks(q.answer[0], q.board));
         }
         return finish(picked === answer, q.check
-          ? `Check: the black ${nameAt(q, q.answer[0])} can take the king. Every dot is a square it attacks.`
-          : 'No check: no black piece can reach the white king.');
+          ? CHECK_SAYS.check(kindAt(q, q.answer[0]))
+          : CHECK_SAYS.none);
       }
 
       if (step.task === 'which') {
-        ask.textContent = 'The white king is in check. Tap the black piece giving check.';
+        ask.textContent = CHECK_SAYS.which;
         say(ask.textContent);
         return new Promise((resolve) => {
           board.onTap(async (sq) => {
@@ -83,13 +84,13 @@ function build(kit: Kit) {
             board.mark('picked', [king]);
             board.dots(attacks(q.answer[0], q.board));
             if (!ok) board.mark('miss', [sq]);
-            resolve(await finish(ok, `The ${nameAt(q, q.answer[0])} gives check: it can reach the king.`));
+            resolve(await finish(ok, CHECK_SAYS.gives(kindAt(q, q.answer[0]))));
           });
         });
       }
 
       /* escape: a square the king can go to that nothing attacks */
-      ask.textContent = 'The white king is in check. Move him to a safe square.';
+      ask.textContent = CHECK_SAYS.escape;
       say(ask.textContent);
       board.mark('picked', [king]);
       return new Promise((resolve) => {
@@ -105,9 +106,7 @@ function build(kit: Kit) {
             board.draw(after);
           } else board.mark('miss', [sq]);
           board.mark('hit', q.answer);
-          resolve(await finish(ok, ok ? 'The king is safe there.'
-            : step1 ? 'That square is attacked too: the king would still be in check. The safe squares are ringed.'
-              : 'The king moves one square. The safe squares are ringed.'));
+          resolve(await finish(ok, ok ? CHECK_SAYS.safe : step1 ? CHECK_SAYS.attacked : CHECK_SAYS.tooFar));
         });
       });
     },

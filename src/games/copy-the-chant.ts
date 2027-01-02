@@ -13,7 +13,7 @@ import { music, sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import { read, write } from '../lib/storage';
 import {
-  BPM, CELL_WORD, COPY_SAYS, MUSIC_STEPS, SAYS, chantWords, judgeBeat, judgeCopy, judgeMake, musicQuestion, onsets,
+  BPM, CELL_WORD, COPY_SAYS, MAX_CLAPS, MUSIC_STEPS, SAYS, chantWords, judgeBeat, judgeCopy, judgeMake, musicQuestion, onsets,
   type Cell, type MusicQuestion, type MusicStep, type Part,
 } from '../content/music';
 import { mountMaths, type Kit } from './maths-kit';
@@ -346,7 +346,7 @@ function build(kit: Kit) {
     const rule = q.rule ?? { kind: 'count', n: 4 };
     const line = el('div', { class: 'cc-line', 'aria-hidden': 'true' });
     const count = el('p', { class: 'cc-count', 'aria-live': 'polite' });
-    const saved = read<number[]>(MINE, []).filter((t) => typeof t === 'number' && t >= 0 && t < 20).slice(0, 16);
+    const saved = read<number[]>(MINE, []).filter((t) => typeof t === 'number' && t >= 0 && t < 20).slice(0, MAX_CLAPS);
     const mine = el('button', { class: 'btn ghost cc-mine', type: 'button', text: '⭐ My last chant', hidden: saved.length < 2 ? 'hidden' : undefined }) as HTMLButtonElement;
     mine.addEventListener('click', () => {
       mine.disabled = true;
@@ -357,7 +357,7 @@ function build(kit: Kit) {
     board.replaceChildren(padFor('👏', 'Clap', () => music.clap()), count, line, mine);
     await kit.say(q.ask, 300);
     kit.note(SAYS.ready, false);
-    const taps = await claps(16, (n) => { mine.hidden = true; count.textContent = '👏'.repeat(n); });
+    const taps = await claps(MAX_CLAPS, (n) => { mine.hidden = true; count.textContent = '👏'.repeat(n); });
     const res = judgeMake(rule, taps);
     /* the crowd claps it back, his claps along a line as they come */
     const end = Math.max(0.5, taps[taps.length - 1] ?? 0);

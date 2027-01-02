@@ -16,6 +16,7 @@ import {
   PAWN_STEPS, computerMove, moves, pawnStart, play, rankOf, squareName, winner,
   type Board, type PawnStep,
 } from '../content/chess';
+import { PAWNS_SAY } from '../content/chess-says';
 import { mountMaths, type Kit } from './maths-kit';
 import { boardView } from './chess-kit';
 
@@ -48,7 +49,7 @@ function build(kit: Kit) {
       let picked: number | null = null;
       let mine = true;
       ask.textContent = 'Get a pawn to the other end. Tap a pawn, then where it goes.';
-      say('Pawn Wars! Get one of your pawns to the other end before the computer does.');
+      say(PAWNS_SAY.ask);
       const show = (): void => {
         board.draw(pos);
         board.dots(picked === null ? [] : moves(picked, pos));
@@ -66,9 +67,8 @@ function build(kit: Kit) {
         const reached = [...pos].find(([sq, m]) => (m.colour === 'w' ? rankOf(sq) === 7 : rankOf(sq) === 0));
         if (reached) board.mark(won ? 'hit' : 'miss', [reached[0]]);
         const text = won
-          ? (reached ? 'You win! Your pawn got to the end.' : 'You win! The computer has no pawns left to move.')
-          : (reached ? 'The computer\'s pawn got through. Watch for a pawn that nothing can stop.'
-            : 'The computer wins: you have no pawn that can move.');
+          ? (reached ? PAWNS_SAY.won : PAWNS_SAY.wonAll)
+          : (reached ? PAWNS_SAY.lost : PAWNS_SAY.lostAll);
         if (won) sfx.cheer(); else sfx.wrong();
         kit.note(text, won);
         await kit.say(text, 3200);

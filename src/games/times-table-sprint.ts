@@ -28,7 +28,7 @@ import { sfx } from '../lib/sfx';
 import type { Utterance } from '../lib/speech';
 import { read, write } from '../lib/storage';
 import {
-  SPRINT_MS, TIMES_STEPS, askAgain, knowsStep, nextBox, spokenSum, spokenSumPt, sprintSays, timesHelp, timesQuestion,
+  SPRINT_MS, TIMES_STEPS, askAgain, knowsStep, nextBox, spokenSum, spokenSumPt, sprintFact, sprintSays, timesHelp, timesQuestion,
   type Climb, type SprintEnd, type SprintPace, type TimesQuestion, type TimesStep,
 } from '../content/maths';
 import type { Both } from '../content/pt';
@@ -219,7 +219,7 @@ function build(kit: Kit) {
 
       if (end === 'right') {
         sfx.right();
-        const fact = `${q.a} ${q.op} ${q.b} = ${q.answer}`;
+        const fact = sprintFact(q);
         await kit.heard(saySum({ en: fact, pt: fact }), 900);
         return true;
       }

@@ -16,9 +16,11 @@
  *    honest (see deviceVoiceOnly in src/lib/speech.ts);
  *  - the names of the sounds on their own ("sh", "ai", "a_e"): a voice reads
  *    them as letter names, which in a phonics app is worse than nothing;
- *  - sentences with a number or a name filled in, such as the maths
+ *  - sentences with numbers filled in many ways, such as most maths
  *    explanations: too many to record, and a sentence glued together from
- *    pieces sounds choppy. All three stay with the device voice.
+ *    pieces sounds choppy. Where there are few enough (the times tables,
+ *    the days and months, the chess pieces) every one is recorded. All
+ *    three groups stay with the device voice.
  *
  * Whole sentences do join well, so one that several lines share is recorded
  * once (recordings() below).
@@ -59,7 +61,11 @@ import {
   ALL_FAMILIES, ALL_PHRASES, ALL_SIGHT_WORDS, PRACTICE_SOUNDS, REAL_WORDS, buildWord,
 } from '../src/content/index';
 import { clipId, sentencesOf, speakable } from '../src/lib/clip-id';
-import { THEMES } from '../src/content/word-search';
+import { HELP_SAYS, THEMES } from '../src/content/word-search';
+import { SPELL_SAYS } from '../src/content/foosball';
+import { END_OR_INSIDE } from '../src/content/sort-sets';
+import { chessLines } from '../src/content/chess-says';
+import { dayAndMonthLines, shapeLines, timeLines, whiteboardLines } from '../src/content/maths-says';
 import { angleLines } from '../src/content/angles';
 import { partLines } from '../src/content/word-parts';
 import { storyLines } from '../src/content/stories';
@@ -106,7 +112,7 @@ import {
 } from '../src/content/commentary';
 import { TEAMS, flagCountries, real } from '../src/games/teams';
 import { RECORDED_NAMES } from '../src/lib/name';
-import { solidLines, surveyLines } from '../src/content/maths';
+import { solidLines, sprintLines, surveyLines } from '../src/content/maths';
 import { saysLines } from '../src/content/coach-says';
 import { ALL_BIG_WORDS, bigSaid } from '../src/content/big-words';
 
@@ -224,8 +230,20 @@ export const GAMES: Record<string, GameLines> = {
   'big-words': { en: () => ALL_BIG_WORDS.flatMap((w) => [w.text, bigSaid(w)]) },
   /* every question and every answer, for every team it can pick */
   survey: { en: () => surveyLines(flagCountries().map((t) => t.name)) },
-  /* the solids' faces, edges and corners, and roll, stack or slide */
-  shapes: { en: solidLines },
+  /* the flat shapes and the shirts, then the solids' faces, edges and corners, and roll, stack or slide */
+  shapes: { en: () => [...shapeLines(), ...solidLines()] },
+  /* every chess game but Board Squares */
+  chess: { en: chessLines },
+  /* left and right, turns, corners and flips: not the moves along the grid */
+  whiteboard: { en: whiteboardLines },
+  /* Match Clock's days, months and seasons */
+  'match-clock': { en: dayAndMonthLines },
+  /* Short Hand, Long Hand's times, to five minutes */
+  'clock-trainer': { en: timeLines },
+  /* every times table sum, its answer and how to get there; the device voice says the Portuguese */
+  sprint: { en: sprintLines },
+  /* the hints of Word Search, Foosball Words and Sound Sort, said around a word with its own recording */
+  hints: { en: () => [...Object.values(HELP_SAYS), ...Object.values(SPELL_SAYS), END_OR_INSIDE] },
   /* Read and Point's stories, a sentence and a word at a time, and Beat Your Time, which reads the same ones */
   stories: { en: () => [...storyLines(), ...beatLines()] },
   'flash-phrases': { en: phraseLines },
@@ -375,14 +393,15 @@ export function wanted(): string[] {
 type Env = Record<string, string | undefined>;
 
 /** the request for one clip. A single word gets a full stop, so it is said
-    as a statement and not as a question */
+    as a statement and not as a question; one that leads into the next
+    ("Listen:") is left open */
 export function ttsRequest(clip: Clip, env: Env, voiceId?: string): { url: string; init: RequestInit } {
   const key = env.ELEVENLABS_API_KEY;
   if (!key) throw new Error('ELEVENLABS_API_KEY is not set: see public/audio/README.md');
   const voice = voiceId ?? env[VOICE_ENV[clip.voice]];
   if (!voice) throw new Error(`${VOICE_ENV[clip.voice]} is not set: pick one with --voices`);
   const format = env.ELEVENLABS_FORMAT ?? 'mp3_44100_64';
-  const text = /[.!?…]$/.test(clip.text) ? clip.text : `${clip.text}.`;
+  const text = /[.!?…:]$/.test(clip.text) ? clip.text : `${clip.text}.`;
   const model = env.ELEVENLABS_MODEL ?? DEFAULT_MODEL;
   return {
     url: `${API}/text-to-speech/${encodeURIComponent(voice)}?output_format=${encodeURIComponent(format)}`,

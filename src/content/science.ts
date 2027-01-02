@@ -34,6 +34,7 @@ export const shuffle = <T>(list: readonly T[], r: Rand): T[] => {
   for (let i = out.length - 1; i > 0; i -= 1) { const j = int(r, i + 1); [out[i], out[j]] = [out[j], out[i]]; }
   return out;
 };
+const capital = (t: string): string => t[0].toUpperCase() + t.slice(1);
 const same = (keys: string[]): Record<string, string> => Object.fromEntries(keys.map((k) => [k, k]));
 
 /** a fixed question: the answer first among its options */
@@ -64,7 +65,16 @@ export const ACTIONS: [string, string, 'push' | 'pull'][] = [
   ['🧦', 'Take off a sock', 'pull'], ['🎣', 'Reel in a fish', 'pull'], ['🛷', 'Drag a sled up a hill', 'pull'],
   ['🗄️', 'Open a drawer by its handle', 'pull'], ['🎁', 'Open a Christmas cracker with a friend', 'pull'],
 ];
+/** which way a push or a pull sends a thing, and why */
+const WAY_SAYS = {
+  ask: (name: string, kind: 'push' | 'pull', from: string): string => `The ${name} is ${kind === 'push' ? 'pushed' : 'pulled'} from the ${from}. Which way will it move?`,
+  why: (kind: 'push' | 'pull', goes: string): string =>
+    (kind === 'push' ? `A push sends it away from the hand: to the ${goes}.` : `A pull brings it towards the hand: to the ${goes}.`),
+};
 const PUSH_WHY = { push: 'It moves away from you: that is a push.', pull: 'It comes towards you: that is a pull.' };
+
+const PUSH_ASK = 'Is it a push or a pull?';
+const DOES_ASK = 'What does the push or pull do?';
 
 export const FORCE_THINGS = [{ id: 'ball', pic: '⚽', name: 'ball' }, { id: 'box', pic: '📦', name: 'box' }, { id: 'cart', pic: '🛒', name: 'trolley' }];
 
@@ -98,6 +108,8 @@ export const SURFACE: Fixed[] = [
 ];
 
 export const DOES = { start: 'Starts it moving', stop: 'Stops it', turn: 'Turns it', shape: 'Changes its shape' };
+const doesWhy = (does: keyof typeof DOES): string =>
+  `It ${DOES[does].toLowerCase()}. A push or a pull can start something, stop it, turn it, or change its shape.`;
 export const WHAT_IT_DOES: [string, string, keyof typeof DOES][] = [
   ['🧤', 'The goalie catches the ball.', 'stop'], ['⚽', 'Kick-off: the ball sits still, then it is kicked.', 'start'],
   ['🗣️', 'A header sends the ball off the other way.', 'turn'], ['🟫', 'You squash a ball of play-dough flat.', 'shape'],
@@ -109,7 +121,7 @@ export const WHAT_IT_DOES: [string, string, keyof typeof DOES][] = [
 export function forceQuestion(task: string, r: Rand = Math.random): SciQuestion {
   if (task === 'push-pull') {
     const [pic, words, kind] = pickOf(ACTIONS, r);
-    return { task, ask: 'Is it a push or a pull?', picture: pic, caption: words, options: ['push', 'pull'], labels: { push: '🫸 Push', pull: '🫷 Pull' }, answer: kind, why: `${words}: ${PUSH_WHY[kind]}` };
+    return { task, ask: PUSH_ASK, picture: pic, caption: words, options: ['push', 'pull'], labels: { push: '🫸 Push', pull: '🫷 Pull' }, answer: kind, why: `${words}: ${PUSH_WHY[kind]}` };
   }
   if (task === 'which-way') {
     const thing = pickOf(FORCE_THINGS, r);
@@ -118,9 +130,9 @@ export function forceQuestion(task: string, r: Rand = Math.random): SciQuestion 
     /* a push sends it away from the hand; a pull brings it towards the hand */
     const goes = (kind === 'push') === (from === 'left') ? 'right' : 'left';
     return {
-      task, ask: `The ${thing.name} is ${kind === 'push' ? 'pushed' : 'pulled'} from the ${from}. Which way will it move?`,
+      task, ask: WAY_SAYS.ask(thing.name, kind, from),
       options: ['left', 'right'], labels: { left: '⬅️ Left', right: '➡️ Right' }, answer: goes, force: { thing: thing.pic, from, kind },
-      why: kind === 'push' ? `A push sends it away from the hand: to the ${goes}.` : `A pull brings it towards the hand: to the ${goes}.`,
+      why: WAY_SAYS.why(kind, goes),
     };
   }
   if (task === 'harder') return fixed(task, pickOf(HARDER, r), r);
@@ -128,8 +140,8 @@ export function forceQuestion(task: string, r: Rand = Math.random): SciQuestion 
   const [pic, words, does] = pickOf(WHAT_IT_DOES, r);
   const keys = Object.keys(DOES) as (keyof typeof DOES)[];
   return {
-    task, ask: 'What does the push or pull do?', picture: pic, caption: words, options: shuffle(keys, r), labels: DOES, answer: does,
-    why: `It ${DOES[does].toLowerCase()}. A push or a pull can start something, stop it, turn it, or change its shape.`,
+    task, ask: DOES_ASK, picture: pic, caption: words, options: shuffle(keys, r), labels: DOES, answer: does,
+    why: doesWhy(does),
   };
 }
 
@@ -151,6 +163,12 @@ export const THINGS: [string, string, boolean, string?][] = [
   ['🤖', 'a robot', false, 'It moves, but it does not grow, eat or have young.'], ['☁️', 'a cloud', false, 'It moves and changes, but it is not alive.'],
 ];
 
+const LIVING_SAYS = {
+  ask: (name: string): string => `Is ${name} living or not living?`,
+  living: (name: string): string => `${capital(name)} is living: it grows, needs food and water, and has young.`,
+  not: 'It does not grow, eat or breathe: it is not living.',
+};
+
 export const GROWS: [string, string, string, string][] = [
   ['🐣', 'a chick', '🐔', 'a hen'], ['🐛', 'a caterpillar', '🦋', 'a butterfly'], ['🐶', 'a puppy', '🐕', 'a dog'],
   ['🐱', 'a kitten', '🐈', 'a cat'], ['🌱', 'a seedling', '🌻', 'a sunflower'], ['👶', 'a baby', '🧑', 'a grown-up'],
@@ -165,6 +183,9 @@ export const CYCLES: { name: string; stages: { pic: string; name: string }[] }[]
   { name: 'a person', stages: [{ pic: '👶', name: 'baby' }, { pic: '🧒', name: 'child' }, { pic: '🧑', name: 'grown-up' }, { pic: '🧓', name: 'older person' }] },
 ];
 
+/** a life cycle in order, said: "Egg, then chick, then hen." */
+const stagesSaid = (c: (typeof CYCLES)[number]): string => `${capital(c.stages.map((s) => s.name).join(', then '))}.`;
+
 export const NEEDS: Fixed[] = [
   { ask: 'What does a plant need to grow?', picture: '🌱', options: ['Water', 'Paint', 'A blanket'], why: 'Plants need water, light and air to grow.' },
   { ask: 'What does a plant need from the sky?', picture: '🌱', options: ['Sunlight', 'Snow', 'Rocks'], why: 'Plants need light from the Sun to make their food.' },
@@ -178,26 +199,26 @@ export function lifeQuestion(task: string, r: Rand = Math.random): SciQuestion {
   if (task === 'living') {
     const [pic, name, alive, tricky] = pickOf(THINGS, r);
     return {
-      task, ask: `Is ${name} living or not living?`, picture: pic, caption: name, options: ['living', 'not'], labels: { living: '🌱 Living', not: '🪨 Not living' },
-      answer: alive ? 'living' : 'not', why: alive ? `${name[0].toUpperCase()}${name.slice(1)} is living: it grows, needs food and water, and has young.` : tricky ?? 'It does not grow, eat or breathe: it is not living.',
+      task, ask: LIVING_SAYS.ask(name), picture: pic, caption: name, options: ['living', 'not'], labels: { living: '🌱 Living', not: '🪨 Not living' },
+      answer: alive ? 'living' : 'not', why: alive ? LIVING_SAYS.living(name) : tricky ?? LIVING_SAYS.not,
     };
   }
   if (task === 'grows') {
-    const [pic, young, adultPic, adult] = pickOf(GROWS, r);
+    const [pic, young, , adult] = pickOf(GROWS, r);
     const others = shuffle(GROWS.filter((g) => g[3] !== adult), r).slice(0, 2);
     const options = shuffle([adult, ...others.map((g) => g[3])], r);
     const pics = Object.fromEntries([...GROWS.map((g) => [g[3], g[2]])]);
     return {
       task, ask: `What does ${young} grow into?`, picture: pic || undefined, caption: young, options,
-      labels: Object.fromEntries(options.map((o) => [o, `${pics[o]} ${o[0].toUpperCase()}${o.slice(1)}`])), answer: adult,
-      why: `${young[0].toUpperCase()}${young.slice(1)} grows into ${adult}.${adultPic ? '' : ''}`,
+      labels: Object.fromEntries(options.map((o) => [o, `${pics[o]} ${capital(o)}`])), answer: adult,
+      why: `${capital(young)} grows into ${adult}.`,
     };
   }
   if (task === 'cycle') {
     const c = pickOf(CYCLES, r);
     return {
       task, ask: `Put the life cycle of ${c.name} in order.`, options: [], labels: {}, answer: c.stages.map((s) => s.name).join(', '), order: c.stages,
-      why: `${c.stages.map((s) => s.name).join(', then ')}.`.replace(/^./, (x) => x.toUpperCase()),
+      why: stagesSaid(c),
     };
   }
   return fixed(task, pickOf(NEEDS, r), r);
@@ -254,13 +275,13 @@ export function materialQuestion(task: string, r: Rand = Math.random): SciQuesti
     const options = shuffle([m, ...shuffle(MATERIALS.filter((x) => x !== m), r).slice(0, 2)], r);
     return {
       task, ask: `What is ${name} made of?`, picture: pic, caption: name, options, labels: Object.fromEntries(options.map((o) => [o, o[0].toUpperCase() + o.slice(1)])),
-      answer: m, why: `${name[0].toUpperCase()}${name.slice(1)} is made of ${m}.`,
+      answer: m, why: `${capital(name)} is made of ${m}.`,
     };
   }
   if (task === 'property') {
     const m = pickOf(MATERIALS, r);
     const [yes, ...no] = PROPERTY[m];
-    return fixed(task, { ask: `What is ${m} like?`, caption: m, options: [yes, ...no], why: `${m[0].toUpperCase()}${m.slice(1)} is ${yes}.` }, r);
+    return fixed(task, { ask: `What is ${m} like?`, caption: m, options: [yes, ...no], why: `${capital(m)} is ${yes}.` }, r);
   }
   if (task === 'best') return fixed(task, pickOf(BEST, r), r);
   return fixed(task, pickOf(CHANGE, r), r);
@@ -302,11 +323,13 @@ export const SEASONS: Fixed[] = [
   { ask: 'In Australia, which season is July in?', picture: '🗓️', options: ['Winter', 'Summer', 'Spring', 'Autumn'], why: 'In Australia, July is in winter.' },
 ];
 
+const weatherSaid = (name: string): string => `It is ${name.toLowerCase()}.`;
+
 export function weatherQuestion(task: string, r: Rand = Math.random): SciQuestion {
   if (task === 'weather') {
     const [pic, name] = pickOf(WEATHER, r);
     const options = shuffle([name, ...shuffle(WEATHER.filter((w) => w[1] !== name), r).slice(0, 2).map((w) => w[1])], r);
-    return { task, ask: 'What is the weather?', picture: pic, options, labels: same(options), answer: name, why: `It is ${name.toLowerCase()}.` };
+    return { task, ask: 'What is the weather?', picture: pic, options, labels: same(options), answer: name, why: weatherSaid(name) };
   }
   if (task === 'wear') return fixed(task, pickOf(WEAR, r), r);
   if (task === 'sun') return fixed(task, pickOf(SUN, r), r);
@@ -315,15 +338,31 @@ export function weatherQuestion(task: string, r: Rand = Math.random): SciQuestio
 
 export const CHEERS = { force: 'Good pushing and pulling!', life: 'Good science!', material: 'Good choosing!', weather: 'Good weather watching!' };
 
+/** a question as it is said: what the picture shows first, unless the
+    question names it already */
+export const questionSaid = (q: Pick<SciQuestion, 'task' | 'ask' | 'caption'>): string =>
+  (q.caption && !['living', 'made-of', 'grows', 'property'].includes(q.task)
+    ? `${q.caption}${/[.!?]$/.test(q.caption) ? '' : '.'} ${q.ask}` : q.ask);
+
 /** the lines that are always the same, for the recordings */
 export function scienceLines(): string[] {
-  const out: string[] = [...Object.values(CHEERS), 'Is it a push or a pull?', 'What does the push or pull do?', 'What is the weather?'];
-  for (const [, w, k] of ACTIONS) out.push(`${w}: ${PUSH_WHY[k]}`);
+  const out: string[] = [...Object.values(CHEERS), PUSH_ASK, DOES_ASK, 'What is the weather?'];
+  for (const [, w, k] of ACTIONS) out.push(questionSaid({ task: 'push-pull', caption: w, ask: PUSH_ASK }), `${w}: ${PUSH_WHY[k]}`);
+  for (const kind of ['push', 'pull'] as const) {
+    for (const side of ['left', 'right']) {
+      out.push(WAY_SAYS.why(kind, side), `Yes! ${WAY_SAYS.why(kind, side)}`);
+      for (const thing of FORCE_THINGS) out.push(WAY_SAYS.ask(thing.name, kind, side));
+    }
+  }
+  for (const [, w, does] of WHAT_IT_DOES) out.push(questionSaid({ task: 'what-it-does', caption: w, ask: DOES_ASK }), doesWhy(does));
+  for (const [, name, alive] of THINGS) out.push(LIVING_SAYS.ask(name), alive ? LIVING_SAYS.living(name) : LIVING_SAYS.not);
+  for (const c of CYCLES) out.push(stagesSaid(c));
+  for (const [, name] of WEATHER) out.push(weatherSaid(name));
   for (const f of [...HARDER, ...SURFACE, ...NEEDS, ...BEST, ...CHANGE, ...WEAR, ...SUN, ...SEASONS]) out.push(f.ask, f.why);
   for (const [, , , tricky] of THINGS) if (tricky) out.push(tricky);
-  for (const [, young, , adult] of GROWS) out.push(`What does ${young} grow into?`, `${young[0].toUpperCase()}${young.slice(1)} grows into ${adult}.`);
+  for (const [, young, , adult] of GROWS) out.push(`What does ${young} grow into?`, `${capital(young)} grows into ${adult}.`);
   for (const c of CYCLES) out.push(`Put the life cycle of ${c.name} in order.`);
-  for (const [, name, m] of MADE_OF) out.push(`What is ${name} made of?`, `${name[0].toUpperCase()}${name.slice(1)} is made of ${m}.`);
-  for (const m of MATERIALS) out.push(`What is ${m} like?`, `${m[0].toUpperCase()}${m.slice(1)} is ${PROPERTY[m][0]}.`);
+  for (const [, name, m] of MADE_OF) out.push(`What is ${name} made of?`, `${capital(name)} is made of ${m}.`);
+  for (const m of MATERIALS) out.push(`What is ${m} like?`, `${capital(m)} is ${PROPERTY[m][0]}.`);
   return [...new Set(out)];
 }

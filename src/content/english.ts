@@ -36,10 +36,11 @@ const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
 export type Kind = 'n' | 'v' | 'd';
 export const KIND_NAME: Record<Kind, string> = { n: 'naming word', v: 'doing word', d: 'describing word' };
 export const POSITION: Record<Kind, string> = { n: 'Defence', v: 'Midfield', d: 'Attack' };
+/** a sentence of its own, so it is recorded once and not with every word */
 export const KIND_WHY: Record<Kind, string> = {
-  n: 'names a person, an animal, a place or a thing',
-  v: 'says what someone or something does',
-  d: 'tells you more about a naming word: what it is like',
+  n: 'It names a person, an animal, a place or a thing.',
+  v: 'It says what someone or something does.',
+  d: 'It tells you more about a naming word: what it is like.',
 };
 
 export interface Tagged { words: string[]; kinds: (Kind | null)[]; end: string }
@@ -78,6 +79,21 @@ export interface WordQuestion {
   why: string;
 }
 
+/** what Word Positions asks and says, in one place for the recordings */
+const KIND_SAYS = {
+  where: (word: string): string => `Where does "${word}" play?`,
+  plays: (word: string, kind: Kind): string => `"${word}" is a ${KIND_NAME[kind]}. ${KIND_WHY[kind]} ${POSITION[kind]}!`,
+  is: (word: string, kind: Kind): string => `"${word}" is the ${KIND_NAME[kind]}. ${KIND_WHY[kind]}`,
+  every: 'Tap every naming word, then press Done.',
+  /** every naming word in a sentence, in order */
+  named: (words: readonly string[]): string => `The naming words are ${words.map((w) => `"${w.toLowerCase()}"`).join(' and ')}.`,
+};
+/** where the words of a kind are in a sentence */
+const placesOf = (t: Tagged, kind: Kind): number[] => t.kinds.flatMap((k, i) => (k === kind ? [i] : []));
+/** the sentences for "the naming word": one of that kind, and no other */
+const withOne = (kind: Kind): Tagged[] => TAGGED.filter((x) => count(x, kind) === 1);
+const WITH_MANY = TAGGED.filter((x) => count(x, 'n') >= 2);
+
 export function wordQuestion(task: WordTask, r: Rand = Math.random): WordQuestion {
   if (task === 'position') {
     const t = pickOf(TAGGED, r);
@@ -85,24 +101,23 @@ export function wordQuestion(task: WordTask, r: Rand = Math.random): WordQuestio
     const at = pickOf(places, r);
     const kind = t.kinds[at]!;
     return {
-      task, sentence: t, at, answer: [at], kind, ask: `Where does "${t.words[at]}" play?`,
-      why: `"${t.words[at]}" is a ${KIND_NAME[kind]}: it ${KIND_WHY[kind]}. ${POSITION[kind]}!`,
+      task, sentence: t, at, answer: [at], kind, ask: KIND_SAYS.where(t.words[at]), why: KIND_SAYS.plays(t.words[at], kind),
     };
   }
   if (task === 'every') {
-    const t = pickOf(TAGGED.filter((x) => count(x, 'n') >= 2), r);
-    const answer = t.kinds.flatMap((k, i) => (k === 'n' ? [i] : []));
+    const t = pickOf(WITH_MANY, r);
+    const answer = placesOf(t, 'n');
     return {
-      task, sentence: t, answer, kind: 'n', ask: 'Tap every naming word, then press Done.',
-      why: `The naming words are ${answer.map((i) => `"${t.words[i].toLowerCase()}"`).join(' and ')}.`,
+      task, sentence: t, answer, kind: 'n', ask: KIND_SAYS.every,
+      why: KIND_SAYS.named(answer.map((i) => t.words[i])),
     };
   }
   const kind = TASK_KIND[task];
-  const t = pickOf(TAGGED.filter((x) => count(x, kind) === 1), r);
+  const t = pickOf(withOne(kind), r);
   const at = t.kinds.indexOf(kind);
   return {
     task, sentence: t, answer: [at], kind, ask: `Tap the ${KIND_NAME[kind]}.`,
-    why: `"${t.words[at]}" is the ${KIND_NAME[kind]}: it ${KIND_WHY[kind]}.`,
+    why: KIND_SAYS.is(t.words[at], kind),
   };
 }
 
@@ -123,6 +138,7 @@ function related(w: string): Set<string> {
   for (const x of [...out]) for (const y of [...oppositesOf(x), ...sameAs(x)]) out.add(y);
   return out;
 }
+const whichAsk = (a: string, b: string): string => `"${a}" and "${b}": are they opposites, or do they mean the same?`;
 const ALL_WORDS = [...new Set([...OPPOSITE_PAIRS, ...SAME_PAIRS].flat())];
 
 export type WordsTask = 'opposite' | 'same' | 'which' | 'join' | 'split';
@@ -158,7 +174,7 @@ export function wordsQuestion(task: WordsTask, r: Rand = Math.random): WordsQues
     const same = r() < 0.5;
     const [a, b] = pickOf(same ? SAME_PAIRS : OPPOSITE_PAIRS, r);
     return {
-      task, ask: `"${a}" and "${b}": are they opposites, or do they mean the same?`, shown: `${a}   ${b}`,
+      task, ask: whichAsk(a, b), shown: `${a}   ${b}`,
       options: ['opposite', 'same'], answer: same ? 'same' : 'opposite',
       why: same ? `${cap(a)} and ${b} mean the same.` : `${cap(a)} and ${b} are opposites.`,
     };
@@ -223,6 +239,9 @@ export interface StoryQuestion {
   why: string;
 }
 
+/** pictures in order, said: "Egg, then chick, then hen." */
+const inOrder = (set: readonly { name: string }[]): string => `${cap(set.map((p) => p.name).join(', then '))}.`;
+
 export function storyQuestion(task: StoryTask, r: Rand = Math.random): StoryQuestion {
   if (task === 'next') {
     const set = pickOf(PICTURE_SETS, r);
@@ -230,12 +249,12 @@ export function storyQuestion(task: StoryTask, r: Rand = Math.random): StoryQues
     const others = shuffle(PICTURE_SETS.filter((s) => s !== set).map((s) => s[s.length - 1]), r).slice(0, 2);
     return {
       task, ask: 'What comes next?', pictures: set, options: shuffle([last, ...others].map((p) => p.emoji), r), answer: last.emoji,
-      why: `${cap(set.map((p) => p.name).join(', then '))}.`,
+      why: inOrder(set),
     };
   }
   if (task === 'pictures') {
     const set = pickOf(PICTURE_SETS, r);
-    return { task, ask: 'Tap the pictures in order: first, next, last.', pictures: set, order: set.map((p) => p.emoji), why: `${cap(set.map((p) => p.name).join(', then '))}.` };
+    return { task, ask: 'Tap the pictures in order: first, next, last.', pictures: set, order: set.map((p) => p.emoji), why: inOrder(set) };
   }
   if (task === 'three' || task === 'four') {
     const set = pickOf(SENTENCE_SETS.filter((s) => s.length === (task === 'three' ? 3 : 4)), r);
@@ -249,9 +268,16 @@ export const CHEERS = { positions: 'Good word sorting!', words: 'Good word work!
 
 /** the lines that are always the same, for the recordings */
 export function englishLines(): string[] {
-  const out: string[] = [...Object.values(CHEERS), 'Tap every naming word, then press Done.', 'What comes next?',
+  const out: string[] = [...Object.values(CHEERS), KIND_SAYS.every, 'What comes next?',
     'Tap the pictures in order: first, next, last.', 'Tap the sentences in order: what happened first?'];
-  for (const k of ['n', 'v', 'd'] as Kind[]) out.push(`Tap the ${KIND_NAME[k]}.`);
+  for (const k of ['n', 'v', 'd'] as Kind[]) {
+    out.push(`Tap the ${KIND_NAME[k]}.`);
+    for (const t of withOne(k)) out.push(KIND_SAYS.is(t.words[t.kinds.indexOf(k)], k));
+    for (const t of TAGGED) for (const i of placesOf(t, k)) out.push(KIND_SAYS.where(t.words[i]), KIND_SAYS.plays(t.words[i], k));
+  }
+  for (const t of WITH_MANY) out.push(KIND_SAYS.named(placesOf(t, 'n').map((i) => t.words[i])));
+  for (const [a, b] of [...OPPOSITE_PAIRS, ...SAME_PAIRS]) out.push(whichAsk(a, b));
+  for (const set of PICTURE_SETS) out.push(inOrder(set), `Yes! ${inOrder(set)}`);
   for (const [a, b] of OPPOSITE_PAIRS) out.push(`What is the opposite of "${a}"?`, `What is the opposite of "${b}"?`, `${cap(a)} and ${b} are opposites.`, `${cap(b)} and ${a} are opposites.`);
   for (const [a, b] of SAME_PAIRS) out.push(`Which word means the same as "${a}"?`, `Which word means the same as "${b}"?`, `${cap(a)} and ${b} mean the same.`, `${cap(b)} and ${a} mean the same.`);
   for (const c of COMPOUNDS) out.push(`Which word goes with "${c.a}" to make a new word?`, `${cap(c.a)} and ${c.b} make ${c.word}.`, `Which two words make "${c.word}"?`, `${cap(c.word)} is ${c.a} and ${c.b}.`);

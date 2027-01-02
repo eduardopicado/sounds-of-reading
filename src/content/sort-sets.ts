@@ -53,6 +53,8 @@ export const SORT_SETS: SortSet[] = [
  *   only seeing the word can tell them apart, and it stays shown.
  */
 export type SortBy = 'listen' | 'rule' | 'look';
+/** the clue after a word whose spelling a rule decides */
+export const END_OR_INSIDE = 'Listen: is the sound at the end of the word, or inside it?';
 export function sortBy(bins: Sound[]): SortBy {
   const byPhoneme = new Map<string, Sound[]>();
   for (const s of bins) byPhoneme.set(s.phoneme ?? s.id, [...(byPhoneme.get(s.phoneme ?? s.id) ?? []), s]);

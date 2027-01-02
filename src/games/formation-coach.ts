@@ -11,7 +11,7 @@ import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import {
-  FORMATION_STEPS, MAKE_SAYS, ZONES, ZONE_LABEL, formationQuestion, written, type FormationQuestion, type FormationStep, type Zone,
+  FORMATION_STEPS, MAKE_SAYS, ZONES, ZONE_LABEL, asSaid, formationQuestion, written, type FormationQuestion, type FormationStep, type Zone,
 } from '../content/formations';
 import { mountMaths, type Kit } from './maths-kit';
 
@@ -41,7 +41,7 @@ function build(kit: Kit) {
     const said = ok ? `Yes! ${why}` : why;
     if (ok) sfx.cheer(); else sfx.wrong();
     kit.note(said, ok);
-    await kit.say(said, ok ? 2400 : 3600);
+    await kit.say(asSaid(said), ok ? 2400 : 3600);
     return ok;
   }
 
@@ -121,7 +121,7 @@ function build(kit: Kit) {
       node.dataset.answer = q.answer;
       /* a formation never broken over two lines on screen: 3‑?‑2 */
       ask.textContent = q.ask.replace(/([\d?])-(?=[\d?])/g, '$1\u2011');
-      say(q.caption ? `${q.caption}. ${q.ask}` : q.ask);
+      say(asSaid(q.caption ? `${q.caption}. ${q.ask}` : q.ask));
       if (q.task === 'zone') return pitch(q);
       if (q.task === 'make') {
         node.insertBefore(ask, board);

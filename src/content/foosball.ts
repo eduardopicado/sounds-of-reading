@@ -96,6 +96,9 @@ export function unfit(parts: readonly string[], own?: readonly string[]): boolea
   return false;
 }
 
+/** what a wrong lane says, in parts: the words in between have recordings of their own */
+export const SPELL_SAYS = { says: 'That says…', no: 'Not quite.', listen: 'Listen:' };
+
 export interface FoosQuestion {
   target: Cut;
   /** the players on each rod, top to bottom, the right one among them */

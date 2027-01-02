@@ -21,9 +21,10 @@ import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import { pick } from '../lib/random';
 import {
-  BOARD_STEPS, GRID, NORTH_OF, STEP_OF, TURN_NAME, boardQuestion, compassHelp, gridRef, moveWords, turnWhy,
+  BOARD_STEPS, GRID, NORTH_OF, STEP_OF, boardQuestion, compassHelp, gridRef, moveWords,
   type BoardQuestion, type BoardStep, type Compass, type Dir,
 } from '../content/maths';
+import { BOARD_SAYS } from '../content/maths-says';
 import { mountMaths, type Kit } from './maths-kit';
 import { player } from './teams';
 import { svg } from '../ui/writing';
@@ -46,11 +47,6 @@ const ARROW: Record<Dir | Compass, string> = {
 };
 const ANGLE: Record<Dir, number> = { up: 0, right: 90, down: 180, left: 270 };
 const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
-const TURN_WORDS: Partial<Record<BoardQuestion['turn'], string>> = {
-  'quarter-clockwise': 'a quarter turn clockwise, the way a clock goes',
-  'quarter-anticlockwise': 'a quarter turn anticlockwise, the other way',
-  half: 'a half turn',
-};
 const TURN_SIGN: Record<BoardQuestion['turn'], string> = {
   'quarter-clockwise': '↻ ¼', 'quarter-anticlockwise': '↺ ¼', half: '⟲ ½',
   'three-quarter-clockwise': '↻ ¾', 'three-quarter-anticlockwise': '↺ ¾',
@@ -101,12 +97,12 @@ function build(kit: Kit) {
   async function side(q: BoardQuestion): Promise<boolean> {
     board.replaceChildren(el('div', { class: 'cw-row' }, ...Array.from({ length: GRID }, (_, i) =>
       el('span', { class: 'cw-spot' }, i === q.keeper ? player(kit.rival(), 74, 'keeper') : i === q.ball ? el('span', { class: 'cw-ball', text: '⚽' }) : ''))));
-    ask.textContent = 'Is the ball on the left or the right of the keeper?';
+    ask.textContent = BOARD_SAYS.side;
     say(ask.textContent);
     const answer = cap(q.answer);
     const picked = await kit.choices.askWords(['Left', 'Right']);
     kit.choices.revealWord(answer, picked);
-    return finish(picked === answer, `The ball is on the ${q.answer} of the keeper.`);
+    return finish(picked === answer, BOARD_SAYS.isOn(q.answer));
   }
 
   function grid(q: BoardQuestion, step: BoardStep): Promise<boolean> {
@@ -158,14 +154,13 @@ function build(kit: Kit) {
     const arrow = svg('svg', { class: 'cw-facing', viewBox: '0 0 100 100', role: 'img', 'aria-label': `He is facing ${facing}` },
       svg('path', { d: 'M50 8 L80 44 H60 V92 H40 V44 H20 Z', class: 'cw-arrow', transform: `rotate(${ANGLE[q.facing]} 50 50)` }));
     board.replaceChildren(el('div', { class: 'cw-turn' }, ...(step.compass ? [rose(4)] : []), arrow, el('span', { class: 'cw-turn-sign', text: TURN_SIGN[q.turn] })));
-    ask.textContent = `He is facing ${facing}. He makes ${step.compass ? TURN_NAME[q.turn] : TURN_WORDS[q.turn]}. Which way is he facing now?`;
+    ask.textContent = BOARD_SAYS.turn(q.facing, q.turn, !!step.compass);
     say(ask.textContent);
     const answer = name(q.answer as Dir);
     const picked = await kit.choices.askWords((['up', 'right', 'down', 'left'] as Dir[]).map(name));
     kit.choices.revealWord(answer, picked);
     arrow.querySelector('path')?.setAttribute('transform', `rotate(${ANGLE[q.answer as Dir]} 50 50)`);
-    return finish(picked === answer, step.compass ? turnWhy(q.facing, q.turn)
-      : `From ${q.facing}, ${TURN_WORDS[q.turn]!.split(',')[0]} leaves him facing ${q.answer}.`);
+    return finish(picked === answer, BOARD_SAYS.turned(q.facing, q.turn, !!step.compass));
   }
 
   /** a grid with letters across the top and numbers down the side: tap the
@@ -238,17 +233,14 @@ function build(kit: Kit) {
       svg('path', { d: `M${at(0, len)} L${c} ${c} L${at(q.angle, len)}`, class: 'cw-angle' }));
     const g = svg('svg', { class: 'cw-corner', viewBox: '0 0 200 200', role: 'img', 'aria-label': 'Two lines meeting at a corner' }, corner);
     board.replaceChildren(g);
-    ask.textContent = 'Is this corner a right angle? Or is it smaller, or bigger?';
+    ask.textContent = BOARD_SAYS.angle;
     say(ask.textContent);
     const answer = ANGLE_WORDS[q.answer as keyof typeof ANGLE_WORDS];
     const picked = await kit.choices.askWords(Object.values(ANGLE_WORDS));
     kit.choices.revealWord(answer, picked);
     /* the square corner of a page, laid on the first line, to hold it against */
     corner.append(svg('path', { d: `M${at(90, len)} L${c} ${c} M${at(0, 18)} L${at(45, 18 * Math.SQRT2)} L${at(90, 18)}`, class: 'cw-right' }));
-    const how = q.answer === 'right' ? 'A right angle: a square corner, like the corner of a page.'
-      : q.answer === 'smaller' ? 'Smaller than a right angle: it is sharper than the square corner of a page.'
-        : 'Bigger than a right angle: it opens wider than the square corner of a page.';
-    return finish(picked === answer, how);
+    return finish(picked === answer, BOARD_SAYS.isAngle[q.answer]);
   }
 
   async function transform(q: BoardQuestion): Promise<boolean> {
@@ -261,15 +253,12 @@ function build(kit: Kit) {
       svg('path', { d: 'M160 100 H240', class: 'cw-move' }), svg('path', { d: 'M228 88 L242 100 L228 112', class: 'cw-move' }),
       svg('path', { d: L_SHAPE, class: 'cw-shape after', transform: after }));
     board.replaceChildren(g);
-    ask.textContent = 'The coach moved the shape. Was it a flip, a slide or a turn?';
+    ask.textContent = BOARD_SAYS.moved;
     say(ask.textContent);
     const options = ['flip', 'slide', 'turn'];
     const picked = await kit.choices.askWords(options);
     kit.choices.revealWord(q.answer, picked);
-    const how = q.done === 'slide' ? 'A slide: it moved along but still faces the same way.'
-      : q.done === 'flip' ? 'A flip: it is the other way round, like in a mirror.'
-        : 'A turn: it spun round, like the hands of a clock.';
-    return finish(picked === q.answer, how);
+    return finish(picked === q.answer, BOARD_SAYS.isMove[q.done]);
   }
 
   return {

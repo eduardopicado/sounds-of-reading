@@ -60,8 +60,9 @@ export const ZONE_LABEL: Record<Zone, string> = { attack: 'Attack', midfield: 'M
 
 /* ── formations ──────────────────────────────────────────────────────── */
 
+type Formation = [number, number, number];
 /** defenders, midfielders, forwards: always 10 */
-export const FORMATIONS: [number, number, number][] = [[4, 4, 2], [4, 3, 3], [3, 5, 2], [4, 5, 1], [5, 3, 2], [3, 4, 3], [4, 2, 4]];
+export const FORMATIONS: Formation[] = [[4, 4, 2], [4, 3, 3], [3, 5, 2], [4, 5, 1], [5, 3, 2], [3, 4, 3], [4, 2, 4]];
 export const written = (f: readonly number[]): string => f.join('-');
 
 /* ── the questions ───────────────────────────────────────────────────── */
@@ -80,7 +81,7 @@ export interface FormationQuestion {
   ask: string;
   position?: Position;
   /** the formation asked about or to set up, and for a sum the line hidden */
-  formation?: [number, number, number];
+  formation?: Formation;
   hidden?: number;
   caption?: string;
   options: string[];
@@ -91,6 +92,27 @@ export interface FormationQuestion {
 
 const LINE = ['defenders', 'midfielders', 'forwards'];
 
+/** what the sums ask, and how each is worked out */
+const SUM_SAYS = {
+  team: (f: Formation): string => `A team plays ${written(f)}. With the goalkeeper, how many players is that?`,
+  teamWhy: (f: Formation): string => `${f.join(' + ')} is 10, and the goalkeeper makes 11.`,
+  line: (f: Formation, line: number): string => `In ${written(f)}, how many ${LINE[line]} are there?`,
+  lineWhy: (f: Formation): string => `${written(f)} is ${f[0]} defenders, ${f[1]} midfielders and ${f[2]} forwards.`,
+  out: (f: Formation): string => `In ${written(f)}, how many outfield players are there, not counting the goalkeeper?`,
+  outWhy: (f: Formation): string => `${f.join(' + ')} is 10.`,
+  hidden: (f: Formation, line: number): string =>
+    `There are 10 outfield players in ${f.map((n, i) => (i === line ? '?' : String(n))).join('-')}. How many ${LINE[line]}?`,
+  hiddenWhy: (f: Formation, line: number): string => {
+    const [a, b] = f.filter((_, i) => i !== line);
+    return `${a} + ${b} is ${a + b}, and ${f[line]} more makes 10.`;
+  },
+};
+
+/** as it is said: the line he has to work out, "4-?-3", is "4, blank, 3",
+    and a sum has its plus */
+export const asSaid = (text: string): string => text.replace(/ \+ /g, ' plus ')
+  .replace(/[\d?](-[\d?]){2}/, (f) => (f.includes('?') ? f.replace('?', 'blank').replace(/-/g, ', ') : f));
+
 /** the sum questions: how many altogether, in a line, or the line hidden */
 function countQuestion(r: Rand): FormationQuestion {
   const f = pickOf(FORMATIONS, r);
@@ -100,25 +122,23 @@ function countQuestion(r: Rand): FormationQuestion {
   let why: string;
   let hidden: number | undefined;
   if (kind === 0) {
-    ask = `A team plays ${written(f)}. With the goalkeeper, how many players is that?`;
+    ask = SUM_SAYS.team(f);
     answer = 11;
-    why = `${f.join(' + ')} is 10, and the goalkeeper makes 11.`;
+    why = SUM_SAYS.teamWhy(f);
   } else if (kind === 1) {
     const line = int(r, 3);
-    ask = `In ${written(f)}, how many ${LINE[line]} are there?`;
+    ask = SUM_SAYS.line(f, line);
     answer = f[line];
-    why = `${written(f)} is ${f[0]} defenders, ${f[1]} midfielders and ${f[2]} forwards.`;
+    why = SUM_SAYS.lineWhy(f);
   } else if (kind === 2) {
-    ask = `In ${written(f)}, how many outfield players are there, not counting the goalkeeper?`;
+    ask = SUM_SAYS.out(f);
     answer = 10;
-    why = `${f.join(' + ')} is 10.`;
+    why = SUM_SAYS.outWhy(f);
   } else {
     hidden = int(r, 3);
-    const shown = f.map((n, i) => (i === hidden ? '?' : String(n))).join('-');
-    ask = `There are 10 outfield players in ${shown}. How many ${LINE[hidden]}?`;
+    ask = SUM_SAYS.hidden(f, hidden);
     answer = f[hidden];
-    const others = f.filter((_, i) => i !== hidden);
-    why = `${others.join(' + ')} is ${others[0] + others[1]}, and ${answer} more makes 10.`;
+    why = SUM_SAYS.hiddenWhy(f, hidden);
   }
   const near = [answer + 1, answer - 1, answer + 2, answer - 2].filter((n) => n >= 0 && n !== answer);
   const options = shuffle([answer, ...shuffle(near, r).slice(0, 2)], r).map(String);
@@ -146,6 +166,11 @@ export function formationLines(): string[] {
   const both = (why: string): void => { out.push(why, `Yes! ${why}`); };
   for (const [job, p] of JOBS) { out.push(`${job}. ${ASK.job}`); both(jobWhy(job, p)); }
   for (const p of POSITIONS) { out.push(ASK.zone(p)); both(zoneWhy(p)); }
-  for (const f of FORMATIONS) { out.push(ASK.make(f)); both(MAKE_SAYS.ok(f)); }
+  for (const f of FORMATIONS) {
+    out.push(ASK.make(f), SUM_SAYS.team(f), SUM_SAYS.out(f));
+    both(MAKE_SAYS.ok(f));
+    for (const why of [SUM_SAYS.teamWhy(f), SUM_SAYS.lineWhy(f), SUM_SAYS.outWhy(f)]) both(asSaid(why));
+    LINE.forEach((_, i) => { out.push(SUM_SAYS.line(f, i), asSaid(SUM_SAYS.hidden(f, i))); both(asSaid(SUM_SAYS.hiddenWhy(f, i))); });
+  }
   return [...new Set(out)];
 }

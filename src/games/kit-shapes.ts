@@ -18,6 +18,7 @@ import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import { pick } from '../lib/random';
 import { SHAPE_STEPS, partsWhy, shapeQuestion, sidesOf, type Shape3D, type ShapeQuestion, type ShapeStep } from '../content/maths';
+import { SHAPES_SAY, SHIRT_NOT, SHIRT_SAME } from '../content/maths-says';
 import { mountMaths, type Kit } from './maths-kit';
 import { strong } from './teams';
 import { svg } from '../ui/writing';
@@ -101,28 +102,22 @@ function shirt(same: boolean, main: string, other: string): { node: SVGSVGElemen
   g.append(svg('path', { d: body, fill: main, class: 'ks-shirt' }));
   const designs = same
     ? [
-      { why: 'a stripe down the middle', parts: [svg('rect', { x: 88, y: 25, width: 24, height: 155, fill: other })] },
-      { why: 'both sleeves the same', parts: [svg('path', { d: 'M20 55 L40 90 L55 80 L55 45 Z', fill: other }), svg('path', { d: 'M180 55 L160 90 L145 80 L145 45 Z', fill: other })] },
-      { why: 'a band across', parts: [svg('rect', { x: 55, y: 95, width: 90, height: 22, fill: other })] },
-      { why: 'a star in the middle', parts: [svg('path', { d: 'M100 70 L108 92 L131 92 L113 106 L120 128 L100 115 L80 128 L87 106 L69 92 L92 92 Z', fill: other })] },
+      { why: SHIRT_SAME.stripe, parts: [svg('rect', { x: 88, y: 25, width: 24, height: 155, fill: other })] },
+      { why: SHIRT_SAME.sleeves, parts: [svg('path', { d: 'M20 55 L40 90 L55 80 L55 45 Z', fill: other }), svg('path', { d: 'M180 55 L160 90 L145 80 L145 45 Z', fill: other })] },
+      { why: SHIRT_SAME.band, parts: [svg('rect', { x: 55, y: 95, width: 90, height: 22, fill: other })] },
+      { why: SHIRT_SAME.star, parts: [svg('path', { d: 'M100 70 L108 92 L131 92 L113 106 L120 128 L100 115 L80 128 L87 106 L69 92 L92 92 Z', fill: other })] },
     ]
     : [
-      { why: 'the badge is only on one side', parts: [svg('circle', { cx: 122, cy: 70, r: 11, fill: other })] },
-      { why: 'one sleeve is a different colour', parts: [svg('path', { d: 'M180 55 L160 90 L145 80 L145 45 Z', fill: other })] },
-      { why: 'the sash goes across one way', parts: [svg('path', { d: 'M55 80 L55 108 L145 170 L145 142 Z', fill: other })] },
-      { why: 'the stripe is only on one side', parts: [svg('rect', { x: 66, y: 25, width: 18, height: 155, fill: other })] },
+      { why: SHIRT_NOT.badge, parts: [svg('circle', { cx: 122, cy: 70, r: 11, fill: other })] },
+      { why: SHIRT_NOT.sleeve, parts: [svg('path', { d: 'M180 55 L160 90 L145 80 L145 45 Z', fill: other })] },
+      { why: SHIRT_NOT.sash, parts: [svg('path', { d: 'M55 80 L55 108 L145 170 L145 142 Z', fill: other })] },
+      { why: SHIRT_NOT.stripe, parts: [svg('rect', { x: 66, y: 25, width: 18, height: 155, fill: other })] },
     ];
   const design = pick(designs);
   g.append(...design.parts, svg('path', { d: body, class: 'ks-outline' }),
     svg('line', { x1: 100, y1: 8, x2: 100, y2: 192, class: 'ks-mirror' }));
   return { node: g, why: design.why };
 }
-
-const article = (name: string): string => (/^[aeiou]/.test(name) ? `an ${name}` : `a ${name}`);
-
-const LIKE: Record<string, string> = {
-  sphere: 'like a ball', cube: 'like a dice', cylinder: 'like a drink can', cone: 'like a training cone', 'rectangular prism': 'like a boot box',
-};
 
 function build(kit: Kit) {
   const ask = el('p', { class: 'mx-ask' });
@@ -153,29 +148,27 @@ function build(kit: Kit) {
       if (step.task === 'name' || step.task === 'sides') {
         const { node: drawn, points } = flat(q.shape);
         board.replaceChildren(drawn);
-        const n = sidesOf(q.shape);
         if (step.task === 'name') {
-          ask.textContent = 'What shape is this?';
-          how = n ? `It's ${article(q.shape)}: ${n} sides.` : `It's a circle: round, with no corners.`;
+          ask.textContent = SHAPES_SAY.name;
+          how = SHAPES_SAY.isFlat(q.shape);
         } else {
-          ask.textContent = `How many ${q.corners ? 'corners' : 'sides'} has this ${q.shape}?`;
-          how = `${article(q.shape)[0].toUpperCase()}${article(q.shape).slice(1)} has ${n} sides and ${n} corners.`;
+          ask.textContent = SHAPES_SAY.howMany(q.shape, q.corners);
+          how = SHAPES_SAY.both(q.shape);
           /* the corners, ready to light up on a miss */
           for (const [x, y] of points) drawn.append(svg('circle', { cx: x, cy: y, r: 9, class: 'ks-corner' }));
         }
       } else if (step.task === 'which') {
-        const n = sidesOf(q.shape);
         board.replaceChildren(el('div', { class: 'ks-row' }, ...q.options.map((s) => {
           const f = flat(s).node;
           f.classList.add('small');
           return el('div', { class: 'ks-pick' }, f, el('span', { text: s }));
         })));
-        ask.textContent = `Which shape has ${n} sides?`;
-        how = `${article(q.shape)[0].toUpperCase()}${article(q.shape).slice(1)} has ${n} sides.`;
+        ask.textContent = SHAPES_SAY.which(sidesOf(q.shape));
+        how = SHAPES_SAY.has(q.shape);
       } else if (step.task === 'solid') {
         board.replaceChildren(solid(q.shape));
-        ask.textContent = 'What is this solid shape called?';
-        how = `It's ${article(q.shape)}, ${LIKE[q.shape]}.`;
+        ask.textContent = SHAPES_SAY.solid;
+        how = SHAPES_SAY.isSolid(q.shape as Shape3D);
       } else if (step.task === 'parts') {
         board.replaceChildren(solid(q.shape));
         ask.textContent = `How many ${q.part === 'faces' ? 'flat faces' : q.part} has this ${q.shape}?`;
@@ -194,8 +187,8 @@ function build(kit: Kit) {
         const main = strong(us);
         const drawn = shirt(q.same, main, us.colours.find((c) => c !== main) ?? '#FFFFFF');
         board.replaceChildren(drawn.node);
-        ask.textContent = 'Is this shirt the same on both sides of the line?';
-        how = q.same ? `Yes: ${drawn.why}, so both halves match, like a mirror.` : `No: ${drawn.why}.`;
+        ask.textContent = SHAPES_SAY.shirt;
+        how = q.same ? SHAPES_SAY.matches(drawn.why) : SHAPES_SAY.differs(drawn.why);
       }
       say(ask.textContent);
       const picked = await kit.choices.askWords(q.options);

@@ -16,11 +16,11 @@ import { lifetime } from '../lib/life';
 import { drag } from '../lib/drag';
 import { answers } from '../lib/answers';
 import { shuffle, spreadAcross } from '../lib/random';
-import { say } from '../lib/speech';
+import { say, sayInTurn } from '../lib/speech';
 import { sfx } from '../lib/sfx';
 import { marked, setMarked } from '../lib/highlight';
 import { fitsAnother, picturable, realWords, sound, type Sound, type Word } from '../content/index';
-import { SORT_SETS, hearable, sortBy, type SortBy } from '../content/sort-sets';
+import { END_OR_INSIDE, SORT_SETS, hearable, sortBy, type SortBy } from '../content/sort-sets';
 import { read, write } from '../lib/storage';
 import { celebrate, counter, createSetup, resultsTray, scoreLine, topbar } from '../ui/components';
 import { award } from '../lib/stickers';
@@ -225,8 +225,9 @@ export function mount(root: HTMLElement): () => void {
         setMarked(wordEl, word.text, word.spans, { tones: s.tones });
       } else if (hidden) {
         /* hear it again; where a rule decides it, the clue to listen for */
-        say(by === 'rule' && hearable(word, binSounds) && binSounds.some((b) => b.id !== word.sound && b.phoneme === s.phoneme)
-          ? `${word.text}. Listen: is the sound at the end of the word, or inside it?` : word.text);
+        const ruled = by === 'rule' && hearable(word, binSounds) && binSounds.some((b) => b.id !== word.sound && b.phoneme === s.phoneme);
+        if (ruled) sayInTurn([word.text, END_OR_INSIDE], { whole: `${word.text}. ${END_OR_INSIDE}` });
+        else say(word.text);
       }
     }
   }

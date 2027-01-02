@@ -21,9 +21,10 @@ import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import {
-  CLOCK_STEPS, DAYS, MATCH_DAY, MONTHS, clockQuestion, countOn, digital, seasonOf, time24, timeWords,
+  CLOCK_STEPS, DAYS, MATCH_DAY, MONTHS, clockQuestion, countOn, digital, time24, timeWords,
   type ClockQuestion, type ClockStep,
 } from '../content/maths';
+import { CALENDAR_SAYS, monthsOf } from '../content/maths-says';
 import { mountMaths, type Kit } from './maths-kit';
 import { svg } from '../ui/writing';
 
@@ -151,27 +152,22 @@ function build(kit: Kit) {
     const target = (q.index + (q.after ? 1 : n - 1)) % n;
     board.replaceChildren(strip(names, q.index, target));
     const given = names[q.index];
-    ask.textContent = days
-      ? `Training is on ${given}. The match is the day ${q.after ? 'after' : 'before'}. What day is the match?`
-      : `It's ${given}. What month comes ${q.after ? 'next' : 'before'}?`;
+    ask.textContent = days ? CALENDAR_SAYS.day(given, q.after) : CALENDAR_SAYS.month(given, q.after);
     say(ask.textContent);
     const picked = await kit.choices.askWords(q.options);
     kit.choices.revealWord(q.answer, picked);
     board.querySelector('.mc-cell.target')!.textContent = q.answer.slice(0, 3);
-    return finish(picked === q.answer, q.after ? `${given}, then ${q.answer}.` : `${q.answer}, then ${given}.`);
+    return finish(picked === q.answer, q.after ? CALENDAR_SAYS.inOrder(given, q.answer) : CALENDAR_SAYS.inOrder(q.answer, given));
   }
 
   async function season(q: ClockQuestion): Promise<boolean> {
     board.replaceChildren(el('div', { class: 'mc-month', text: MONTHS[q.index] }));
-    ask.textContent = `The match is in ${MONTHS[q.index]}. Which season is it in Australia?`;
+    ask.textContent = CALENDAR_SAYS.season(MONTHS[q.index]);
     say(ask.textContent);
     const picked = await kit.choices.askWords(q.options);
     kit.choices.revealWord(q.answer, picked);
-    const months = MONTHS.filter((_, i) => seasonOf(i) === q.answer);
-    /* summer runs over new year: December, January, February */
-    const run = q.answer === 'Summer' ? ['December', 'January', 'February'] : months;
-    board.append(el('div', { class: 'mc-season', text: `${SEASON_LOOK[q.answer]} ${q.answer}: ${run.join(', ')}` }));
-    return finish(picked === q.answer, `${MONTHS[q.index]} is in ${q.answer}. ${q.answer} is ${run.join(', ')}.`);
+    board.append(el('div', { class: 'mc-season', text: `${SEASON_LOOK[q.answer]} ${q.answer}: ${monthsOf(q.answer).join(', ')}` }));
+    return finish(picked === q.answer, CALENDAR_SAYS.isSeason(MONTHS[q.index], q.answer));
   }
 
   /** to the minute: count the fives to the number before the long hand, then the ones */

@@ -19,7 +19,7 @@
 import { el } from '../lib/dom';
 import { lifetime } from '../lib/life';
 import { read, write } from '../lib/storage';
-import { say } from '../lib/speech';
+import { say, sayInTurn } from '../lib/speech';
 import { sfx } from '../lib/sfx';
 import { drag } from '../lib/drag';
 import { awardFace } from '../lib/stickers';
@@ -28,7 +28,7 @@ import { tonesFor, type Tones } from '../lib/colour';
 import { settings } from '../lib/settings';
 import { ALL_SIGHT_WORDS, realWords, sound, uniqueWords, type Span } from '../content/index';
 import {
-  SEARCH_STEPS, THEMES, cellsOf, lineCells, makeGrid, pickWords, wordAt, type Cell, type Grid, type Placed,
+  HELP_SAYS, SEARCH_STEPS, THEMES, cellsOf, lineCells, makeGrid, pickWords, wordAt, type Cell, type Grid, type Placed,
 } from '../content/word-search';
 import { celebrate, chip, counter, resultsTray, scoreLine, topbar } from '../ui/components';
 import { svg } from '../ui/writing';
@@ -359,7 +359,8 @@ export function mount(root: HTMLElement): () => void {
     void cell.offsetWidth;
     cell.classList.add('hint');
     life.later(() => cell.classList.remove('hint'), 2600);
-    say(`Look for ${entries.get(p.text)!.shown}. It starts here.`);
+    const { shown } = entries.get(p.text)!;
+    sayInTurn([HELP_SAYS.look, shown, HELP_SAYS.here], { whole: `Look for ${shown}. ${HELP_SAYS.here}` });
   }
 
   function finish(): void {

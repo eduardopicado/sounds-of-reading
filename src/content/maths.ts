@@ -2821,13 +2821,37 @@ export function timesHelp(q: TimesQuestion, unit: 'lots' | 'rows' = 'lots'): { t
   return { text: `${fact} ${how}`, pt: `${fact.replace('because', 'porque')} ${pt}`, parts };
 }
 
+/** the whole sum, a sentence: the same one the help starts with and Times
+    Table Blocks says, so they share a recording */
+export const sprintFact = (q: TimesQuestion): string => `${q.a} ${q.op} ${q.b} = ${q.answer}.`;
+
 /** what Times Table Sprint says after a question, as written; it is said
     through spokenSum and spokenSumPt */
 export function sprintSays(q: TimesQuestion, end: SprintEnd): Both {
-  const fact = `${q.a} ${q.op} ${q.b} = ${q.answer}`;
-  if (end === 'right') return { en: `Yes! ${fact}`, pt: `Isso! ${fact}` };
+  if (end === 'right') return { en: `Yes! ${sprintFact(q)}`, pt: `Isso! ${sprintFact(q)}` };
   const how = timesHelp(q);
   return end === 'late' ? { en: `Time's up! ${how.text}`, pt: `Acabou o tempo! ${how.pt}` } : { en: how.text, pt: how.pt };
+}
+
+/**
+ * Everything Times Table Sprint says in English: every sum it can ask, the
+ * sum with its answer, and how to work it out. Recorded; in Portuguese the
+ * device voice says them.
+ */
+export function sprintLines(): string[] {
+  const out = new Set<string>();
+  for (const step of TIMES_STEPS) {
+    for (const table of step.tables) {
+      for (let lots = 1; lots <= TIMES_TOP; lots += 1) {
+        const fact = factKey(table, lots, step.divide);
+        const qs: TimesQuestion[] = step.divide
+          ? [{ a: table * lots, b: table, op: '÷', answer: lots, table, lots, fact }]
+          : [{ a: lots, b: table, op: '×', answer: table * lots, table, lots, fact }, { a: table, b: lots, op: '×', answer: table * lots, table, lots, fact }];
+        for (const q of qs) for (const line of [`${q.a} ${q.op} ${q.b}`, sprintFact(q), sprintSays(q, 'wrong').en, sprintSays(q, 'late').en]) out.add(spokenSum(line));
+      }
+    }
+  }
+  return [...out];
 }
 
 /** how long he has to answer, by the grown-up's pace */

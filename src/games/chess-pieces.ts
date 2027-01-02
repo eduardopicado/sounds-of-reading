@@ -14,6 +14,7 @@ import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import { PIECES, PIECE_STEPS, moves, pieceQuestion, type PieceQuestion, type PieceStep } from '../content/chess';
+import { PIECES_SAY } from '../content/chess-says';
 import { mountMaths, type Kit } from './maths-kit';
 import { boardView } from './chess-kit';
 
@@ -47,7 +48,7 @@ function build(kit: Kit) {
   /** move the piece to the one ball */
   const reach = (q: PieceQuestion): Promise<boolean> => new Promise((resolve) => {
     const info = PIECES[q.kind];
-    ask.textContent = `Move the ${info.name} to the ball.`;
+    ask.textContent = PIECES_SAY.reach(q.kind);
     say(`${ask.textContent} ${info.moves}`);
     board.onTap(async (sq) => {
       if (sq === q.from) return;
@@ -67,15 +68,14 @@ function build(kit: Kit) {
         board.mark('miss', [sq]);
         board.mark('hit', q.balls);
       }
-      resolve(await finish(ok, ok ? `The ${info.name} got there.` : `${info.moves} It can go to every square with a dot.`));
+      resolve(await finish(ok, ok ? PIECES_SAY.there(q.kind) : PIECES_SAY.missed(q.kind)));
     });
   });
 
   /** tap every ball it can reach, then Done */
   const which = (q: PieceQuestion, step: PieceStep): Promise<boolean> => new Promise((resolve) => {
-    const info = PIECES[q.kind];
     const picked = new Set<number>();
-    ask.textContent = `Tap every ball the ${info.name} can reach in one move. Then tap Done.`;
+    ask.textContent = PIECES_SAY.which(q.kind);
     say(ask.textContent);
     done.hidden = false;
     board.onTap((sq) => {
@@ -92,9 +92,7 @@ function build(kit: Kit) {
       board.dots(moves(q.from, q.board));
       board.mark('hit', q.reach);
       board.mark('miss', [...picked].filter((b) => !q.reach.includes(b)));
-      const n = q.reach.length;
-      const own = step.task === 'blocked' ? ' It cannot go through its own pawns.' : '';
-      resolve(await finish(ok, `${info.moves}${own} It can reach ${n} of the balls.`));
+      resolve(await finish(ok, PIECES_SAY.reached(q.kind, q.reach.length, step.task === 'blocked')));
     };
   });
 

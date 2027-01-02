@@ -14,6 +14,7 @@ import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
 import { say } from '../lib/speech';
 import { BALL_STEPS, PIECES, ballQuestion, moves, type BallQuestion, type BallStep, type Board } from '../content/chess';
+import { BALLS_SAY } from '../content/chess-says';
 import { mountMaths, type Kit } from './maths-kit';
 import { boardView } from './chess-kit';
 
@@ -30,8 +31,6 @@ export function mount(root: HTMLElement): () => void {
     build,
   }, root);
 }
-
-const plural = (n: number, one: string): string => `${n} ${one}${n === 1 ? '' : 's'}`;
 
 function build(kit: Kit) {
   const ask = el('p', { class: 'mx-ask' });
@@ -64,7 +63,7 @@ function build(kit: Kit) {
       const reset = (): void => { at = q.from; left = [...q.balls]; used = 0; show(); };
       node.dataset.best = String(q.best);
       node.dataset.balls = q.balls.map((sq) => board.squares[sq].dataset.sq).join(' ');
-      ask.textContent = `Collect every ball with the ${info.name}.`;
+      ask.textContent = BALLS_SAY.ask(q.kind);
       say(`${ask.textContent} ${info.moves}`);
       help.onclick = () => board.dots(moves(at, new Map([[at, man]])));
       again.onclick = () => { if (!busy) { sfx.tap(); reset(); } };
@@ -93,8 +92,7 @@ function build(kit: Kit) {
         board.onTap(() => undefined);
         const ok = used <= q.best;
         if (ok) sfx.cheer();
-        const text = ok ? `Every ball in ${plural(used, 'move')}: the fewest there are!`
-          : `Every ball in ${plural(used, 'move')}. It can be done in ${q.best}.`;
+        const text = BALLS_SAY.done(used, q.best);
         kit.note(ok ? `Yes! ${text}` : text, ok);
         await kit.say(text, ok ? 2200 : 3200);
         resolve(ok);

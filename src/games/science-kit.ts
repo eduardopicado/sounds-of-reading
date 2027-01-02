@@ -5,8 +5,8 @@
 
 import { el } from '../lib/dom';
 import { sfx } from '../lib/sfx';
-import { say } from '../lib/speech';
-import type { SciQuestion, SciStep } from '../content/science';
+import { say, sayInTurn } from '../lib/speech';
+import { questionSaid, type SciQuestion, type SciStep } from '../content/science';
 import { mountMaths, type Kit } from './maths-kit';
 import { svg } from '../ui/writing';
 
@@ -93,10 +93,10 @@ function build(kit: Kit, game: ScienceGame) {
   }
 
   async function finish(q: SciQuestion, ok: boolean): Promise<boolean> {
-    const said = ok ? `Yes! ${q.why}` : q.why;
     if (ok) sfx.cheer(); else sfx.wrong();
-    kit.note(said, ok);
-    await kit.say(said, ok ? 2400 : 3800);
+    kit.note(ok ? `Yes! ${q.why}` : q.why, ok);
+    /* apart, as the reason is recorded whole, two sentences and all */
+    await kit.heard(sayInTurn(ok ? ['Yes!', q.why] : [q.why]), ok ? 2400 : 3800);
     return ok;
   }
 
@@ -109,9 +109,8 @@ function build(kit: Kit, game: ScienceGame) {
       node.dataset.task = q.task;
       node.dataset.answer = q.answer;
       ask.textContent = q.ask;
-      /* the words under the picture, then the question; a full stop only where the words have none */
-      say(q.caption && q.task !== 'living' && q.task !== 'made-of' && q.task !== 'grows' && q.task !== 'property'
-        ? `${q.caption}${/[.!?]$/.test(q.caption) ? '' : '.'} ${q.ask}` : q.ask);
+      /* the words under the picture, then the question */
+      say(questionSaid(q));
       /* the question over a life cycle to put in order, under a picture */
       if (q.order) node.insertBefore(ask, board); else node.insertBefore(board, ask);
       if (q.order) {
