@@ -57,11 +57,11 @@ export interface SaveOptions {
     the Wi-Fi has gone all the same: stop rather than fail every word left */
 const GIVE_UP_AFTER = 8;
 
-/** the average recording, measured on the words in December 2026, for
+/** the average recording, measured on the words in January 2027, for
     saying how much space saving them all takes */
-export const AVERAGE_WORD_KB = 15.5;
+export const AVERAGE_WORD_KB = 17.4;
 
-/** "about 68 MB" for so many words */
+/** "about 163 MB" for so many words */
 export const sizeOf = (words: number): string => {
   const mb = (words * AVERAGE_WORD_KB) / 1024;
   return mb < 1 ? 'under 1 MB' : `about ${Math.round(mb)} MB`;

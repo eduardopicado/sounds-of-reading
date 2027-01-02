@@ -113,7 +113,7 @@ describe('saving every word for a trip', () => {
     expect(countLine({ saved: 4396, total: 4396 })).toBe('All 4,396 words are on this iPad.');
     expect(savingLine({ saved: 10, total: 4396 })).toBe('Saving… 10 of 4,396 words');
     expect(endLine({ saved: 4396, total: 4396, failed: 0, outcome: 'done' })).toMatch(/^All 4,396 words are saved\./);
-    expect(sizeOf(4396)).toBe('about 67 MB');
+    expect(sizeOf(9564)).toBe('about 163 MB');
     expect(sizeOf(10)).toBe('under 1 MB');
   });
 });
