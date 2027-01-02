@@ -15,7 +15,7 @@
  * any string without a clip does the same. That means this can ship with ten
  * clips or fifteen hundred and the app works either way. */
 
-import { clipId, speakable } from './clip-id';
+import { clipId, sentencesOf } from './clip-id';
 import { WORD_CACHE, clipIdOf } from './word-cache';
 
 /**
@@ -157,10 +157,34 @@ export function clipsPending(): Promise<void> | null {
   return clips.state.kind === 'loading' ? clips.state.done : null;
 }
 
+/** can this one's own recording play now: with no signal, only if it is saved here */
+export function playable(text: string): boolean {
+  const id = clipId(text);
+  return clips.has(id) && (!offline() || kept.has(id));
+}
+
+/**
+ * What to play to say this: its own recording, or, for a line recorded a
+ * sentence at a time ("Yes!", then the answer, each recorded once for every
+ * line it is in), one for each sentence. Nothing means the device voice, and
+ * it says the whole line: never half in one voice and half in the other.
+ */
+export function recordingsOf(text: string): string[] {
+  if (!text) return [];
+  if (clips.has(clipId(text))) return [text];
+  const each = sentencesOf(text);
+  return each.length > 1 && each.every(playable) ? each : [];
+}
+
 /** is there a recording of this, or does it need the device voice? */
-export function hasClip(text: string): boolean {
-  if (!text) return false;
-  return clips.has(clipId(text));
+export const hasClip = (text: string): boolean => recordingsOf(text).length > 0;
+
+/** fetches a recording that is about to be played and is not saved yet, so
+    the next sentence follows the last with no wait for the internet */
+export function fetchClip(text: string): void {
+  const id = clipId(text);
+  if (!clips.has(id) || kept.has(id) || offline()) return;
+  try { void fetch(`${base}/${id}.mp3`).catch(() => undefined); } catch { /* it is fetched when it plays */ }
 }
 
 /* One element plays every recording.
@@ -206,9 +230,9 @@ export function unlockClips(): void {
 }
 
 /**
- * Plays the recording, resolving true if it played, or if it was cut short
- * by the next word or by stopClips(): either way there is nothing left for
- * the caller to say.
+ * Plays one recording (recordingsOf gives a line's), resolving true if it
+ * played, or if it was cut short by the next word or by stopClips(): either
+ * way there is nothing left for the caller to say.
  *
  * False means the caller should fall back to speech: no clip, or the browser
  * refused to play it.
@@ -217,9 +241,8 @@ export async function playClip(
   text: string,
   options: { slow?: boolean; onEnd?: () => void } = {},
 ): Promise<boolean> {
-  if (!hasClip(text)) return false;
-  const id = clipId(speakable(text));
-  if (offline() && !kept.has(id)) return false;
+  if (!text || !playable(text)) return false;
+  const id = clipId(text);
   const played = await playFile(id, `${base}/${id}.mp3`, options);
   /* the worker has saved it now, for next time with no signal */
   if (played) kept.add(id);

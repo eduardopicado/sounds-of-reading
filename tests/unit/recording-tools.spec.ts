@@ -6,14 +6,14 @@
  *   npm run test:unit */
 
 import { describe, expect, it } from 'vitest';
-import { LANGUAGE_CODE_MODELS, voiceSettings, brazilianProblem, clips, commentatorAudition, fetchRetrying, ptAudition, ttsRequest, wanted } from '../../tools/make-audio';
+import { LANGUAGE_CODE_MODELS, voiceSettings, brazilianProblem, clips, commentatorAudition, fetchRetrying, forGames, ptAudition, recordings, ttsRequest, wanted, type Clip } from '../../tools/make-audio';
 import { EFFECTS, sfxRequest } from '../../tools/make-sfx';
 import { WAYS, soundRequest, textFor } from '../../tools/make-sounds';
 import { PHONEMES } from '../../src/content/words';
 import { ALL_PHRASES, ALL_SIGHT_WORDS, PRACTICE_SOUNDS, REAL_WORDS } from '../../src/content/index';
 import { refereeLines, weighLines } from '../../src/content/bjj';
 import { PT_SAVES, ptGoals } from '../../src/content/commentary';
-import { speakable } from '../../src/lib/clip-id';
+import { clipId, sentencesOf, speakable } from '../../src/lib/clip-id';
 import { callFor } from '../../src/games/narration';
 import { TEAMS } from '../../src/games/teams';
 
@@ -181,6 +181,45 @@ describe('the list of clips', () => {
 
   it('lists each clip once', () => {
     expect(new Set(wanted()).size).toBe(wanted().length);
+  });
+});
+
+describe('the recordings that say every line', () => {
+  const en = (...texts: string[]): Clip[] => texts.map((text) => ({ text, voice: 'en' }));
+  const made = (have: string[], lines: Clip[]): string[] => recordings(new Set(have.map(clipId)), lines).map((c) => c.text).sort();
+
+  it('a sentence several lines share is made once, and a line that shares none stays whole', () => {
+    expect(made([], en('Yes! The bus is late.', 'Listen again. The bus is late.', 'Tap it. Then wait.')))
+      .toEqual(['Listen again.', 'Tap it. Then wait.', 'The bus is late.', 'Yes!']);
+  });
+
+  it('a line already recorded whole is left as it is, and its sentences are not made again', () => {
+    expect(made(['Yes! A red hat.'], en('Yes! A red hat.', 'Look! A red hat.'))).toEqual(['Look! A red hat.', 'Yes! A red hat.']);
+    /* but one recorded on its own is used */
+    expect(made(['Yes!'], en('Yes!', 'Yes! A red hat.'))).toEqual(['A red hat.', 'Yes!']);
+  });
+
+  it('never splits what the commentator shouts, nor takes a sentence out that is said in the other language', () => {
+    const shout: Clip[] = [{ text: 'Gol! Gol!', voice: 'pt-commentator' }, { text: 'Gol! Que gol!', voice: 'pt-commentator' }];
+    expect(made([], shout)).toEqual(['Gol! Gol!', 'Gol! Que gol!']);
+    const mixed: Clip[] = [{ text: 'Mount!', voice: 'en' }, { text: 'Mount! Agora.', voice: 'pt' }, { text: 'Agora.', voice: 'pt' }];
+    expect(made([], mixed)).toEqual(['Agora.', 'Mount!', 'Mount! Agora.']);
+  });
+
+  it('between them they say every line in the app, in its own voice, with no two sharing a file', () => {
+    const list = recordings();
+    const byId = new Map(list.map((c) => [clipId(c.text), c]));
+    expect(byId.size).toBe(list.length);
+    const fits = (text: string, voice: string): boolean => byId.get(clipId(text))?.voice === voice;
+    expect(clips().filter((c) => !fits(c.text, c.voice) && !sentencesOf(c.text).every((s) => fits(s, c.voice)))).toEqual([]);
+  });
+
+  it('one game at a time: all it says and nothing else, and a wrong name is refused', () => {
+    const list = recordings(new Set());
+    const one = new Set(forGames(['sentences'], list).map((c) => c.text));
+    expect(one).toContain('Listen, then build the sentence.');
+    expect(one).not.toContain('rain');
+    expect(() => forGames(['sentence'], list)).toThrow(/no game called sentence: the games are .*sentences/);
   });
 });
 

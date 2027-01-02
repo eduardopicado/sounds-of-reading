@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { clipId } from '../../src/lib/clip-id';
 import {
-  ANGLE_STEPS, BY, afterShot, angleLines, angleQuestion, beside90, kindOf, rightAngle, spokenAngle, targetsFor,
+  ANGLE_STEPS, BY, afterShot, angleLines, angleQuestion, beside90, kindOf, rightAngle, saidAfter, spokenAngle, targetsFor,
   type AngleQuestion, type AngleStep,
 } from '../../src/content/angles';
 
@@ -109,13 +109,22 @@ describe('what he is told', () => {
     expect(afterShot({ ...q, task: 'guess', near: 10 }, 50)).toEqual(['You hit it at 50°.', 'This is 45°: half of a right angle.']);
   });
 
+  it('says what is written, but for the sum: that stays on the screen, and the voice says the answer', () => {
+    const wider: AngleQuestion = { task: 'wider', ask: [], target: 60, first: 40, by: 20, near: 0, key: '60' };
+    expect(saidAfter(wider, 60)).toEqual(['You hit it at 60°.']);
+    expect(saidAfter(wider, 50)).toEqual(['You hit it at 50°.', 'The answer is 60°.']);
+    for (const step of ANGLE_STEPS.filter((s) => s.task !== 'wider')) {
+      for (const q of many(step, 50)) for (const a of [q.target, 15]) expect(saidAfter(q, a)).toEqual(afterShot(q, a));
+    }
+  });
+
   it('the list for the recordings has every line the game can say', () => {
     const lines = new Set(angleLines());
     for (const step of ANGLE_STEPS) {
       for (const q of many(step, 600)) {
         for (const line of q.ask) expect(lines, line).toContain(spokenAngle(line));
         for (const a of q.options ?? stops(step).slice(1)) {
-          for (const line of afterShot(q, a)) expect(lines, line).toContain(spokenAngle(line));
+          for (const line of saidAfter(q, a)) expect(lines, line).toContain(spokenAngle(line));
         }
       }
     }

@@ -2,63 +2,69 @@
 
 Made by `npm run make:audio -- --todo docs/to-record.md`; the content test checks it is up to date.
 Until a line is recorded the app says it in the device voice (and Coach Says says a whole instruction
-in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records
-exactly these, with the voices in public/audio/README.md.
+in the device voice until every phrase of it is recorded). A sentence several lines share is here once,
+on its own, and the app plays it in each of them. With credit, `npm run make:audio` records exactly
+these, with the voices in public/audio/README.md.
 
-**5893 clips, about 219597 characters.**
+**5168 clips, about 159768 characters.**
 
-## English (Stuart, Australian): 5046
+## English (Stuart, Australian): 4323
 
-- "Big" is the plain word. The whale was so huge it was as long as a bus.
+- "And" adds one more thing.
+- "And" joins them, and the words that are the same are said once.
+- "Because" tells you why.
+- "Big" is the plain word.
+- "Boiling" means very, very hot.
+- "But" tells you something different is coming.
+- "Called" means said loudly to someone far away.
+- "Cheerful" means happy and smiling.
 - "Come and sit by me."
-- "Come in for lunch!" called the teacher from the end of the field. "Called" means said loudly to someone far away.
+- "Come in for lunch!" called the teacher from the end of the field.
 - "Come in for lunch!" said the teacher from the end of the field.
-- "Come in for lunch!" said the teacher from the end of the field. Which word is better than "said"?
-- "Come in for lunch!" said the teacher from the end of the field. Which word is plain? Tap it.
+- "Crashed" means hit something hard.
+- "Cried" means said with tears.
 - "Get off my grass!" said the man, cross with us.
-- "Get off my grass!" said the man, cross with us. Which word is better than "said"?
-- "Get off my grass!" said the man, cross with us. Which word is plain? Tap it.
-- "Get off my grass!" yelled the man, cross with us. "Yelled" means said loudly and crossly.
+- "Get off my grass!" yelled the man, cross with us.
 - "Goal!" said Tom, as loud as he could.
-- "Goal!" said Tom, as loud as he could. Which word is better than "said"?
-- "Goal!" said Tom, as loud as he could. Which word is plain? Tap it.
-- "Goal!" shouted Tom, as loud as he could. "Shouted" means said very loudly.
+- "Goal!" shouted Tom, as loud as he could.
 - "Good try! Next time."
-- "Good" is the plain word. Sam was kind to the new boy.
-- "Good" is the plain word. The cake was sweet, with lots of jam and cream.
+- "Good" is the plain word.
 - "Ha ha, you missed!"
-- "Happy" is the plain word. Sam was cheerful at his party, with a smile on his face.
-- "Hot" is the plain word. It was a boiling day, so we had a swim.
-- "My leg hurts!" cried Ben, with tears on his face. "Cried" means said with tears.
+- "Happy" is the plain word.
+- "Hopped" means went with little jumps.
+- "Hot" is the plain word.
+- "Huge" means very, very big.
+- "Jumped" means went up into the air.
+- "Kind" means good to others, and caring.
+- "My leg hurts!" cried Ben, with tears on his face.
 - "My leg hurts!" said Ben, with tears on his face.
-- "My leg hurts!" said Ben, with tears on his face. Which word is better than "said"?
-- "My leg hurts!" said Ben, with tears on his face. Which word is plain? Tap it.
 - "Nice goal."
-- "Quiet" is the plain word. At night the house was silent, with no sound at all.
-- "Said" is the plain word. "Come in for lunch!" called the teacher from the end of the field.
-- "Said" is the plain word. "Get off my grass!" yelled the man, cross with us.
-- "Said" is the plain word. "Goal!" shouted Tom, as loud as he could.
-- "Said" is the plain word. "My leg hurts!" cried Ben, with tears on his face.
-- "Said" is the plain word. "The baby is asleep," whispered Meg.
+- "Quiet" is the plain word.
+- "Raced" means went very fast.
+- "Rushed" means went in a hurry.
+- "Said" is the plain word.
+- "Shouted" means said very loudly.
+- "Silent" means making no sound at all.
+- "So" tells you what happened next.
+- "Soaking" means wet all over.
+- "Splashed" means went in the water with a splash.
+- "Sweet" means tasting of sugar.
 - "That is good work!"
 - "That was lucky. You're rubbish."
 - "The baby is asleep," said Meg.
-- "The baby is asleep," said Meg. Which word is better than "said"?
-- "The baby is asleep," said Meg. Which word is plain? Tap it.
-- "The baby is asleep," whispered Meg. "Whispered" means said very softly.
-- "Went" is the plain word. The car crashed into the wall with a bang.
-- "Went" is the plain word. The dog jumped up to catch the ball.
-- "Went" is the plain word. The ducks splashed in the pond.
-- "Went" is the plain word. The frog hopped from rock to rock.
-- "Went" is the plain word. Tom raced to the goal as fast as he could.
-- "Went" is the plain word. We were late, so we rushed to the bus.
-- "Wet" is the plain word. The dog was soaking from the rain.
+- "The baby is asleep," whispered Meg.
+- "Went" is the plain word.
+- "Wet" is the plain word.
+- "Whispered" means said very softly.
+- "Yelled" means said loudly and crossly.
 - "You played well. Let's play again!"
 - "You start."
 - "You're useless!"
 - "Your team is bad."
 - 000
-- 1 times 1 is 1. A square number!
+- 000 asks: police, fire or ambulance?
+- 000 is for when someone is badly hurt, in danger, or there is a fire.
+- 1 times 1 is 1.
 - 1 times 10 is 10.
 - 1 times 11 is 11.
 - 1 times 12 is 12.
@@ -70,12 +76,8 @@ exactly these, with the voices in public/audio/README.md.
 - 1 times 7 is 7.
 - 1 times 8 is 8.
 - 1 times 9 is 9.
-- 10 degrees and 10 degrees more is 20 degrees.
-- 10 degrees and 20 degrees more is 30 degrees.
-- 10 degrees and 30 degrees more is 40 degrees.
-- 10 degrees and 40 degrees more is 50 degrees.
 - 10 times 1 is 10.
-- 10 times 10 is 100. A square number!
+- 10 times 10 is 100.
 - 10 times 11 is 110.
 - 10 times 12 is 120.
 - 10 times 2 is 20.
@@ -86,17 +88,9 @@ exactly these, with the voices in public/audio/README.md.
 - 10 times 7 is 70.
 - 10 times 8 is 80.
 - 10 times 9 is 90.
-- 100 degrees and 10 degrees more is 110 degrees.
-- 100 degrees and 20 degrees more is 120 degrees.
-- 100 degrees and 30 degrees more is 130 degrees.
-- 100 degrees and 40 degrees more is 140 degrees.
-- 100 degrees take away 10 degrees is 90 degrees.
-- 100 degrees take away 20 degrees is 80 degrees.
-- 100 degrees take away 30 degrees is 70 degrees.
-- 100 degrees take away 40 degrees is 60 degrees.
 - 11 times 1 is 11.
 - 11 times 10 is 110.
-- 11 times 11 is 121. A square number!
+- 11 times 11 is 121.
 - 11 times 12 is 132.
 - 11 times 2 is 22.
 - 11 times 3 is 33.
@@ -106,18 +100,10 @@ exactly these, with the voices in public/audio/README.md.
 - 11 times 7 is 77.
 - 11 times 8 is 88.
 - 11 times 9 is 99.
-- 110 degrees and 10 degrees more is 120 degrees.
-- 110 degrees and 20 degrees more is 130 degrees.
-- 110 degrees and 30 degrees more is 140 degrees.
-- 110 degrees and 40 degrees more is 150 degrees.
-- 110 degrees take away 10 degrees is 100 degrees.
-- 110 degrees take away 20 degrees is 90 degrees.
-- 110 degrees take away 30 degrees is 80 degrees.
-- 110 degrees take away 40 degrees is 70 degrees.
 - 12 times 1 is 12.
 - 12 times 10 is 120.
 - 12 times 11 is 132.
-- 12 times 12 is 144. A square number!
+- 12 times 12 is 144.
 - 12 times 2 is 24.
 - 12 times 3 is 36.
 - 12 times 4 is 48.
@@ -126,50 +112,12 @@ exactly these, with the voices in public/audio/README.md.
 - 12 times 7 is 84.
 - 12 times 8 is 96.
 - 12 times 9 is 108.
-- 120 degrees and 10 degrees more is 130 degrees.
-- 120 degrees and 20 degrees more is 140 degrees.
-- 120 degrees and 30 degrees more is 150 degrees.
-- 120 degrees and 40 degrees more is 160 degrees.
-- 120 degrees take away 10 degrees is 110 degrees.
-- 120 degrees take away 20 degrees is 100 degrees.
-- 120 degrees take away 30 degrees is 90 degrees.
-- 120 degrees take away 40 degrees is 80 degrees.
 - 123
-- 130 degrees and 10 degrees more is 140 degrees.
-- 130 degrees and 20 degrees more is 150 degrees.
-- 130 degrees and 30 degrees more is 160 degrees.
-- 130 degrees and 40 degrees more is 170 degrees.
-- 130 degrees take away 10 degrees is 120 degrees.
-- 130 degrees take away 20 degrees is 110 degrees.
-- 130 degrees take away 30 degrees is 100 degrees.
-- 130 degrees take away 40 degrees is 90 degrees.
-- 140 degrees and 10 degrees more is 150 degrees.
-- 140 degrees and 20 degrees more is 160 degrees.
-- 140 degrees and 30 degrees more is 170 degrees.
-- 140 degrees take away 10 degrees is 130 degrees.
-- 140 degrees take away 20 degrees is 120 degrees.
-- 140 degrees take away 30 degrees is 110 degrees.
-- 140 degrees take away 40 degrees is 100 degrees.
-- 150 degrees and 10 degrees more is 160 degrees.
-- 150 degrees and 20 degrees more is 170 degrees.
-- 150 degrees take away 10 degrees is 140 degrees.
-- 150 degrees take away 20 degrees is 130 degrees.
-- 150 degrees take away 30 degrees is 120 degrees.
-- 150 degrees take away 40 degrees is 110 degrees.
-- 160 degrees and 10 degrees more is 170 degrees.
-- 160 degrees take away 10 degrees is 150 degrees.
-- 160 degrees take away 20 degrees is 140 degrees.
-- 160 degrees take away 30 degrees is 130 degrees.
-- 160 degrees take away 40 degrees is 120 degrees.
-- 170 degrees take away 10 degrees is 160 degrees.
-- 170 degrees take away 20 degrees is 150 degrees.
-- 170 degrees take away 30 degrees is 140 degrees.
-- 170 degrees take away 40 degrees is 130 degrees.
 - 2 times 1 is 2.
 - 2 times 10 is 20.
 - 2 times 11 is 22.
 - 2 times 12 is 24.
-- 2 times 2 is 4. A square number!
+- 2 times 2 is 4.
 - 2 times 3 is 6.
 - 2 times 4 is 8.
 - 2 times 5 is 10.
@@ -177,48 +125,30 @@ exactly these, with the voices in public/audio/README.md.
 - 2 times 7 is 14.
 - 2 times 8 is 16.
 - 2 times 9 is 18.
-- 20 degrees and 10 degrees more is 30 degrees.
-- 20 degrees and 20 degrees more is 40 degrees.
-- 20 degrees and 30 degrees more is 50 degrees.
-- 20 degrees and 40 degrees more is 60 degrees.
-- 20 degrees take away 10 degrees is 10 degrees.
 - 3 times 1 is 3.
 - 3 times 10 is 30.
 - 3 times 11 is 33.
 - 3 times 12 is 36.
 - 3 times 2 is 6.
-- 3 times 3 is 9. A square number!
+- 3 times 3 is 9.
 - 3 times 4 is 12.
 - 3 times 5 is 15.
 - 3 times 6 is 18.
 - 3 times 7 is 21.
 - 3 times 8 is 24.
 - 3 times 9 is 27.
-- 30 degrees and 10 degrees more is 40 degrees.
-- 30 degrees and 20 degrees more is 50 degrees.
-- 30 degrees and 30 degrees more is 60 degrees.
-- 30 degrees and 40 degrees more is 70 degrees.
-- 30 degrees take away 10 degrees is 20 degrees.
-- 30 degrees take away 20 degrees is 10 degrees.
 - 4 times 1 is 4.
 - 4 times 10 is 40.
 - 4 times 11 is 44.
 - 4 times 12 is 48.
 - 4 times 2 is 8.
 - 4 times 3 is 12.
-- 4 times 4 is 16. A square number!
+- 4 times 4 is 16.
 - 4 times 5 is 20.
 - 4 times 6 is 24.
 - 4 times 7 is 28.
 - 4 times 8 is 32.
 - 4 times 9 is 36.
-- 40 degrees and 10 degrees more is 50 degrees.
-- 40 degrees and 20 degrees more is 60 degrees.
-- 40 degrees and 30 degrees more is 70 degrees.
-- 40 degrees and 40 degrees more is 80 degrees.
-- 40 degrees take away 10 degrees is 30 degrees.
-- 40 degrees take away 20 degrees is 20 degrees.
-- 40 degrees take away 30 degrees is 10 degrees.
 - 5 times 1 is 5.
 - 5 times 10 is 50.
 - 5 times 11 is 55.
@@ -226,19 +156,11 @@ exactly these, with the voices in public/audio/README.md.
 - 5 times 2 is 10.
 - 5 times 3 is 15.
 - 5 times 4 is 20.
-- 5 times 5 is 25. A square number!
+- 5 times 5 is 25.
 - 5 times 6 is 30.
 - 5 times 7 is 35.
 - 5 times 8 is 40.
 - 5 times 9 is 45.
-- 50 degrees and 10 degrees more is 60 degrees.
-- 50 degrees and 20 degrees more is 70 degrees.
-- 50 degrees and 30 degrees more is 80 degrees.
-- 50 degrees and 40 degrees more is 90 degrees.
-- 50 degrees take away 10 degrees is 40 degrees.
-- 50 degrees take away 20 degrees is 30 degrees.
-- 50 degrees take away 30 degrees is 20 degrees.
-- 50 degrees take away 40 degrees is 10 degrees.
 - 6 times 1 is 6.
 - 6 times 10 is 60.
 - 6 times 11 is 66.
@@ -247,18 +169,10 @@ exactly these, with the voices in public/audio/README.md.
 - 6 times 3 is 18.
 - 6 times 4 is 24.
 - 6 times 5 is 30.
-- 6 times 6 is 36. A square number!
+- 6 times 6 is 36.
 - 6 times 7 is 42.
 - 6 times 8 is 48.
 - 6 times 9 is 54.
-- 60 degrees and 10 degrees more is 70 degrees.
-- 60 degrees and 20 degrees more is 80 degrees.
-- 60 degrees and 30 degrees more is 90 degrees.
-- 60 degrees and 40 degrees more is 100 degrees.
-- 60 degrees take away 10 degrees is 50 degrees.
-- 60 degrees take away 20 degrees is 40 degrees.
-- 60 degrees take away 30 degrees is 30 degrees.
-- 60 degrees take away 40 degrees is 20 degrees.
 - 7 times 1 is 7.
 - 7 times 10 is 70.
 - 7 times 11 is 77.
@@ -268,17 +182,9 @@ exactly these, with the voices in public/audio/README.md.
 - 7 times 4 is 28.
 - 7 times 5 is 35.
 - 7 times 6 is 42.
-- 7 times 7 is 49. A square number!
+- 7 times 7 is 49.
 - 7 times 8 is 56.
 - 7 times 9 is 63.
-- 70 degrees and 10 degrees more is 80 degrees.
-- 70 degrees and 20 degrees more is 90 degrees.
-- 70 degrees and 30 degrees more is 100 degrees.
-- 70 degrees and 40 degrees more is 110 degrees.
-- 70 degrees take away 10 degrees is 60 degrees.
-- 70 degrees take away 20 degrees is 50 degrees.
-- 70 degrees take away 30 degrees is 40 degrees.
-- 70 degrees take away 40 degrees is 30 degrees.
 - 8 times 1 is 8.
 - 8 times 10 is 80.
 - 8 times 11 is 88.
@@ -289,16 +195,8 @@ exactly these, with the voices in public/audio/README.md.
 - 8 times 5 is 40.
 - 8 times 6 is 48.
 - 8 times 7 is 56.
-- 8 times 8 is 64. A square number!
+- 8 times 8 is 64.
 - 8 times 9 is 72.
-- 80 degrees and 10 degrees more is 90 degrees.
-- 80 degrees and 20 degrees more is 100 degrees.
-- 80 degrees and 30 degrees more is 110 degrees.
-- 80 degrees and 40 degrees more is 120 degrees.
-- 80 degrees take away 10 degrees is 70 degrees.
-- 80 degrees take away 20 degrees is 60 degrees.
-- 80 degrees take away 30 degrees is 50 degrees.
-- 80 degrees take away 40 degrees is 40 degrees.
 - 9 times 1 is 9.
 - 9 times 10 is 90.
 - 9 times 11 is 99.
@@ -310,15 +208,7 @@ exactly these, with the voices in public/audio/README.md.
 - 9 times 6 is 54.
 - 9 times 7 is 63.
 - 9 times 8 is 72.
-- 9 times 9 is 81. A square number!
-- 90 degrees and 10 degrees more is 100 degrees.
-- 90 degrees and 20 degrees more is 110 degrees.
-- 90 degrees and 30 degrees more is 120 degrees.
-- 90 degrees and 40 degrees more is 130 degrees.
-- 90 degrees take away 10 degrees is 80 degrees.
-- 90 degrees take away 20 degrees is 70 degrees.
-- 90 degrees take away 30 degrees is 60 degrees.
-- 90 degrees take away 40 degrees is 50 degrees.
+- 9 times 9 is 81.
 - 911
 - A baby grows into a grown-up.
 - A bag
@@ -326,12 +216,12 @@ exactly these, with the voices in public/audio/README.md.
 - A banana
 - A banana gives you quick energy, and it is easy on your tummy before you run.
 - A banana is an everyday food: it helps you grow, run and play.
-- A banana is in the fruit group. Fruit is sweet and full of goodness.
+- A banana is in the fruit group.
 - a bat
 - A bee is in the tree.
 - A bee is in the…
 - A big barking dog can make you feel scared.
-- A big dog runs onto the pitch, barking at Noah. How might Noah feel?
+- A big dog runs onto the pitch, barking at Noah.
 - a big kick.
 - A big push
 - a big storm.
@@ -345,10 +235,10 @@ exactly these, with the voices in public/audio/README.md.
 - A box with a block of ice came before an ice chest.
 - A box with a block of ice, then an ice chest, then a fridge.
 - A broken mug
-- A broken mug. Where does it go?
+- A broken mug.
 - A broken plastic toy
-- A broken plastic toy goes in the red bin. Only plastic bottles and containers go in the yellow bin.
-- A broken plastic toy. Where does it go?
+- A broken plastic toy goes in the red bin.
+- A broken plastic toy.
 - A broom came before a robot vacuum.
 - A broom came before a vacuum cleaner.
 - A broom, then a vacuum cleaner, then a robot vacuum.
@@ -359,20 +249,19 @@ exactly these, with the voices in public/audio/README.md.
 - A candle came before a light bulb.
 - A capsicum
 - A capsicum is an everyday food: it helps you grow, run and play.
-- A capsicum is in the vegetable group. Vegetables keep you well and help you grow.
+- A capsicum is in the vegetable group.
 - A card and a hug for Dad: Father's Day.
-- A card and a hug for Dad. Which special day is it?
+- A card and a hug for Dad.
 - A cardboard box
 - A cardboard box goes in the yellow bin, to be made into something new.
-- A cardboard box is too big for the bin. What do you do?
-- A cardboard box. What can it be made into?
-- A cardboard box. Where does it go?
-- A cardboard box. Which bin does it go in?
+- A cardboard box is too big for the bin.
+- A cardboard box.
 - A carrot
 - A carrot is an everyday food: it helps you grow, run and play.
-- A carrot is in the vegetable group. Vegetables keep you well and help you grow.
+- A carrot is in the vegetable group.
 - A cat
 - A caterpillar grows into a butterfly.
+- A centimetre is about as wide as your finger.
 - A chick grows into a hen.
 - A chicken sandwich
 - A chicken sandwich has protein for your muscles, and bread for energy.
@@ -386,17 +275,17 @@ exactly these, with the voices in public/audio/README.md.
 - A cube has only flat faces, so it slides, and has no curved side to roll on.
 - A cucumber
 - A cucumber is an everyday food: it helps you grow, run and play.
-- A cucumber is in the vegetable group. Vegetables keep you well and help you grow.
+- A cucumber is in the vegetable group.
 - A cupcake is a sometimes food: a treat for a party, not for every day.
-- A cupcake is a sometimes food. Swap it for an everyday one.
+- A cupcake is a sometimes food.
 - A cylinder has 2 flat faces, one at each end, and a curved side.
 - A cylinder has no corners: its edges are curved.
 - A cylinder rolls on its curved side, and stacks on its flat faces.
 - A cylinder rolls on its curved side.
 - A dangerous tackle is a red card: he has to leave the game.
 - A dawn service, and a sprig of rosemary: Anzac Day.
-- A dawn service, and a sprig of rosemary. Which special day is it?
-- A defender fouled an attacker. Free kick or penalty?
+- A dawn service, and a sprig of rosemary.
+- A defender fouled an attacker.
 - A defender fouled inside his own box: penalty!
 - A defender plays near their own goal.
 - A dog
@@ -404,25 +293,25 @@ exactly these, with the voices in public/audio/README.md.
 - A dog.
 - A doughnut
 - A doughnut is a sometimes food: a treat for a party, not for every day.
-- A doughnut is a sometimes food. Swap it for an everyday one.
+- A doughnut is a sometimes food.
 - A drink bottle is about 25 centimetres tall.
-- A drink bottle is small: centimetres. A centimetre is about as wide as your finger.
+- A drink bottle is small: centimetres.
 - A drink bottle you fill up
 - A duck sat
 - A feather pen came before a computer.
 - A feather pen came before a pen.
 - A feather pen, then a pen, then a computer.
 - A festival of lights, with little oil lamps: Diwali.
-- A festival of lights, with little oil lamps. Which special day is it?
+- A festival of lights, with little oil lamps.
 - A fire came before a candle.
 - A fire came before a light bulb.
 - A fire, then a candle, then a light bulb.
 - A fish lives in water, and breathes there with its gills.
 - A football
 - A football boot is about 20 centimetres long.
-- A football boot is small: centimetres. A centimetre is about as wide as your finger.
+- A football boot is small: centimetres.
 - A football pitch is about 100 metres long.
-- A football pitch is big: metres. A metre is 100 centimetres, about one big step.
+- A football pitch is big: metres.
 - A forward plays near the other team's goal.
 - A fox and a frog
 - A fridge keeps food cold, so it stays fresh for days, and people do not have to shop every day.
@@ -430,17 +319,16 @@ exactly these, with the voices in public/audio/README.md.
 - A gentle throw
 - A glass jar
 - A glass jar goes in the yellow bin, to be made into something new.
-- A glass jar. What can it be made into?
-- A glass jar. Where does it go?
-- A glass jar. Which bin does it go in?
+- A glass jar.
 - A goal is about 7 metres wide.
-- A goal is big: metres. A metre is 100 centimetres, about one big step.
+- A goal is big: metres.
 - A goalkeeper plays in goal.
 - A good loser says "well played", and tries again next time.
 - A good sport can say well done, even to the other team.
 - A good teammate cheers you up when things go wrong.
 - A good winner is kind to the team that lost.
 - A grown-up
+- A grown-up wraps it up and puts it in the red bin.
 - A grown-up you trust
 - A hard kick
 - A hat
@@ -451,8 +339,8 @@ exactly these, with the voices in public/audio/README.md.
 - A horse and cart came before a plane.
 - A horse and cart came before a steam train.
 - A horse and cart, then a steam train, then a plane.
-- A jar can be used again. When you are done with it, it goes in the yellow bin.
-- A jar still has jam in it. What do you do?
+- A jar can be used again.
+- A jar still has jam in it.
 - A joey grows into a kangaroo.
 - A juice box
 - A kangaroo
@@ -460,7 +348,7 @@ exactly these, with the voices in public/audio/README.md.
 - A kitten grows into a cat.
 - A kiwi fruit
 - A kiwi fruit is an everyday food: it helps you grow, run and play.
-- A kiwi fruit is in the fruit group. Fruit is sweet and full of goodness.
+- A kiwi fruit is in the fruit group.
 - A lamb grows into a sheep.
 - A letter came before a mobile phone.
 - A letter came before a phone with a cord.
@@ -471,55 +359,52 @@ exactly these, with the voices in public/audio/README.md.
 - A little early. Wait for each drum, then clap.
 - A little late. Clap right as the drum goes.
 - A lollipop is a sometimes food: a treat for a party, not for every day.
-- A lollipop is a sometimes food. Swap it for an everyday one.
+- A lollipop is a sometimes food.
 - A long shot,
 - A lunchbox
-- A lunchbox can be washed and used every day. Plastic wrap is used once.
+- A lunchbox can be washed and used every day.
 - A mango
 - A mango is an everyday food: it helps you grow, run and play.
-- A mango is in the fruit group. Fruit is sweet and full of goodness.
+- A mango is in the fruit group.
 - A metal spoon
 - A metal spoon can be washed and used again.
+- A metre is 100 centimetres, about one big step.
 - A midfielder plays in the middle.
 - A minute's silence at eleven o'clock, and red poppies: Remembrance Day.
-- A minute's silence at eleven o'clock, and red poppies. Which special day is it?
-- A mug is not like a glass jar: it cannot be made into a new one. A grown-up wraps it up and puts it in the red bin.
+- A minute's silence at eleven o'clock, and red poppies.
+- A mug is not like a glass jar: it cannot be made into a new one.
 - A nest is a bird's shelter: living things need somewhere safe.
-- A new kid wants to join the game at lunch. What do you do?
+- A new kid wants to join the game at lunch.
 - A newspaper
 - A newspaper goes in the yellow bin, to be made into something new.
-- A newspaper. What can it be made into?
-- A newspaper. Where does it go?
-- A newspaper. Which bin does it go in?
+- A newspaper.
 - A painting came before a camera with film.
 - A painting came before a phone camera.
 - A painting took a long time, and cost a lot. A camera takes a picture in a moment.
 - A painting, then a camera with film, then a phone camera.
 - A paper envelope
 - A paper envelope goes in the yellow bin, to be made into something new.
-- A paper envelope. What can it be made into?
-- A paper envelope. Where does it go?
-- A paper envelope. Which bin does it go in?
+- A paper envelope.
 - A paper towel
+- A paper towel is used once.
 - A pen came before a computer.
 - A pencil is about 15 centimetres long.
 - A pencil is made of wood.
-- A pencil is small: centimetres. A centimetre is about as wide as your finger.
+- A pencil is small: centimetres.
 - A phone
 - A phone with a cord came before a mobile phone.
 - A pineapple
 - A pineapple is an everyday food: it helps you grow, run and play.
-- A pineapple is in the fruit group. Fruit is sweet and full of goodness.
+- A pineapple is in the fruit group.
 - A plastic spoon you throw away
 - A player on your team misses a penalty. What would a good teammate say?
-- A player pushes Leo over on purpose. How might Leo feel?
+- A player pushes Leo over on purpose.
 - A popped balloon
-- A popped balloon goes in the red bin. It can't be made into something new.
-- A popped balloon. Where does it go?
-- A popped balloon. Which bin does it go in?
+- A popped balloon goes in the red bin.
+- A popped balloon.
 - A potato
 - A potato is an everyday food: it helps you grow, run and play.
-- A potato is in the vegetable group. Vegetables keep you well and help you grow.
+- A potato is in the vegetable group.
 - A puppy grows into a dog.
 - A radio came before a tablet or phone.
 - A radio came before a television.
@@ -536,17 +421,15 @@ exactly these, with the voices in public/audio/README.md.
 - A river, then a bucket and a washboard, then a washing machine.
 - A scarf
 - A school bus is about 12 metres long.
-- A school bus is big: metres. A metre is 100 centimetres, about one big step.
+- A school bus is big: metres.
 - A seedling grows into a sunflower.
 - A sentence starts with a capital letter.
 - A shampoo bottle is made of plastic.
 - A sheet of paper
 - A sheet of paper goes in the yellow bin, to be made into something new.
-- A sheet of paper. What can it be made into?
-- A sheet of paper. Where does it go?
-- A sheet of paper. Which bin does it go in?
+- A sheet of paper.
 - A shin pad is about 18 centimetres long.
-- A shin pad is small: centimetres. A centimetre is about as wide as your finger.
+- A shin pad is small: centimetres.
 - A shiny floor is smooth, so you slide further. A rug is rough and stops you.
 - A ship took weeks to cross the world. A plane does it in a day.
 - A shirt
@@ -555,7 +438,7 @@ exactly these, with the voices in public/audio/README.md.
 - A small push
 - A small push only moves it a little way.
 - A smooth, shiny slide
-- A snack an hour before kick-off. Which one?
+- A snack an hour before kick-off.
 - A sock is made of fabric.
 - A soft kick
 - A sphere has no corners: it is curved all over.
@@ -563,8 +446,9 @@ exactly these, with the voices in public/audio/README.md.
 - A sphere is curved all over, so another one rolls off the top.
 - A sphere is curved all over, so it rolls any way.
 - A sponge
-- A sponge can be rinsed and used again. A paper towel is used once.
+- A sponge can be rinsed and used again.
 - A spoon is made of metal.
+- A square number!
 - A steam train came before a plane.
 - A strong throw
 - A stronger push goes further.
@@ -572,42 +456,46 @@ exactly these, with the voices in public/audio/README.md.
 - A sun hat keeps the sun off your face and neck.
 - A sunflower
 - A swimming pool is about 25 metres long.
-- A swimming pool is big: metres. A metre is 100 centimetres, about one big step.
+- A swimming pool is big: metres.
 - A T-shirt is made of fabric.
 - A tadpole grows into a frog.
-- A teammate scores a great goal. What do you do?
+- A teammate scores a great goal.
 - A television
 - A television came before a tablet or phone.
 - A tin of old paint
-- A tin of old paint. Where does it go?
+- A tin of old paint.
 - a tin of pins?
 - A tree, presents, and in Australia, summer: Christmas.
-- A tree, presents, and in Australia, summer. Which special day is it?
+- A tree, presents, and in Australia, summer.
 - A tyre is made of rubber.
 - A vacuum cleaner came before a robot vacuum.
 - A warm jacket
 - A warm jacket keeps the cold wind out.
 - A week of Aboriginal and Torres Strait Islander culture: NAIDOC Week.
-- A week of Aboriginal and Torres Strait Islander culture. Which special day is it?
+- A week of Aboriginal and Torres Strait Islander culture.
 - A wheel came off your toy car. What can you try first?
 - A window is made of glass.
 - A wooden chair is made of wood.
-- A word is missing. Which one?
+- A word is missing.
 - A worn-down crayon
-- A worn-down crayon goes in the red bin. It can't be made into something new.
-- A worn-down crayon. Where does it go?
-- A worn-down crayon. Which bin does it go in?
+- A worn-down crayon goes in the red bin.
+- A worn-down crayon.
 - A wrap
 - A wrap is an everyday food: it helps you grow, run and play.
-- A wrap is in the grain group. Grains give you energy to run.
+- A wrap is in the grain group.
 - About how long is a football boot?
 - About how long is a football pitch?
 - About how long is a pencil?
 - About how long is a school bus?
 - About how long is a shin pad?
 - About how long is a swimming pool?
+- About how many steps away is Jupiter?
+- About how many steps away is Neptune?
+- About how many steps away is Saturn?
+- About how many steps away is Uranus?
 - About how tall is a drink bottle?
 - About how wide is a goal?
+- Add some more cards.
 - After the match, which helps your muscles get strong again?
 - After training, which drink also helps your bones?
 - all day.
@@ -618,51 +506,44 @@ exactly these, with the voices in public/audio/README.md.
 - An acute angle is smaller than a right angle.
 - An apple
 - An apple is an everyday food: it helps you grow, run and play.
-- An apple is in the fruit group. Fruit is sweet and full of goodness.
-- An attacker fouled a defender. Free kick or penalty?
+- An apple is in the fruit group.
+- An apple would fill the gap.
+- An attacker fouled a defender.
 - An egg
 - An egg is an everyday food: it helps you grow, run and play.
-- An egg is in the protein group. Protein helps your muscles grow strong.
+- An egg is in the protein group.
+- An egg would fill the gap.
 - An empty food tin
 - An empty food tin goes in the yellow bin, to be made into something new.
-- An empty food tin. What can it be made into?
-- An empty food tin. Where does it go?
-- An empty food tin. Which bin does it go in?
+- An empty food tin.
 - An empty honey jar
 - An empty honey jar goes in the yellow bin, to be made into something new.
-- An empty honey jar. What can it be made into?
-- An empty honey jar. Where does it go?
-- An empty honey jar. Which bin does it go in?
+- An empty honey jar.
 - An empty pen
-- An empty pen goes in the red bin. It can't be made into something new.
-- An empty pen. Where does it go?
-- An empty pen. Which bin does it go in?
+- An empty pen goes in the red bin.
+- An empty pen.
 - An empty shampoo bottle
 - An empty shampoo bottle goes in the yellow bin, to be made into something new.
-- An empty shampoo bottle. What can it be made into?
-- An empty shampoo bottle. Where does it go?
-- An empty shampoo bottle. Which bin does it go in?
+- An empty shampoo bottle.
 - An ice chest came before a fridge.
 - An obtuse angle is wider than a right angle.
 - An old battery
-- An old battery. Where does it go?
+- An old battery.
 - An old laptop
-- An old laptop never goes in a bin. Take it to a drop-off, so what is inside can be used again.
-- An old laptop. Where does it go?
+- An old laptop never goes in a bin.
+- An old laptop.
 - An old phone
-- An old phone never goes in a bin. Take it to a drop-off, so the metal inside can be used again.
-- An old phone. Where does it go?
+- An old phone never goes in a bin.
+- An old phone.
 - An old sponge
-- An old sponge goes in the red bin. It can't be made into something new.
-- An old sponge. Where does it go?
-- An old sponge. Which bin does it go in?
+- An old sponge goes in the red bin.
+- An old sponge.
 - An old toothbrush
-- An old toothbrush goes in the red bin. It can't be made into something new.
-- An old toothbrush. Where does it go?
-- An old toothbrush. Which bin does it go in?
+- An old toothbrush goes in the red bin.
+- An old toothbrush.
 - An orange
 - An orange is an everyday food: it helps you grow, run and play.
-- An orange is in the fruit group. Fruit is sweet and full of goodness.
+- An orange is in the fruit group.
 - and a bell.
 - and a chair.
 - and down the side.
@@ -760,9 +641,7 @@ exactly these, with the voices in public/audio/README.md.
 - Ask them to play
 - Asking someone to join in helps them feel they belong.
 - At night the house was quiet, with no sound at all.
-- At night the house was quiet, with no sound at all. Which word is better than "quiet"?
-- At night the house was quiet, with no sound at all. Which word is plain? Tap it.
-- At night the house was silent, with no sound at all. "Silent" means making no sound at all.
+- At night the house was silent, with no sound at all.
 - At the farm.
 - at the gate.
 - At three I went home.
@@ -780,8 +659,8 @@ exactly these, with the voices in public/audio/README.md.
 - Backpack is back and pack.
 - bath, tub, bathtub
 - bathtub
-- Batteries can start a fire in the truck. Take them to a battery drop-off.
-- Batteries never go in a bin: they can start a fire in the truck. Take them to a battery drop-off.
+- Batteries can start a fire in the truck.
+- Batteries never go in a bin: they can start a fire in the truck.
 - Bed and room make bedroom.
 - Bed and time make bedtime.
 - Bedroom is bed and room.
@@ -800,12 +679,10 @@ exactly these, with the voices in public/audio/README.md.
 - Between the red and yellow flags
 - Big and large mean the same.
 - Bin night! Put each thing in its bin.
-- Bingo! Bronze medal!
-- Bingo! Gold medal!
-- Bingo! Silver medal!
+- Bingo!
 - Bins all sorted!
 - Biscuits are a sometimes food: a treat for a party, not for every day.
-- Biscuits are a sometimes food. Swap them for an everyday one.
+- Biscuits are a sometimes food.
 - Bison live in North America, and a smaller kind lives in the forests of Europe.
 - Bison live on the grassland.
 - Black makes a colour darker.
@@ -813,14 +690,12 @@ exactly these, with the voices in public/audio/README.md.
 - Blow, blew: the end changes to ew.
 - Blow, blew.
 - Blue and black make dark blue.
-- Blue and black make dark blue. Let's mix it together.
 - Blue and white make light blue.
-- Blue and white make light blue. Let's mix it together.
 - Blueberries
 - Blueberries are an everyday food: it helps you grow, run and play.
-- Blueberries are in the fruit group. Fruit is sweet and full of goodness.
+- Blueberries are in the fruit group.
 - Bonfires, corn and dancing, in Brazil: Festa Junina.
-- Bonfires, corn and dancing, in Brazil. Which special day is it?
+- Bonfires, corn and dancing, in Brazil.
 - Both arms forward: play on. The team that was fouled keeps the ball.
 - Both go one, then another, over and over.
 - Both go one, then two the same.
@@ -831,23 +706,23 @@ exactly these, with the voices in public/audio/README.md.
 - Boy and girl are opposites.
 - Brazil.
 - Bread is an everyday food: it helps you grow, run and play.
-- Bread is in the grain group. Grains give you energy to run.
+- Bread is in the grain group.
 - Breakfast in bed and flowers for Mum: Mother's Day.
-- Breakfast in bed and flowers for Mum. Which special day is it?
+- Breakfast in bed and flowers for Mum.
 - Broccoli
 - Broccoli is an everyday food: it helps you grow, run and play.
-- Broccoli is in the vegetable group. Vegetables keep you well and help you grow.
+- Broccoli is in the vegetable group.
 - Bronze medal!
 - buck, et, bucket
 - bucket
-- Bump! The player hit a cone. Fix the program and try again.
+- Bump!
 - Buried at the tip
 - but
 - By the window.
 - cac, tus, cactus
 - cactus
 - Cake is a sometimes food: a treat for a party, not for every day.
-- Cake is a sometimes food. Swap it for an everyday one.
+- Cake is a sometimes food.
 - cam, el, camel
 - Camels live in the desert.
 - Camels live in the deserts of Africa and Asia, and can go for days without water.
@@ -856,10 +731,8 @@ exactly these, with the voices in public/audio/README.md.
 - can not get the duck.
 - Can we play
 - Can you kick the ball?
-- Can you kick the ball? Now it makes sense.
-- Can you kick the ball? The missing word was "kick".
-- Can you the ball? A word is missing. Which one?
-- Can you the kick ball? Two words are the wrong way round. Tap them.
+- Can you the ball?
+- Can you the kick ball?
 - Care follows the rule: yesterday I cared.
 - Celebrate Aboriginal and Torres Strait Islander culture
 - Central America is here.
@@ -867,20 +740,20 @@ exactly these, with the voices in public/audio/README.md.
 - Central America is south of North America.
 - Central America joins North America to South America, and the Panama Canal goes across it.
 - Changes its shape
-- Changing the goal to suit you is cheating. It is not fair play.
+- Changing the goal to suit you is cheating.
 - Cheering for a teammate makes the whole team stronger.
 - Cheese is an everyday food: it helps you grow, run and play.
-- Cheese is in the dairy group. Dairy makes your bones and teeth strong.
+- Cheese is in the dairy group.
 - chick, en, chicken
 - Chicken
 - Chicken is an everyday food: it helps you grow, run and play.
-- Chicken is in the protein group. Protein helps your muscles grow strong.
+- Chicken is in the protein group.
 - Child and kid mean the same.
 - chip, munk, chipmunk
 - chipmunk
 - Chocolate
 - Chocolate is a sometimes food: a treat for a party, not for every day.
-- Chocolate is a sometimes food. Swap it for an everyday one.
+- Chocolate is a sometimes food.
 - Chop follows the rule: yesterday I chopped.
 - Chopsticks is made of wood.
 - Christmas is in December.
@@ -900,7 +773,11 @@ exactly these, with the voices in public/audio/README.md.
 - Compost for gardens
 - Cook follows the rule: yesterday I cooked.
 - Corn is an everyday food: it helps you grow, run and play.
-- Corn is in the vegetable group. Vegetables keep you well and help you grow.
+- Corn is in the vegetable group.
+- Could it be blue?
+- Could it be green?
+- Could it be red?
+- Could it be yellow?
 - Count follows the rule: yesterday I counted.
 - Count from the 0.
 - cow, boy, cowboy
@@ -915,6 +792,7 @@ exactly these, with the voices in public/audio/README.md.
 - Cut is a rule-breaker: it does not change. Yesterday I cut.
 - Cut, cut: it does not change at all.
 - Cut, cut.
+- Dairy makes your bones and teeth strong.
 - Dan has a bike.
 - Dance round a bonfire and eat corn
 - Dark and light are opposites.
@@ -922,9 +800,7 @@ exactly these, with the voices in public/audio/README.md.
 - Day! The house is on the side facing the Sun.
 - Dead flowers
 - Dead flowers go in the green bin, to be made into compost.
-- Dead flowers. What can they be made into?
-- Dead flowers. Where does it go?
-- Dead flowers. Which bin does it go in?
+- Dead flowers.
 - December
 - December comes after November.
 - December comes before January.
@@ -932,9 +808,8 @@ exactly these, with the voices in public/audio/README.md.
 - den, tist, dentist
 - dentist
 - Did Ted get a goal?
-- Did we the match? A word is missing. Which one?
+- Did we the match?
 - Did we win the match?
-- Did we win the match? The missing word was "win".
 - Dig is a rule-breaker: yesterday I dug.
 - Dig, dug: the i changes to u.
 - Dig, dug.
@@ -942,19 +817,15 @@ exactly these, with the voices in public/audio/README.md.
 - Diwali
 - Diwali is in October or November.
 - Do is a rule-breaker: yesterday I did.
-- Do people live there? No.
-- Do people live there? Yes!
+- Do people live there?
 - Do they rhyme?
 - do you like?
 - Do you put recycling in the yellow bin in a plastic bag?
 - Do, did.
 - Does it follow the rule, or break it?
-- Does it have a moon? No.
-- Does it have a moon? Yes!
-- Does it have big, bright rings? No.
-- Does it have big, bright rings? Yes!
-- Does it spin on its side? No.
-- Does it spin on its side? Yes!
+- Does it have a moon?
+- Does it have big, bright rings?
+- Does it spin on its side?
 - Does the Moon make its own light?
 - Dolphins live in the ocean, and breathe air through a hole on top of their heads.
 - Dolphins live in the ocean.
@@ -986,9 +857,9 @@ exactly these, with the voices in public/audio/README.md.
 - Each square is 2 metres.
 - Each square is 5 metres.
 - Earth comes after Venus.
-- Earth could still be it. Look at the answer again.
-- Earth goes round fastest. The nearer the Sun, the faster a planet goes round.
-- Earth goes round slowest. The further from the Sun, the slower a planet goes round.
+- Earth could still be it.
+- Earth goes round fastest.
+- Earth goes round slowest.
 - Earth is between Venus and Mars.
 - Earth is bigger than Mars.
 - Earth is bigger than Mercury.
@@ -1007,7 +878,7 @@ exactly these, with the voices in public/audio/README.md.
 - Eat, ate.
 - Eid al-Fitr
 - Eight nights, a candle more each night: Hanukkah.
-- Eight nights, a candle more each night. Which special day is it?
+- Eight nights, a candle more each night.
 - Elephants live in Africa and Asia, and African elephants have the bigger ears.
 - Emergency
 - Empty it first: jam left in a jar can spoil the paper in the yellow bin.
@@ -1023,7 +894,7 @@ exactly these, with the voices in public/audio/README.md.
 - Every pair found. Look again at the ones you missed.
 - Every square matches the code.
 - Everyday
-- Everyone gets a turn in goal. Is it fair play?
+- Everyone gets a turn in goal.
 - Everyone getting a turn is fair play.
 - Excited
 - Fabric
@@ -1034,9 +905,7 @@ exactly these, with the voices in public/audio/README.md.
 - Fall, fell.
 - Fallen leaves
 - Fallen leaves go in the green bin, to be made into compost.
-- Fallen leaves. What can they be made into?
-- Fallen leaves. Where does it go?
-- Fallen leaves. Which bin does it go in?
+- Fallen leaves.
 - Farm and yard make farmyard.
 - farm, er, farmer
 - farmer
@@ -1049,8 +918,7 @@ exactly these, with the voices in public/audio/README.md.
 - Father's Day is in September.
 - February comes after January.
 - February comes before March.
-- February has 28 days, or 29 in a leap year. This year it has 28.
-- February has 28 days, or 29 in a leap year. This year it has 29.
+- February has 28 days, or 29 in a leap year.
 - feed
 - Feed is a rule-breaker: yesterday I fed.
 - Feed, fed: the ee changes to e.
@@ -1063,6 +931,7 @@ exactly these, with the voices in public/audio/README.md.
 - Festa Junina
 - Festa Junina is in June.
 - Fill your drink bottle at the tap, again and again.
+- Find another one.
 - Find is a rule-breaker: yesterday I found.
 - Find the pairs: a word, and what it is for yesterday.
 - Find, found.
@@ -1070,11 +939,12 @@ exactly these, with the voices in public/audio/README.md.
 - First and last are opposites.
 - Fish follows the rule: yesterday I fished.
 - Fish is an everyday food: it helps you grow, run and play.
-- Fish is in the protein group. Protein helps your muscles grow strong.
+- Fish is in the protein group.
 - Five of us
 - Five.
 - Fix follows the rule: yesterday I fixed.
 - Fix it
+- Fix the program and try again.
 - Flatten it so it fits
 - Flatten it so it fits in the yellow bin, with the lid shut.
 - Float follows the rule: yesterday I floated.
@@ -1089,13 +959,16 @@ exactly these, with the voices in public/audio/README.md.
 - for it.
 - for lunch.
 - France.
+- Free kick or penalty?
 - Friday comes after Thursday.
 - Friday comes before Saturday.
 - From the side, we see half of its lit half: a half moon.
 - Front and back are opposites.
 - Fruit
+- Fruit is sweet and full of goodness.
 - Germany.
 - Get down low and go, go, go
+- Get down low and go, go, go: out of the house.
 - Get is a rule-breaker: yesterday I got.
 - Get the ball, then take it into the goal!
 - Get the player to the ball. You will need to turn a corner!
@@ -1149,12 +1022,11 @@ exactly these, with the voices in public/audio/README.md.
 - Go 3 squares west.
 - Go and come are opposites.
 - Go is a rule-breaker: yesterday I went.
-- Go to the lifesavers in red and yellow, by the flags. They help lost children find their families.
+- Go to the lifesavers in red and yellow, by the flags.
 - Go with them to see the puppy
 - Go, went.
 - Goal and post make goalpost.
 - Goal!
-- Goal! The program worked.
 - Goalpost is goal and post.
 - Gold and fish make goldfish.
 - Gold medal!
@@ -1167,11 +1039,11 @@ exactly these, with the voices in public/audio/README.md.
 - Good history detective work!
 - Good measuring!
 - Good pushing and pulling!
-- Good reading! Try again.
 - Good refereeing!
 - Good safe thinking!
 - Good science!
 - Good space exploring!
+- Good sports keep trying.
 - Good story reading!
 - Good weather watching!
 - Good word sorting!
@@ -1191,7 +1063,7 @@ exactly these, with the voices in public/audio/README.md.
 - got 8 more votes than
 - got 9 more votes than
 - got fewer votes than
-- Got it! The program worked.
+- Got it!
 - got more votes than
 - got one too.
 - got the fewest votes.
@@ -1199,25 +1071,24 @@ exactly these, with the voices in public/audio/README.md.
 - got twice as many votes as
 - Grab the gloves and run
 - Grains
-- Grandma has fallen, and she is badly hurt. 000 asks: police, fire or ambulance?
-- Grandpa falls over and will not wake up. Is it an emergency?
+- Grains give you energy to run.
+- Grandma has fallen, and she is badly hurt.
+- Grandpa falls over and will not wake up.
 - Grapes
 - Grapes are an everyday food: it helps you grow, run and play.
-- Grapes are in the fruit group. Fruit is sweet and full of goodness.
+- Grapes are in the fruit group.
 - Grass clippings
 - Grass clippings go in the green bin, to be made into compost.
-- Grass clippings. What can they be made into?
-- Grass clippings. Where does it go?
-- Grass clippings. Which bin does it go in?
+- Grass clippings.
 - Great coaching!
 - Great listening!
+- Great reading.
 - Grin and smile mean the same.
 - Grip the gi in jiu-jitsu: It comes towards you: that is a pull.
 - Grow is a rule-breaker: yesterday I grew.
 - Grow, grew: the end changes to ew.
 - Grow, grew.
-- Half time! What is the best drink?
-- Half time! Which snack does the team share?
+- Half time!
 - ham, ster, hamster
 - hamster
 - Hand and bag make handbag.
@@ -1231,7 +1102,7 @@ exactly these, with the voices in public/audio/README.md.
 - have a kite.
 - Have is a rule-breaker: yesterday I had.
 - Have, had.
-- Having to own up can make you feel worried. Telling the truth is still the right thing.
+- Having to own up can make you feel worried.
 - He argued with the referee.
 - He did a big kick,
 - He got his second yellow card.
@@ -1258,7 +1129,7 @@ exactly these, with the voices in public/audio/README.md.
 - Helping someone who is hurt matters more than the game.
 - Here is a lunch. Which food group is missing?
 - Here is a program that works. Watch!
-- Here it is. Listen, and watch the bars.
+- Here it is.
 - Hide under the bed
 - High and low are opposites.
 - High five and say "Great goal!"
@@ -1305,7 +1176,8 @@ exactly these, with the voices in public/audio/README.md.
 - Hit yours 40 degrees wider.
 - Hit, hit: it does not change at all.
 - Hit, hit.
-- Hold a grown-up's hand every time you cross. Stop, look, listen and think before you step out.
+- Hitting hurts.
+- Hold a grown-up's hand every time you cross.
 - Hold a grown-up's hand, then stop, look, listen and think
 - Hold is a rule-breaker: yesterday I held.
 - Hold, held.
@@ -1315,7 +1187,7 @@ exactly these, with the voices in public/audio/README.md.
 - Hot and cold are opposites.
 - Hot chips
 - Hot chips are a sometimes food: a treat for a party, not for every day.
-- Hot chips are a sometimes food. Swap them for an everyday one.
+- Hot chips are a sometimes food.
 - hot, dog, hotdog
 - hotdog
 - How does this face feel?
@@ -1379,6 +1251,12 @@ exactly these, with the voices in public/audio/README.md.
 - How many moons does the Earth have?
 - How many of us were in the race?
 - How many squares does the shape cover?
+- How might Kai feel?
+- How might Leo feel?
+- How might Mia feel?
+- How might Noah feel?
+- How might Ruby feel?
+- How might Zara feel?
 - Hug follows the rule: yesterday I hugged.
 - Hurt is a rule-breaker: it does not change. Yesterday I hurt.
 - Hurt, hurt: it does not change at all.
@@ -1386,15 +1264,16 @@ exactly these, with the voices in public/audio/README.md.
 - I am thinking of a planet. Ask me questions to find it!
 - I can catch at the match.
 - I can catch at the…
-- I can run and jump. "And" joins them, and the words that are the same are said once.
-- I can run fast but I did not win. "But" tells you something different is coming.
-- I can run. I can jump. Which sentence makes them one?
+- I can jump.
+- I can run and jump.
+- I can run fast but I did not win.
+- I can run.
 - I come home
 - I cut my leg.
 - I draw a bear
 - I draw my friend
 - I fell off my bike.
-- I fell over so Tom helped me up. "So" tells you what happened next.
+- I fell over so Tom helped me up.
 - I get it
 - I go to the park.
 - I got a cup of water.
@@ -1402,23 +1281,21 @@ exactly these, with the voices in public/audio/README.md.
 - I got my bag.
 - I had a shot like that.
 - I had a sip.
-- I have a bat and I have a ball. "And" adds one more thing.
-- I have a big box. Now it makes sense.
-- I have a box big. Two words are the wrong way round. Tap them.
+- I have a bat and I have a ball.
+- I have a box big.
 - I have a dream
 - I have a red, a blue and a green kite.
 - I hit the bell
 - I is always a capital letter.
 - I kick the ball in the net.
-- I kick the ball Jack to. Two words are the wrong way round. Tap them.
-- I kick the ball Jack. A word is missing. Which one?
+- I kick the ball Jack to.
+- I kick the ball Jack.
 - I kick the ball to Jack.
-- I kick the ball to Jack. Now it makes sense.
-- I kick the ball to Jack. The missing word was "to".
 - I like
-- I like fish but I do not like jam. "But" tells you something different is coming.
-- I like red and green. "And" joins them, and the words that are the same are said once.
-- I like red. I like green. Which sentence makes them one?
+- I like fish but I do not like jam.
+- I like green.
+- I like red and green.
+- I like red.
 - I put on my boots.
 - I ride
 - I sat at my desk all day.
@@ -1438,8 +1315,10 @@ exactly these, with the voices in public/audio/README.md.
 - I would like
 - Ice cream
 - Ice cream is a sometimes food: a treat for a party, not for every day.
-- Ice cream is a sometimes food. Swap it for an everyday one.
+- Ice cream is a sometimes food.
 - Ice is smooth, so the ball slides further. Carpet is rough: it rubs on the ball and slows it down.
+- If there is no grown-up, you can call 000 yourself.
+- If they do not help, keep telling until someone does.
 - If you can fix it, you can play with it again.
 - In a nest
 - In a puddle
@@ -1515,6 +1394,7 @@ exactly these, with the voices in public/audio/README.md.
 - Is an egg an everyday food or a sometimes food?
 - Is an orange an everyday food or a sometimes food?
 - is at the end.
+- Is blue likely or unlikely?
 - Is bread an everyday food or a sometimes food?
 - Is broccoli an everyday food or a sometimes food?
 - Is cake an everyday food or a sometimes food?
@@ -1523,33 +1403,29 @@ exactly these, with the voices in public/audio/README.md.
 - Is chocolate an everyday food or a sometimes food?
 - Is corn an everyday food or a sometimes food?
 - Is fish an everyday food or a sometimes food?
+- Is green likely or unlikely?
 - Is ice cream an everyday food or a sometimes food?
 - Is it
 - Is it a push or a pull?
-- Is it bigger than Earth? No.
-- Is it bigger than Earth? Yes!
+- Is it an emergency?
+- Is it bigger than Earth?
 - Is it day or night at the house?
+- Is it fair play?
 - Is it hot?
-- Is it made of rock? No.
-- Is it made of rock? Yes!
-- Is it nearer the Sun than Earth? No.
-- Is it nearer the Sun than Earth? Yes!
-- Is it red? No.
-- Is it red? Yes!
-- Is it the biggest planet? No.
-- Is it the biggest planet? Yes!
-- Is it the farthest from the Sun? No.
-- Is it the farthest from the Sun? Yes!
-- Is it the hottest planet? No.
-- Is it the hottest planet? Yes!
-- Is it the smallest planet? No.
-- Is it the smallest planet? Yes!
+- Is it made of rock?
+- Is it nearer the Sun than Earth?
+- Is it red?
+- Is it the biggest planet?
+- Is it the farthest from the Sun?
+- Is it the hottest planet?
+- Is it the smallest planet?
 - Is meat an everyday food or a sometimes food?
 - Is milk an everyday drink or a sometimes drink?
 - is on the street.
 - Is pasta an everyday food or a sometimes food?
 - Is Pat at school?
 - Is porridge an everyday food or a sometimes food?
+- Is red likely or unlikely?
 - Is rice an everyday food or a sometimes food?
 - Is soft drink an everyday drink or a sometimes drink?
 - is the bike race.
@@ -1557,7 +1433,9 @@ exactly these, with the voices in public/audio/README.md.
 - is the odd one out.
 - is top dog.
 - Is watermelon an everyday food or a sometimes food?
+- Is yellow likely or unlikely?
 - It asks something, so it ends with a question mark.
+- It can't be made into something new.
 - It fell in the net!
 - It freezes
 - It gets bigger
@@ -1595,7 +1473,6 @@ exactly these, with the voices in public/audio/README.md.
 - It is a heart, the same on both sides.
 - It is a heart!
 - It is a hot day.
-- It is a hot day. When should you drink water?
 - It is a house, the same on both sides.
 - It is a house!
 - It is a plus sign!
@@ -1612,9 +1489,10 @@ exactly these, with the voices in public/audio/README.md.
 - It is a trophy, the same on both sides.
 - It is a trophy!
 - It is an arrow, the same on both sides.
-- It is cold and windy. What do you need?
+- It is cold and windy.
+- It is Earth!
 - It is east.
-- It is hot and sunny. What do you need?
+- It is hot and sunny.
 - It is in A1.
 - It is in A2.
 - It is in A3.
@@ -1640,8 +1518,13 @@ exactly these, with the voices in public/audio/README.md.
 - It is in E3.
 - It is in E4.
 - It is in E5.
+- It is Jupiter!
+- It is Mars!
+- It is Mercury!
+- It is Neptune!
 - It is north.
 - It is not Earth.
+- It is not fair play.
 - It is not Jupiter.
 - It is not Mars.
 - It is not Mercury.
@@ -1649,12 +1532,15 @@ exactly these, with the voices in public/audio/README.md.
 - It is not Saturn.
 - It is not Uranus.
 - It is not Venus.
-- It is raining at training. What do you need?
-- It is raining so we play in the shed. "So" tells you what happened next.
+- It is raining at training.
+- It is raining so we play in the shed.
+- It is Saturn!
 - It is snowing. What do you need for your hands?
 - It is south.
 - It is the letter T, the same on both sides.
 - It is the letter T!
+- It is Uranus!
+- It is Venus!
 - It is west.
 - It melts
 - It melts into water
@@ -1706,6 +1592,7 @@ exactly these, with the voices in public/audio/README.md.
 - It should be won. We won the game.
 - It should be wrote. She wrote it.
 - It snaps
+- It started slow and got faster!
 - It stayed the same: all three notes were the same.
 - It stays long
 - It stays twisted
@@ -1713,11 +1600,9 @@ exactly these, with the voices in public/audio/README.md.
 - It tells you something, so it ends with a full stop.
 - It turns to stone
 - It turns to water
-- It was a boiling day, so we had a swim. "Boiling" means very, very hot.
+- It was a boiling day, so we had a swim.
 - It was a hot day, so we had a swim.
-- It was a hot day, so we had a swim. Which word is better than "hot"?
-- It was a hot day, so we had a swim. Which word is plain? Tap it.
-- It was hot so we had a swim. "So" tells you what happened next.
+- It was hot so we had a swim.
 - It went
 - It went down: each note was lower than the one before.
 - It went over the goal line, and a defender touched it last: corner.
@@ -1746,9 +1631,9 @@ exactly these, with the voices in public/audio/README.md.
 - June comes before July.
 - June has 30 days.
 - Jupiter comes after Mars.
-- Jupiter could still be it. Look at the answer again.
-- Jupiter goes round fastest. The nearer the Sun, the faster a planet goes round.
-- Jupiter goes round slowest. The further from the Sun, the slower a planet goes round.
+- Jupiter could still be it.
+- Jupiter goes round fastest.
+- Jupiter goes round slowest.
 - Jupiter is about 5 times as far from the Sun as the Earth.
 - Jupiter is between Mars and Saturn.
 - Jupiter is bigger than Earth.
@@ -1766,8 +1651,8 @@ exactly these, with the voices in public/audio/README.md.
 - Just a cap
 - Just a little past the last defender is still offside.
 - Just one clap for each drum.
-- Just the same! Try again.
-- Kai is left out of the game at lunch. How might Kai feel?
+- Just the same!
+- Kai is left out of the game at lunch.
 - Kangaroos live on the grassland.
 - Kangaroos live only in Australia, and carry their babies, called joeys, in a pouch.
 - Keep a minute's silence at eleven o'clock
@@ -1806,17 +1691,19 @@ exactly these, with the voices in public/audio/README.md.
 - Last and first are opposites.
 - Laugh at the slowest runner
 - Laugh at them
+- Learn your address!
 - Leave it next to the bin
 - Leave them, and tell a grown-up
 - Leaves, grass and sticks rot down into compost, food for the soil.
 - Left and right are opposites.
 - lem, on, lemon
 - lemon
-- Leo's team wins the cup. How might Leo feel?
+- Leo's team wins the cup.
 - let
 - Let is a rule-breaker: it does not change. Yesterday I let.
 - Let, let: it does not change at all.
 - Let, let.
+- Let's mix it together.
 - Letting everyone join in is fair play.
 - Lifesavers watch the water between the red and yellow flags.
 - Light a candle more each night for eight nights
@@ -1828,91 +1715,17 @@ exactly these, with the voices in public/audio/README.md.
 - Lions live on the grassland.
 - lip, stick, lipstick
 - lipstick
+- Listen again and count them.
 - Listen again.
-- Listen again. Ben and I play in the park.
-- Listen again. Can I have a hot dog?
-- Listen again. Can Max play?
-- Listen again. Can you kick the ball?
-- Listen again. Dan has a bike.
-- Listen again. Did Ted get a goal?
-- Listen again. Did we win the match?
-- Listen again. Goal!
-- Listen again. Help!
-- Listen again. I have a big box.
-- Listen again. I kick the ball to Jack.
-- Listen again. Is it hot?
-- Listen again. Is Pat at school?
-- Listen again. Is the cake for me?
-- Listen again. It is a hot day.
-- Listen again. Look out!
-- Listen again. Max and Kim got the cake.
-- Listen again. Meg got a kite.
-- Listen again. Oh no, the ball is in the pond!
-- Listen again. Sam has a red hat.
-- Listen again. Stop!
-- Listen again. The bus is late.
-- Listen again. The dog is in the mud.
-- Listen again. The fish swim in the pond.
-- Listen again. The frog sat on a log.
-- Listen again. The hen is in the shed.
-- Listen again. The sun is hot.
-- Listen again. Tom can run fast.
-- Listen again. We play on Monday.
-- Listen again. What a big cake!
-- Listen again. What a good goal!
-- Listen again. What a shot!
-- Listen again. Where did the ball go?
-- Listen again. Where is my hat?
-- Listen again. Where is the bus?
-- Listen again. Will you come with me?
-- Listen again. Yum!
+- Listen for the drum and clap along with it.
+- Listen for the quick claps and the long ones.
 - Listen to the chant. Which one did the crowd clap?
 - Listen to the crowd, then copy the chant.
 - Listen to the tune. Did it go up, go down, or stay the same?
-- Listen to the two chants. Which one was faster?
-- Listen to the two chants. Which one was louder?
-- Listen to the two chants. Which one was slower?
-- Listen to the two chants. Which one was softer?
-- Listen to the two whistles. Which one was higher?
-- Listen to the two whistles. Which one was lower?
+- Listen to the two chants.
+- Listen to the two whistles.
+- Listen, and watch the bars.
 - Listen, then build the sentence.
-- Listen, then build the sentence. Ben and I play in the park.
-- Listen, then build the sentence. Can I have a hot dog?
-- Listen, then build the sentence. Can Max play?
-- Listen, then build the sentence. Can you kick the ball?
-- Listen, then build the sentence. Dan has a bike.
-- Listen, then build the sentence. Did Ted get a goal?
-- Listen, then build the sentence. Did we win the match?
-- Listen, then build the sentence. Goal!
-- Listen, then build the sentence. Help!
-- Listen, then build the sentence. I have a big box.
-- Listen, then build the sentence. I kick the ball to Jack.
-- Listen, then build the sentence. Is it hot?
-- Listen, then build the sentence. Is Pat at school?
-- Listen, then build the sentence. Is the cake for me?
-- Listen, then build the sentence. It is a hot day.
-- Listen, then build the sentence. Look out!
-- Listen, then build the sentence. Max and Kim got the cake.
-- Listen, then build the sentence. Meg got a kite.
-- Listen, then build the sentence. Oh no, the ball is in the pond!
-- Listen, then build the sentence. Sam has a red hat.
-- Listen, then build the sentence. Stop!
-- Listen, then build the sentence. The bus is late.
-- Listen, then build the sentence. The dog is in the mud.
-- Listen, then build the sentence. The fish swim in the pond.
-- Listen, then build the sentence. The frog sat on a log.
-- Listen, then build the sentence. The hen is in the shed.
-- Listen, then build the sentence. The sun is hot.
-- Listen, then build the sentence. Tom can run fast.
-- Listen, then build the sentence. We play on Monday.
-- Listen, then build the sentence. What a big cake!
-- Listen, then build the sentence. What a good goal!
-- Listen, then build the sentence. What a shot!
-- Listen, then build the sentence. Where did the ball go?
-- Listen, then build the sentence. Where is my hat?
-- Listen, then build the sentence. Where is the bus?
-- Listen, then build the sentence. Will you come with me?
-- Listen, then build the sentence. Yum!
 - Listen, then play it back.
 - Living
 - Llamas come from the Andes mountains, in South America.
@@ -1921,7 +1734,7 @@ exactly these, with the voices in public/audio/README.md.
 - lobster
 - Lollies
 - Lollies are a sometimes food: a treat for a party, not for every day.
-- Lollies are a sometimes food. Swap them for an everyday one.
+- Lollies are a sometimes food.
 - Lollipops
 - Long ago a football was leather, laced up. It got very heavy in the rain!
 - Long ago there were no fridges. What difference did the fridge make?
@@ -1932,27 +1745,30 @@ exactly these, with the voices in public/audio/README.md.
 - Long ago, did players have numbers on their shirts?
 - Long ago, homes were lit by fires and candles. What difference did the light bulb make?
 - Long ago, people far away sent letters. What difference did the phone make?
-- Long ago, people used a box with a block of ice to keep food cold. What do we use today?
-- Long ago, people used a broom to clean the floor. What do we use today?
-- Long ago, people used a feather pen to write. What do we use today?
-- Long ago, people used a fire to light their homes at night. What do we use today?
-- Long ago, people used a horse and cart to go on a long trip. What do we use today?
-- Long ago, people used a letter to talk to someone far away. What do we use today?
-- Long ago, people used a painting to make a picture of someone. What do we use today?
-- Long ago, people used a radio to follow a football match far away. What do we use today?
-- Long ago, people used a river to wash their clothes. What do we use today?
+- Long ago, people used a box with a block of ice to keep food cold.
+- Long ago, people used a broom to clean the floor.
+- Long ago, people used a feather pen to write.
+- Long ago, people used a fire to light their homes at night.
+- Long ago, people used a horse and cart to go on a long trip.
+- Long ago, people used a letter to talk to someone far away.
+- Long ago, people used a painting to make a picture of someone.
+- Long ago, people used a radio to follow a football match far away.
+- Long ago, people used a river to wash their clothes.
 - Long ago, what were football boots like?
 - Long ago, what were footballs made of?
 - Long ago, you had to be at the ground to see a match. What difference did television make?
 - Long and short are opposites.
 - Long grass rubs on the ball and slows it down, so it rolls further on short grass.
+- Look at the answer again.
+- Look how much faster you got.
 - Look out!
 - Look, look, a book!
 - Look, look, a…
 - Losing a game can make you feel sad.
-- Losing is part of playing. Good sports keep trying.
+- Losing is part of playing.
 - lots of sap.
 - Loud and quiet are opposites.
+- Lovely slow claps.
 - Low and high are opposites.
 - Lunar New Year
 - Lunar New Year is in January or February.
@@ -1981,9 +1797,9 @@ exactly these, with the voices in public/audio/README.md.
 - March comes before April.
 - March has 31 days.
 - Mars comes after Earth.
-- Mars could still be it. Look at the answer again.
-- Mars goes round fastest. The nearer the Sun, the faster a planet goes round.
-- Mars goes round slowest. The further from the Sun, the slower a planet goes round.
+- Mars could still be it.
+- Mars goes round fastest.
+- Mars goes round slowest.
 - Mars is between Earth and Jupiter.
 - Mars is bigger than Mercury.
 - Mars is here.
@@ -1996,30 +1812,28 @@ exactly these, with the voices in public/audio/README.md.
 - match, box, matchbox
 - matchbox
 - Max and Kim got the cake.
-- Max and Kim got the cake. The missing word was "got".
-- Max and Kim the cake. A word is missing. Which one?
-- Max kicked the ball but it hit the post. "But" tells you something different is coming.
+- Max and Kim the cake.
+- Max kicked the ball but it hit the post.
 - May comes after April.
 - May comes before June.
 - May has 31 days.
 - Meat is an everyday food: it helps you grow, run and play.
-- Meat is in the protein group. Protein helps your muscles grow strong.
-- Medicine can make you very sick. Only take it when a grown-up you trust gives it to you.
+- Meat is in the protein group.
+- Medicine can make you very sick.
 - meet
 - Meet is a rule-breaker: yesterday I met.
 - Meet, met: the ee changes to e.
 - Meet, met.
-- Meg a kite. A word is missing. Which one?
-- Meg got a kite and a cake. "And" joins them, and the words that are the same are said once.
+- Meg a kite.
+- Meg got a cake.
+- Meg got a kite and a cake.
 - Meg got a kite.
-- Meg got a kite. Meg got a cake. Which sentence makes them one?
-- Meg got a kite. The missing word was "got".
 - Meg, Ben and I play in the park.
 - mel, on, melon
 - melon
-- Mercury could still be it. Look at the answer again.
-- Mercury goes round fastest. The nearer the Sun, the faster a planet goes round.
-- Mercury goes round slowest. The further from the Sun, the slower a planet goes round.
+- Mercury could still be it.
+- Mercury goes round fastest.
+- Mercury goes round slowest.
 - Mercury is here.
 - Mercury is nearer the Sun than the Earth, so its year is shorter.
 - Mercury is nearer to the Sun than Earth.
@@ -2035,10 +1849,10 @@ exactly these, with the voices in public/audio/README.md.
 - Metal is strong and does not melt on the stove.
 - Metal is strong and hard.
 - Mexico play in green. Mix green paint for their kit.
-- Mia scores a goal. How might Mia feel?
+- Mia scores a goal.
 - Milk is a drink and a dairy food: it makes your bones strong.
 - Milk is an everyday drink: it helps you grow, run and play.
-- Milk is in the dairy group. Dairy makes your bones and teeth strong.
+- Milk is in the dairy group.
 - Mirror magic!
 - Missing when you wanted to score feels disappointing.
 - mit, ten, mitten
@@ -2053,7 +1867,7 @@ exactly these, with the voices in public/audio/README.md.
 - Mop follows the rule: yesterday I mopped.
 - More sun
 - Most lions live in Africa, and a few live in a forest in India, in Asia.
-- Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
+- Most of the red bin is buried at the tip, and never used again.
 - Mother hugged me.
 - Mother said,
 - Mother's Day
@@ -2073,13 +1887,11 @@ exactly these, with the voices in public/audio/README.md.
 - Nap follows the rule: yesterday I napped.
 - nap, kin, napkin
 - napkin
-- Nearly! Listen for the drum and clap along with it.
-- Nearly! The crowd was faster than that. Listen again.
-- Nearly! The crowd was slower than that. Listen again.
+- Nearly!
 - Neptune comes after Uranus.
-- Neptune could still be it. Look at the answer again.
-- Neptune goes round fastest. The nearer the Sun, the faster a planet goes round.
-- Neptune goes round slowest. The further from the Sun, the slower a planet goes round.
+- Neptune could still be it.
+- Neptune goes round fastest.
+- Neptune goes round slowest.
 - Neptune is about 30 times as far from the Sun as the Earth.
 - Neptune is bigger than Earth.
 - Neptune is bigger than Mars.
@@ -2087,6 +1899,7 @@ exactly these, with the voices in public/audio/README.md.
 - Neptune is bigger than Venus.
 - Neptune is here.
 - Neptune is the farthest planet from the Sun, and the windiest.
+- Never go anywhere with someone you do not know.
 - Never play again
 - New and old are opposites.
 - New jars and bottles
@@ -2099,9 +1912,8 @@ exactly these, with the voices in public/audio/README.md.
 - No notes this time. Listen, then copy the chant.
 - No,
 - No, put it in loose
-- No. Numbers on shirts came much later, so people could tell the players apart.
-- No. The Moon shines because the Sun lights it up.
-- Noah's grandma comes to watch the match. How might Noah feel?
+- No.
+- Noah's grandma comes to watch the match.
 - Nobody: go out to the car park to look
 - Nobody: hide it and keep playing
 - Nobody: keep it a secret
@@ -2110,21 +1922,21 @@ exactly these, with the voices in public/audio/README.md.
 - North America is north of Central America.
 - Not an emergency
 - Not being picked after trying hard feels disappointing.
-- Not enough claps. Listen again and count them. Listen again.
+- Not enough claps.
 - Not fair play
 - Not living
 - Not quite: count each line again.
-- Not quite. Listen for the quick claps and the long ones. Listen again.
-- Not quite. The squares that are wrong are marked: fix them, then tap Done.
-- Not quite. Try again.
+- Not quite.
 - Not that bin. Try another one.
-- Not there. Try again.
+- Not there.
 - Not yet: a square that does not match is marked. Fix it, then tap Done.
 - November
 - November comes after October.
 - November comes before December.
 - November has 30 days.
+- Now it makes sense.
 - Now read it again. Can you beat your time?
+- Numbers on shirts came much later, so people could tell the players apart.
 - oat, meal, oatmeal
 - oatmeal
 - October comes after September.
@@ -2137,7 +1949,7 @@ exactly these, with the voices in public/audio/README.md.
 - Oh no, the ball is in the pond!
 - Old and new are opposites.
 - Old boots were heavy leather, up over the ankle, with hard toes.
-- Old paint never goes in a bin, or down the drain. Take it to a drop-off.
+- Old paint never goes in a bin, or down the drain.
 - On a road
 - on a rock
 - On a rock.
@@ -2186,16 +1998,18 @@ exactly these, with the voices in public/audio/README.md.
 - One arm out, the way the kick goes: free kick.
 - One goal more, what a score!
 - One goal more, what a…
-- One shirt is wrong. Tap it.
-- One square does not match its code. Tap it.
-- One square on the right does not match. Tap it.
-- One word in the match report is wrong. Tap it.
+- One shirt is wrong.
+- One square does not match its code.
+- One square on the right does not match.
+- One word in the match report is wrong.
 - Only after the game
 - Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
 - Only if you feel sick
+- Only plastic bottles and containers go in the yellow bin.
 - Only swim when a grown-up is watching you.
+- Only take it when a grown-up you trust gives it to you.
 - Onto the pitch
-- Oops, off the pitch! Fix the program and try again.
+- Oops, off the pitch!
 - Open a Christmas cracker with a friend: It comes towards you: that is a pull.
 - Open a drawer by its handle: It comes towards you: that is a pull.
 - Open and shut are opposites.
@@ -2218,7 +2032,6 @@ exactly these, with the voices in public/audio/README.md.
 - Paint each row from its code. What will it be?
 - Paint follows the rule: yesterday I painted.
 - Paint the other half, like a mirror.
-- Paint the other half, like a mirror. Tap a square again to change its colour.
 - Paint the row from its code, then tap Done.
 - Pan and cake make pancake.
 - Pancake is pan and cake.
@@ -2227,30 +2040,30 @@ exactly these, with the voices in public/audio/README.md.
 - Paper and cardboard are made into new paper and boxes.
 - Paper is easy to tear.
 - Passes the ball from the defenders to the forwards: that is the midfielder.
-- Passes the ball from the defenders to the forwards. Whose job is it?
+- Passes the ball from the defenders to the forwards.
 - Pasta
 - Pasta and vegetables
 - Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
 - Pasta is an everyday food: it helps you grow, run and play.
-- Pasta is in the grain group. Grains give you energy to run.
+- Pasta is in the grain group.
 - Pattern spotter!
 - pea, cock, peacock
 - pea, nut, peanut
 - peacock
 - peanut
 - Peas are an everyday food: it helps you grow, run and play.
-- Peas are in the vegetable group. Vegetables keep you well and help you grow.
+- Peas are in the vegetable group.
 - Penguins live in the south: in Antarctica, and on the coasts of Australia, Africa and South America.
 - People need water, food, air and shelter. A football is just fun!
-- People used these to clean the floor. Which one is from longer ago?
-- People used these to follow a football match far away. Which one is from longer ago?
-- People used these to go on a long trip. Which one is from longer ago?
-- People used these to keep food cold. Which one is from longer ago?
-- People used these to light their homes at night. Which one is from longer ago?
-- People used these to make a picture of someone. Which one is from longer ago?
-- People used these to talk to someone far away. Which one is from longer ago?
-- People used these to wash their clothes. Which one is from longer ago?
-- People used these to write. Which one is from longer ago?
+- People used these to clean the floor.
+- People used these to follow a football match far away.
+- People used these to go on a long trip.
+- People used these to keep food cold.
+- People used these to light their homes at night.
+- People used these to make a picture of someone.
+- People used these to talk to someone far away.
+- People used these to wash their clothes.
+- People used these to write.
 - pic, nic, picnic
 - Pick up the brick and give it a kick.
 - Pick up the brick and give it a…
@@ -2262,6 +2075,7 @@ exactly these, with the voices in public/audio/README.md.
 - Plastic is waterproof: the rain runs off it.
 - Plastic is waterproof.
 - Plastic wrap
+- Plastic wrap is used once.
 - Play and ground make playground.
 - Play follows the rule: yesterday I played.
 - play for the school team.
@@ -2275,13 +2089,14 @@ exactly these, with the voices in public/audio/README.md.
 - popcorn
 - Porridge and fruit
 - Porridge is an everyday food: it helps you grow, run and play.
-- Porridge is in the grain group. Grains give you energy to run.
+- Porridge is in the grain group.
 - Porridge with fruit gives you energy that lasts all morning.
 - Portugal.
 - Press a button: It moves away from you: that is a push.
 - Pretend not to see them
-- Pretending to be hurt is cheating. It is not fair play.
+- Pretending to be hurt is cheating.
 - Protein
+- Protein helps your muscles grow strong.
 - Proud
 - pud, ding, pudding
 - pudding
@@ -2303,7 +2118,7 @@ exactly these, with the voices in public/audio/README.md.
 - Put New South Wales on the map.
 - Put North America on the map.
 - Put Queensland on the map.
-- Put recycling in loose. The machines cannot open bags, so bagged recycling goes to the tip.
+- Put recycling in loose.
 - Put some arrow cards in the program first.
 - Put South America on the map.
 - Put South Australia on the map.
@@ -2355,6 +2170,7 @@ exactly these, with the voices in public/audio/README.md.
 - Put the whale,
 - Put the zebra,
 - Put them in order through the year, from January.
+- Put them in order, oldest first.
 - Put them in the red bin
 - Put Victoria on the map.
 - Put Western Australia on the map.
@@ -2379,25 +2195,20 @@ exactly these, with the voices in public/audio/README.md.
 - Ready for the match!
 - Ready, set, go!
 - Red and black make dark red.
-- Red and black make dark red. Let's mix it together.
 - Red and blue make purple.
-- Red and blue make purple. Let's mix it together.
 - Red and white make pink.
-- Red and white make pink. Let's mix it together.
 - Red and yellow make orange.
-- Red and yellow make orange. Let's mix it together.
 - Red envelopes, lion dances and fireworks: Lunar New Year.
-- Red envelopes, lion dances and fireworks. Which special day is it?
+- Red envelopes, lion dances and fireworks.
 - Red, yellow and blue are the primary colours: no other paints mix to make them.
 - Red, yellow and blue make brown.
-- Red, yellow and blue make brown. Let's mix it together.
 - Reel in a fish: It comes towards you: that is a pull.
 - Remember the people who served in wars
 - Remembrance Day
 - Remembrance Day is in November.
 - Rest follows the rule: yesterday I rested.
 - Rice is an everyday food: it helps you grow, run and play.
-- Rice is in the grain group. Grains give you energy to run.
+- Rice is in the grain group.
 - Ride a scooter, one foot on the ground: It moves away from you: that is a push.
 - Ride is a rule-breaker: yesterday I rode.
 - Ride, rode: the i changes to o.
@@ -2441,8 +2252,8 @@ exactly these, with the voices in public/audio/README.md.
 - Rubber is stretchy: it goes back to its shape.
 - Rubber is waterproof and bendy.
 - rubbish
-- Ruby gets a high five after a great pass. How might Ruby feel?
-- Ruby tries really hard, but is not picked for the team. How might Ruby feel?
+- Ruby gets a high five after a great pass.
+- Ruby tries really hard, but is not picked for the team.
 - Run across fast
 - Run is a rule-breaker: yesterday I ran.
 - Run outside
@@ -2451,29 +2262,24 @@ exactly these, with the voices in public/audio/README.md.
 - Run, ran.
 - Run, run, in the sun!
 - Run, run, in the…
-- Running makes the fire bigger. Stop, drop to the ground, cover your face and roll.
+- Running makes the fire bigger.
 - Runs up and down the middle of the pitch, helping everyone: that is the midfielder.
-- Runs up and down the middle of the pitch, helping everyone. Whose job is it?
+- Runs up and down the middle of the pitch, helping everyone.
 - Sad and happy are opposites.
 - sail, boat, sailboat
 - sailboat
-- Sam a has red hat. Two words are the wrong way round. Tap them.
+- Sam a has red hat.
+- Sam has a bag.
 - Sam has a dog, a cat and a pig.
-- Sam has a hat and a bag. "And" joins them, and the words that are the same are said once.
-- Sam has a hat. Sam has a bag. Which sentence makes them one?
+- Sam has a hat and a bag.
+- Sam has a hat.
 - Sam has a red hat.
-- Sam has a red hat. Now it makes sense.
-- Sam has a red hat. The missing word was "a".
-- Sam has red hat. A word is missing. Which one?
+- Sam has red hat.
 - Sam misses a penalty in the shoot-out. How might Sam feel?
-- Sam was cheerful at his party, with a smile on his face. "Cheerful" means happy and smiling.
+- Sam was cheerful at his party, with a smile on his face.
 - Sam was good to the new boy.
-- Sam was good to the new boy. Which word is better than "good"?
-- Sam was good to the new boy. Which word is plain? Tap it.
 - Sam was happy at his party, with a smile on his face.
-- Sam was happy at his party, with a smile on his face. Which word is better than "happy"?
-- Sam was happy at his party, with a smile on his face. Which word is plain? Tap it.
-- Sam was kind to the new boy. "Kind" means good to others, and caring.
+- Sam was kind to the new boy.
 - Sand
 - Sand and water combine into wet sand that holds a shape.
 - Sand is soft and rough, so it slows the ball down and stops it sooner.
@@ -2484,9 +2290,9 @@ exactly these, with the voices in public/audio/README.md.
 - Saturday comes after Friday.
 - Saturday comes before Sunday.
 - Saturn comes after Jupiter.
-- Saturn could still be it. Look at the answer again.
-- Saturn goes round fastest. The nearer the Sun, the faster a planet goes round.
-- Saturn goes round slowest. The further from the Sun, the slower a planet goes round.
+- Saturn could still be it.
+- Saturn goes round fastest.
+- Saturn goes round slowest.
 - Saturn has big, bright rings, made of ice and rock.
 - Saturn has the most moons: 146 that we know of.
 - Saturn is about 10 times as far from the Sun as the Earth.
@@ -2508,12 +2314,12 @@ exactly these, with the voices in public/audio/README.md.
 - Say "You are all bad"
 - Say is a rule-breaker: yesterday I said.
 - Say no, go away, and tell a grown-up you trust
-- Say no, go away, and tell a grown-up you trust. Never go anywhere with someone you do not know.
+- Say no, go away, and tell a grown-up you trust.
 - Say the referee cheated
 - Say, said.
 - Scared
 - Scores goals: that is the forward.
-- Scores goals. Whose job is it?
+- Scores goals.
 - Scoring a goal can make you feel proud.
 - sea, weed, seaweed
 - seaweed
@@ -2553,7 +2359,7 @@ exactly these, with the voices in public/audio/README.md.
 - Shout and yell mean the same.
 - Shout at the referee
 - Shout follows the rule: yesterday I shouted.
-- Shouting at the referee is not fair play. The referee is doing their best.
+- Shouting at the referee is not fair play.
 - Shut and close mean the same.
 - Shut and open are opposites.
 - Shut is a rule-breaker: it does not change. Yesterday I shut.
@@ -2590,12 +2396,10 @@ exactly these, with the voices in public/audio/README.md.
 - Slow, deep breaths help an angry body calm down.
 - Small sticks
 - Small sticks go in the green bin, to be made into compost.
-- Small sticks. What can they be made into?
-- Small sticks. Where does it go?
-- Small sticks. Which bin does it go in?
+- Small sticks.
 - Smile and grin mean the same.
 - Smile follows the rule: yesterday I smiled.
-- Smoke rises, so the air down low is cleaner. Get down low and go, go, go: out of the house.
+- Smoke rises, so the air down low is cleaner.
 - Snow and man make snowman.
 - Snow follows the rule: yesterday I snowed.
 - snow, man, snowman
@@ -2609,19 +2413,22 @@ exactly these, with the voices in public/audio/README.md.
 - soft as wool
 - Soft drink
 - Soft drink is a sometimes drink: a treat for a party, not for every day.
-- Soft drink is a sometimes drink. Swap it for an everyday one.
+- Soft drink is a sometimes drink.
 - Soft fabric
 - Soft fabric is comfortable to sleep on.
 - Some and thing make something.
-- Someone can not breathe properly. Is it an emergency?
+- Some bread would fill the gap.
+- Some carrot sticks would fill the gap.
+- Some cheese would fill the gap.
+- Someone can not breathe properly.
 - Someone else can use them again.
 - Someone is badly hurt, and there is no grown-up with you. What number do you call?
-- Someone is breaking into the house next door. 000 asks: police, fire or ambulance?
-- Someone is hurt in a car crash. Is it an emergency?
-- Someone on the other team falls over and is hurt. What do you do?
+- Someone is breaking into the house next door.
+- Someone is hurt in a car crash.
+- Someone on the other team falls over and is hurt.
 - Someone smaller can wear it again.
 - Someone who says to come to their car
-- Someone you do not know, at the park, asks you to come and see their puppy. What do you do?
+- Someone you do not know, at the park, asks you to come and see their puppy.
 - Someone you love coming to watch feels happy.
 - Something big to look forward to feels exciting.
 - Something is some and thing.
@@ -2685,7 +2492,7 @@ exactly these, with the voices in public/audio/README.md.
 - Start at the tree.
 - Start with slow claps, then make them quicker.
 - Starts it moving
-- Stay in the shop, and tell a shop worker at the counter. They will help find your grown-up.
+- Stay in the shop, and tell a shop worker at the counter.
 - Stick is a rule-breaker: yesterday I stuck.
 - Stick, stuck: the i changes to u.
 - Stick, stuck.
@@ -2696,20 +2503,22 @@ exactly these, with the voices in public/audio/README.md.
 - Stop and help them up
 - Stop follows the rule: yesterday I stopped.
 - Stop to get your toys
+- Stop, drop to the ground, cover your face and roll.
 - Stop, drop, cover your face and roll
+- Stop, look, listen and think before you step out.
 - Stop!
 - Stopping a goal with your hand is a red card, and a penalty.
 - Stopping an attack on purpose is a yellow card: a warning.
 - Stops it
 - Stops the ball going in the net, and may use their hands: that is the goalkeeper.
-- Stops the ball going in the net, and may use their hands. Whose job is it?
+- Stops the ball going in the net, and may use their hands.
 - Stops the other team's attackers getting near the goal: that is the defender.
-- Stops the other team's attackers getting near the goal. Whose job is it?
+- Stops the other team's attackers getting near the goal.
 - Store and shop mean the same.
 - Stormy
 - Strawberries
 - Strawberries are an everyday food: it helps you grow, run and play.
-- Strawberries are in the fruit group. Fruit is sweet and full of goodness.
+- Strawberries are in the fruit group.
 - stretchy
 - String is strong and bendy, and the net has holes so it is light.
 - strong and hard
@@ -2728,7 +2537,10 @@ exactly these, with the voices in public/audio/README.md.
 - Sunscreen
 - sunset
 - Sunshine is sun and shine.
+- Super fast claps!
 - Surprised
+- Swap it for an everyday one.
+- Swap them for an everyday one.
 - Sweep is a rule-breaker: yesterday I swept.
 - Sweep, swept: the ee changes to e.
 - Sweep, swept.
@@ -2740,11 +2552,15 @@ exactly these, with the voices in public/audio/README.md.
 - Swing, swung: the i changes to u.
 - Swing, swung.
 - Tackles a forward, then clears the ball away from their own goal: that is the defender.
-- Tackles a forward, then clears the ball away from their own goal. Whose job is it?
+- Tackles a forward, then clears the ball away from their own goal.
 - take
 - Take a carrot out of the ground: It comes towards you: that is a pull.
 - Take is a rule-breaker: yesterday I took.
+- Take it to a drop-off, so the metal inside can be used again.
+- Take it to a drop-off, so what is inside can be used again.
+- Take it to a drop-off.
 - Take off a sock: It comes towards you: that is a pull.
+- Take them to a battery drop-off.
 - Take three slow, deep breaths
 - Take turns
 - Take, took.
@@ -2753,6 +2569,7 @@ exactly these, with the voices in public/audio/README.md.
 - Talk to a friend or a grown-up
 - Talking about a worry can make it feel smaller.
 - Tap a scoop to hear it, then say it in one go.
+- Tap a square again to change its colour.
 - Tap every continent where bison live.
 - Tap every continent where camels live.
 - Tap every continent where crocodiles live.
@@ -2765,6 +2582,8 @@ exactly these, with the voices in public/audio/README.md.
 - Tap every continent where sloths live.
 - Tap every naming word, then press Done.
 - Tap follows the rule: yesterday I tapped.
+- Tap it on the pitch.
+- Tap it.
 - Tap square A1.
 - Tap square A2.
 - Tap square A3.
@@ -2968,17 +2787,20 @@ exactly these, with the voices in public/audio/README.md.
 - Tap the zebra that is not big.
 - Tap the zebra,
 - Tap the zebra.
+- Tap them.
 - Tap where the treasure is.
 - tea, pot, teapot
 - teapot
 - Tease the other team
 - Tell a grown-up how you feel
-- Tell a grown-up you trust, like Mum, Dad or your teacher. If they do not help, keep telling until someone does.
+- Tell a grown-up you trust, like Mum, Dad or your teacher.
+- Tell a grown-up, who calls Triple Zero, 000.
 - Tell is a rule-breaker: yesterday I told.
-- Tell the teacher on duty. They can clean it and look after you.
-- Tell them where you are, so help can find you. Learn your address!
-- Tell your teacher. They can take you to the office to call your grown-up.
+- Tell the teacher on duty.
+- Tell them where you are, so help can find you.
+- Tell your teacher.
 - Tell, told.
+- Telling the truth is still the right thing.
 - Ten bibs were picked, each put back before the next. Which colour came up most?
 - ten, nis, tennis
 - tennis
@@ -2994,7 +2816,7 @@ exactly these, with the voices in public/audio/README.md.
 - That is a made-up word. A real one is
 - That is a straight line.
 - That is along the line: no angle yet.
-- That is an emergency. Tell a grown-up, who calls Triple Zero, 000. If there is no grown-up, you can call 000 yourself.
+- That is an emergency.
 - That is Central America.
 - That is Earth.
 - That is false.
@@ -3003,7 +2825,7 @@ exactly these, with the voices in public/audio/README.md.
 - That is Mars.
 - That is Mercury.
 - That is Neptune.
-- That is not an emergency. 000 is for when someone is badly hurt, in danger, or there is a fire.
+- That is not an emergency.
 - That is Saturn.
 - That is square A1.
 - That is square A2.
@@ -3060,80 +2882,22 @@ exactly these, with the voices in public/audio/README.md.
 - That is true.
 - That is Uranus.
 - That is Venus.
-- That makes a muddy colour. We need brown. Try again.
-- That makes a muddy colour. We need dark blue. Try again.
-- That makes a muddy colour. We need dark red. Try again.
-- That makes a muddy colour. We need green. Try again.
-- That makes a muddy colour. We need grey. Try again.
-- That makes a muddy colour. We need light blue. Try again.
-- That makes a muddy colour. We need orange. Try again.
-- That makes a muddy colour. We need pink. Try again.
-- That makes a muddy colour. We need purple. Try again.
-- That makes black. We need green. Try again.
-- That makes black. We need light blue. Try again.
-- That makes black. We need orange. Try again.
-- That makes black. We need pink. Try again.
-- That makes black. We need purple. Try again.
-- That makes blue. We need green. Try again.
-- That makes blue. We need light blue. Try again.
-- That makes blue. We need orange. Try again.
-- That makes blue. We need pink. Try again.
-- That makes blue. We need purple. Try again.
-- That makes brown. We need green. Try again.
-- That makes brown. We need light blue. Try again.
-- That makes brown. We need orange. Try again.
-- That makes brown. We need pink. Try again.
-- That makes brown. We need purple. Try again.
-- That makes dark blue. We need green. Try again.
-- That makes dark blue. We need light blue. Try again.
-- That makes dark blue. We need orange. Try again.
-- That makes dark blue. We need pink. Try again.
-- That makes dark blue. We need purple. Try again.
-- That makes dark red. We need green. Try again.
-- That makes dark red. We need light blue. Try again.
-- That makes dark red. We need orange. Try again.
-- That makes dark red. We need pink. Try again.
-- That makes dark red. We need purple. Try again.
-- That makes green. We need light blue. Try again.
-- That makes green. We need orange. Try again.
-- That makes green. We need pink. Try again.
-- That makes green. We need purple. Try again.
-- That makes grey. We need green. Try again.
-- That makes grey. We need light blue. Try again.
-- That makes grey. We need orange. Try again.
-- That makes grey. We need pink. Try again.
-- That makes grey. We need purple. Try again.
-- That makes light blue. We need green. Try again.
-- That makes light blue. We need orange. Try again.
-- That makes light blue. We need pink. Try again.
-- That makes light blue. We need purple. Try again.
-- That makes orange. We need green. Try again.
-- That makes orange. We need light blue. Try again.
-- That makes orange. We need pink. Try again.
-- That makes orange. We need purple. Try again.
-- That makes pink. We need green. Try again.
-- That makes pink. We need light blue. Try again.
-- That makes pink. We need orange. Try again.
-- That makes pink. We need purple. Try again.
-- That makes purple. We need green. Try again.
-- That makes purple. We need light blue. Try again.
-- That makes purple. We need orange. Try again.
-- That makes purple. We need pink. Try again.
-- That makes red. We need green. Try again.
-- That makes red. We need light blue. Try again.
-- That makes red. We need orange. Try again.
-- That makes red. We need pink. Try again.
-- That makes red. We need purple. Try again.
-- That makes white. We need green. Try again.
-- That makes white. We need light blue. Try again.
-- That makes white. We need orange. Try again.
-- That makes white. We need pink. Try again.
-- That makes white. We need purple. Try again.
-- That makes yellow. We need green. Try again.
-- That makes yellow. We need light blue. Try again.
-- That makes yellow. We need orange. Try again.
-- That makes yellow. We need pink. Try again.
-- That makes yellow. We need purple. Try again.
+- That is why the red bin should be the emptiest!
+- That makes a muddy colour.
+- That makes black.
+- That makes blue.
+- That makes brown.
+- That makes dark blue.
+- That makes dark red.
+- That makes green.
+- That makes grey.
+- That makes light blue.
+- That makes orange.
+- That makes pink.
+- That makes purple.
+- That makes red.
+- That makes white.
+- That makes yellow.
 - That one is the same on both sides of the mirror.
 - That one went at 10 degrees.
 - That one went at 100 degrees.
@@ -3154,60 +2918,28 @@ exactly these, with the voices in public/audio/README.md.
 - That one went at 90 degrees.
 - That square does not match the one across the mirror.
 - That tune went up and down like this.
-- That was 1 clap. The chant needed 3.
-- That was 1 clap. The chant needed 4.
-- That was 1 clap. The chant needed 5.
-- That was 1 clap. The chant needed 6.
-- That was 10 claps. The chant needed 3.
-- That was 10 claps. The chant needed 4.
-- That was 10 claps. The chant needed 5.
-- That was 10 claps. The chant needed 6.
+- That was 1 clap.
+- That was 10 claps.
 - That was 105 degrees, more than 90 degrees: an obtuse angle.
-- That was 11 claps. The chant needed 3.
-- That was 11 claps. The chant needed 4.
-- That was 11 claps. The chant needed 5.
-- That was 11 claps. The chant needed 6.
-- That was 12 claps. The chant needed 3.
-- That was 12 claps. The chant needed 4.
-- That was 12 claps. The chant needed 5.
-- That was 12 claps. The chant needed 6.
+- That was 11 claps.
+- That was 12 claps.
 - That was 120 degrees, more than 90 degrees: an obtuse angle.
 - That was 135 degrees, more than 90 degrees: an obtuse angle.
 - That was 15 degrees, less than 90 degrees: an acute angle.
 - That was 150 degrees, more than 90 degrees: an obtuse angle.
 - That was 165 degrees, more than 90 degrees: an obtuse angle.
-- That was 2 claps. The chant needed 3.
-- That was 2 claps. The chant needed 4.
-- That was 2 claps. The chant needed 5.
-- That was 2 claps. The chant needed 6.
-- That was 3 claps. The chant needed 4.
-- That was 3 claps. The chant needed 5.
-- That was 3 claps. The chant needed 6.
+- That was 2 claps.
+- That was 3 claps.
 - That was 30 degrees, less than 90 degrees: an acute angle.
-- That was 4 claps. The chant needed 3.
-- That was 4 claps. The chant needed 5.
-- That was 4 claps. The chant needed 6.
+- That was 4 claps.
 - That was 45 degrees, less than 90 degrees: an acute angle.
-- That was 5 claps. The chant needed 3.
-- That was 5 claps. The chant needed 4.
-- That was 5 claps. The chant needed 6.
-- That was 6 claps. The chant needed 3.
-- That was 6 claps. The chant needed 4.
-- That was 6 claps. The chant needed 5.
+- That was 5 claps.
+- That was 6 claps.
 - That was 60 degrees, less than 90 degrees: an acute angle.
-- That was 7 claps. The chant needed 3.
-- That was 7 claps. The chant needed 4.
-- That was 7 claps. The chant needed 5.
-- That was 7 claps. The chant needed 6.
+- That was 7 claps.
 - That was 75 degrees, less than 90 degrees: an acute angle.
-- That was 8 claps. The chant needed 3.
-- That was 8 claps. The chant needed 4.
-- That was 8 claps. The chant needed 5.
-- That was 8 claps. The chant needed 6.
-- That was 9 claps. The chant needed 3.
-- That was 9 claps. The chant needed 4.
-- That was 9 claps. The chant needed 5.
-- That was 9 claps. The chant needed 6.
+- That was 8 claps.
+- That was 9 claps.
 - That was 90 degrees: a right angle.
 - That was quick! Slow claps take their time.
 - That was the chant. Watch the notes as the crowd claps it.
@@ -3223,6 +2955,23 @@ exactly these, with the voices in public/audio/README.md.
 - The 7 times table.
 - The 8 times table.
 - The 9 times table.
+- The answer is 10 degrees.
+- The answer is 100 degrees.
+- The answer is 110 degrees.
+- The answer is 120 degrees.
+- The answer is 130 degrees.
+- The answer is 140 degrees.
+- The answer is 150 degrees.
+- The answer is 160 degrees.
+- The answer is 170 degrees.
+- The answer is 20 degrees.
+- The answer is 30 degrees.
+- The answer is 40 degrees.
+- The answer is 50 degrees.
+- The answer is 60 degrees.
+- The answer is 70 degrees.
+- The answer is 80 degrees.
+- The answer is 90 degrees.
 - The ants had
 - The ants nip
 - The ants sat
@@ -3244,7 +2993,7 @@ exactly these, with the voices in public/audio/README.md.
 - The apostrophe goes where the letters were taken out: you are, you're.
 - The assistant holds the flag straight up: offside.
 - The attacker made the foul, so the defending team gets a free kick, even inside the box. A penalty is only for a foul by the defenders.
-- The ball breaks a window, and Mia has to tell a grown-up. How might Mia feel?
+- The ball breaks a window, and Mia has to tell a grown-up.
 - The ball came from a throw-in. There is no offside from a throw-in.
 - The ball hit his hand by accident.
 - The ball is passed now. Is he offside?
@@ -3256,65 +3005,56 @@ exactly these, with the voices in public/audio/README.md.
 - The big pig can…
 - The boat is here.
 - The bus is late.
-- The bus is late. The missing word was "is".
-- The bus late. A word is missing. Which one?
-- The bus was late so we had to run. "So" tells you what happened next.
+- The bus late.
+- The bus was late so we had to run.
 - The cake was good, with lots of jam and cream.
-- The cake was good, with lots of jam and cream. Which word is better than "good"?
-- The cake was good, with lots of jam and cream. Which word is plain? Tap it.
-- The cake was sweet, with lots of jam and cream. "Sweet" means tasting of sugar.
-- The car crashed into the wall with a bang. "Crashed" means hit something hard.
+- The cake was sweet, with lots of jam and cream.
+- The car crashed into the wall with a bang.
 - The car went into the wall with a bang.
-- The car went into the wall with a bang. Which word is better than "went"?
-- The car went into the wall with a bang. Which word is plain? Tap it.
 - The cat jumped at it.
 - The cat sat and was sad.
 - The cat sat on the mat.
 - The cat sat on the…
 - The cat saw a mouse.
-- The coach says Zara played really well. How might Zara feel?
+- The chant needed 3.
+- The chant needed 4.
+- The chant needed 5.
+- The chant needed 6.
+- The coach says Zara played really well.
 - The crab is here.
 - The crowd clapped this one.
+- The crowd was faster than that.
+- The crowd was slower than that.
 - The days of the week start with a capital letter.
 - The dog
 - The dog got wet.
-- The dog in is the mud. Two words are the wrong way round. Tap them.
-- The dog is big and black. "And" joins them, and the words that are the same are said once.
-- The dog is big and the dog is black. "And" adds one more thing.
-- The dog is big. The dog is black. Which sentence makes them one?
+- The dog in is the mud.
+- The dog is big and black.
+- The dog is big and the dog is black.
+- The dog is big.
+- The dog is black.
 - The dog is in the mud.
-- The dog is in the mud. Now it makes sense.
-- The dog is in the mud. The missing word was "in".
-- The dog is the mud. A word is missing. Which one?
-- The dog is wet because it is raining. "Because" tells you why.
+- The dog is the mud.
+- The dog is wet because it is raining.
 - The dog jumped in the pond.
-- The dog jumped up to catch the ball. "Jumped" means went up into the air.
+- The dog jumped up to catch the ball.
 - The dog sat
 - The dog sat on a log.
 - The dog sat on a…
 - The dog shook, and we got wet too!
-- The dog was soaking from the rain. "Soaking" means wet all over.
+- The dog was soaking from the rain.
 - The dog was wet from the rain.
-- The dog was wet from the rain. Which word is better than "wet"?
-- The dog was wet from the rain. Which word is plain? Tap it.
 - The dog went up to catch the ball.
-- The dog went up to catch the ball. Which word is better than "went"?
-- The dog went up to catch the ball. Which word is plain? Tap it.
 - The duck is here.
 - The ducks had a swim in it.
-- The ducks splashed in the pond. "Splashed" means went in the water with a splash.
+- The ducks splashed in the pond.
 - The ducks went in the pond.
-- The ducks went in the pond. Which word is better than "went"?
-- The ducks went in the pond. Which word is plain? Tap it.
 - The Earth goes round the Sun once a year: 365 days.
 - The Earth has one moon: the Moon.
-- The Earth is 1 step from the Sun. About how many steps away is Jupiter?
-- The Earth is 1 step from the Sun. About how many steps away is Neptune?
-- The Earth is 1 step from the Sun. About how many steps away is Saturn?
-- The Earth is 1 step from the Sun. About how many steps away is Uranus?
+- The Earth is 1 step from the Sun.
 - The Earth spins round once a day. That makes day and night.
 - The end of Ramadan, a month of fasting: Eid al-Fitr.
-- The end of Ramadan, a month of fasting. Which special day is it?
+- The end of Ramadan, a month of fasting.
 - The first chant was faster: the claps came quickly.
 - The first chant was louder: the crowd clapped hard.
 - The first chant was slower: the claps took their time.
@@ -3322,76 +3062,90 @@ exactly these, with the voices in public/audio/README.md.
 - The first whistle was higher, like a little bird.
 - The first whistle was lower, like a big drum.
 - The fish swim in the pond.
-- The fish swim in the pond. The missing word was "in".
-- The fish swim the pond. A word is missing. Which one?
+- The fish swim the pond.
 - The flag is here.
 - The football
 - The foul was outside the box: free kick.
 - The fox
 - The fox, the hen and the duck sat in the sun.
-- The frog can hop and swim. "And" joins them, and the words that are the same are said once.
-- The frog can hop. The frog can swim. Which sentence makes them one?
+- The frog can hop and swim.
+- The frog can hop.
 - The frog can jump
-- The frog hopped from rock to rock. "Hopped" means went with little jumps.
-- The frog sat a log. A word is missing. Which one?
-- The frog sat a on log. Two words are the wrong way round. Tap them.
+- The frog can swim.
+- The frog hopped from rock to rock.
+- The frog sat a log.
+- The frog sat a on log.
 - The frog sat on a log.
-- The frog sat on a log. Now it makes sense.
-- The frog sat on a log. The missing word was "on".
 - The frog went from rock to rock.
-- The frog went from rock to rock. Which word is better than "went"?
-- The frog went from rock to rock. Which word is plain? Tap it.
 - The frog.
+- The further from the Sun, the slower a planet goes round.
 - The goalkeeper wants a pink shirt. Mix pink paint for it.
 - The goat is in the boat.
 - The goat is in the…
 - The green bin is made into compost, food for the soil in gardens and on farms.
-- The hen is in shed. A word is missing. Which one?
+- The hen is in shed.
 - The hen is in the shed.
-- The hen is in the shed. The missing word was "the".
-- The hen red is in the shed. Two words are the wrong way round. Tap them.
+- The hen red is in the shed.
 - The hill is here.
-- The house next door is on fire. Is it an emergency?
+- The house next door is on fire.
 - The hut is here.
 - The kid
 - The king can sing.
 - The king can…
-- The kitchen is full of smoke. Is it an emergency?
+- The kitchen is full of smoke.
 - The kite flies
 - The light is so bright.
 - The light is so…
 - The log is here.
+- The machines cannot open bags, so bagged recycling goes to the tip.
 - The match is after lunch. Which lunch helps you run the whole game?
 - The match started.
 - The middle of the day
 - The mirror is lying down. Paint the bottom half to match the top.
+- The missing word was "a".
+- The missing word was "got".
+- The missing word was "in".
+- The missing word was "is".
+- The missing word was "kick".
+- The missing word was "on".
+- The missing word was "run".
+- The missing word was "the".
+- The missing word was "to".
+- The missing word was "win".
 - The Moon goes round the Earth about once a month.
 - The Moon goes round the Earth, and the Earth goes round the Sun.
 - The Moon is between the Earth and the Sun. Its lit half faces away from us, so we cannot see it: a new moon.
 - The Moon is on the far side of the Earth from the Sun, so we see all of its lit half: a full moon.
+- The Moon shines because the Sun lights it up.
 - The mouse hid in a hole.
+- The nearer the Sun, the faster a planet goes round.
 - The nest is here.
 - The Netherlands play in orange. Mix orange paint for their kit.
 - The other team scores a great goal against you. What does a good sport say?
 - The pig, the cow and the duck are on the farm.
-- The player has the ball, but he stopped before the goal. Add some more cards.
-- The player missed the ball on the way. Fix the program and try again.
-- The player stopped before the ball. Add some more cards.
-- The player went past it. The player has to stop on the ball. Try again.
-- The player went past the goal. The player has to stop in it. Try again.
+- The player has the ball, but he stopped before the goal.
+- The player has to stop in it.
+- The player has to stop on the ball.
+- The player hit a cone.
+- The player missed the ball on the way.
+- The player stopped before the ball.
+- The player went past it.
+- The player went past the goal.
 - The pond got big.
+- The program worked.
 - The rain
 - The rain fell all day.
 - The red hen is in the den.
-- The red hen is in the shed. Now it makes sense.
+- The red hen is in the shed.
 - The red hen is in the…
 - The ref checks the sentences. Which one is right?
+- The referee is doing their best.
 - The referee points at the corner flag: corner.
 - The referee points at the goal area: goal kick.
 - The referee points at the penalty spot: penalty.
 - The Rivals play in purple. Mix purple paint for their kit.
 - The rock is here.
-- The room is filling with smoke. What do you do?
+- The room is filling with smoke.
 - The same kick on short grass and on long grass. Where does the ball roll further?
 - The same push on ice and on carpet. Where does the ball go further?
 - The same push on sand and on a smooth floor. Where does the ball stop sooner?
@@ -3403,7 +3157,7 @@ exactly these, with the voices in public/audio/README.md.
 - The second whistle was lower, like a big drum.
 - The shark is in the dark.
 - The shark is in the…
-- The shed is on fire, and nobody is in it. 000 asks: police, fire or ambulance?
+- The shed is on fire, and nobody is in it.
 - The shell is here.
 - The ship can tip.
 - The ship can…
@@ -3413,11 +3167,11 @@ exactly these, with the voices in public/audio/README.md.
 - The snow fell all night.
 - The spoon is on the moon.
 - The spoon is on the…
-- The sun hot. A word is missing. Which one?
+- The squares that are wrong are marked: fix them, then tap Done.
+- The sun hot.
 - The Sun is a star. It gives us light and keeps us warm.
 - The sun is hot.
-- The sun is hot. The missing word was "is".
-- The sun is out but it is cold. "But" tells you something different is coming.
+- The sun is out but it is cold.
 - The sun is strongest in the middle of the day.
 - the sun was out.
 - The swing is here.
@@ -3428,13 +3182,11 @@ exactly these, with the voices in public/audio/README.md.
 - The top and the bottom match, like a mirror.
 - The treasure is here.
 - The tree is here.
-- The TV will not turn on. Is it an emergency?
+- The TV will not turn on.
 - The whale has a big tail.
 - The whale has a big…
 - The whale was so big it was as long as a bus.
-- The whale was so big it was as long as a bus. Which word is better than "big"?
-- The whale was so big it was as long as a bus. Which word is plain? Tap it.
-- The whale was so huge it was as long as a bus. "Huge" means very, very big.
+- The whale was so huge it was as long as a bus.
 - The wheels sink into the sand, and it rubs on them, so it is hard to push.
 - The wind took it up.
 - The wire inside bends and stays bent.
@@ -3454,6 +3206,7 @@ exactly these, with the voices in public/audio/README.md.
 - Then a dog
 - Then I put them back
 - Then I was not hot.
+- Then it can go in the yellow bin.
 - Then it fell in a tree.
 - then tap the bat.
 - then tap the bear.
@@ -3516,18 +3269,21 @@ exactly these, with the voices in public/audio/README.md.
 - There is hair on the…
 - There is lightning. Where should you go?
 - There is no dairy food yet. Swap one for a dairy food.
-- There is no dairy food. Some cheese would fill the gap.
+- There is no dairy food.
 - There is no fruit food yet. Swap one for a fruit food.
-- There is no fruit food. An apple would fill the gap.
+- There is no fruit food.
 - There is no grain food yet. Swap one for a grain food.
-- There is no grain food. Some bread would fill the gap.
+- There is no grain food.
 - There is no protein food yet. Swap one for a protein food.
-- There is no protein food. An egg would fill the gap.
+- There is no protein food.
 - There is no vegetable food yet. Swap one for a vegetable food.
-- There is no vegetable food. Some carrot sticks would fill the gap.
+- There is no vegetable food.
 - There was
 - There was no internet: they looked in books, or asked a grown-up.
+- They can clean it and look after you.
+- They can take you to the office to call your grown-up.
 - They don’t rhyme.
+- They help lost children find their families.
 - They played records and listened to the radio. Ask them what songs they liked!
 - They rhyme.
 - They sound the same at the end, but they’re spelt differently.
@@ -3536,19 +3292,20 @@ exactly these, with the voices in public/audio/README.md.
 - They watched on TV, only when the show was on. Ask them which cartoons they liked!
 - They were different: one note changed.
 - They were the same.
+- They will help find your grown-up.
 - Thick and thin are opposites.
 - Thick cotton
 - Thick cotton is strong for gripping, and soft on your skin.
 - Thin and thick are opposites.
-- Things people used to clean the floor. Put them in order, oldest first.
-- Things people used to follow a football match far away. Put them in order, oldest first.
-- Things people used to go on a long trip. Put them in order, oldest first.
-- Things people used to keep food cold. Put them in order, oldest first.
-- Things people used to light their homes at night. Put them in order, oldest first.
-- Things people used to make a picture of someone. Put them in order, oldest first.
-- Things people used to talk to someone far away. Put them in order, oldest first.
-- Things people used to wash their clothes. Put them in order, oldest first.
-- Things people used to write. Put them in order, oldest first.
+- Things people used to clean the floor.
+- Things people used to follow a football match far away.
+- Things people used to go on a long trip.
+- Things people used to keep food cold.
+- Things people used to light their homes at night.
+- Things people used to make a picture of someone.
+- Things people used to talk to someone far away.
+- Things people used to wash their clothes.
+- Things people used to write.
 - This face looks angry: a frown, with eyebrows pulled down.
 - This face looks happy: a big smile.
 - This face looks sad: a tear and a frown.
@@ -3580,9 +3337,10 @@ exactly these, with the voices in public/audio/README.md.
 - This is 90 degrees: a right angle, a square corner.
 - This is Central America.
 - This program has a bug. Fix it, then press Go!
+- This year it has 28.
+- This year it has 29.
 - Thongs
-- Three reads! Great reading.
-- Three reads! Look how much faster you got.
+- Three reads!
 - Throw a ball: It moves away from you: that is a push.
 - Throw is a rule-breaker: yesterday I threw.
 - Throw your boots in the bin
@@ -3603,56 +3361,56 @@ exactly these, with the voices in public/audio/README.md.
 - To slide on the grass
 - to the pond.
 - to win.
-- Today I blow. Yesterday I…
-- Today I come. Yesterday I…
-- Today I cut. Yesterday I…
-- Today I dig. Yesterday I…
-- Today I do. Yesterday I…
-- Today I draw. Yesterday I…
-- Today I drink. Yesterday I…
-- Today I drive. Yesterday I…
-- Today I eat. Yesterday I…
-- Today I fall. Yesterday I…
-- Today I feed. Yesterday I…
-- Today I feel. Yesterday I…
-- Today I find. Yesterday I…
-- Today I fly. Yesterday I…
-- Today I get. Yesterday I…
-- Today I give. Yesterday I…
-- Today I go. Yesterday I…
-- Today I grow. Yesterday I…
-- Today I have. Yesterday I…
-- Today I hit. Yesterday I…
-- Today I hold. Yesterday I…
-- Today I hurt. Yesterday I…
-- Today I keep. Yesterday I…
-- Today I know. Yesterday I…
-- Today I let. Yesterday I…
-- Today I make. Yesterday I…
-- Today I meet. Yesterday I…
-- Today I put. Yesterday I…
-- Today I ride. Yesterday I…
-- Today I ring. Yesterday I…
-- Today I run. Yesterday I…
-- Today I say. Yesterday I…
-- Today I see. Yesterday I…
-- Today I shoot. Yesterday I…
-- Today I shut. Yesterday I…
-- Today I sing. Yesterday I…
-- Today I sink. Yesterday I…
-- Today I sit. Yesterday I…
-- Today I sleep. Yesterday I…
-- Today I spin. Yesterday I…
-- Today I stick. Yesterday I…
-- Today I sting. Yesterday I…
-- Today I sweep. Yesterday I…
-- Today I swim. Yesterday I…
-- Today I swing. Yesterday I…
-- Today I take. Yesterday I…
-- Today I tell. Yesterday I…
-- Today I throw. Yesterday I…
-- Today I win. Yesterday I…
-- Today I write. Yesterday I…
+- Today I blow.
+- Today I come.
+- Today I cut.
+- Today I dig.
+- Today I do.
+- Today I draw.
+- Today I drink.
+- Today I drive.
+- Today I eat.
+- Today I fall.
+- Today I feed.
+- Today I feel.
+- Today I find.
+- Today I fly.
+- Today I get.
+- Today I give.
+- Today I go.
+- Today I grow.
+- Today I have.
+- Today I hit.
+- Today I hold.
+- Today I hurt.
+- Today I keep.
+- Today I know.
+- Today I let.
+- Today I make.
+- Today I meet.
+- Today I put.
+- Today I ride.
+- Today I ring.
+- Today I run.
+- Today I say.
+- Today I see.
+- Today I shoot.
+- Today I shut.
+- Today I sing.
+- Today I sink.
+- Today I sit.
+- Today I sleep.
+- Today I spin.
+- Today I stick.
+- Today I sting.
+- Today I sweep.
+- Today I swim.
+- Today I swing.
+- Today I take.
+- Today I tell.
+- Today I throw.
+- Today I win.
+- Today I write.
 - Today the referee can watch a video of the goal. Long ago, there was no video.
 - Today we use a computer to write.
 - Today we use a fridge to keep food cold.
@@ -3676,21 +3434,18 @@ exactly these, with the voices in public/audio/README.md.
 - together got 7 votes.
 - together got 8 votes.
 - together got 9 votes.
-- Tom can fast. A word is missing. Which one?
+- Tom can fast.
 - Tom can kick, run and jump.
-- Tom can run and Tom can jump. "And" adds one more thing.
+- Tom can run and Tom can jump.
 - Tom can run fast.
-- Tom can run fast. Now it makes sense.
-- Tom can run fast. The missing word was "run".
-- Tom helped me up because I fell over. "Because" tells you why.
-- Tom kicked the ball and got a goal. "And" joins them, and the words that are the same are said once.
-- Tom kicked the ball. Tom got a goal. Which sentence makes them one?
-- Tom raced to the goal as fast as he could. "Raced" means went very fast.
-- Tom run can fast. Two words are the wrong way round. Tap them.
+- Tom got a goal.
+- Tom helped me up because I fell over.
+- Tom kicked the ball and got a goal.
+- Tom kicked the ball.
+- Tom raced to the goal as fast as he could.
+- Tom run can fast.
 - Tom went to the goal as fast as he could.
-- Tom went to the goal as fast as he could. Which word is better than "went"?
-- Tom went to the goal as fast as he could. Which word is plain? Tap it.
-- Tomorrow, Kai is going to a real World Cup match! How might Kai feel?
+- Tomorrow, Kai is going to a real World Cup match!
 - Too many cards! Use repeat to make them shorter.
 - took it!
 - Tooth and brush make toothbrush.
@@ -3700,6 +3455,7 @@ exactly these, with the voices in public/audio/README.md.
 - Trip follows the rule: yesterday I tripped.
 - Tripping someone on purpose is not fair play: it can hurt them.
 - True or false?
+- Try again.
 - Try follows the rule: yesterday I tried.
 - Trying, with help, is brave.
 - Tuesday comes after Monday.
@@ -3708,13 +3464,13 @@ exactly these, with the voices in public/audio/README.md.
 - Turn over the planets it cannot be.
 - Turns it
 - Two teammates both want to be the goalie. What is fair?
-- Two teams measured the banner in boots. Which team did it the right way?
-- Two teams measured the bench in boots. Which team did it the right way?
-- Two teams measured the goal in boots. Which team did it the right way?
-- Two teams measured the hurdle in boots. Which team did it the right way?
-- Two teams measured the mat in boots. Which team did it the right way?
-- Two teams measured the skipping rope in boots. Which team did it the right way?
-- Two words are the wrong way round. Tap them.
+- Two teams measured the banner in boots.
+- Two teams measured the bench in boots.
+- Two teams measured the goal in boots.
+- Two teams measured the hurdle in boots.
+- Two teams measured the mat in boots.
+- Two teams measured the skipping rope in boots.
+- Two words are the wrong way round.
 - Two yellow cards make a red card.
 - Under a tree
 - Under and over are opposites.
@@ -3727,9 +3483,9 @@ exactly these, with the voices in public/audio/README.md.
 - up, up, up.
 - upset
 - Uranus comes after Saturn.
-- Uranus could still be it. Look at the answer again.
-- Uranus goes round fastest. The nearer the Sun, the faster a planet goes round.
-- Uranus goes round slowest. The further from the Sun, the slower a planet goes round.
+- Uranus could still be it.
+- Uranus goes round fastest.
+- Uranus goes round slowest.
 - Uranus is about 20 times as far from the Sun as the Earth.
 - Uranus is between Saturn and Neptune.
 - Uranus is bigger than Earth.
@@ -3743,13 +3499,14 @@ exactly these, with the voices in public/audio/README.md.
 - Uruguay
 - Uruguay play in light blue. Mix light blue paint for their kit.
 - Uruguay.
-- Use both sides first. Then it can go in the yellow bin.
+- Use both sides first.
 - Use repeat to make one card go further. You can only use 2 cards!
 - Vegetables
+- Vegetables keep you well and help you grow.
 - Venus comes after Mercury.
-- Venus could still be it. Look at the answer again.
-- Venus goes round fastest. The nearer the Sun, the faster a planet goes round.
-- Venus goes round slowest. The further from the Sun, the slower a planet goes round.
+- Venus could still be it.
+- Venus goes round fastest.
+- Venus goes round slowest.
 - Venus is between Mercury and Earth.
 - Venus is bigger than Mars.
 - Venus is bigger than Mercury.
@@ -3766,16 +3523,16 @@ exactly these, with the voices in public/audio/README.md.
 - Wag follows the rule: yesterday I wagged.
 - Wait follows the rule: yesterday I waited.
 - Waits near the other team's goal for a pass to shoot: that is the forward.
-- Waits near the other team's goal for a pass to shoot. Whose job is it?
+- Waits near the other team's goal for a pass to shoot.
 - Walk away and count to ten
-- Walking away and counting gives a big feeling time to settle. Hitting hurts.
+- Walking away and counting gives a big feeling time to settle.
 - was on the roof.
 - Washing by hand took a whole day of hard work. A machine does it while people do other things.
 - Water is the best drink when you are thirsty from running.
 - Water to drink
 - Watermelon
 - Watermelon is an everyday food: it helps you grow, run and play.
-- Watermelon is in the fruit group. Fruit is sweet and full of goodness.
+- Watermelon is in the fruit group.
 - waterproof
 - Waves
 - we catch the ball
@@ -3785,25 +3542,33 @@ exactly these, with the voices in public/audio/README.md.
 - We got jam, cake and milk.
 - We got some milk.
 - We got to the match.
-- We had a swim because it was hot. "Because" tells you why.
+- We had a swim because it was hot.
 - We had a swim in the sea.
 - We had fun in the snow.
 - We had to look
-- We had to run because the bus was late. "Because" tells you why.
+- We had to run because the bus was late.
 - we have a big match.
 - We have a hat, a cup and a bag.
-- We kick the ball and we run fast. "And" adds one more thing.
+- We kick the ball and we run fast.
+- We need brown.
+- We need dark blue.
+- We need dark red.
+- We need green.
+- We need grey.
+- We need light blue.
+- We need orange.
+- We need pink.
+- We need purple.
 - We never stop after "a": it goes with the word after it.
 - We never stop after "my": it goes with the word after it.
 - We never stop after "the": it goes with the word after it.
 - We play
-- We play in the park and at school. "And" joins them, and the words that are the same are said once.
-- We play in the park. The missing word was "in".
-- We play in the park. We play at school. Which sentence makes them one?
-- We play Monday on. Two words are the wrong way round. Tap them.
+- We play at school.
+- We play in the park and at school.
+- We play in the park.
+- We play Monday on.
 - We play on Monday.
-- We play on Monday. Now it makes sense.
-- We play the park. A word is missing. Which one?
+- We play the park.
 - We read a book.
 - We sat
 - We sit
@@ -3812,20 +3577,16 @@ exactly these, with the voices in public/audio/README.md.
 - We went to the beach.
 - We went to the shop
 - We went to the shop.
-- We were late, so we rushed to the bus. "Rushed" means went in a hurry.
+- We were late, so we rushed to the bus.
 - We were late, so we went to the bus.
-- We were late, so we went to the bus. Which word is better than "went"?
-- We were late, so we went to the bus. Which word is plain? Tap it.
 - We won the match!
 - Wears different colours from the rest of the team, and dives for the ball: that is the goalkeeper.
-- Wears different colours from the rest of the team, and dives for the ball. Whose job is it?
+- Wears different colours from the rest of the team, and dives for the ball.
 - Wednesday comes after Tuesday.
 - Wednesday comes before Thursday.
 - Weeds from the garden
 - Weeds from the garden go in the green bin, to be made into compost.
-- Weeds from the garden. What can they be made into?
-- Weeds from the garden. Where does it go?
-- Weeds from the garden. Which bin does it go in?
+- Weeds from the garden.
 - Week and end make weekend.
 - week, end, weekend
 - weekend
@@ -3847,6 +3608,8 @@ exactly these, with the voices in public/audio/README.md.
 - What angle did the ball go at?
 - What can it be made into?
 - What can they be made into?
+- What can you do?
+- What changed?
 - What comes next?
 - What day comes after Friday?
 - What day comes after Monday?
@@ -3874,6 +3637,7 @@ exactly these, with the voices in public/audio/README.md.
 - What do red and white make?
 - What do red and yellow make?
 - What do red, yellow and blue make?
+- What do we use today?
 - What do white and black make?
 - What do yellow and blue make?
 - What do you add to make blue darker?
@@ -3882,11 +3646,15 @@ exactly these, with the voices in public/audio/README.md.
 - What do you add to make red lighter?
 - What do you add to make yellow darker?
 - What do you add to make yellow lighter?
+- What do you do?
+- What do you get?
+- What do you need?
 - What does a baby grow into?
 - What does a calf grow into?
 - What does a caterpillar grow into?
 - What does a chick grow into?
 - What does a fish need to live in?
+- What does a good sport do?
 - What does a joey grow into?
 - What does a kitten grow into?
 - What does a lamb grow into?
@@ -3904,6 +3672,7 @@ exactly these, with the voices in public/audio/README.md.
 - What happens to the things in the green bin?
 - What happens to the things in the red bin?
 - What happens to the things in the yellow bin?
+- What happens?
 - What is a book made of?
 - What is a coin made of?
 - What is a key made of?
@@ -3945,6 +3714,7 @@ exactly these, with the voices in public/audio/README.md.
 - What is below the swing?
 - What is below the tent?
 - What is below the tree?
+- What is best?
 - What is chopsticks made of?
 - What is fabric like?
 - What is glass like?
@@ -3952,6 +3722,7 @@ exactly these, with the voices in public/audio/README.md.
 - What is paper like?
 - What is plastic like?
 - What is rubber like?
+- What is the best drink?
 - What is the opposite of "back"?
 - What is the opposite of "boy"?
 - What is the opposite of "cold"?
@@ -4123,6 +3894,8 @@ exactly these, with the voices in public/audio/README.md.
 - When is NAIDOC Week?
 - When is Remembrance Day?
 - When is the sun strongest?
+- When should you drink water?
+- When you are done with it, it goes in the yellow bin.
 - When your grandparents were six, how did they call a friend?
 - When your grandparents were six, how did they find out about something?
 - When your grandparents were six, how did they listen to music?
@@ -4136,10 +3909,10 @@ exactly these, with the voices in public/audio/README.md.
 - Where did we sit?
 - Where does a ball roll furthest with the same push?
 - Where does a bird keep its eggs safe?
-- Where does a defender play? Tap it on the pitch.
-- Where does a forward play? Tap it on the pitch.
-- Where does a goalkeeper play? Tap it on the pitch.
-- Where does a midfielder play? Tap it on the pitch.
+- Where does a defender play?
+- Where does a forward play?
+- Where does a goalkeeper play?
+- Where does a midfielder play?
 - Where does it go?
 - Where does the bison live?
 - Where does the camel live?
@@ -4170,8 +3943,6 @@ exactly these, with the voices in public/audio/README.md.
 - Where is Mars?
 - Where is Mercury?
 - Where is my hat?
-- Where is my hat? Now it makes sense.
-- Where is my hat? The missing word was "is".
 - Where is Neptune?
 - Where is Saturn?
 - Where is the bus?
@@ -4179,8 +3950,8 @@ exactly these, with the voices in public/audio/README.md.
 - Where is the spinner most likely to stop?
 - Where is Uranus?
 - Where is Venus?
-- Where my hat? A word is missing. Which one?
-- Where my is hat? Two words are the wrong way round. Tap them.
+- Where my hat?
+- Where my is hat?
 - Where nobody else is swimming
 - Where was the hare?
 - Where you are
@@ -4253,12 +4024,20 @@ exactly these, with the voices in public/audio/README.md.
 - Which one does not rhyme?
 - Which one goes in the green bin?
 - Which one is a square number?
+- Which one is from longer ago?
 - Which one is in a different food group?
 - Which one is the same on both sides of the mirror?
 - Which one never goes in any bin?
 - Which one reads like talking?
 - Which one rhymes with
 - Which one slides, but can not roll?
+- Which one was faster?
+- Which one was higher?
+- Which one was louder?
+- Which one was lower?
+- Which one was slower?
+- Which one was softer?
+- Which one?
 - Which part repeats?
 - Which picture does the code make?
 - Which planet comes after Earth?
@@ -4287,6 +4066,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which sentence makes them one?
 - Which shirt is missing?
 - Which slide is faster?
+- Which snack does the team share?
 - Which special day is it?
 - Which square is the bench in?
 - Which square is the boat in?
@@ -4303,6 +4083,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which square is the swing in?
 - Which square is the tent in?
 - Which square is the tree in?
+- Which team did it the right way?
 - Which throw goes further?
 - Which tune did you hear?
 - Which two make green?
@@ -4383,7 +4164,7 @@ exactly these, with the voices in public/audio/README.md.
 - Which word is better than "said"?
 - Which word is better than "went"?
 - Which word is better than "wet"?
-- Which word is plain? Tap it.
+- Which word is plain?
 - Which word means the same as "begin"?
 - Which word means the same as "big"?
 - Which word means the same as "child"?
@@ -4404,15 +4185,19 @@ exactly these, with the voices in public/audio/README.md.
 - Which word means the same as "stone"?
 - Which word means the same as "store"?
 - Which word means the same as "yell"?
-- Which word needs a capital letter? Tap it.
+- Which word needs a capital letter?
 - White and black make grey.
-- White and black make grey. Let's mix it together.
 - White makes a colour lighter.
+- Who can help?
 - Who fell in the pond?
 - Who took the football?
 - Whose job is it?
 - Why do football boots have studs?
 - will help him.
+- Will it be blue?
+- Will it be green?
+- Will it be red?
+- Will it be yellow?
 - Will you come with me?
 - Win is a rule-breaker: yesterday I won.
 - win, ter, winter
@@ -4445,525 +4230,28 @@ exactly these, with the voices in public/audio/README.md.
 - Yell and shout mean the same.
 - Yell follows the rule: yesterday I yelled.
 - Yellow and blue make green.
-- Yellow and blue make green. Let's mix it together.
 - Yes and no are opposites.
 - Yes, tie it up in a bag
-- Yes! "Big" is the plain word. The whale was so huge it was as long as a bus.
-- Yes! "Come in for lunch!" called the teacher from the end of the field. "Called" means said loudly to someone far away.
-- Yes! "Get off my grass!" yelled the man, cross with us. "Yelled" means said loudly and crossly.
-- Yes! "Goal!" shouted Tom, as loud as he could. "Shouted" means said very loudly.
-- Yes! "Good" is the plain word. Sam was kind to the new boy.
-- Yes! "Good" is the plain word. The cake was sweet, with lots of jam and cream.
-- Yes! "Happy" is the plain word. Sam was cheerful at his party, with a smile on his face.
-- Yes! "Hot" is the plain word. It was a boiling day, so we had a swim.
-- Yes! "My leg hurts!" cried Ben, with tears on his face. "Cried" means said with tears.
-- Yes! "Quiet" is the plain word. At night the house was silent, with no sound at all.
-- Yes! "Said" is the plain word. "Come in for lunch!" called the teacher from the end of the field.
-- Yes! "Said" is the plain word. "Get off my grass!" yelled the man, cross with us.
-- Yes! "Said" is the plain word. "Goal!" shouted Tom, as loud as he could.
-- Yes! "Said" is the plain word. "My leg hurts!" cried Ben, with tears on his face.
-- Yes! "Said" is the plain word. "The baby is asleep," whispered Meg.
-- Yes! "The baby is asleep," whispered Meg. "Whispered" means said very softly.
-- Yes! "Went" is the plain word. The car crashed into the wall with a bang.
-- Yes! "Went" is the plain word. The dog jumped up to catch the ball.
-- Yes! "Went" is the plain word. The ducks splashed in the pond.
-- Yes! "Went" is the plain word. The frog hopped from rock to rock.
-- Yes! "Went" is the plain word. Tom raced to the goal as fast as he could.
-- Yes! "Went" is the plain word. We were late, so we rushed to the bus.
-- Yes! "Wet" is the plain word. The dog was soaking from the rain.
-- Yes! A banana gives you quick energy, and it is easy on your tummy before you run.
-- Yes! A banana is an everyday food: it helps you grow, run and play.
-- Yes! A banana is in the fruit group. Fruit is sweet and full of goodness.
-- Yes! A big barking dog can make you feel scared.
-- Yes! A broken plastic toy goes in the red bin. Only plastic bottles and containers go in the yellow bin.
-- Yes! A capsicum is an everyday food: it helps you grow, run and play.
-- Yes! A capsicum is in the vegetable group. Vegetables keep you well and help you grow.
-- Yes! A card and a hug for Dad: Father's Day.
-- Yes! A cardboard box goes in the yellow bin, to be made into something new.
-- Yes! A carrot is an everyday food: it helps you grow, run and play.
-- Yes! A carrot is in the vegetable group. Vegetables keep you well and help you grow.
-- Yes! A chicken sandwich has protein for your muscles, and bread for energy.
-- Yes! A cone has 1 flat face, the circle at the bottom, and a curved side that comes to a point.
-- Yes! A cube has 12 edges: 4 round the top, 4 round the bottom, and 4 going up.
-- Yes! A cube has 6 flat faces: 3 we can see, and 3 hidden at the back and underneath.
-- Yes! A cube has 8 corners: 4 on top and 4 underneath.
-- Yes! A cube has only flat faces, so it slides, and has no curved side to roll on.
-- Yes! A cucumber is an everyday food: it helps you grow, run and play.
-- Yes! A cucumber is in the vegetable group. Vegetables keep you well and help you grow.
-- Yes! A cupcake is a sometimes food: a treat for a party, not for every day.
-- Yes! A cylinder has 2 flat faces, one at each end, and a curved side.
-- Yes! A cylinder has no corners: its edges are curved.
-- Yes! A cylinder rolls on its curved side, and stacks on its flat faces.
-- Yes! A cylinder rolls on its curved side.
-- Yes! A dawn service, and a sprig of rosemary: Anzac Day.
-- Yes! A defender plays near their own goal.
-- Yes! A doughnut is a sometimes food: a treat for a party, not for every day.
-- Yes! A festival of lights, with little oil lamps: Diwali.
-- Yes! A forward plays near the other team's goal.
-- Yes! A glass jar goes in the yellow bin, to be made into something new.
-- Yes! A goalkeeper plays in goal.
-- Yes! A good loser says "well played", and tries again next time.
-- Yes! A good sport can say well done, even to the other team.
-- Yes! A good teammate cheers you up when things go wrong.
-- Yes! A good winner is kind to the team that lost.
-- Yes! A high five from a teammate feels happy.
-- Yes! A jar can be used again. When you are done with it, it goes in the yellow bin.
-- Yes! A kiwi fruit is an everyday food: it helps you grow, run and play.
-- Yes! A kiwi fruit is in the fruit group. Fruit is sweet and full of goodness.
-- Yes! A lollipop is a sometimes food: a treat for a party, not for every day.
-- Yes! A lunchbox can be washed and used every day. Plastic wrap is used once.
-- Yes! A mango is an everyday food: it helps you grow, run and play.
-- Yes! A mango is in the fruit group. Fruit is sweet and full of goodness.
-- Yes! A metal spoon can be washed and used again.
-- Yes! A midfielder plays in the middle.
-- Yes! A minute's silence at eleven o'clock, and red poppies: Remembrance Day.
-- Yes! A mug is not like a glass jar: it cannot be made into a new one. A grown-up wraps it up and puts it in the red bin.
-- Yes! A newspaper goes in the yellow bin, to be made into something new.
-- Yes! A paper envelope goes in the yellow bin, to be made into something new.
-- Yes! A pineapple is an everyday food: it helps you grow, run and play.
-- Yes! A pineapple is in the fruit group. Fruit is sweet and full of goodness.
-- Yes! A popped balloon goes in the red bin. It can't be made into something new.
-- Yes! A potato is an everyday food: it helps you grow, run and play.
-- Yes! A potato is in the vegetable group. Vegetables keep you well and help you grow.
-- Yes! A rectangular prism has 12 edges: 4 round the top, 4 round the bottom, and 4 going up.
-- Yes! A rectangular prism has 6 flat faces: 3 we can see, and 3 hidden at the back and underneath.
-- Yes! A rectangular prism has 8 corners: 4 on top and 4 underneath.
-- Yes! A rectangular prism has only flat faces, so it slides, and has no curved side to roll on.
-- Yes! A sheet of paper goes in the yellow bin, to be made into something new.
-- Yes! A sphere has no corners: it is curved all over.
-- Yes! A sphere has no flat faces: it is curved all over.
-- Yes! A sphere is curved all over, so another one rolls off the top.
-- Yes! A sphere is curved all over, so it rolls any way.
-- Yes! A sponge can be rinsed and used again. A paper towel is used once.
-- Yes! A tree, presents, and in Australia, summer: Christmas.
-- Yes! A week of Aboriginal and Torres Strait Islander culture: NAIDOC Week.
-- Yes! A worn-down crayon goes in the red bin. It can't be made into something new.
-- Yes! A wrap is an everyday food: it helps you grow, run and play.
-- Yes! A wrap is in the grain group. Grains give you energy to run.
-- Yes! All sorted for bin night!
-- Yes! An apple is an everyday food: it helps you grow, run and play.
-- Yes! An apple is in the fruit group. Fruit is sweet and full of goodness.
-- Yes! An egg is an everyday food: it helps you grow, run and play.
-- Yes! An egg is in the protein group. Protein helps your muscles grow strong.
-- Yes! An empty food tin goes in the yellow bin, to be made into something new.
-- Yes! An empty honey jar goes in the yellow bin, to be made into something new.
-- Yes! An empty pen goes in the red bin. It can't be made into something new.
-- Yes! An empty shampoo bottle goes in the yellow bin, to be made into something new.
-- Yes! An old laptop never goes in a bin. Take it to a drop-off, so what is inside can be used again.
-- Yes! An old phone never goes in a bin. Take it to a drop-off, so the metal inside can be used again.
-- Yes! An old sponge goes in the red bin. It can't be made into something new.
-- Yes! An old toothbrush goes in the red bin. It can't be made into something new.
-- Yes! An orange is an everyday food: it helps you grow, run and play.
-- Yes! An orange is in the fruit group. Fruit is sweet and full of goodness.
-- Yes! Anzac Day is in April.
-- Yes! Ask for an ambulance: paramedics look after people who are badly hurt or very sick.
-- Yes! Ask for fire: firefighters put out fires.
-- Yes! Ask for the police: they stop people who are breaking the law.
-- Yes! Asking someone to join in helps them feel they belong.
-- Yes! At night the house was silent, with no sound at all. "Silent" means making no sound at all.
-- Yes! Batteries can start a fire in the truck. Take them to a battery drop-off.
-- Yes! Batteries never go in a bin: they can start a fire in the truck. Take them to a battery drop-off.
-- Yes! Being left out can make you feel sad.
-- Yes! Being picked as captain can make you feel proud.
-- Yes! Being pushed on purpose can make you feel angry.
-- Yes! Ben and I play in the park.
-- Yes! Biscuits are a sometimes food: a treat for a party, not for every day.
-- Yes! Black makes a colour darker.
-- Yes! Blue and black make dark blue.
-- Yes! Blue and white make light blue.
-- Yes! Blueberries are an everyday food: it helps you grow, run and play.
-- Yes! Blueberries are in the fruit group. Fruit is sweet and full of goodness.
-- Yes! Bonfires, corn and dancing, in Brazil: Festa Junina.
-- Yes! Both go one, then another, over and over.
-- Yes! Both go one, then two the same.
-- Yes! Both go three different ones, over and over.
-- Yes! Both go two of one, then two of another.
-- Yes! Both go two the same, then a different one.
-- Yes! Bread is an everyday food: it helps you grow, run and play.
-- Yes! Bread is in the grain group. Grains give you energy to run.
-- Yes! Breakfast in bed and flowers for Mum: Mother's Day.
-- Yes! Broccoli is an everyday food: it helps you grow, run and play.
-- Yes! Broccoli is in the vegetable group. Vegetables keep you well and help you grow.
-- Yes! Cake is a sometimes food: a treat for a party, not for every day.
-- Yes! Can I have a hot dog?
-- Yes! Can Max play?
-- Yes! Can you kick the ball?
-- Yes! Can you kick the ball? Now it makes sense.
-- Yes! Can you kick the ball? The missing word was "kick".
-- Yes! Changing the goal to suit you is cheating. It is not fair play.
-- Yes! Cheering for a teammate makes the whole team stronger.
-- Yes! Cheese is an everyday food: it helps you grow, run and play.
-- Yes! Cheese is in the dairy group. Dairy makes your bones and teeth strong.
-- Yes! Chicken is an everyday food: it helps you grow, run and play.
-- Yes! Chicken is in the protein group. Protein helps your muscles grow strong.
-- Yes! Chocolate is a sometimes food: a treat for a party, not for every day.
-- Yes! Christmas is in December.
-- Yes! Corn is an everyday food: it helps you grow, run and play.
-- Yes! Corn is in the vegetable group. Vegetables keep you well and help you grow.
-- Yes! Dan has a bike.
-- Yes! Dead flowers go in the green bin, to be made into compost.
-- Yes! Did Ted get a goal?
-- Yes! Did we win the match?
-- Yes! Did we win the match? The missing word was "win".
-- Yes! Diwali is in October or November.
-- Yes! Drink water before, during and after the game: you lose water when you sweat.
-- Yes! Eight nights, a candle more each night: Hanukkah.
-- Yes! Empty it first: jam left in a jar can spoil the paper in the yellow bin.
-- Yes! Every square matches the code.
-- Yes! Everyone getting a turn is fair play.
-- Yes! Fallen leaves go in the green bin, to be made into compost.
-- Yes! Father's Day is in September.
-- Yes! Festa Junina is in June.
-- Yes! Fill your drink bottle at the tap, again and again.
-- Yes! Find another one.
-- Yes! Fish is an everyday food: it helps you grow, run and play.
-- Yes! Fish is in the protein group. Protein helps your muscles grow strong.
-- Yes! Flatten it so it fits in the yellow bin, with the lid shut.
-- Yes! Glass is melted and made into new jars and bottles.
-- Yes! Go to the lifesavers in red and yellow, by the flags. They help lost children find their families.
-- Yes! Goal!
-- Yes! Grapes are an everyday food: it helps you grow, run and play.
-- Yes! Grapes are in the fruit group. Fruit is sweet and full of goodness.
-- Yes! Grass clippings go in the green bin, to be made into compost.
-- Yes! Having to own up can make you feel worried. Telling the truth is still the right thing.
-- Yes! Hearing you played well can make you feel proud.
-- Yes! Help!
-- Yes! Helping someone who is hurt matters more than the game.
-- Yes! Here it is. Listen, and watch the bars.
-- Yes! Hold a grown-up's hand every time you cross. Stop, look, listen and think before you step out.
-- Yes! Hot chips are a sometimes food: a treat for a party, not for every day.
-- Yes! I can run and jump. "And" joins them, and the words that are the same are said once.
-- Yes! I can run fast but I did not win. "But" tells you something different is coming.
-- Yes! I fell over so Tom helped me up. "So" tells you what happened next.
-- Yes! I have a bat and I have a ball. "And" adds one more thing.
-- Yes! I have a big box.
-- Yes! I have a big box. Now it makes sense.
-- Yes! I kick the ball to Jack.
-- Yes! I kick the ball to Jack. Now it makes sense.
-- Yes! I kick the ball to Jack. The missing word was "to".
-- Yes! I like fish but I do not like jam. "But" tells you something different is coming.
-- Yes! I like red and green. "And" joins them, and the words that are the same are said once.
-- Yes! Ice cream is a sometimes food: a treat for a party, not for every day.
-- Yes! If you can fix it, you can play with it again.
-- Yes! In Australia, everyone on a bike wears a helmet, done up under the chin.
-- Yes! In Australia, the emergency number is Triple Zero: 000.
-- Yes! Is it hot?
-- Yes! Is Pat at school?
-- Yes! Is the cake for me?
-- Yes! It is a ball!
-- Yes! It is a box, the same on both sides.
-- Yes! It is a bridge, the same on both sides.
-- Yes! It is a butterfly, the same on both sides.
-- Yes! It is a crest, the same on both sides.
-- Yes! It is a cup, the same on both sides.
-- Yes! It is a flower, the same on both sides.
-- Yes! It is a football shirt, the same on both sides.
-- Yes! It is a football shirt!
-- Yes! It is a goal, the same on both sides.
-- Yes! It is a goal!
-- Yes! It is a heart, the same on both sides.
-- Yes! It is a heart!
-- Yes! It is a hot day.
-- Yes! It is a house, the same on both sides.
-- Yes! It is a house!
-- Yes! It is a plus sign!
-- Yes! It is a rocket, the same on both sides.
-- Yes! It is a shirt with a yellow band, the same on both sides.
-- Yes! It is a shirt with a yellow collar, the same on both sides.
-- Yes! It is a shirt with yellow stripes, the same on both sides.
-- Yes! It is a smiley face, the same on both sides.
-- Yes! It is a smiley face!
-- Yes! It is a tree, the same on both sides.
-- Yes! It is a tree!
-- Yes! It is a trophy, the same on both sides.
-- Yes! It is a trophy!
-- Yes! It is an arrow, the same on both sides.
-- Yes! It is Earth!
-- Yes! It is Jupiter!
-- Yes! It is Mars!
-- Yes! It is Mercury!
-- Yes! It is Neptune!
-- Yes! It is raining so we play in the shed. "So" tells you what happened next.
-- Yes! It is Saturn!
-- Yes! It is the letter T, the same on both sides.
-- Yes! It is the letter T!
-- Yes! It is Uranus!
-- Yes! It is Venus!
-- Yes! It started slow and got faster!
-- Yes! It stayed the same: all three notes were the same.
-- Yes! It was a boiling day, so we had a swim. "Boiling" means very, very hot.
-- Yes! It was hot so we had a swim. "So" tells you what happened next.
-- Yes! It went down: each note was lower than the one before.
-- Yes! It went up: each note was higher than the one before.
-- Yes! Kind words help a friend feel better.
-- Yes! Leaves, grass and sticks rot down into compost, food for the soil.
-- Yes! Letting everyone join in is fair play.
-- Yes! Lifesavers watch the water between the red and yellow flags.
-- Yes! Lollies are a sometimes food: a treat for a party, not for every day.
-- Yes! Look out!
-- Yes! Losing a game can make you feel sad.
-- Yes! Losing is part of playing. Good sports keep trying.
-- Yes! Lovely slow claps.
-- Yes! Lunar New Year is in January or February.
-- Yes! Max and Kim got the cake.
-- Yes! Max and Kim got the cake. The missing word was "got".
-- Yes! Max kicked the ball but it hit the post. "But" tells you something different is coming.
-- Yes! Meat is an everyday food: it helps you grow, run and play.
-- Yes! Meat is in the protein group. Protein helps your muscles grow strong.
-- Yes! Medicine can make you very sick. Only take it when a grown-up you trust gives it to you.
-- Yes! Meg got a kite and a cake. "And" joins them, and the words that are the same are said once.
-- Yes! Meg got a kite.
-- Yes! Meg got a kite. The missing word was "got".
-- Yes! Milk is a drink and a dairy food: it makes your bones strong.
-- Yes! Milk is an everyday drink: it helps you grow, run and play.
-- Yes! Milk is in the dairy group. Dairy makes your bones and teeth strong.
-- Yes! Missing when you wanted to score feels disappointing.
-- Yes! Most of the red bin is buried at the tip, and never used again. That is why the red bin should be the emptiest!
-- Yes! Mother's Day is in May.
-- Yes! NAIDOC Week is in July.
-- Yes! Not being picked after trying hard feels disappointing.
-- Yes! Oh no, the ball is in the pond!
-- Yes! Old paint never goes in a bin, or down the drain. Take it to a drop-off.
-- Yes! On Anzac Day, people remember the people who served in wars.
-- Yes! On Christmas, people give presents and eat a big lunch.
-- Yes! On Diwali, people light little oil lamps.
-- Yes! On Eid al-Fitr, people share a feast after a month of fasting.
-- Yes! On Father's Day, people thank their dads.
-- Yes! On Festa Junina, people dance round a bonfire and eat corn.
-- Yes! On Hanukkah, people light a candle more each night for eight nights.
-- Yes! On Lunar New Year, people give red envelopes and watch lion dances.
-- Yes! On Mother's Day, people thank their mums.
-- Yes! On NAIDOC Week, people celebrate Aboriginal and Torres Strait Islander culture.
-- Yes! On Remembrance Day, people keep a minute's silence at eleven o'clock.
-- Yes! Only garden things go in the green bin: leaves, grass, flowers, weeds and sticks.
-- Yes! Only swim when a grown-up is watching you.
-- Yes! Orange quarters at half time: sweet, juicy, and full of water.
-- Yes! Owning up is fair play, even when nobody saw.
-- Yes! Paper and cardboard are made into new paper and boxes.
-- Yes! Passes the ball from the defenders to the forwards: that is the midfielder.
-- Yes! Pasta is a grain food: it gives you energy to run, and the vegetables keep you well.
-- Yes! Pasta is an everyday food: it helps you grow, run and play.
-- Yes! Pasta is in the grain group. Grains give you energy to run.
-- Yes! Peas are an everyday food: it helps you grow, run and play.
-- Yes! Peas are in the vegetable group. Vegetables keep you well and help you grow.
-- Yes! Plastic bottles are made into new plastic things.
-- Yes! Porridge is an everyday food: it helps you grow, run and play.
-- Yes! Porridge is in the grain group. Grains give you energy to run.
-- Yes! Porridge with fruit gives you energy that lasts all morning.
-- Yes! Pretending to be hurt is cheating. It is not fair play.
-- Yes! Put recycling in loose. The machines cannot open bags, so bagged recycling goes to the tip.
-- Yes! Red and black make dark red.
-- Yes! Red and blue make purple.
-- Yes! Red and white make pink.
-- Yes! Red and yellow make orange.
-- Yes! Red envelopes, lion dances and fireworks: Lunar New Year.
-- Yes! Red, yellow and blue are the primary colours: no other paints mix to make them.
-- Yes! Red, yellow and blue make brown.
-- Yes! Remembrance Day is in November.
-- Yes! Rice is an everyday food: it helps you grow, run and play.
-- Yes! Rice is in the grain group. Grains give you energy to run.
-- Yes! Row 1, square 1, did not match its code.
-- Yes! Row 1, square 2, did not match its code.
-- Yes! Row 1, square 3, did not match its code.
-- Yes! Row 1, square 4, did not match its code.
-- Yes! Row 1, square 5, did not match its code.
-- Yes! Row 2, square 1, did not match its code.
-- Yes! Row 2, square 2, did not match its code.
-- Yes! Row 2, square 3, did not match its code.
-- Yes! Row 2, square 4, did not match its code.
-- Yes! Row 2, square 5, did not match its code.
-- Yes! Row 3, square 1, did not match its code.
-- Yes! Row 3, square 2, did not match its code.
-- Yes! Row 3, square 3, did not match its code.
-- Yes! Row 3, square 4, did not match its code.
-- Yes! Row 3, square 5, did not match its code.
-- Yes! Row 4, square 1, did not match its code.
-- Yes! Row 4, square 2, did not match its code.
-- Yes! Row 4, square 3, did not match its code.
-- Yes! Row 4, square 4, did not match its code.
-- Yes! Row 4, square 5, did not match its code.
-- Yes! Row 5, square 1, did not match its code.
-- Yes! Row 5, square 2, did not match its code.
-- Yes! Row 5, square 3, did not match its code.
-- Yes! Row 5, square 4, did not match its code.
-- Yes! Row 5, square 5, did not match its code.
-- Yes! Running makes the fire bigger. Stop, drop to the ground, cover your face and roll.
-- Yes! Runs up and down the middle of the pitch, helping everyone: that is the midfielder.
-- Yes! Sam has a hat and a bag. "And" joins them, and the words that are the same are said once.
-- Yes! Sam has a red hat.
-- Yes! Sam has a red hat. Now it makes sense.
-- Yes! Sam has a red hat. The missing word was "a".
-- Yes! Sam was cheerful at his party, with a smile on his face. "Cheerful" means happy and smiling.
-- Yes! Sam was kind to the new boy. "Kind" means good to others, and caring.
-- Yes! Say no, go away, and tell a grown-up you trust. Never go anywhere with someone you do not know.
-- Yes! Scores goals: that is the forward.
-- Yes! Scoring a goal can make you feel proud.
-- Yes! Shaking hands after a game is fair play, win or lose.
-- Yes! Sharing a sad feeling with someone helps.
-- Yes! Shouting at the referee is not fair play. The referee is doing their best.
-- Yes! Slow, deep breaths help an angry body calm down.
-- Yes! Small sticks go in the green bin, to be made into compost.
-- Yes! Smoke rises, so the air down low is cleaner. Get down low and go, go, go: out of the house.
-- Yes! Soft drink is a sometimes drink: a treat for a party, not for every day.
-- Yes! Someone else can use them again.
-- Yes! Someone smaller can wear it again.
-- Yes! Someone you love coming to watch feels happy.
-- Yes! Something big to look forward to feels exciting.
-- Yes! Stay in the shop, and tell a shop worker at the counter. They will help find your grown-up.
-- Yes! Stop!
-- Yes! Stops the ball going in the net, and may use their hands: that is the goalkeeper.
-- Yes! Stops the other team's attackers getting near the goal: that is the defender.
-- Yes! Strawberries are an everyday food: it helps you grow, run and play.
-- Yes! Strawberries are in the fruit group. Fruit is sweet and full of goodness.
-- Yes! Super fast claps!
-- Yes! Tackles a forward, then clears the ball away from their own goal: that is the defender.
-- Yes! Taking turns is fair, so everyone gets a go.
-- Yes! Talking about a worry can make it feel smaller.
-- Yes! Tell a grown-up you trust, like Mum, Dad or your teacher. If they do not help, keep telling until someone does.
-- Yes! Tell the teacher on duty. They can clean it and look after you.
-- Yes! Tell them where you are, so help can find you. Learn your address!
-- Yes! Tell your teacher. They can take you to the office to call your grown-up.
-- Yes! That is 3-4-3, with the goalkeeper in goal: 11 players.
-- Yes! That is 3-5-2, with the goalkeeper in goal: 11 players.
-- Yes! That is 4-2-4, with the goalkeeper in goal: 11 players.
-- Yes! That is 4-3-3, with the goalkeeper in goal: 11 players.
-- Yes! That is 4-4-2, with the goalkeeper in goal: 11 players.
-- Yes! That is 4-5-1, with the goalkeeper in goal: 11 players.
-- Yes! That is 5-3-2, with the goalkeeper in goal: 11 players.
-- Yes! That is an emergency. Tell a grown-up, who calls Triple Zero, 000. If there is no grown-up, you can call 000 yourself.
-- Yes! That is not an emergency. 000 is for when someone is badly hurt, in danger, or there is a fire.
-- Yes! That is their order through the year.
-- Yes! That one is the same on both sides of the mirror.
-- Yes! That square does not match the one across the mirror.
-- Yes! That tune went up and down like this.
-- Yes! That was 3 claps.
-- Yes! That was 4 claps.
-- Yes! That was 5 claps.
-- Yes! That was 6 claps.
-- Yes! The bus is late.
-- Yes! The bus is late. The missing word was "is".
-- Yes! The bus was late so we had to run. "So" tells you what happened next.
-- Yes! The cake was sweet, with lots of jam and cream. "Sweet" means tasting of sugar.
-- Yes! The car crashed into the wall with a bang. "Crashed" means hit something hard.
-- Yes! The crowd clapped this one.
-- Yes! The dog is big and black. "And" joins them, and the words that are the same are said once.
-- Yes! The dog is big and the dog is black. "And" adds one more thing.
-- Yes! The dog is in the mud.
-- Yes! The dog is in the mud. Now it makes sense.
-- Yes! The dog is in the mud. The missing word was "in".
-- Yes! The dog is wet because it is raining. "Because" tells you why.
-- Yes! The dog jumped up to catch the ball. "Jumped" means went up into the air.
-- Yes! The dog was soaking from the rain. "Soaking" means wet all over.
-- Yes! The ducks splashed in the pond. "Splashed" means went in the water with a splash.
-- Yes! The end of Ramadan, a month of fasting: Eid al-Fitr.
-- Yes! The first chant was faster: the claps came quickly.
-- Yes! The first chant was louder: the crowd clapped hard.
-- Yes! The first chant was slower: the claps took their time.
-- Yes! The first chant was softer: the crowd clapped gently.
-- Yes! The first whistle was higher, like a little bird.
-- Yes! The first whistle was lower, like a big drum.
-- Yes! The fish swim in the pond.
-- Yes! The fish swim in the pond. The missing word was "in".
-- Yes! The frog can hop and swim. "And" joins them, and the words that are the same are said once.
-- Yes! The frog hopped from rock to rock. "Hopped" means went with little jumps.
-- Yes! The frog sat on a log.
-- Yes! The frog sat on a log. Now it makes sense.
-- Yes! The frog sat on a log. The missing word was "on".
-- Yes! The green bin is made into compost, food for the soil in gardens and on farms.
-- Yes! The hen is in the shed.
-- Yes! The hen is in the shed. The missing word was "the".
-- Yes! The red hen is in the shed. Now it makes sense.
-- Yes! The second chant was faster: the claps came quickly.
-- Yes! The second chant was louder: the crowd clapped hard.
-- Yes! The second chant was slower: the claps took their time.
-- Yes! The second chant was softer: the crowd clapped gently.
-- Yes! The second whistle was higher, like a little bird.
-- Yes! The second whistle was lower, like a big drum.
-- Yes! The sun is hot.
-- Yes! The sun is hot. The missing word was "is".
-- Yes! The sun is out but it is cold. "But" tells you something different is coming.
-- Yes! The top and the bottom match, like a mirror.
-- Yes! The whale was so huge it was as long as a bus. "Huge" means very, very big.
-- Yes! The yellow bin goes to the recycling centre, where its things are made into new things.
-- Yes! There is no dairy food. Some cheese would fill the gap.
-- Yes! There is no fruit food. An apple would fill the gap.
-- Yes! There is no grain food. Some bread would fill the gap.
-- Yes! There is no protein food. An egg would fill the gap.
-- Yes! There is no vegetable food. Some carrot sticks would fill the gap.
-- Yes! They were different: one note changed.
-- Yes! They were the same.
-- Yes! This face looks angry: a frown, with eyebrows pulled down.
-- Yes! This face looks happy: a big smile.
-- Yes! This face looks sad: a tear and a frown.
-- Yes! This face looks scared: wide eyes and a worried mouth.
-- Yes! This face looks surprised: eyes wide open and a mouth like an O.
-- Yes! This face looks tired: a big yawn.
-- Yes! Tins are melted and made into new tins and cans.
-- Yes! Tom can run and Tom can jump. "And" adds one more thing.
-- Yes! Tom can run fast.
-- Yes! Tom can run fast. Now it makes sense.
-- Yes! Tom can run fast. The missing word was "run".
-- Yes! Tom helped me up because I fell over. "Because" tells you why.
-- Yes! Tom kicked the ball and got a goal. "And" joins them, and the words that are the same are said once.
-- Yes! Tom raced to the goal as fast as he could. "Raced" means went very fast.
-- Yes! Tripping someone on purpose is not fair play: it can hurt them.
-- Yes! Trying, with help, is brave.
-- Yes! Use both sides first. Then it can go in the yellow bin.
-- Yes! Waits near the other team's goal for a pass to shoot: that is the forward.
-- Yes! Walking away and counting gives a big feeling time to settle. Hitting hurts.
-- Yes! Water is the best drink when you are thirsty from running.
-- Yes! Watermelon is an everyday food: it helps you grow, run and play.
-- Yes! Watermelon is in the fruit group. Fruit is sweet and full of goodness.
-- Yes! We had a swim because it was hot. "Because" tells you why.
-- Yes! We had to run because the bus was late. "Because" tells you why.
-- Yes! We kick the ball and we run fast. "And" adds one more thing.
-- Yes! We never stop after "a": it goes with the word after it.
-- Yes! We never stop after "my": it goes with the word after it.
-- Yes! We never stop after "the": it goes with the word after it.
-- Yes! We play in the park and at school. "And" joins them, and the words that are the same are said once.
-- Yes! We play in the park. The missing word was "in".
-- Yes! We play on Monday.
-- Yes! We play on Monday. Now it makes sense.
-- Yes! We were late, so we rushed to the bus. "Rushed" means went in a hurry.
-- Yes! Wears different colours from the rest of the team, and dives for the ball: that is the goalkeeper.
-- Yes! Weeds from the garden go in the green bin, to be made into compost.
-- Yes! What a big cake!
-- Yes! What a good goal!
-- Yes! What a shot!
-- Yes! Where did the ball go?
-- Yes! Where is my hat?
-- Yes! Where is my hat? Now it makes sense.
-- Yes! Where is my hat? The missing word was "is".
-- Yes! Where is the bus?
-- Yes! White and black make grey.
-- Yes! White makes a colour lighter.
-- Yes! Will you come with me?
-- Yes! Winning feels good, and being kind feels good too.
-- Yes! Winning the cup with your team feels happy.
-- Yes! Yellow and blue make green.
-- Yes! You copied the chant!
-- Yes! You kept the beat!
-- Yes! You played it back!
-- Yes! Your lunchbox has a food from every group!
-- Yes! Yum!
-- You are angry because the referee says it is not a goal. What can you do?
+- Yesterday I…
+- You are angry because the referee says it is not a goal.
 - You are going for a bike ride. What do you wear on your head?
-- You are sad because your team lost. What can you do?
-- You are scared to be the goalie. What can you do?
-- You are so cross you want to hit someone. What can you do?
+- You are sad because your team lost.
+- You are scared to be the goalie.
+- You are so cross you want to hit someone.
 - You are talking to 000. What do they need to know?
 - You beat your time!
-- You bend a wooden stick too far. What happens?
-- You can not find your favourite toy. Is it an emergency?
-- You can not find your grown-up at the shops. Who can help?
-- You drew on one side of the paper. What is best?
-- You fall over at school and hurt your knee. Who can help?
-- You feel sick at school. Who can help?
-- You feel worried before the big game. What can you do?
-- You find some tablets that look like lollies. What do you do?
-- You fold a sheet of paper. What changed?
+- You bend a wooden stick too far.
+- You can not find your favourite toy.
+- You can not find your grown-up at the shops.
+- You copied the chant!
+- You drew on one side of the paper.
+- You fall over at school and hurt your knee.
+- You feel sick at school.
+- You feel worried before the big game.
+- You find some tablets that look like lollies.
+- You fold a sheet of paper.
 - You found the treasure!
-- You get lost at the beach. Who can help?
+- You get lost at the beach.
 - You have a big empty jar. What could you do with it?
 - You hit it at 0 degrees.
 - You hit it at 10 degrees.
@@ -5002,61 +4290,51 @@ exactly these, with the voices in public/audio/README.md.
 - You hit it at 85 degrees.
 - You hit it at 90 degrees.
 - You hit it at 95 degrees.
-- You let the younger kids have a kick too. Is it fair play?
-- You lose a game of chess to a friend. What does a good sport do?
-- You mix flour and water. What do you get?
-- You mix sand and water. What do you get?
-- You move the cones to make your goal smaller. Is it fair play?
-- You need to cross a busy road. What do you do?
-- You pick one bib without looking. Could it be blue?
-- You pick one bib without looking. Could it be green?
-- You pick one bib without looking. Could it be red?
-- You pick one bib without looking. Could it be yellow?
-- You pick one bib without looking. Is blue likely or unlikely?
-- You pick one bib without looking. Is green likely or unlikely?
-- You pick one bib without looking. Is red likely or unlikely?
-- You pick one bib without looking. Is yellow likely or unlikely?
-- You pick one bib without looking. Will it be blue?
-- You pick one bib without looking. Will it be green?
-- You pick one bib without looking. Will it be red?
-- You pick one bib without looking. Will it be yellow?
+- You kept the beat!
+- You let the younger kids have a kick too.
+- You lose a game of chess to a friend.
+- You mix flour and water.
+- You mix sand and water.
+- You move the cones to make your goal smaller.
+- You need to cross a busy road.
+- You pick one bib without looking.
 - You played it back!
-- You pretend to be hurt, so the referee gives you a free kick. Is it fair play?
+- You pretend to be hurt, so the referee gives you a free kick.
 - You read it in scoops!
-- You read it in scoops! Which one reads like talking?
-- You scraped your knee, and it has a little blood on it. Is it an emergency?
-- You shake hands with the other team after the game. Is it fair play?
-- You shout at the referee when you do not like a call. Is it fair play?
+- You scraped your knee, and it has a little blood on it.
+- You shake hands with the other team after the game.
+- You shout at the referee when you do not like a call.
 - You slide in your socks. Where do you slide further?
-- You squash play-dough flat. What changed?
-- You stretch a rubber band, then let go. What happens?
-- You touch the ball with your hand, and you tell the referee. Is it fair play?
-- You trip someone on purpose to get the ball. Is it fair play?
+- You squash play-dough flat.
+- You stretch a rubber band, then let go.
+- You touch the ball with your hand, and you tell the referee.
+- You trip someone on purpose to get the ball.
 - You twist a pipe cleaner. What happens when you let go?
 - You want a swim at the beach. Where do you swim?
-- You win a race at the school carnival. What does a good sport do?
-- Your clothes catch fire. What do you do?
+- You win a race at the school carnival.
+- Your clothes catch fire.
 - Your fastest read ever!
 - Your favourite food
-- Your football boots are too small, but still good. What is best?
+- Your football boots are too small, but still good.
 - Your friend is sad after losing. What could you say?
-- Your friend will not share the ball. Is it an emergency?
+- Your friend will not share the ball.
 - Your friends are in the pool. When can you go in?
-- Your ice cream fell on the ground. Is it an emergency?
-- Your T-shirt is too small now. What is best?
+- Your ice cream fell on the ground.
+- Your lunchbox has a food from every group!
+- Your T-shirt is too small now.
 - Your teacher
-- Your team lost. What does a good sport do?
-- Your team won! What does a good sport do?
+- Your team lost.
+- Your team won!
 - Your turn!
 - Your turn.
 - Yum!
-- Zara's team loses 5 to 0. How might Zara feel?
+- Zara's team loses 5 to 0.
 - Zebras live in Africa, and every zebra has its own pattern of stripes.
 - Zebras live on the grassland.
 - zig, zag, zigzag
 - Zip follows the rule: yesterday I zipped.
 
-## Portuguese (Roberto Valença, Brazilian): 847
+## Portuguese (Roberto Valença, Brazilian): 845
 
 - A América Central fica ao norte da América do Sul.
 - A América Central fica ao sul da América do Norte.
@@ -5076,6 +4354,7 @@ exactly these, with the voices in public/audio/README.md.
 - A falta foi fora da área: é falta.
 - A geladeira mantém a comida fria: ela fica fresca por dias, e as pessoas não precisam ir ao mercado todo dia.
 - A lâmpada dá uma luz forte com um clique no interruptor, sem chama para começar um incêndio.
+- A Lua brilha porque o Sol ilumina ela.
 - A Lua dá a volta na Terra mais ou menos uma vez por mês.
 - A Lua está do outro lado da Terra, longe do Sol, então vemos toda a metade iluminada: lua cheia.
 - A Lua está entre a Terra e o Sol. A metade iluminada está virada para longe de nós, então não a vemos: lua nova.
@@ -5083,17 +4362,14 @@ exactly these, with the voices in public/audio/README.md.
 - A Lua tem luz própria?
 - A maioria dos leões vive na África, e alguns vivem numa floresta da Índia, na Ásia.
 - A pedra está aqui.
-- A Terra dá a volta mais devagar. Quanto mais longe do Sol, mais devagar o planeta dá a volta.
-- A Terra dá a volta mais rápido. Quanto mais perto do Sol, mais rápido o planeta dá a volta.
+- A Terra dá a volta mais devagar.
+- A Terra dá a volta mais rápido.
 - A Terra dá a volta no Sol uma vez por ano: 365 dias.
 - A Terra é a nossa casa, o único planeta que conhecemos com seres vivos.
 - A Terra é maior que Marte.
 - A Terra é maior que Mercúrio.
 - A Terra é maior que Vênus.
-- A Terra está a 1 passo do Sol. Mais ou menos a quantos passos está Júpiter?
-- A Terra está a 1 passo do Sol. Mais ou menos a quantos passos está Netuno?
-- A Terra está a 1 passo do Sol. Mais ou menos a quantos passos está Saturno?
-- A Terra está a 1 passo do Sol. Mais ou menos a quantos passos está Urano?
+- A Terra está a 1 passo do Sol.
 - A Terra está aqui.
 - A Terra fica entre Vênus e Marte.
 - A Terra fica mais perto do Sol que Júpiter.
@@ -5104,15 +4380,16 @@ exactly these, with the voices in public/audio/README.md.
 - A Terra gira uma vez por dia. Isso faz o dia e a noite.
 - A Terra tem uma lua: a Lua.
 - A Terra vem depois de Vênus.
+- Ache outro.
 - Aí não. Tente de novo.
-- Ainda pode ser a Terra. Olhe a resposta de novo.
-- Ainda pode ser Júpiter. Olhe a resposta de novo.
-- Ainda pode ser Marte. Olhe a resposta de novo.
-- Ainda pode ser Mercúrio. Olhe a resposta de novo.
-- Ainda pode ser Netuno. Olhe a resposta de novo.
-- Ainda pode ser Saturno. Olhe a resposta de novo.
-- Ainda pode ser Urano. Olhe a resposta de novo.
-- Ainda pode ser Vênus. Olhe a resposta de novo.
+- Ainda pode ser a Terra.
+- Ainda pode ser Júpiter.
+- Ainda pode ser Marte.
+- Ainda pode ser Mercúrio.
+- Ainda pode ser Netuno.
+- Ainda pode ser Saturno.
+- Ainda pode ser Urano.
+- Ainda pode ser Vênus.
 - Ande 1 quadrado para o leste,
 - Ande 1 quadrado para o leste.
 - Ande 1 quadrado para o nordeste.
@@ -5152,15 +4429,15 @@ exactly these, with the voices in public/audio/README.md.
 - Antigamente, a roupa era lavada à mão. Que diferença a máquina de lavar fez?
 - Antigamente, antes da televisão, como as pessoas longe acompanhavam um jogo?
 - Antigamente, as casas eram iluminadas com fogo e velas. Que diferença a lâmpada fez?
-- Antigamente, as pessoas usavam o rio para lavar a roupa. O que usamos hoje?
-- Antigamente, as pessoas usavam um rádio para acompanhar um jogo de futebol longe. O que usamos hoje?
-- Antigamente, as pessoas usavam uma caixa com uma barra de gelo para manter a comida fria. O que usamos hoje?
-- Antigamente, as pessoas usavam uma carroça para fazer uma viagem longa. O que usamos hoje?
-- Antigamente, as pessoas usavam uma carta para falar com alguém longe. O que usamos hoje?
-- Antigamente, as pessoas usavam uma fogueira para iluminar a casa à noite. O que usamos hoje?
-- Antigamente, as pessoas usavam uma pena com tinta para escrever. O que usamos hoje?
-- Antigamente, as pessoas usavam uma pintura para fazer o retrato de alguém. O que usamos hoje?
-- Antigamente, as pessoas usavam uma vassoura para limpar o chão. O que usamos hoje?
+- Antigamente, as pessoas usavam o rio para lavar a roupa.
+- Antigamente, as pessoas usavam um rádio para acompanhar um jogo de futebol longe.
+- Antigamente, as pessoas usavam uma caixa com uma barra de gelo para manter a comida fria.
+- Antigamente, as pessoas usavam uma carroça para fazer uma viagem longa.
+- Antigamente, as pessoas usavam uma carta para falar com alguém longe.
+- Antigamente, as pessoas usavam uma fogueira para iluminar a casa à noite.
+- Antigamente, as pessoas usavam uma pena com tinta para escrever.
+- Antigamente, as pessoas usavam uma pintura para fazer o retrato de alguém.
+- Antigamente, as pessoas usavam uma vassoura para limpar o chão.
 - Antigamente, como eram as chuteiras?
 - Antigamente, do que eram feitas as bolas de futebol?
 - Antigamente, o retrato de alguém tinha que ser pintado. Que diferença a câmera fez?
@@ -5175,30 +4452,30 @@ exactly these, with the voices in public/audio/README.md.
 - As girafas vivem no campo.
 - As lhamas vêm da Cordilheira dos Andes, na América do Sul.
 - As lhamas vivem nas montanhas.
-- As pessoas usavam isto para acompanhar um jogo de futebol longe. Qual é o mais antigo?
-- As pessoas usavam isto para escrever. Qual é o mais antigo?
-- As pessoas usavam isto para falar com alguém longe. Qual é o mais antigo?
-- As pessoas usavam isto para fazer o retrato de alguém. Qual é o mais antigo?
-- As pessoas usavam isto para fazer uma viagem longa. Qual é o mais antigo?
-- As pessoas usavam isto para iluminar a casa à noite. Qual é o mais antigo?
-- As pessoas usavam isto para lavar a roupa. Qual é o mais antigo?
-- As pessoas usavam isto para limpar o chão. Qual é o mais antigo?
-- As pessoas usavam isto para manter a comida fria. Qual é o mais antigo?
+- As pessoas usavam isto para acompanhar um jogo de futebol longe.
+- As pessoas usavam isto para escrever.
+- As pessoas usavam isto para falar com alguém longe.
+- As pessoas usavam isto para fazer o retrato de alguém.
+- As pessoas usavam isto para fazer uma viagem longa.
+- As pessoas usavam isto para iluminar a casa à noite.
+- As pessoas usavam isto para lavar a roupa.
+- As pessoas usavam isto para limpar o chão.
+- As pessoas usavam isto para manter a comida fria.
 - As zebras vivem na África, e cada zebra tem listras só dela.
 - As zebras vivem no campo.
 - Bola na mão sem querer não é falta: sem cartão.
 - Cada quadrado tem 10 metros.
 - Cada quadrado tem 2 metros.
 - Cada quadrado tem 5 metros.
-- Coisas que as pessoas usavam para acompanhar um jogo de futebol longe. Coloque em ordem, do mais antigo ao mais novo.
-- Coisas que as pessoas usavam para escrever. Coloque em ordem, do mais antigo ao mais novo.
-- Coisas que as pessoas usavam para falar com alguém longe. Coloque em ordem, do mais antigo ao mais novo.
-- Coisas que as pessoas usavam para fazer o retrato de alguém. Coloque em ordem, do mais antigo ao mais novo.
-- Coisas que as pessoas usavam para fazer uma viagem longa. Coloque em ordem, do mais antigo ao mais novo.
-- Coisas que as pessoas usavam para iluminar a casa à noite. Coloque em ordem, do mais antigo ao mais novo.
-- Coisas que as pessoas usavam para lavar a roupa. Coloque em ordem, do mais antigo ao mais novo.
-- Coisas que as pessoas usavam para limpar o chão. Coloque em ordem, do mais antigo ao mais novo.
-- Coisas que as pessoas usavam para manter a comida fria. Coloque em ordem, do mais antigo ao mais novo.
+- Coisas que as pessoas usavam para acompanhar um jogo de futebol longe.
+- Coisas que as pessoas usavam para escrever.
+- Coisas que as pessoas usavam para falar com alguém longe.
+- Coisas que as pessoas usavam para fazer o retrato de alguém.
+- Coisas que as pessoas usavam para fazer uma viagem longa.
+- Coisas que as pessoas usavam para iluminar a casa à noite.
+- Coisas que as pessoas usavam para lavar a roupa.
+- Coisas que as pessoas usavam para limpar o chão.
+- Coisas que as pessoas usavam para manter a comida fria.
 - Coloque a África no mapa.
 - Coloque a América Central no mapa.
 - Coloque a América do Norte no mapa.
@@ -5210,6 +4487,7 @@ exactly these, with the voices in public/audio/README.md.
 - Coloque a Austrália Ocidental no mapa.
 - Coloque a Europa no mapa.
 - Coloque a Tasmânia no mapa.
+- Coloque em ordem, do mais antigo ao mais novo.
 - Coloque Nova Gales do Sul no mapa.
 - Coloque o Território do Norte no mapa.
 - Coloque Queensland no mapa.
@@ -5246,21 +4524,23 @@ exactly these, with the voices in public/audio/README.md.
 - Dia! A casa está do lado virado para o Sol.
 - Discutir com o árbitro é cartão amarelo.
 - Dois cartões amarelos viram um vermelho.
+- É a Terra!
 - É dia ou noite na casa?
-- É feito de rocha? Não.
-- É feito de rocha? Sim!
-- É maior que a Terra? Não.
-- É maior que a Terra? Sim!
-- É o maior planeta? Não.
-- É o maior planeta? Sim!
-- É o mais longe do Sol? Não.
-- É o mais longe do Sol? Sim!
-- É o menor planeta? Não.
-- É o menor planeta? Sim!
-- É o planeta mais quente? Não.
-- É o planeta mais quente? Sim!
-- É vermelho? Não.
-- É vermelho? Sim!
+- É falta ou pênalti?
+- É feito de rocha?
+- É Júpiter!
+- É maior que a Terra?
+- É Marte!
+- É Mercúrio!
+- É Netuno!
+- É o maior planeta?
+- É o mais longe do Sol?
+- É o menor planeta?
+- É o planeta mais quente?
+- É Saturno!
+- É Urano!
+- É Vênus!
+- É vermelho?
 - Ela vai aqui.
 - Ele derrubou um jogador sem querer.
 - Ele deu uma entrada perigosa, que podia machucar feio.
@@ -5269,8 +4549,7 @@ exactly these, with the voices in public/audio/README.md.
 - Ele estava na frente do último defensor quando a bola foi passada: impedimento!
 - Ele estava na mesma linha do último defensor. Na mesma linha não é impedimento.
 - Ele estava no campo dele. No próprio campo nunca é impedimento.
-- Ele gira deitado? Não.
-- Ele gira deitado? Sim!
+- Ele gira deitado?
 - Ele levou o segundo cartão amarelo.
 - Ele não estava na frente do último defensor quando a bola foi passada: não é impedimento.
 - Ele puxou a camisa para parar um contra-ataque.
@@ -5405,8 +4684,7 @@ exactly these, with the voices in public/audio/README.md.
 - Está no E4.
 - Está no E5.
 - Estou pensando num planeta. Faça perguntas para descobrir qual é!
-- Fica mais perto do Sol que a Terra? Não.
-- Fica mais perto do Sol que a Terra? Sim!
+- Fica mais perto do Sol que a Terra?
 - Fica para o leste.
 - Fica para o norte.
 - Fica para o oeste.
@@ -5424,17 +4702,8 @@ exactly these, with the voices in public/audio/README.md.
 - Hoje, o que ajuda o árbitro a conferir um gol?
 - Impedir um gol com a mão é cartão vermelho, e pênalti.
 - Isso!
-- Isso! Ache outro.
-- Isso! É a Terra!
-- Isso! É Júpiter!
-- Isso! É Marte!
-- Isso! É Mercúrio!
-- Isso! É Netuno!
-- Isso! É Saturno!
-- Isso! É Urano!
-- Isso! É Vênus!
-- Júpiter dá a volta mais devagar. Quanto mais longe do Sol, mais devagar o planeta dá a volta.
-- Júpiter dá a volta mais rápido. Quanto mais perto do Sol, mais rápido o planeta dá a volta.
+- Júpiter dá a volta mais devagar.
+- Júpiter dá a volta mais rápido.
 - Júpiter é maior que a Terra.
 - Júpiter é maior que Marte.
 - Júpiter é maior que Mercúrio.
@@ -5454,8 +4723,12 @@ exactly these, with the voices in public/audio/README.md.
 - Leia o nome. Onde vive esse animal?
 - Lucas
 - Luquinhas
-- Marte dá a volta mais devagar. Quanto mais longe do Sol, mais devagar o planeta dá a volta.
-- Marte dá a volta mais rápido. Quanto mais perto do Sol, mais rápido o planeta dá a volta.
+- Mais ou menos a quantos passos está Júpiter?
+- Mais ou menos a quantos passos está Netuno?
+- Mais ou menos a quantos passos está Saturno?
+- Mais ou menos a quantos passos está Urano?
+- Marte dá a volta mais devagar.
+- Marte dá a volta mais rápido.
 - Marte é maior que Mercúrio.
 - Marte é o planeta vermelho. A poeira dele é vermelha de ferrugem.
 - Marte está aqui.
@@ -5465,8 +4738,8 @@ exactly these, with the voices in public/audio/README.md.
 - Marte fica mais perto do Sol que Saturno.
 - Marte fica mais perto do Sol que Urano.
 - Marte vem depois da Terra.
-- Mercúrio dá a volta mais devagar. Quanto mais longe do Sol, mais devagar o planeta dá a volta.
-- Mercúrio dá a volta mais rápido. Quanto mais perto do Sol, mais rápido o planeta dá a volta.
+- Mercúrio dá a volta mais devagar.
+- Mercúrio dá a volta mais rápido.
 - Mercúrio é o mais perto do Sol.
 - Mercúrio é o menor planeta, e o mais perto do Sol.
 - Mercúrio está aqui.
@@ -5478,8 +4751,7 @@ exactly these, with the voices in public/audio/README.md.
 - Mercúrio fica mais perto do Sol que Saturno.
 - Mercúrio fica mais perto do Sol que Urano.
 - Mercúrio fica mais perto do Sol que Vênus.
-- Mora gente lá? Não.
-- Mora gente lá? Sim!
+- Mora gente lá?
 - Não é a Terra.
 - Não é Júpiter.
 - Não é Marte.
@@ -5489,10 +4761,9 @@ exactly these, with the voices in public/audio/README.md.
 - Não é Urano.
 - Não é Vênus.
 - Não tinha internet: eles procuravam nos livros ou perguntavam a um adulto.
-- Não. A Lua brilha porque o Sol ilumina ela.
-- Não. Os números na camisa vieram muito depois, para saber quem era quem.
-- Netuno dá a volta mais devagar. Quanto mais longe do Sol, mais devagar o planeta dá a volta.
-- Netuno dá a volta mais rápido. Quanto mais perto do Sol, mais rápido o planeta dá a volta.
+- Não.
+- Netuno dá a volta mais devagar.
+- Netuno dá a volta mais rápido.
 - Netuno é maior que a Terra.
 - Netuno é maior que Marte.
 - Netuno é maior que Mercúrio.
@@ -5603,12 +4874,14 @@ exactly these, with the voices in public/audio/README.md.
 - O que o árbitro está dizendo?
 - O que o árbitro faz?
 - O que tem lá?
+- O que usamos hoje?
 - O rio veio antes de um balde e uma tábua de lavar.
 - O rio veio antes de uma máquina de lavar.
 - O rio, depois um balde e uma tábua de lavar, depois uma máquina de lavar.
 - O Sol é uma estrela. Ele nos dá luz e calor.
 - O tesouro está aqui.
 - O tronco está aqui.
+- Olhe a resposta de novo.
 - Onde está a Terra?
 - Onde está Júpiter?
 - Onde está Marte?
@@ -5662,6 +4935,7 @@ exactly these, with the voices in public/audio/README.md.
 - Os hipopótamos vivem na África, e passam o dia nos rios e lagos.
 - Os hipopótamos vivem nos rios.
 - Os leões vivem no campo.
+- Os números na camisa vieram muito depois, para saber quem era quem.
 - Os orangotangos vivem na floresta tropical.
 - Os orangotangos vivem nas florestas tropicais de duas ilhas da Ásia, Bornéu e Sumatra.
 - Os ouriços vivem na Europa, na Ásia e na África, e viram uma bola de espinhos para se proteger.
@@ -5719,6 +4993,7 @@ exactly these, with the voices in public/audio/README.md.
 - Qual é a distância até o ninho?
 - Qual é a distância até o pato?
 - Qual é a distância até o tronco?
+- Qual é o mais antigo?
 - Qual planeta é maior?
 - Qual planeta fica entre a Terra e Júpiter?
 - Qual planeta fica entre Júpiter e Urano?
@@ -5742,6 +5017,8 @@ exactly these, with the voices in public/audio/README.md.
 - Quando seus avós tinham seis anos, como eles tiravam fotos?
 - Quando seus avós tinham seis anos, como eles viam desenho animado?
 - Quantas luas a Terra tem?
+- Quanto mais longe do Sol, mais devagar o planeta dá a volta.
+- Quanto mais perto do Sol, mais rápido o planeta dá a volta.
 - Quanto tempo a Lua leva para dar a volta na Terra?
 - Quanto tempo a Terra leva para dar a volta no Sol?
 - Quanto tempo a Terra leva para girar uma vez?
@@ -5762,8 +5039,8 @@ exactly these, with the voices in public/audio/README.md.
 - São 50 metros.
 - São 6 metros.
 - São 8 metros.
-- Saturno dá a volta mais devagar. Quanto mais longe do Sol, mais devagar o planeta dá a volta.
-- Saturno dá a volta mais rápido. Quanto mais perto do Sol, mais rápido o planeta dá a volta.
+- Saturno dá a volta mais devagar.
+- Saturno dá a volta mais rápido.
 - Saturno é maior que a Terra.
 - Saturno é maior que Marte.
 - Saturno é maior que Mercúrio.
@@ -5779,11 +5056,10 @@ exactly these, with the voices in public/audio/README.md.
 - Saturno tem mais luas: 146 que a gente conhece.
 - Saturno vem depois de Júpiter.
 - Sem querer é só falta, sem cartão.
+- Sim!
 - Só um pouquinho na frente do último defensor já é impedimento.
-- Tem anéis grandes e brilhantes? Não.
-- Tem anéis grandes e brilhantes? Sim!
-- Tem lua? Não.
-- Tem lua? Sim!
+- Tem anéis grandes e brilhantes?
+- Tem lua?
 - Tirar a camisa é cartão amarelo, mesmo depois de um gol.
 - Toque em todos os continentes onde vivem os bichos-preguiça.
 - Toque em todos os continentes onde vivem os bisões.
@@ -5837,10 +5113,10 @@ exactly these, with the voices in public/audio/README.md.
 - Toque no tronco.
 - Toque onde está o tesouro.
 - Um aspirador de pó veio antes de um robô aspirador.
-- Um atacante fez falta num defensor. É falta ou pênalti?
+- Um atacante fez falta num defensor.
 - Um balde e uma tábua de lavar veio antes de uma máquina de lavar.
 - Um braço esticado, para o lado de quem vai cobrar: falta.
-- Um defensor fez falta num atacante. É falta ou pênalti?
+- Um defensor fez falta num atacante.
 - Um navio levava semanas para atravessar o mundo. Um avião faz isso em um dia.
 - Um rádio veio antes de um tablet ou celular.
 - Um rádio veio antes de uma televisão.
@@ -5875,8 +5151,8 @@ exactly these, with the voices in public/audio/README.md.
 - Uma vassoura veio antes de um robô aspirador.
 - Uma vassoura, depois um aspirador de pó, depois um robô aspirador.
 - Uma vela veio antes de uma lâmpada.
-- Urano dá a volta mais devagar. Quanto mais longe do Sol, mais devagar o planeta dá a volta.
-- Urano dá a volta mais rápido. Quanto mais perto do Sol, mais rápido o planeta dá a volta.
+- Urano dá a volta mais devagar.
+- Urano dá a volta mais rápido.
 - Urano é maior que a Terra.
 - Urano é maior que Marte.
 - Urano é maior que Mercúrio.
@@ -5888,8 +5164,8 @@ exactly these, with the voices in public/audio/README.md.
 - Urano fica mais perto do Sol que Netuno.
 - Urano gira deitado, como uma bola rolando em volta do Sol.
 - Urano vem depois de Saturno.
-- Vênus dá a volta mais devagar. Quanto mais longe do Sol, mais devagar o planeta dá a volta.
-- Vênus dá a volta mais rápido. Quanto mais perto do Sol, mais rápido o planeta dá a volta.
+- Vênus dá a volta mais devagar.
+- Vênus dá a volta mais rápido.
 - Vênus é maior que Marte.
 - Vênus é maior que Mercúrio.
 - Vênus é o planeta mais quente, mais quente até que Mercúrio.

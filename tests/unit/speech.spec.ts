@@ -284,6 +284,146 @@ describe('a sentence in phrases', () => {
   });
 });
 
+describe('a line recorded a sentence at a time', () => {
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  /** a build with these recordings, and a player whose clips end when told;
+      `refuses` is one that will not play */
+  async function recorded(lines: string[], refuses = '') {
+    const { clipId } = await import('../../src/lib/clip-id');
+    const played: string[] = [];
+    let player: { onended: (() => void) | null } | null = null;
+    vi.stubGlobal('Audio', class {
+      src = ''; paused = true; currentTime = 0; playbackRate = 1; defaultPlaybackRate = 1; onended: (() => void) | null = null;
+      constructor() { player = this; }
+      play(): Promise<void> {
+        const line = lines.find((l) => this.src.includes(clipId(l))) ?? this.src;
+        if (line === refuses) return Promise.reject(new Error('no'));
+        this.paused = false; played.push(line); return Promise.resolve();
+      }
+      pause(): void { this.paused = true; }
+    });
+    const fetched: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => { fetched.push(url); return { ok: true, json: async () => lines.map((l) => clipId(l)) }; });
+    await (await import('../../src/lib/audio')).loadClips('./audio/clips.json');
+    return { played, fetched, end: () => player?.onended?.(), id: clipId };
+  }
+  /** the breath between two sentences */
+  const breath = (): Promise<void> => new Promise((r) => { setTimeout(r, 280); });
+  const LINE = 'Yes! The bus is late. What a pity!';
+  const EACH = ['Yes!', 'The bus is late.', 'What a pity!'];
+
+  it('plays each sentence when the last has ended, as one line with one end', async () => {
+    const speech = await load();
+    const clips = await recorded(EACH);
+    const onEnd = vi.fn();
+    const line = speech.say(LINE, { onEnd });
+    await settle();
+    expect(clips.played).toEqual(EACH.slice(0, 1));
+    /* the rest are on their way already, so there is no wait between them */
+    expect(clips.fetched.slice(1)).toEqual(EACH.slice(1).map((s) => `./audio/${clips.id(s)}.mp3`));
+    clips.end();
+    await breath();
+    clips.end();
+    await breath();
+    expect(clips.played).toEqual(EACH);
+    expect(onEnd).not.toHaveBeenCalled();
+    expect(line.outcome()).toBeNull();
+    clips.end();
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    expect(await line.done).toBe('said');
+    expect(engine.said).toEqual([]);
+  });
+
+  it('plays the whole line where that was recorded', async () => {
+    const speech = await load();
+    const clips = await recorded([LINE, ...EACH]);
+    speech.say(LINE);
+    await settle();
+    expect(clips.played).toEqual([LINE]);
+  });
+
+  it('with one sentence not recorded, the device voice says the whole line', async () => {
+    const speech = await load();
+    const clips = await recorded(EACH.slice(0, 2));
+    speech.say(LINE);
+    await settle();
+    expect(clips.played).toEqual([]);
+    expect(engine.said.map((u) => u.text)).toEqual([LINE]);
+  });
+
+  it('with no signal and only some phrases saved, the device voice says it all', async () => {
+    const online = { onLine: true, userAgent: '', maxTouchPoints: 0 };
+    vi.stubGlobal('navigator', online);
+    const speech = await load();
+    const clips = await recorded(['Put the dog,', 'in the box.']);
+    speech.say('Put the dog,');
+    await settle();
+    online.onLine = false;
+    speech.sayInTurn(['Put the dog,', 'in the box.']);
+    await settle();
+    expect(clips.played).toEqual(['Put the dog,']);
+    expect(engine.said.map((u) => u.text)).toEqual(['Put the dog, in the box.']);
+  });
+
+  it('with one that will not play, the device voice says the rest and nothing twice', async () => {
+    const speech = await load();
+    const clips = await recorded(EACH, EACH[1]);
+    speech.say(LINE);
+    await settle();
+    clips.end();
+    await breath();
+    expect(clips.played).toEqual(EACH.slice(0, 1));
+    expect(engine.said.map((u) => u.text)).toEqual(['The bus is late. What a pity!']);
+  });
+
+  it('says no more once he has left the game, or something else is said', async () => {
+    const speech = await load();
+    const clips = await recorded([...EACH, 'dog']);
+    const left = speech.say(LINE);
+    await settle();
+    /* between the two, in the breath */
+    clips.end();
+    speech.cancelSpeech();
+    await breath();
+    expect(clips.played).toEqual(['Yes!']);
+    expect(await left.done).toBe('stopped');
+    speech.say(LINE);
+    await settle();
+    speech.say('dog');
+    await settle();
+    clips.end();
+    await breath();
+    expect(clips.played).toEqual(['Yes!', 'Yes!', 'dog']);
+  });
+
+  it('several lines in turn can have one of these among them', async () => {
+    const speech = await load();
+    const clips = await recorded([...EACH, 'Listen again.']);
+    speech.sayInTurn(['Listen again.', LINE]);
+    await settle();
+    clips.end();
+    /* a breath after a sentence, so not at once */
+    await settle();
+    expect(clips.played).toEqual(['Listen again.']);
+    await breath();
+    for (let i = 0; i < 3; i += 1) { clips.end(); await breath(); }
+    expect(clips.played).toEqual(['Listen again.', ...EACH]);
+  });
+
+  it('gives a recording time to finish: the slowest takes nearly twice as long as the device voice would', async () => {
+    vi.useFakeTimers();
+    const speech = await load();
+    await recorded(['wait and s: waits.']);
+    const line = speech.say('wait and s: waits.');
+    /* as long as it really is */
+    await vi.advanceTimersByTimeAsync(3427);
+    expect(line.outcome()).toBeNull();
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(line.outcome()).toBe('timeout');
+  });
+});
+
 describe('the first tap', () => {
   afterEach(() => { vi.unstubAllGlobals(); });
 

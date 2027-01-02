@@ -17,8 +17,11 @@
  *  - the names of the sounds on their own ("sh", "ai", "a_e"): a voice reads
  *    them as letter names, which in a phonics app is worse than nothing;
  *  - sentences with a number or a name filled in, such as the maths
- *    explanations: too many to record, and clips glued together sound
- *    choppy. All three stay with the device voice.
+ *    explanations: too many to record, and a sentence glued together from
+ *    pieces sounds choppy. All three stay with the device voice.
+ *
+ * Whole sentences do join well, so one that several lines share is recorded
+ * once (recordings() below).
  *
  * The environment it needs:
  *   ELEVENLABS_API_KEY   the key, as an environment secret
@@ -39,6 +42,7 @@
  *                                             Brazilian voices only
  *   npm run make:audio -- --audition-commentator ID,ID  the same with the commentator's goals and saves
  *   npm run make:audio -- --only rain         one clip, to hear it before the rest
+ *   npm run make:audio -- --game sentences,wow-words  only what these games say (the names are in GAMES below)
  *   npm run make:audio -- --voice pt,pt-commentator  only what these voices say (en, pt, pt-commentator)
  *   npm run make:audio                        everything missing
  *
@@ -54,7 +58,7 @@ import { fileURLToPath } from 'node:url';
 import {
   ALL_FAMILIES, ALL_PHRASES, ALL_SIGHT_WORDS, PRACTICE_SOUNDS, REAL_WORDS, buildWord,
 } from '../src/content/index';
-import { clipId, speakable } from '../src/lib/clip-id';
+import { clipId, sentencesOf, speakable } from '../src/lib/clip-id';
 import { THEMES } from '../src/content/word-search';
 import { angleLines } from '../src/content/angles';
 import { partLines } from '../src/content/word-parts';
@@ -163,7 +167,75 @@ const languageOf = (voice: Voice): 'en' | 'pt' => (voice === 'en' ? 'en' : 'pt')
 /** one clip: the words as written, and who says them */
 export interface Clip { text: string; voice: Voice }
 
-/** every real thing the app speaks, once each, no made-up words anywhere */
+/** a game's lines, and the same in Portuguese, said by the teacher */
+interface GameLines { en: () => readonly string[]; pt?: () => readonly string[] }
+
+const both = (lines: () => readonly { en: string; pt: string }[]): GameLines =>
+  ({ en: () => lines().map((l) => l.en), pt: () => lines().map((l) => l.pt) });
+
+/** what each game says, by the name --game takes */
+export const GAMES: Record<string, GameLines> = {
+  /* where each place is, what it is called, and the directions */
+  'world-map': { en: () => mapLines(), pt: () => mapLines('pt') },
+  flags: { en: () => flagLines(), pt: () => flagLines('pt') },
+  /* the states, their capitals, and the world's */
+  capitals: { en: () => capitalLines((code) => country(code).name), pt: () => capitalLines((code) => country(code).name, (code) => country(code).pt) },
+  treasure: { en: () => treasureLines(), pt: () => treasureLines('pt') },
+  /* the pieces' questions (the facts are World Map's and Capital Cities') */
+  jigsaw: { en: () => jigsawLines(), pt: () => jigsawLines('pt') },
+  animals: { en: () => animalLines(), pt: () => animalLines('pt') },
+  'football-ref': { en: () => footballLines(), pt: () => footballLines('pt') },
+  space: { en: () => spaceLines(), pt: () => spaceLines('pt') },
+  measure: { en: measureLines },
+  chance: { en: chanceLines },
+  coding: { en: codeLines },
+  calendar: { en: calendarLines },
+  orbits: { en: () => orbitLines(), pt: () => orbitLines('pt') },
+  punctuation: { en: punctuationLines },
+  english: { en: englishLines },
+  science: { en: scienceLines },
+  safety: { en: safetyLines },
+  history: { en: () => historyLines(), pt: () => historyLines('pt') },
+  music: { en: musicLines },
+  food: { en: foodLines },
+  verbs: { en: verbLines },
+  rhyme: { en: rhymeLines },
+  bins: { en: binLines },
+  patterns: { en: patternLines },
+  feelings: { en: sportLines },
+  paint: { en: paintLines },
+  mirror: { en: mirrorLines },
+  'times-blocks': { en: blocksLines },
+  formations: { en: formationLines },
+  pixels: { en: pixelLines },
+  'special-days': { en: dayLines },
+  bells: { en: bellLines },
+  sentences: { en: sentenceLines },
+  'wow-words': { en: wowLines },
+  /* the answers the 🔊 beside them says */
+  answers: { en: heardAnswers },
+  /* Futebol de Botão: the angle to hit, and what it was */
+  angles: { en: angleLines },
+  /* every word with its ending, and what is said after each answer */
+  'word-parts': { en: partLines },
+  /* every instruction, in phrases */
+  'coach-says': { en: saysLines },
+  /* each word, and its parts then the word */
+  'big-words': { en: () => ALL_BIG_WORDS.flatMap((w) => [w.text, bigSaid(w)]) },
+  /* every question and every answer, for every team it can pick */
+  survey: { en: () => surveyLines(flagCountries().map((t) => t.name)) },
+  /* the solids' faces, edges and corners, and roll, stack or slide */
+  shapes: { en: solidLines },
+  /* Read and Point's stories, a sentence and a word at a time, and Beat Your Time, which reads the same ones */
+  stories: { en: () => [...storyLines(), ...beatLines()] },
+  'flash-phrases': { en: phraseLines },
+  /* everything the two referee games say */
+  'bjj-ref': both(refereeLines),
+  /* the questions: the ones with no weight in them */
+  'weigh-in': both(weighLines),
+};
+
+/** every line the app says, once each, as it is said: no made-up words anywhere */
 export function clips(): Clip[] {
   const out = new Map<string, Clip>();
   const add = (text: string, voice: Voice = 'en'): void => {
@@ -184,76 +256,11 @@ export function clips(): Clip[] {
      one he cannot read yet */
   for (const t of THEMES) for (const w of t.words) add(w.shown);
   for (const line of [...UI_LINES, ...GAME_LINES]) add(line);
-  /* World Map: where each place is, what it is called, and the directions */
-  for (const line of mapLines()) add(line);
-  /* Flags: what each flag looks like, and the questions */
-  for (const line of flagLines()) add(line);
-  /* Capital Cities: the states, their capitals, and the world's */
-  for (const line of capitalLines((code) => country(code).name)) add(line);
-  /* Treasure Map: every phrase, in English and, by the teacher, in Portuguese */
-  for (const line of treasureLines()) add(line);
-  for (const line of treasureLines('pt')) add(line, 'pt');
-  /* Map Jigsaw: the pieces' questions both ways (the facts are World Map's and Capital Cities') */
-  for (const line of jigsawLines()) add(line);
-  for (const line of jigsawLines('pt')) add(line, 'pt');
-  /* Animals of the World, both ways */
-  for (const line of animalLines()) add(line);
-  for (const line of animalLines('pt')) add(line, 'pt');
-  /* Football Ref, both ways */
-  for (const line of footballLines()) add(line);
-  for (const line of footballLines('pt')) add(line, 'pt');
-  /* Solar System, both ways */
-  for (const line of spaceLines()) add(line);
-  for (const line of spaceLines('pt')) add(line, 'pt');
-  for (const line of measureLines()) add(line);
-  for (const line of chanceLines()) add(line);
-  for (const line of codeLines()) add(line);
-  for (const line of calendarLines()) add(line);
-  for (const line of orbitLines()) add(line);
-  for (const line of orbitLines('pt')) add(line, 'pt');
-  for (const line of punctuationLines()) add(line);
-  for (const line of englishLines()) add(line);
-  for (const line of scienceLines()) add(line);
-  for (const line of safetyLines()) add(line);
-  for (const line of historyLines()) add(line);
-  for (const line of historyLines('pt')) add(line, 'pt');
-  for (const line of musicLines()) add(line);
-  for (const line of foodLines()) add(line);
-  for (const line of verbLines()) add(line);
-  for (const line of rhymeLines()) add(line);
-  for (const line of binLines()) add(line);
-  for (const line of patternLines()) add(line);
-  for (const line of sportLines()) add(line);
-  for (const line of paintLines()) add(line);
-  for (const line of mirrorLines()) add(line);
-  for (const line of blocksLines()) add(line);
-  for (const line of formationLines()) add(line);
-  for (const line of pixelLines()) add(line);
-  for (const line of dayLines()) add(line);
-  for (const line of bellLines()) add(line);
-  for (const line of sentenceLines()) add(line);
-  for (const line of wowLines()) add(line);
-  /* the answers the 🔊 beside them says */
-  for (const line of heardAnswers()) add(line);
-  /* and the three in Portuguese, said by the teacher */
-  for (const line of [...mapLines('pt'), ...flagLines('pt'), ...capitalLines((code) => country(code).name, (code) => country(code).pt)]) add(line, 'pt');
-  /* Futebol de Botão: the angle to hit, and what it was */
-  for (const line of angleLines()) add(line);
-  /* Word Parts: every word with its ending, and what is said after each answer */
-  for (const line of partLines()) add(line);
+  /* every game in English first: a name spelt the same both ways is English */
+  for (const g of Object.values(GAMES)) for (const line of g.en()) add(line);
+  for (const g of Object.values(GAMES)) for (const line of g.pt?.() ?? []) add(line, 'pt');
   /* his name, as it is said at home: in the Brazilian voice */
   for (const n of RECORDED_NAMES) add(n, 'pt');
-  /* Coach Says: every instruction, in phrases; Big Words: each word, and its parts then the word */
-  for (const line of saysLines()) add(line);
-  for (const w of ALL_BIG_WORDS) { add(w.text); add(bigSaid(w)); }
-  /* Fan Survey: every question and every answer, for every team it can pick */
-  for (const line of surveyLines(flagCountries().map((t) => t.name))) add(line);
-  /* Kit and Ball Shapes: the solids' faces, edges and corners, and roll, stack or slide */
-  for (const line of solidLines()) add(line);
-  /* Read and Point's stories, a sentence and a word at a time, and Flash Phrases */
-  for (const line of [...storyLines(), ...phraseLines()]) add(line);
-  /* Beat Your Time: what it says (the stories are Read and Point's) */
-  for (const line of beatLines()) add(line);
 
   /* the commentator, in English and in Portuguese, for every team */
   for (const line of EN_SAVES) add(line);
@@ -266,12 +273,53 @@ export function clips(): Clip[] {
   for (const t of TEAMS) if (real(t)) add(enChampion(t.name));
   for (const line of [...PT_CHAMPIONS, ...PT_POSTS, ...PT_CLOSE, ...PT_OWN_GOALS]) add(line, 'pt-commentator');
 
-  /* jiu-jitsu: everything the two referee games say, both ways */
-  for (const line of refereeLines()) { add(line.en); add(line.pt, 'pt'); }
-  /* and Weigh-In's questions: the ones with no weight in them */
-  for (const line of weighLines()) { add(line.en); add(line.pt, 'pt'); }
+  return [...out.values()].sort(byText);
+}
 
-  return [...out.values()].sort((a, b) => speakable(a.text).localeCompare(speakable(b.text)));
+const byText = (a: Clip, b: Clip): number => speakable(a.text).localeCompare(speakable(b.text));
+
+const recordedIds = (): Set<string> => new Set(readdirSync(OUT).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)));
+
+/**
+ * The recordings that say every line, those made already (`have`) and those
+ * still to make. Most are a line whole. But "Yes! The bus is late." is the
+ * same two sentences as "Listen again. The bus is late." and two more, so a
+ * line not recorded yet that shares a sentence with another is made a
+ * sentence at a time, each once, and the app plays one after the other
+ * (recordingsOf in src/lib/audio.ts). One that shares nothing stays whole:
+ * it costs the same and is said in one breath. So does the commentator, who
+ * shouts a line in one go.
+ */
+export function recordings(have: ReadonlySet<string> = recordedIds(), lines: readonly Clip[] = clips()): Clip[] {
+  const made = (text: string): boolean => have.has(clipId(text));
+  const voiceOf = new Map(lines.map((c) => [speakable(c.text), c.voice]));
+  const parts = (c: Clip): string[] => (c.voice === 'pt-commentator' || made(c.text) ? [c.text] : sentencesOf(c.text));
+  /* how many lines each sentence is in, or said on its own in */
+  const uses = new Map<string, number>();
+  const keyOf = (text: string, voice: Voice): string => `${voice} ${speakable(text)}`;
+  for (const c of lines) for (const s of parts(c)) uses.set(keyOf(s, c.voice), (uses.get(keyOf(s, c.voice)) ?? 0) + 1);
+
+  const out = new Map<string, Clip>();
+  for (const c of lines) {
+    const each = parts(c);
+    /* a file is named by its words alone, so a sentence the other language
+       says too is not taken out of its line */
+    const ours = each.every((s) => (voiceOf.get(speakable(s)) ?? c.voice) === c.voice);
+    const shared = each.some((s) => (uses.get(keyOf(s, c.voice)) ?? 0) > 1 || made(s));
+    for (const text of ours && shared ? each : [c.text]) {
+      if (!out.has(speakable(text))) out.set(speakable(text), { text, voice: c.voice });
+    }
+  }
+  return [...out.values()].sort(byText);
+}
+
+/** the recordings these games need, for doing one at a time */
+export function forGames(names: readonly string[], list: readonly Clip[]): Clip[] {
+  const unknown = names.filter((n) => !(n in GAMES));
+  if (unknown.length) throw new Error(`no game called ${unknown.join(', ')}: the games are ${Object.keys(GAMES).join(', ')}`);
+  const said = new Set(names.flatMap((n) => [...GAMES[n].en(), ...(GAMES[n].pt?.() ?? [])])
+    .flatMap((line) => [line, ...sentencesOf(line)]).map(speakable));
+  return list.filter((c) => said.has(speakable(c.text)));
 }
 
 /** who says what, in the list of what is still to record */
@@ -290,16 +338,17 @@ const TO_IMPROVE: { what: string; how: string }[] = [
  * by voice, with what it costs. docs/to-record.md is this, so the next run
  * with credit knows what it is for; the content test checks it is current.
  */
-export function toRecord(have: Set<string> = new Set(readdirSync(OUT).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)))): string {
-  const todo = clips().filter((c) => !have.has(clipId(c.text)));
+export function toRecord(have: ReadonlySet<string> = recordedIds()): string {
+  const todo = recordings(have).filter((c) => !have.has(clipId(c.text)));
   const chars = todo.reduce((n, c) => n + c.text.length + 1, 0);
   const out = [
     '# Still to record',
     '',
     'Made by `npm run make:audio -- --todo docs/to-record.md`; the content test checks it is up to date.',
     'Until a line is recorded the app says it in the device voice (and Coach Says says a whole instruction',
-    'in the device voice until every phrase of it is recorded). With credit, `npm run make:audio` records',
-    'exactly these, with the voices in public/audio/README.md.',
+    'in the device voice until every phrase of it is recorded). A sentence several lines share is here once,',
+    'on its own, and the app plays it in each of them. With credit, `npm run make:audio` records exactly',
+    'these, with the voices in public/audio/README.md.',
     '',
     todo.length ? `**${todo.length} clips, about ${chars} characters.**` : '**Nothing: every line is recorded.**',
   ];
@@ -316,7 +365,7 @@ export function toRecord(have: Set<string> = new Set(readdirSync(OUT).filter((f)
   return out.join('\n') + '\n';
 }
 
-/** what the content test checks against: the keys the app looks clips up by */
+/** what the content test checks against: every line the app says, by the key it looks it up with */
 export function wanted(): string[] {
   return clips().map((c) => speakable(c.text));
 }
@@ -494,7 +543,8 @@ async function main(): Promise<void> {
     return;
   }
 
-  let list = clips();
+  const already = recordedIds();
+  let list = recordings(already);
   const listTo = flag('--list');
   if (listTo) {
     writeFileSync(resolve(listTo), list.map((c) => `${c.voice}\t${c.text}`).join('\n') + '\n');
@@ -503,6 +553,8 @@ async function main(): Promise<void> {
   }
   const only = flag('--only');
   if (only) list = list.filter((c) => speakable(c.text) === speakable(only));
+  const games = flag('--game');
+  if (games) list = forGames(games.split(',').filter(Boolean), list);
   const voices = flag('--voice');
   if (voices) {
     const asked = voices.split(',').filter(Boolean);
@@ -512,7 +564,6 @@ async function main(): Promise<void> {
   }
 
   mkdirSync(OUT, { recursive: true });
-  const already = new Set(readdirSync(OUT).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)));
   const todo = list.filter((c) => !already.has(clipId(c.text)));
 
   const seconds = list.reduce((n, c) => n + (c.text.includes(' ') ? 1.4 : 0.7), 0);
@@ -562,7 +613,7 @@ async function main(): Promise<void> {
     /* the manifest is what the app reads: it plays a clip only for a string
        listed here, and speaks everything else. Written even when a run
        stops part-way (out of credits, say), so what was made is used */
-    const shipped = readdirSync(OUT).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4));
+    const shipped = [...recordedIds()];
     writeFileSync(join(OUT, 'clips.json'), JSON.stringify(shipped.sort()));
     console.log(`\nrecorded ${made}, manifest lists ${shipped.length}`);
   }

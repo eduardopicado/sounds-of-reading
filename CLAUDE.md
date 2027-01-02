@@ -251,7 +251,8 @@ src/lib/               speech.ts (voices, and saying things: every line, and
                        sfx.ts (sound
                        effects, made from tones or recorded, and the music
                        game's claps, drum and whistle on the audio clock), audio.ts and
-                       clip-id.ts (recorded words, and which voice says
+                       clip-id.ts (recorded words, a line whole or a sentence
+                       at a time, each shared one recorded once; and which voice says
                        them: public/audio/README.md; a list that could not
                        be fetched is asked for again), word-cache.ts (the
                        words are not installed with the app but saved as each

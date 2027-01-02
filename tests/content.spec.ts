@@ -24,8 +24,8 @@ import { fitsAnother, uniqueWords, SOUND_BY_ID } from '../src/content/index';
 import { judge, parsePath, samplePath, type Point } from '../src/lib/strokes';
 import { dictionary as CMU } from 'cmu-pronouncing-dictionary';
 import { CONTRASTS, contrastSpan, obeysRule } from '../src/content/contrasts';
-import { clipId } from '../src/lib/clip-id';
-import { toRecord, wanted } from '../tools/make-audio';
+import { clipId, speakable } from '../src/lib/clip-id';
+import { recordings, toRecord, wanted } from '../tools/make-audio';
 import { SURVEY_STEPS, surveyAsk, surveyQuestion, surveySaid } from '../src/content/maths';
 import { flagCountries } from '../src/games/teams';
 import { JOIN_SENTENCES, TWO_SENTENCES, SENSE_MISSING, SENSE_SWAPS, WOW_SAID, WOW_WENT, WOW_DESCRIBE, ANIMAL_OWNERS, CONTRACTIONS, LIST_SENTENCES, POSSESSIONS, PUNCTUATION_NAMES, PUNCTUATION_SENTENCES, WORD_KIND_SENTENCES, OPPOSITES, SAME_MEANING, COMPOUND_WORDS, STORY_ORDERS, STORY_QUESTIONS } from '../src/content/words';
@@ -285,7 +285,8 @@ describe('recorded audio', () => {
   it('gives every spoken string its own clip id', () => {
     const byId = new Map<string, string>();
     const clash: string[] = [];
-    for (const text of wanted()) {
+    /* the lines, and the sentences some of them are recorded in */
+    for (const text of new Set([...wanted(), ...recordings().map((c) => speakable(c.text))])) {
       const id = clipId(text);
       const other = byId.get(id);
       if (other) clash.push(`${text} / ${other}`);

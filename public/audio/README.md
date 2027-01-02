@@ -15,6 +15,11 @@ not listed is spoken by the device voice, as before.
 recording only for a string listed there and speaks everything else with the
 device voice, so an empty list simply means the iPad says every word itself.
 
+A line of several sentences ("Yes! The bus is late.") plays its own clip
+where it has one, and otherwise the clip of each sentence, one after the
+other. So a sentence that several lines share is recorded once, which is
+about a quarter fewer credits; a line that shares nothing is recorded whole.
+
 `tools/make-audio.ts` says what is recorded and what is deliberately left to
 the device voice: made-up words, the names of the sounds on their own, and
 sentences with a number or a name filled in.
@@ -64,7 +69,11 @@ will sound like someone else said it.
    teacher) and `ELEVENLABS_VOICE_PT_COMMENTATOR` (who shouts the goals).
    Portuguese is always Brazilian: the tool looks each Portuguese voice up
    first and will not record with one ElevenLabs does not mark as Brazilian.
-4. `npm run make:audio` records everything missing. For the sound effects,
+4. `npm run make:audio` records everything missing, and
+   `npm run make:audio -- --game sentences,wow-words` only what those games
+   need (the names are in `GAMES` in the tool; `--dry` first gives the cost).
+   A run that stops half way, out of credits, keeps what it made, and the
+   next one carries on from there. For the sound effects,
    `npm run make:sfx -- --takes 3`, then `--keep <sound> <take>` for each.
 
 The sounds on their own ("sss", "sh", the ai in rain) are one clip per
