@@ -297,8 +297,9 @@ can sound much better than the English one.
 
 The app can also play recordings of the words instead, made ahead of time
 with ElevenLabs by `npm run make:audio`, and recorded sound effects made by
-`npm run make:sfx` (see `public/audio/README.md`). None ship yet, so every
-word is spoken by the device and every sound is made from tones.
+`npm run make:sfx` (see `public/audio/README.md`). Most of what it says ships
+recorded; made-up words, and sentences with a number filled in, are spoken by
+the device.
 
 ## Design rules
 
